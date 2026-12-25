@@ -1,5 +1,5 @@
-# What this repo reverses. 5.0 is in originals/v5/; tools/fetch_originals.py downloads the version 1 discs, checks their
-# sha256 and unpacks them into .work/originals/<disc>/. Nothing is run.
+# What this repo reverses. The original files are in originals/, the version 1 disc images through Git LFS.
+# tools/fetch_originals.py checks them and unpacks the discs into .work/originals/<disc>/. Nothing is run.
 
 project = "ub-funkeys"
 title = "U.B. Funkeys (Windows)"
@@ -16,6 +16,7 @@ sha256 = "607419053f8e84ac6fd88720e9168d00b1f9d635fc00fb959ce418b0bb40edd6"
 # First release, for comparison. US starter kit CD.
 [[disc]]
 id = "v1_us"
+image = "originals/v1_us/U,B, Funkeys.iso"
 url = "https://archive.org/download/UBFunkeys/U%2CB%2C%20Funkeys.iso"
 size = 192542720
 sha256 = "83eb34d651a0062ba7b91277fcf5ffb5239f5b1bbe43e3c69e3513f6c2d388d1"
@@ -23,6 +24,7 @@ sha256 = "83eb34d651a0062ba7b91277fcf5ffb5239f5b1bbe43e3c69e3513f6c2d388d1"
 # European CD (Redump 78984). Same Flash movies as v1_us except item 146, which it lacks (docs/builds.md).
 [[disc]]
 id = "v1_eu"
+image = "originals/v1_eu/U.B. Funkeys (Europe).bin"
 url = "https://archive.org/download/redump-id-78984/U.B.%20Funkeys%20%28Europe%29.bin"
 size = 197492736
 sha256 = "a0b78a23051a0004418b492f2842f63073ad891607945eb11d774896542727d1"

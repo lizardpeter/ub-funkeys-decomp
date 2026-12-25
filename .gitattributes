@@ -1,2 +1,5 @@
 # The original game files must stay byte for byte as they are
 originals/** -text -diff linguist-vendored
+# Disc images are over GitHub's 100 MB file limit
+originals/v1_us/*.iso filter=lfs diff=lfs merge=lfs -text
+originals/v1_eu/*.bin filter=lfs diff=lfs merge=lfs -text

@@ -37,6 +37,8 @@ The files are in `originals/v5/`, including the modified one.
 | `v1_us` | April 2007 | US starter kit CD, [Internet Archive](https://archive.org/details/UBFunkeys) |
 | `v1_eu` | October 2007 | European CD, [Internet Archive](https://archive.org/details/redump-id-78984), Redump 78984 |
 
+The images are in `originals/v1_us/` and `originals/v1_eu/` through Git LFS.
+
 Each CD holds one NSIS 2.25 installer with about 1,400 files. 1,398 are byte-identical on both. The differences:
 
 - `MegaByte.exe`: the code is the same. The European file adds a Mattel code signature (3,696 bytes at the end, 7 header

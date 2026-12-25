@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Get the original game files and check them. Nothing is executed.
 
-Version 5.0 is in the repo (originals/v5/). The version 1 discs are downloaded, and disc and installer unpacked.
+Version 5.0 is in the repo as it is. The version 1 disc images are in the repo through Git LFS; without LFS (as in CI, to
+spare the LFS download allowance) the same images are downloaded from the Internet Archive. Disc and installer are unpacked.
 
     python3 tools/fetch_originals.py [<disc-id> ...]      all when none is named
 
@@ -26,9 +27,15 @@ def sha256(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def download(disc, image):
+def obtain(disc, image):
+    """The checked disc image: the repo's own copy, an earlier download, or a new download."""
+    stored = ROOT / disc["image"]
+    if stored.exists() and stored.stat().st_size == disc["size"]:  # otherwise it is an LFS pointer
+        if sha256(stored) != disc["sha256"]:
+            sys.exit(f"{disc['image']}: sha256 mismatch")
+        return stored
     if image.exists() and sha256(image) == disc["sha256"]:
-        return
+        return image
     req = urllib.request.Request(disc["url"], headers={"User-Agent": "ub-funkeys-decomp"})
     for attempt in range(4):  # archive.org is sometimes briefly unavailable
         try:
@@ -42,6 +49,7 @@ def download(disc, image):
             time.sleep(15 * (attempt + 1))
     if sha256(image) != disc["sha256"]:
         sys.exit(f"{disc['id']}: sha256 mismatch")
+    return image
 
 
 def to_iso(image, iso):
@@ -95,7 +103,7 @@ def fetch(disc):
     shutil.rmtree(top, ignore_errors=True)
     top.mkdir(parents=True)
     image, iso = WORK / f"{disc['id']}.img", top / "disc.iso"
-    download(disc, image)
+    image = obtain(disc, image)
     to_iso(image, iso)
     unpack_iso(iso, top / "disc")
     iso.unlink()

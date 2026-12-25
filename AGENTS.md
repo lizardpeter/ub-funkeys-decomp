@@ -20,6 +20,7 @@ If a generated file is wrong, fix the script that wrote it and re-run.
 ```
 target.toml                 the discs (URL, sha256), the native builds on them, tool versions
 originals/v5/               the original game, version 5.0, untouched
+originals/v1_us/, v1_eu/    the version 1 disc images (Git LFS: run `git lfs pull` to get them)
 analysis/inventory/<disc>.tsv  GENERATED every installed file: size, sha256, what it is
 analysis/inventory/v5_verified.tsv  GENERATED how each 5.0 file was verified
 analysis/<build>/           GENERATED per native build: functions.tsv, delphi/ (original class, method and unit names),
@@ -61,7 +62,7 @@ in `analysis/swf/v5/index.tsv`.
 
 ```
 pip install pycdlib; apt install p7zip-full
-python3 tools/fetch_originals.py            checks 5.0, downloads the version 1 discs
+python3 tools/fetch_originals.py            checks the originals, unpacks the discs
 GHIDRA=<ghidra 12.2 folder> tools/ghidra/run.sh UBFunkeys_v5        needs JDK 25
 FFDEC=<ffdec.jar> python3 tools/swf/export.py v5
 python3 tools/status.py
@@ -73,5 +74,5 @@ python3 tools/status.py
 - There is no graph database for this repo.
 - `trunk/popup_trunk.swf` in `v5` is modified (docs/builds.md). Never reconstruct from it without checking.
 - Never run the original executables in CI; tools only read them.
-- `originals/` holds the untouched 5.0 game. Never change, add or remove a file there; every tool checks it.
+- `originals/` holds the untouched game files. Never change, add or remove a file there; every tool checks it.
 - Libraries (Delphi VCL, Indy, LockBox, as2lib, Macromedia components) and the Flash player itself are not reconstructed.
