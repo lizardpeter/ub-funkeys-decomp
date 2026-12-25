@@ -1,0 +1,75 @@
+# Ghidra on native builds and FFDec on Flash movies, then commit analysis/. Runs on entries marked `analyze = true` when
+# target.toml or the pipeline changes; a manual run can name any ids.
+name: analyze
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Space-separated build or swf ids (empty: those with analyze = true)"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths: [target.toml, tools/ghidra/**, tools/swf/**, tools/fetch_originals.py, .github/workflows/analyze.yml]
+
+concurrency:
+  group: analyze
+  cancel-in-progress: false
+
+env:
+  GHIDRA_URL: https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip
+  GHIDRA_SHA256: 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67
+  FFDEC_URL: https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version26.6.0/ffdec_26.6.0.zip
+  FFDEC_SHA256: 91ca988d223ba111e0c73b70b2c4929e1d042083cae9c5be13bf605c5f5c2615
+
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        env: { REQUESTED: "${{ github.event.inputs.ids }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, tomllib
+          cfg = tomllib.load(open("target.toml", "rb"))
+          req = os.environ["REQUESTED"].split()
+          known = set()
+          for table in ("build", "swf"):
+              rows = cfg.get(table, [])
+              known |= {e["id"] for e in rows}
+              print(f"{table}=" + " ".join(e["id"] for e in rows if (e["id"] in req if req else e.get("analyze"))))
+          assert set(req) <= known, f"unknown ids: {set(req) - known}"
+          PY
+      - uses: actions/setup-java@v4
+        if: steps.pick.outputs.build != '' || steps.pick.outputs.swf != ''
+        with: { distribution: temurin, java-version: "25" }
+      - name: Ghidra
+        if: steps.pick.outputs.build != ''
+        env: { IDS: "${{ steps.pick.outputs.build }}", HEAP: 10G }
+        run: |
+          curl -sSfL -o /tmp/ghidra.zip "$GHIDRA_URL"
+          echo "$GHIDRA_SHA256  /tmp/ghidra.zip" | sha256sum -c
+          unzip -q /tmp/ghidra.zip -d /tmp/ghidra
+          export GHIDRA=$(echo /tmp/ghidra/ghidra_*)
+          for i in $IDS; do tools/ghidra/run.sh "$i"; done
+      - name: FFDec
+        if: steps.pick.outputs.swf != ''
+        env: { IDS: "${{ steps.pick.outputs.swf }}" }
+        run: |
+          curl -sSfL -o /tmp/ffdec.zip "$FFDEC_URL"
+          echo "$FFDEC_SHA256  /tmp/ffdec.zip" | sha256sum -c
+          unzip -q /tmp/ffdec.zip -d /tmp/ffdec
+          for i in $IDS; do FFDEC=/tmp/ffdec/ffdec.jar tools/swf/run.sh "$i"; done
+      - name: Commit
+        if: steps.pick.outputs.build != '' || steps.pick.outputs.swf != ''
+        run: |
+          python3 tools/status.py
+          git config user.name "analysis-pipeline"
+          git config user.email "analysis-pipeline@users.noreply.github.com"
+          git add analysis STATUS.md
+          git commit -q -m "Analysis: ${{ steps.pick.outputs.build }} ${{ steps.pick.outputs.swf }}" || { echo "nothing to commit"; exit 0; }
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && exit 0; git rebase --abort || true; sleep 10; done; exit 1

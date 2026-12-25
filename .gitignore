@@ -1,0 +1,7 @@
+# local scratch, including fetched and unpacked originals
+/.work/
+/build/
+__pycache__/
+*.pyc
+/.claude/
+target/

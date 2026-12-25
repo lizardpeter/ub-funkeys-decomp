@@ -1,0 +1,16 @@
+# What this repo reverses. Every tool checks a file's sha256 before using it.
+
+project = "ub-funkeys"
+title = "U.B. Funkeys (Windows)"
+ghidra = "12.2"
+ffdec = "26.6.0"
+# Base address for the `key` of each original. Empty until the game files have a home.
+originals_url = ""
+
+# [[build]]: one native executable or library.
+#   id, kind ("retail" = the target, "related" = another version, "third_party" = not ours to reconstruct),
+#   analyze (true = include in the next Ghidra run), key (path below originals_url), size, sha256
+#
+# [[swf]]: one Flash movie holding game code. Same fields without kind; `analyze` selects it for the FFDec run.
+#
+# tools/inventory.py prints ready-made entries from an unpacked game folder.
