@@ -13,8 +13,14 @@
    are gone) and the debug window (`uDebugWindow`). Of `MegaByte.exe`, reading the figures is done ([hub](hub.md)); finding the
    device is described there but not reconstructed.
 5. **ActionScript 3:** the Paradox Green games. Needs its own compiler and comparison.
-6. **Enhanced build in Rust.** Native, without Flash, reading the original game files. Scope and targets to be decided
-   when the faithful side is far enough along.
+6. **Enhanced build in Rust** ([enhanced-rust](../enhanced-rust/README.md)), for computers and browsers from one source:
+   1. **Done:** reading and drawing every original movie with wgpu; a window, and a web page.
+   2. Sound: music, effects, sounds on timelines and buttons.
+   3. The native side: data files, settings, commands, saves and the figures, ported from `src/native/` and tested against it.
+   4. The game's logic. There are about 300,000 lines of ActionScript (with duplicates), much of it on timelines inside
+      hundreds of movies. The original scripts run first, in an interpreter of our own, which gives a complete game to test
+      against; then parts move to Rust, starting with `Main.swf`, the engine that everything else hangs on.
+   5. Fixes from `records/bugs.tsv` and improvements, each with a row in `records/patches.tsv`.
 
 ## Prior art
 

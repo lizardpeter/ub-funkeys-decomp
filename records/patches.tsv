@@ -1,0 +1,3 @@
+id	functions	kind	description	tests
+P0001	Flash Player	modernize	Vector art is drawn for the size of the window instead of enlarged, and the window can have any size. Pictures are always smoothed when enlarged; the original asks for blocky enlargement in many places, which was the Flash editor's default.	enhanced-rust/tests/browser.py; enhanced-rust/tests/compare_ffdec.py and the capture example, by eye
+P0002	Flash Player	modernize	Fonts that the original expects in Windows are replaced by the complete Comic Sans in misc/font_lib.swf or by Liberation fonts, so text looks the same on every system.	enhanced-rust/crates/client/src/fonts.rs the_shipped_fonts_have_letters_the_right_way_up

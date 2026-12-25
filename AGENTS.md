@@ -32,6 +32,7 @@ records/names.tsv           names and prototypes we gave to native functions; Gh
 records/units.tsv           names of units that the program itself does not tell
 records/scripts.tsv         status of each reconstructed ActionScript file
 records/bugs.tsv            everything in the original worth fixing, for the enhanced build
+records/patches.tsv         every deliberate difference of the enhanced build
 src/native/                 faithful reconstruction of the native programs, in Object Pascal; lib/ has parts of Delphi and
                             Windows they need; megabyte/ is the hub program, in C++
 src/actionscript/           faithful reconstruction of the Flash code, as <movie>/<script> (docs/as2c.md)
@@ -47,7 +48,7 @@ tools/                      fetch_originals.py, inventory.py, delphi/, ghidra/, 
 ## Faithful and enhanced
 
 `src/` reproduces the original, bugs included. Never fix a bug there: add it to `records/bugs.tsv` and fix it in
-`enhanced-rust/`, with a row in `records/patches.tsv` (created with the first enhancement).
+`enhanced-rust/`, with a row in `records/patches.tsv`.
 
 `records/bugs.tsv`: id (`B` + 4 digits), build, va (or script path), function, source, kind (`security`, `crash`, `hang`,
 `logic`, `ub`, `robustness`, `limit`, `precision`, `performance`, `quality`), priority (`high`, `medium`, `low`),
@@ -74,6 +75,7 @@ FFDEC=<ffdec.jar> python3 tools/swf/export.py v5
 python3 tools/status.py
 python3 tests/native/test_crypt.py; python3 tests/native/test_program.py    need fpc and the unicorn package
 python3 tests/native/test_hub.py                                    needs g++ and the unicorn package
+cd enhanced-rust; cargo test --release --workspace; cargo clippy --workspace --all-targets -- -D warnings; cargo fmt
 FFDEC=<ffdec.jar> python3 tests/swf/match.py check                   or promote, to decompile the rest and move matches to src/
 ```
 

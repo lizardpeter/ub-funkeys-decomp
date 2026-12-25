@@ -48,3 +48,46 @@ jobs:
           echo "$FFDEC_SHA256  /tmp/ffdec.zip" | sha256sum -c
           unzip -q /tmp/ffdec.zip -d /tmp/ffdec
           FFDEC=/tmp/ffdec/ffdec.jar python3 tests/swf/match.py check
+  enhanced:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults: { run: { working-directory: enhanced-rust } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: enhanced-rust }
+      - run: cargo fmt --check
+      - run: cargo clippy --release --workspace --all-targets -- -D warnings
+      - run: cargo test --release --workspace
+      - name: Browser version
+        run: |
+          version=$(grep -A1 'name = "wasm-bindgen"' Cargo.lock | grep version | cut -d'"' -f2)
+          curl -sSfL "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$version/wasm-bindgen-$version-x86_64-unknown-linux-musl.tar.gz" | tar xz -C /tmp
+          PATH="/tmp/wasm-bindgen-$version-x86_64-unknown-linux-musl:$PATH" crates/client/build-web.sh
+      - name: It draws in Chrome
+        run: |
+          pip install -q --break-system-packages playwright pillow
+          mkdir -p /tmp/pictures && python3 tests/browser.py /tmp/pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: browser-pictures, path: /tmp/pictures }
+      - uses: actions/upload-artifact@v4
+        with: { name: ub-funkeys-web, path: enhanced-rust/dist }
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: enhanced-rust }
+      - run: rustup toolchain install stable --profile minimal
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: enhanced-rust }
+      - run: cargo build --release
+        working-directory: enhanced-rust
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ub-funkeys-windows
+          path: |
+            enhanced-rust/target/release/UB-Funkeys.exe
+            enhanced-rust/crates/client/assets/OFL.txt

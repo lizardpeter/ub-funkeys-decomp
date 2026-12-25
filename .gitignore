@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 /.claude/
 target/
+/enhanced-rust/dist/
