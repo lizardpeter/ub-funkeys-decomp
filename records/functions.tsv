@@ -150,7 +150,7 @@ UBFunkeys_v5	004C47C0	matches	src/native/uDataProcessing.pas	Tested by test_prog
 UBFunkeys_v5	004C4918	matches	src/native/uDataProcessing.pas	Tested by test_program
 UBFunkeys_v5	004C4B20	matches	src/native/uFlashManager.pas	Tested by test_program
 UBFunkeys_v5	004C4D10	matches	src/native/uFlashManager.pas	Tested by test_program
-UBFunkeys_v5	004C4D98	compiles	src/native/uFlashManager.pas	Tested by test_program, but starting a request to the game server is missing
+UBFunkeys_v5	004C4D98	matches	src/native/uFlashManager.pas	Tested by test_program
 UBFunkeys_v5	004C57FC	matches	src/native/uFlashManager.pas	Tested by test_program
 UBFunkeys_v5	004C5860	matches	src/native/uFlashManager.pas	Tested by test_program
 UBFunkeys_v5	004C58C4	matches	src/native/uFlashManager.pas	Tested by test_program
