@@ -1,5 +1,5 @@
 # Redo the analysis from the original discs and commit analysis/. Manual only: the results are already in the repo, so this
-# is for tool changes and new builds. Version 1 only: 5.0 has no public address to download from.
+# is for tool changes and new builds.
 name: analyze
 
 on:
@@ -10,9 +10,9 @@ on:
         required: false
         default: ""
       swf:
-        description: "Decompile the Flash movies again"
-        type: boolean
-        default: false
+        description: "Disc ids whose Flash movies to decompile again: v5 v1_us (empty: none)"
+        required: false
+        default: ""
 
 concurrency:
   group: analyze
@@ -47,15 +47,17 @@ jobs:
           export GHIDRA=$(echo /tmp/ghidra/ghidra_*)
           for i in $IDS; do tools/ghidra/run.sh "$i"; done
       - name: FFDec
-        if: inputs.swf
+        if: inputs.swf != ''
+        env: { DISCS: "${{ inputs.swf }}" }
         run: |
           curl -sSfL -o /tmp/ffdec.zip "$FFDEC_URL"
           echo "$FFDEC_SHA256  /tmp/ffdec.zip" | sha256sum -c
           unzip -q /tmp/ffdec.zip -d /tmp/ffdec
-          FFDEC=/tmp/ffdec/ffdec.jar python3 tools/swf/export.py v1_us
+          for d in $DISCS; do FFDEC=/tmp/ffdec/ffdec.jar python3 tools/swf/export.py "$d"; done
       - name: Commit
         run: |
           for d in v1_us v1_eu; do python3 tools/inventory.py .work/originals/$d/files $d; done
+          python3 tools/inventory.py originals/v5 v5
           python3 tools/status.py
           git config user.name "analysis-pipeline"
           git config user.email "analysis-pipeline@users.noreply.github.com"

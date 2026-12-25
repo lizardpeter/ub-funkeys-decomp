@@ -1,5 +1,5 @@
-# What this repo reverses. Originals are never committed: tools/fetch_originals.py downloads the discs, checks their
-# sha256 and unpacks them into .work/originals/<disc>/ without running anything.
+# What this repo reverses. 5.0 is in originals/v5/; tools/fetch_originals.py downloads the version 1 discs, checks their
+# sha256 and unpacks them into .work/originals/<disc>/. Nothing is run.
 
 project = "ub-funkeys"
 title = "U.B. Funkeys (Windows)"
@@ -7,13 +7,11 @@ ghidra = "12.2"
 ffdec = "26.6.0"
 
 # Final version, 5.0 (Paradox Green): the target. A fan-preserved copy, checked file by file against the update list the
-# game itself downloaded (docs/builds.md). It has no public address, so put it at .work/originals/v5.img yourself.
+# game itself downloaded (docs/builds.md). sha256 covers the path and content of every file in the folder.
 [[disc]]
 id = "v5"
-kind = "zip"
-root = "U.B. Funkeys"
-size = 837559487
-sha256 = "ad94dd3a1ca9f90b4528c8199b07405696d5868bfda9bbfcdf5ed7295006f2b2"
+folder = "originals/v5"
+sha256 = "607419053f8e84ac6fd88720e9168d00b1f9d635fc00fb959ce418b0bb40edd6"
 
 # First release, for comparison. US starter kit CD.
 [[disc]]

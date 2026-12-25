@@ -28,6 +28,8 @@ is still wanted.
 The list does not cover `MegaByte/`. `FKInstaller.exe` there has a Mattel signature whose digest matches. `MegaByte.EXE`
 (built March 2009) is unsigned. The driver files are the 64-bit ones, dated 2020 when the copy was installed.
 
+The files are in `originals/v5/`, including the modified one.
+
 ## Version 1, for comparison
 
 | Disc | Pressed | Source |

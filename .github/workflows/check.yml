@@ -15,10 +15,12 @@ jobs:
           key: discs-${{ hashFiles('target.toml') }}
       - run: python3 tools/fetch_originals.py
       - name: Data files survive decoding and encoding
-        run: for d in v1_us v1_eu; do python3 tools/formats/rdf.py check .work/originals/$d/files; done
+        run: for d in .work/originals/v1_us .work/originals/v1_eu originals/v5; do python3 tools/formats/rdf.py check $d; done
       - name: Generated files are current
         run: |
           for d in v1_us v1_eu; do python3 tools/inventory.py .work/originals/$d/files $d; done
-          for b in UBFunkeys_v1 MegaByte_v1; do python3 tools/delphi/extract.py $b; done
+          python3 tools/inventory.py originals/v5 v5
+          python3 tools/verify_store.py v5
+          for b in UBFunkeys_v5 MegaByte_v5 UBFunkeys_v1 MegaByte_v1; do python3 tools/delphi/extract.py $b; done
           python3 tools/status.py
           git diff --exit-code --stat

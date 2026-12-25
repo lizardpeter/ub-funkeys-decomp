@@ -1,0 +1,41 @@
+ GameEvent class (located in Radica/as3/lib/) is used for dispatching events between game container and loaded game.
+ 
+ 
+1. after the game has been loaded before it is added to stage:
+game container: 
+dispatchEvent(new GameEvent(GameEvent.GAME_DATA, _gameDataObj));
+	_gameDataObj.gameMode
+	_gameDataObj.musicVolume
+	_gameDataObj.soundVolume
+if (sGameMode == "1") dispatchEvent(new GameEvent(GameEvent.GAME_PLUGIN, cMPGamePlugin));
+
+2. when your game starts:
+game.dispatchEvent(new GameEvent(GameEvent.GAME_START, cursor:Boolean)
+	cursor - mini-game informs container about game is started, 
+			optional parameter cursor should be "true" if you like to use Radica's custom cursor in the mini-game
+			
+game.dispatchEvent(new GameEvent(GameEvent.GAME_OVER, {score:Number, oppScore:Number, result:String})
+	result is given by the server
+	if single mode - you can pass only score
+	
+game.dispatchEvent(new GameEvent(GameEvent.SHOW_HELP);
+
+game container.dispatchEvent(new GameEvent(GameEvent.PAUSE, flag:Boolean));
+	if multiplayer mode you should ignore this - no pause in the game.
+	
+game container.dispatchEvent(new GameEvent(GameEvent.MP_MESSAGE, _xml:XML));
+	you should parse XML
+	
+3. 	
+cMPGamePlugin.sendReadyToGame()
+cMPGamePlugin.sendMPMessage(_doc:XML)
+
+cMPGamePlugin.getGameData() : Object
+	Object has properties:
+		sGID - Game ID
+		sBID = Board ID
+		sUID = User ID
+		sOppName = opponent name
+		sOppAvat = opponent avatar
+		sUsName = user name
+		sUsAvat = user avatar
