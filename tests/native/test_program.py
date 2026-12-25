@@ -26,28 +26,29 @@ COVERED = {"004869A0", "004869D4", "00486AF0", "00486B50", "00486C54", "00486CB4
            "0048716C", "0048734C", "00487444", "004875A8", "0048772C", "004877D0", "004879A0", "0049944C", "004994B8",
            "004994E8", "0049959C", "004B6528", "004B6598", "004B6608", "004B66CC", "004B6AB8", "004B6CA0", "004B6DB8",
            "004B6E50", "004B6E88", "004B6FD0", "004B72A8", "004B74AC", "004B7A94", "004B7FD8", "004B80E4", "004B8218",
-           "004B8290", "004BB150", "004BB250", "004BB390", "004BB850", "004BBB18", "004BBF84", "004BC4EC", "004BC6FC",
-           "004BC90C", "004BCA68", "004BCA9C", "004BCAA4", "004BCAAC", "004BCAB8", "004BCACC", "004BCAFC", "004BCBE8",
-           "004BCD54", "004BCDEC", "004BD29C", "004BD710", "004BE008", "004BE2F8", "004BE960", "004BEB8C", "004BF0E8",
-           "004BF284", "004BF300", "004BF308", "004BF310", "004BF3A8", "004BF928", "004BFB04", "004BFB1C", "004BFB44",
-           "004BFCB0", "004BFE64", "004BFEFC", "004BFF78", "004C00B8", "004C0300", "004C04FC", "004C0688", "004C081C",
-           "004C0960", "004C09DC", "004C0C5C", "004C0CFC", "004C0F40", "004C10E8", "004C1128", "004C11CC", "004C123C",
-           "004C1524", "004C1A28", "004C1C30", "004C1E4C", "004C2240", "004C2438", "004C256C", "004C2794", "004C2818",
-           "004C2850", "004C288C", "004C2C58", "004C2E7C", "004C3280", "004C372C", "004C394C", "004C3C50", "004C3FC4",
-           "004C40A8", "004C40DC", "004C4110", "004C41AC", "004C4214", "004C4250", "004C428C", "004C4300", "004C4398",
-           "004C44C8", "004C4504", "004C4658", "004C47C0", "004C4918", "004C4B20", "004C4D10", "004C4D98", "004C57FC",
-           "004C5860", "004C58C4", "004C58EC", "004C58F4", "004C5914", "004C592C", "004C5988", "004C5E04", "004C61B0",
-           "004C62B0", "004C631C", "004C6460", "004C6494", "004C6544", "004C6680", "004C69F8", "004C6BF4", "004C6DDC",
-           "004C6EC8", "004C6F88", "004C7058", "004C70CC", "004C70D4"}
+           "004B8290", "004B83A8", "004B84EC", "004B8510", "004B8594", "004B85B8", "004B863C", "004B89CC", "004B8B64",
+           "004B8E9C", "004BAFD0", "004BAFEC", "004BB150", "004BB250", "004BB390", "004BB850", "004BBB18", "004BBF84",
+           "004BC4EC", "004BC6FC", "004BC90C", "004BCA68", "004BCA9C", "004BCAA4", "004BCAAC", "004BCAB8", "004BCACC",
+           "004BCAFC", "004BCBE8", "004BCD54", "004BCDEC", "004BD29C", "004BD710", "004BE008", "004BE2F8", "004BE960",
+           "004BEB8C", "004BF0E8", "004BF284", "004BF300", "004BF308", "004BF310", "004BF3A8", "004BF928", "004BFB04",
+           "004BFB1C", "004BFB44", "004BFCB0", "004BFE64", "004BFEFC", "004BFF78", "004C00B8", "004C0300", "004C04FC",
+           "004C0688", "004C081C", "004C0960", "004C09DC", "004C0C5C", "004C0CFC", "004C0F40", "004C10E8", "004C1128",
+           "004C11CC", "004C123C", "004C1524", "004C1A28", "004C1C30", "004C1E4C", "004C2240", "004C2438", "004C256C",
+           "004C2794", "004C2818", "004C2850", "004C288C", "004C2C58", "004C2E7C", "004C3280", "004C372C", "004C394C",
+           "004C3C50", "004C3FC4", "004C40A8", "004C40DC", "004C4110", "004C41AC", "004C4214", "004C4250", "004C428C",
+           "004C4300", "004C4398", "004C44C8", "004C4504", "004C4658", "004C47C0", "004C4918", "004C4B20", "004C4D10",
+           "004C4D98", "004C57FC", "004C5860", "004C58C4", "004C58EC", "004C58F4", "004C5914", "004C592C", "004C5988",
+           "004C5E04", "004C61B0", "004C62B0", "004C631C", "004C6460", "004C6494", "004C6544", "004C6680", "004C69F8",
+           "004C6BF4", "004C6DDC", "004C6EC8", "004C6F88", "004C7058", "004C70CC", "004C70D4"}
 BUILD = ROOT / "build" / "native"
 (CRC, SAVE_LIST, LOAD_LIST, REPLACE, PERCENT, URL, BASE64_URL, SAVE_BASE64, LOAD_BASE64, TAGS, SETTINGS, SESSION, LIST, OS,
- XML, START) = range(16)
+ XML, START, UTF8) = range(17)
 NO_FILE = "Unable to open file"  # Free Pascal; in the original the text is empty here, as Windows has no texts for it
 PROLOG = '<?xml version="1.0" encoding="UTF-8"?>'
 HOME = "C:\\Game"
 APP_PATH, EXE_NAME, NEW_EXE, OS_NUMBER, ADMIN = 0x004CDCD4, 0x004CDCD8, 0x004CDCE4, 0x004CDCE8, 0x004C92A0
 IDLE_KEYS, PAGE_WAIT, UPDATES, CURRENT = 0x004CDCC8, 0x004CDCD0, 0x004CDCEC, 0x004CDDFC
-FLASH_LOG, UPDATE_LOG, DEBUG_WINDOW, MAIN_FORM = 0x004CE098, 0x004CE09C, 0x004CE0D4, 0x004CE214
+FLASH_LOG, UPDATE_LOG, NET_LOG, DEBUG_WINDOW, MAIN_FORM = 0x004CE098, 0x004CE09C, 0x004CE0A0, 0x004CE0D4, 0x004CE214
 
 wide = lambda s: s.encode("utf-16-le", "surrogatepass")
 
@@ -110,10 +111,16 @@ def cases():
     out += [("settings none", SETTINGS, [b""])]
     out += sessions(r) + starts()
     out += [(f"xml {t[:40]!r}", XML, [wide(t)]) for t in xml_texts(r)]
+    first = [*range(0x7F, 0x100, 5), 0x80, 0xBF, 0xC0, 0xC1, 0xC2, 0xDF, 0xE0, 0xE1, 0xEC, 0xED, 0xEE, 0xEF, 0xF0, 0xF1, 0xF3, 0xF4, 0xF5]
+    for n in range(600):
+        text = bytes([r.choice(first)]) + bytes(r.choice([0x7F, 0x80, 0x8F, 0x90, 0x9F, 0xA0, 0xBF, 0xC0]) for _ in range(r.randrange(5)))
+        out.append((f"utf-8 {n} {text.hex()}", UTF8, [b"a" * r.randrange(3) + text + b"b" * r.randrange(4)]))
+    out += [(f"utf-8 {n}", UTF8, [t]) for n, t in enumerate((b"", b"abc", b"\xEF\xBB\xBF", b"\xEF\xBB\xBFa", b"\xEF\xBB", b"\xEE\xBB\xBF",
+            b"a" * 0x4000 + b"\xC3\xA9bc", b"a" * 0x3FFE + b"\xC3\xA9bc", b"a" * 0x3FFC + b"\xC3\xA9bc"))]
     return out
 
 
-CONFIG = rdf.encode(b"<config><host value='h'/><host1 value='l'/><store value='http://s'/><trunkstore value='http://t/'/></config>")
+CONFIG = rdf.encode(b"<config><host value='http://game/'/><host1 value='http://levels'/><store value='http://s'/><trunkstore value='http://t/'/></config>")
 HUB = b"[Common]\r\nClientType=Hub\r\n[Hub]\r\nClassName=TfMain\r\nWindowName=MegaByte\r\nExePath=MegaByte\\MegaByte.exe\r\n"
 
 
@@ -271,6 +278,7 @@ def updates(r, tree):
         "cut list": [page("Store.xml", store([changed]) + bytes(3000), b"cut "), [full, b"X"]],
         "old list": [[*lists(changed), *folders("update\\"), b"update\\Store.xml", b"old", b"update\\Store.xml.bak", b"older"],
                      [full, b"X"]],
+        "old list, no server": [[*folders("update\\"), b"update\\Store.xml", b"old"], [full, b"X"]],
         "no folder": [[b"update", b"a file"], [full, b"X"]],
         # downloading
         "load": [lists(changed, new), [full, b"X", b"P2", get, b"P2", b"X\0" + b"2", b"P2", b"P3", b"T", ready]],
@@ -292,6 +300,7 @@ def updates(r, tree):
         "load resume all": [[*lists(changed), *old], [full, b"X", get, b"X"]],
         "load stopped": [lists(changed, new, program), [full, b"X", get, b"X2", b"U", get, b"X"]],
         "load stopped at bad file": [lists(file("none.swf", b"x"), new), [full, b"X", get, b"X3"]],
+        "load stopped in broken file": [[*lists(new), *page("New/b c.swf", b"half", b"cut ")], [full, b"X", get, b"X2"]],
         "load wrong data": [lists({**changed, "size": 99}, {**new, "crc": 5}), [full, b"X", get, b"X", b"P2"]],
         # who may run when
         "twice": [lists(changed), [full, full, b"X", b"X"]], "stop check": [lists(changed), [full, stop_check, full, get, b"X", b"U", b"X"]],
@@ -331,6 +340,95 @@ def updates(r, tree):
                   *(old if r.random() < .3 else [])]
         out.append((f"random update {i}", SESSION, [*tree[:-1], *server, *pages, b"", loaded,
                                                     *(r.choice(choices) for _ in range(r.randrange(3, 16)))]))
+    return out
+
+
+def requests(r, tree):
+    """Requests to the servers for the game (h is not 1) and for levels made by players."""
+    loaded, ready = commands("<loaded/>"), b"Y"
+    packet = lambda text, more='h="1" userid="7" name="Ann" confirm="1" installationid="I" pass="p"': b"R" + wide(
+        f"{PROLOG}<netcommands {more}>{text}</netcommands>")
+    page = lambda path, text, status=b"200 ": [b"http://levels" + path, status + (text if isinstance(text, bytes) else text.encode())]
+    answer = lambda text: PROLOG + text
+    b64 = lambda s: base64.b64encode(s.encode()).decode().replace("/", "@")
+    levels = lambda name, r=0: answer(f'<{name} r="{r}" total="2"><level n="One" tnurl="http://levels/1.jpg" a="&amp;"><x/></level>'
+                                      f'<other/><level n="Two" tnurl="http://levels/2.jpg"/></{name}>')
+    shared = page(b"/usergames/" + b64("Rock").encode() + b"?userid=7", levels("get_sh_levels"))
+    info = page(b"/usergames/info?levelid=5", levels("get_level_info"))
+    pictures = [*page(b"/1.jpg", b"JPG1"), *page(b"/2.jpg", b"JPG2")]
+    listed = '<get_sh_levels gn="Rock" uid="7" tnpath="{}" save="{}"/>'
+    ok = answer("<{0} r='0'><a b='1'/></{0}>")
+    level = '<save_level id="{}" uid="7" tnurl="{}"><name>N</name><level_data><a b="1"/></level_data></save_level>'
+    main = [b"http://game/", b"200 " + answer("<netcommands><loadcrib/></netcommands>").encode()]
+    good = page(b"/usergames/5", answer("<get_level r='0'><level_data><![CDATA[<l/>]]></level_data></get_level>"))
+    run = {
+        "game": [main, [packet("<loadcrib/>", 'userid="1"')]], "game accents": [main, [packet("<x a='caf\u00e9 \u4e2d'/>", "")]],
+        "game lines": [[b"http://game/", b"200 \xEF\xBB\xBFa\nb\r\nc"], [packet("<x/>", "")]],
+        "game utf-8": [[b"http://game/", "200 <a>caf\u00e9 cr\u00e8me</a>".encode()], [packet("<x/>", "")]],
+        "game ansi": [[b"http://game/", b"200 <a>caf\xe9 cr\xe8me</a>"], [packet("<x/>", "")]],
+        "game empty answer": [[b"http://game/", b"200 "], [packet("<x/>", "")]], "game no server": [[], [packet("<x/><y/>", "")]],
+        "game no confirm": [[], [packet("<x/>", 'confirm="0"')]], "game confirmed": [main, [packet("<x/>", 'confirm="0"')]],
+        "game time out": [[b"http://game/", b"cut "], [packet("<x/>", ""), packet("<z/>", "")]],
+        "offline": [[b"!offline"], [packet("<x/>", "")]], "offline levels": [[b"!offline"], [packet("<get_coins uid='7'/>")]],
+        "twice": [main, [packet("<x/>", ""), packet("<y/>", ""), b"X", packet("<z/>", "")]],
+        "nothing": [main, [packet("")]], "nothing, answered": [page(b"", ok.format("a")), [packet("")]],
+        "levels none": [page(b"/usergames/" + b64("Rock").encode() + b"?userid=7", answer("<get_sh_levels r='0'/>")),
+                        [packet(listed.format("tn/", 1))]],
+        "picture again": [[*pictures, *folders("tn\\"), b"tn\\p.jpg", b"old"],
+                          [packet('<load_tn n="p.jpg" tnpath="tn" tnurl="http://levels/1.jpg"/>')]], "h 2": [main, [packet("<get_coins uid='7'/>", 'h="2"')]],
+        "early": [main, [b"-", packet("<x/>", ""), loaded]],
+        # levels
+        "add level": [page(f"/usergames/{b64('Rock')}/{b64('a?>')}".encode(), ok.format("add_level")), [packet('<add_level gn="Rock" n="a?&gt;"/>')]],
+        "save level": [page(b"/usergames/save?levelid=0&userid=7", ok.format("save_level")), [packet(level.format("", "pic/a.jpg"))]],
+        "save level again": [page(b"/usergames/save?levelid=12&userid=7", ok.format("save_level")), [packet(level.format(12, "pic/a.jpg"))]],
+        "save level no picture": [[], [packet(level.format(12, "pic/none.jpg"))]],
+        "save level empty": [page(b"/usergames/save?levelid=1&userid=7", ok.format("save_level")), [packet(
+            '<save_level id="1" uid="7" tnurl="pic/a.jpg"/>')]],
+        "levels": [[*shared, *pictures], [packet(listed.format("tn/new", 1))]], "levels no save": [shared, [packet(listed.format("tn/", 0))]],
+        "levels save anyway": [[*shared, *pictures], [packet(listed.format("tn/", ""))]],
+        "levels no picture": [[*shared, *pictures[:2]], [packet(listed.format("tn/", 1))]],
+        "levels refused": [page(b"/usergames/" + b64("Rock").encode() + b"?userid=7", levels("get_sh_levels", 3)),
+                           [packet(listed.format("tn/", 1))]],
+        "levels wrong answer": [page(b"/usergames/" + b64("Rock").encode() + b"?userid=7", levels("other")), [packet(listed.format("tn/", 1))]],
+        "levels bad answer": [page(b"/usergames/" + b64("Rock").encode() + b"?userid=7", "<a"), [packet(listed.format("tn/", 1))]],
+        "levels no prolog": [page(b"/usergames/" + b64("Rock").encode() + b"?userid=7", levels("get_sh_levels")[len(PROLOG):]),
+                             [packet(listed.format("tn/", 1))]],
+        "levels bad folder": [[*shared, *pictures], [packet(listed.format("level.xml/x", 1))]],
+        "levels no folder": [[*shared, *pictures], [packet(listed.format("", 1))]],
+        "levels name taken": [[*shared, *pictures, *folders("tn\\", "tn\\One.jpg\\")], [packet(listed.format("tn", 1))]],
+        "top": [page(f"/usergames/{b64('Rock')}/new/10".encode(), ok.format("get_top")), [packet('<get_top gn="Rock" t="new" c="10"/>')]],
+        "search": [page(f"/usergames/{b64('Rock')}/search/name?word={b64('a b')}&size=5&page=2".encode(), ok.format("search")),
+                   [packet('<search gn="Rock" t="name" w="a b" ps="5" pn="2"/>')]],
+        "level": [good, [packet('<get_level id="5"/>')]], "level odd": [page(b"/usergames/5%20%3c", "x"), [packet('<get_level id="5 &lt;"/>')]],
+        "info": [[*info, *pictures], [packet('<GET_LEVEL_INFO id="5" tnpath="tn" save="1"/>')]],
+        "info no save": [info, [packet('<get_level_info id="5" tnpath="tn" save="0"/>')]],
+        "delete": [page(b"/usergames/delete?levelid=5", ok.format("del_level")), [packet('<del_level id="5"/>')]],
+        "end": [page(b"/usergames/5/endlevel?userid=7&rating=3&endlevel=1", ok.format("end_level")),
+                [packet('<end_level id="5" uid="7" rat="3" end="1"/>')]],
+        "coins": [page(b"/usergames/getcoins?userid=7", ok.format("get_coins")), [packet('<get_coins uid="7"/><get_level id="5"/>')]],
+        "coins no server": [[], [packet('<get_coins uid="7"/>')]], "coins no user": [[], [packet("<get_coins/>")]],
+        "coins time out": [page(b"/usergames/getcoins?userid=7", b"", b"cut "), [packet('<get_coins uid="7"/>')]],
+        "coins no confirm": [[], [packet('<get_coins uid="7"/>', 'H="1" Confirm=" 0 "')]],
+        "picture": [pictures, [packet('<load_tn n="p.jpg" tnpath="tn/a" tnurl="http://levels/1.jpg"/>')]],
+        "picture missing": [[], [packet('<load_tn n="p.jpg" tnpath="tn/a" tnurl="http://levels/1.jpg"/>')]],
+        "picture retry": [[*page(b"/1.jpg", b"half", b"cut "), *page(b"/1.jpg", b"", b"500 "), *pictures],
+                          [packet('<load_tn n="p.jpg" tnpath="tn/a" tnurl="http://levels/1.jpg"/>')]],
+        "unknown": [[], [packet("<dance/>")]], "text": [[], [packet("hello")]],
+    }
+    pic = [*folders("pic\\"), b"pic\\a.jpg", b"picture"]
+    out = []
+    for name, (server, events) in run.items():
+        start = [] if events[0] == b"-" else [loaded]
+        steps = [s for e in events if e != b"-" for s in ((e, b"X") if e[:1] == b"R" else (e,))]
+        out.append((f"request {name}", SESSION, [b"!debug", *tree[:-1], *pic, *server, b"", *start, *steps]))
+    no_host = [rdf.encode(b"<config><host value='http://game/'/></config>") if x == CONFIG else x for x in tree[:-1]]
+    out += [("request no address", SESSION, [*no_host, *pic, b"", loaded, packet('<get_coins uid="7"/>'), b"X", packet(
+        '<load_tn n="p" tnpath="tn" tnurl="http://levels/1.jpg"/>'), b"X"])]
+    everything = [x for server, _ in run.values() for x in server if not x.startswith(b"!")]
+    texts = [e for _, events in run.values() for e in events if e[:1] == b"R"]
+    for i in range(60):
+        steps = [r.choice([*r.choices(texts, k=4), b"X", b"X", ready, b"T"]) for _ in range(r.randrange(2, 12))]
+        out.append((f"random request {i}", SESSION, [*tree[:-1], *pic, *everything, b"", loaded, *steps]))
     return out
 
 
@@ -380,7 +478,7 @@ def sessions(r):
         events = [r.choice([loaded, ready, b"T", b"A", hub(f"{r.randrange(1 << 64):016X}"), commands("".join(
             r.choice(list(one.values())) for _ in range(r.randrange(4))))]) for _ in range(r.randrange(2, 14))]
         out.append((f"random session {i}", SESSION, [*tree, *events]))
-    return out + games(tree) + updates(r, tree)
+    return out + games(tree) + updates(r, tree) + requests(r, tree)
 
 
 def xml_texts(r):
@@ -419,8 +517,8 @@ class Runner:
         o.replace(0x00433630, lambda t, _, __, owner, code: self.timers[t].update(call=(code, owner)), 2)
         for va in (0x004193F0, 0x004193F8):  # CoInitialize, CoUninitialize
             o.replace(va, nothing, va == 0x004193F0)
-        # threads: Create only marks them as suspended, Synchronize calls the method at once
-        o.uc.mem_write(0x00423360, bytes.fromhex("C6400C01C3"))
+        # threads: Create only notes whether they start suspended, Synchronize calls the method at once
+        o.uc.mem_write(0x00423360, bytes.fromhex("88480CC3"))
         o.uc.mem_write(0x004236A0, bytes.fromhex("8B4424088B4C2404FFD1C20800"))
         o.replace(0x004236C8, self.start_thread)
         # windows
@@ -456,13 +554,16 @@ class Runner:
                          (0x0045BBB0, lambda: self.screen[0] + 1), (0x0045BBA4, lambda: self.screen[1])):
             o.replace(va, lambda *_, part=part: part())
         self.windows_functions()
+        o.replace(0x00496BE0, lambda *_: self.new_window("http"))
+        o.replace(0x004984AC, lambda http, *_: http + 0x200)
+        self.close_connection = o.stub(self.fail)
         window = lambda **m: o.alloc(b"".join(struct.pack("<I", m.get(f"m{4 * i - 0x20:X}", 0)) for i in range(0x40))) + 0x20
         free = o.stub(lambda w, *_: self.free_window(w))
         self.tables = window(**{"m-4": free, "m-10": o.stub(nothing), "m40": o.stub(self.origin), "m68": o.stub(self.set_parent),
-                                "m84": o.stub(self.set_bounds, 2), "mC4": o.stub(lambda w, *_: self.say(f"{self.windows[w]} front"))})
+                                "m84": o.stub(self.set_bounds, 2), "mA8": o.stub(self.do_request, 2), "mC4": o.stub(lambda w, *_: self.say(f"{self.windows[w]} front"))})
         self.set_string(APP_PATH, HOME + "\\")
         self.set_string(EXE_NAME, "UBFunkeys.exe")
-        for i, slot in enumerate((FLASH_LOG, UPDATE_LOG)):
+        for i, slot in enumerate((FLASH_LOG, UPDATE_LOG, NET_LOG)):
             self.set_word(slot, o.alloc(bytes(0x100)))
         self.ready = o.snapshot()
 
@@ -516,6 +617,8 @@ class Runner:
             kind = f"flash {len(self.flashes)}"
         elif kind == "window":
             self.say("window new")
+        elif kind == "http":
+            self.say("http new")
         self.windows[w] = kind
         return w
 
@@ -620,11 +723,7 @@ class Runner:
             self.opened += 1
             if self.opened == self.stop_at and self.running:
                 o.uc.mem_write(self.running + 0xD, b"\1")
-            pages = [p for p in self.web if p[0] == url]
-            page = pages[0][1] if pages else b"404 "
-            if len(pages) > 1:
-                self.web.remove(pages[0])
-            self.kind, self.data = page[:4], page[4:]
+            self.find_page(url)
             return self.kind != b"none"
 
         def status(request, what, target, size, index):
@@ -655,6 +754,33 @@ class Runner:
                 InternetOpenUrlA=lambda handle, url, headers, size, flags, context: open_url(handle, url),
                 HttpQueryInfoA=status, InternetReadFile=read, InternetCloseHandle=lambda handle: 1).items():
             o.windows[name] = function
+
+    def find_page(self, url):
+        pages = [p for p in self.web if p[0] == url]
+        page = pages[0][1] if pages else b"404 "
+        if len(pages) > 1:
+            self.web.remove(pages[0])
+        self.kind, self.data = page[:4], page[4:]
+
+    def do_request(self, http, method, url, source, response):
+        o = self.o
+        url = o.read_ansistring(url)
+        self.say(f"http {method & 0xFF} {url}")
+        field = lambda at: o.read_ansistring(o.u32(http + 0x200 + at))
+        self.say(f"{o.read(http + 0x27C, 1)[0]} {field(0x74)} {field(0x68)} {field(0x24)}")
+        self.out.append(o.read(o.u32(source + 4), o.u32(source + 8)))
+        self.find_page(url)
+        if self.kind == b"cut ":  # takes too long: the timer of the thread goes off
+            code, owner = self.timers[o.u32(self.running + 0x58)]["call"]
+            o.interrupt = code, owner, 0, self.close_connection
+        elif self.kind != b"200 ":
+            self.fail()
+        elif self.data:  # into the fields of the TMemoryStream
+            o.uc.mem_write(response + 4, struct.pack("<4I", o.alloc(self.data), *[len(self.data)] * 3))
+
+    @staticmethod
+    def fail(*_):
+        raise DelphiError("HTTP error")
 
     def load_timer(self):
         """The progress timer of the running thread, if that is a TLoadUpdate."""
@@ -782,6 +908,9 @@ class Runner:
             result = flag(o.call(0x004C1E4C))
             out.append(result)
             self.list_files()
+        elif op == UTF8:
+            stream = struct.pack("<5I", o.u32(0x0041A720), o.alloc(texts[0]), len(texts[0]), 0, len(texts[0]))
+            out.append(flag(o.call(0x0047BDE0, o.alloc(stream))))
         elif op == XML:
             try:
                 out.append(wide(fakexml.parse(texts[0].decode("utf-16-le")).xml))
@@ -845,7 +974,7 @@ class Runner:
                 self.running = self.threads.pop(0)
                 self.stop_at, self.tick_at = number(parts, 0) + self.opened, number(parts, 1) + self.reads
                 o.call(o.u32(o.u32(self.running) + 4), self.running)
-            elif kind == b"P" and self.running:
+            elif kind == b"P" and self.running and o.u32(self.running) != 0x4B836C:
                 self.set_word(CURRENT, 1)
                 self.set_word(UPDATES + 0x40, number(parts, 0))
                 self.force(self.load_timer() or o.u32(self.running + 0x5C))
@@ -861,11 +990,12 @@ class Runner:
         for t in (send, answer, wait, update):
             self.say(f"timer {self.timers[t]['on'] & 1} {self.timers[t]['interval']}")
         if self.running:
-            t = self.timers[self.load_timer() or o.u32(self.running + 0x5C)]
+            t = next(self.timers[o.u32(self.running + at)] for at in (0x48, 0x5C, 0x58) if o.u32(self.running + at) in self.timers)
             self.say(f"timer {t['on'] & 1} {t['interval']}")
         o.call(0x004C62B0, form)
         self.put_log(FLASH_LOG)
         self.put_log(UPDATE_LOG)
+        self.put_log(NET_LOG)
         self.list_files()
 
 

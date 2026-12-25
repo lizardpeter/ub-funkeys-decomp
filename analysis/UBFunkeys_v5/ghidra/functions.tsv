@@ -4596,17 +4596,17 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 004B80E4	138	TFlashAS3_OnFSCommand	Global	void TFlashAS3_OnFSCommand(void * self)	__register		USER_DEFINED	48	5483d373b6de3e39fc1467d7e0d3c860bd18913b7b6481f2cc080e24a93096ff
 004B8218	118	TFlashAS3_Show	Global	void TFlashAS3_Show(void * self, int number)	__register		USER_DEFINED	46	e3d75442ab69f9815a4acd367c8da311b4a9b540a7ff0b58cb52ccaf2fdd7080
 004B8290	78	TFlashAS3_Error	Global	void TFlashAS3_Error(void * self, wchar16 * text)	__register		USER_DEFINED	28	e8bfc92ee16b011ae3bf9502a880f391286850dba03258bf743aa90c3e5398f0
-004B83A8	239	TNetManagerThread_Create	Global	undefined TNetManagerThread_Create(undefined4 * param_1, char param_2, wchar16 * param_3, undefined4 param_4, undefined4 param_5)	__register		USER_DEFINED	79	c59fc0570474eae84224fe77ab9babfff6ce103b8454b8e1e7d3e6f3b79697be
+004B83A8	239	TNetManagerThread_Create	Global	undefined TNetManagerThread_Create(void * param_1, char param_2, wchar16 * param_3, undefined4 param_4, undefined4 param_5)	__register		USER_DEFINED	79	c59fc0570474eae84224fe77ab9babfff6ce103b8454b8e1e7d3e6f3b79697be
 004B84EC	36	TNetManagerThread_TimeOut	Global	void TNetManagerThread_TimeOut(void * self)	__register		USER_DEFINED	14	a5867ae4a40a1c1604264ba5820b0408e73bf14c649fe04151e598d0d8fbac9c
-004B8510	81	FUN_004b8510	Global	undefined FUN_004b8510(int param_1)	__register		DEFAULT	30	0a1575433af3a896768a06948905cf08491d1c79180accf0b1c6c284b01fd0c4
-004B8594	35	FUN_004b8594	Global	undefined FUN_004b8594(undefined4 * param_1)	__register		DEFAULT	14	55ceb01bce0b60b3d5148af325b70675d5efa8ef64855b566cd84868934d0b96
-004B85B8	116	FUN_004b85b8	Global	undefined FUN_004b85b8(char * param_1, char * * param_2, undefined4 param_3, int param_4)	__register		DEFAULT	45	57c5651be362314c67815b18eb767b49b28cd220b5d6010c21d1d4b5ae44cb20
-004B863C	527	FUN_004b863c	Global	undefined FUN_004b863c(undefined4 param_1, char * param_2, undefined4 param_3, int param_4)	__register		DEFAULT	175	fbe46adbe3389b88013bbcde03846f1ae7bc65c9647bd4053fe1535187947809
-004B89CC	311	FUN_004b89cc	Global	undefined FUN_004b89cc(char * param_1, char * * param_2, undefined4 param_3, int param_4)	__register		DEFAULT	102	1e93727ef36292ff40e67c6e04d35b15e7b3ed8375d4635de2c3bf9ff8b17a26
-004B8B64	595	FUN_004b8b64	Global	undefined FUN_004b8b64(char * param_1, char * param_2, char * param_3, int param_4)	__register		DEFAULT	183	5355c4e901684d49ea82b66a94bdc050fd9761389102e1a1127cc3406ee36bc9
-004B8E9C	6403	TNetManagerThread_Request	Global	undefined TNetManagerThread_Request(undefined4 * param_1, wchar16 * param_2, wchar16 * * param_3)	__register		USER_DEFINED	1547	f4f4ccea7af643d538ca81355608150b9ef6a80bca7336416686ab20ce885f9b
+004B8510	81	TNetManagerThread_SendAnswer	Global	void TNetManagerThread_SendAnswer(void * self)	__register		USER_DEFINED	30	0a1575433af3a896768a06948905cf08491d1c79180accf0b1c6c284b01fd0c4
+004B8594	35	TNetManagerThread_Run	Global	void TNetManagerThread_Run(void * self)	__register		USER_DEFINED	14	55ceb01bce0b60b3d5148af325b70675d5efa8ef64855b566cd84868934d0b96
+004B85B8	116	NetAttribute	Global	void NetAttribute(char * name, char * * result, int unused, void * frame)	__register		USER_DEFINED	45	57c5651be362314c67815b18eb767b49b28cd220b5d6010c21d1d4b5ae44cb20
+004B863C	527	NetError	Global	void NetError(int code, char * text, int unused, void * frame)	__register		USER_DEFINED	175	fbe46adbe3389b88013bbcde03846f1ae7bc65c9647bd4053fe1535187947809
+004B89CC	311	NetFolderAttribute	Global	void NetFolderAttribute(char * name, char * * result, int unused, void * frame)	__register		USER_DEFINED	102	1e93727ef36292ff40e67c6e04d35b15e7b3ed8375d4635de2c3bf9ff8b17a26
+004B8B64	595	NetDownload	Global	char NetDownload(char * url, char * folder, char * file, void * frame)	__register		USER_DEFINED	183	5355c4e901684d49ea82b66a94bdc050fd9761389102e1a1127cc3406ee36bc9
+004B8E9C	6403	TNetManagerThread_Request	Global	char TNetManagerThread_Request(void * self, wchar16 * packet, wchar16 * * answer)	__register		USER_DEFINED	1547	f4f4ccea7af643d538ca81355608150b9ef6a80bca7336416686ab20ce885f9b
 004BAFD0	25	TNetManagerThread.virtual_04	Global	undefined TNetManagerThread.virtual_04(undefined4 * param_1)	__register		IMPORTED	10	0f77c88b456578e7a9898ee0541c78fd61279022da192316971ed300e0097e18
-004BAFEC	98	FUN_004bafec	Global	undefined FUN_004bafec(undefined4 * param_1, wchar16 * param_2, undefined4 param_3, undefined4 param_4)	__register		DEFAULT	36	df40e77cb68817941795d4cf2e13908c1ccf107a84c9ddd96d0a07425063417b
+004BAFEC	98	TNetManagerThread_Debug	Global	void TNetManagerThread_Debug(void * self, wchar16 * text, int kind, int source)	__register		USER_DEFINED	36	df40e77cb68817941795d4cf2e13908c1ccf107a84c9ddd96d0a07425063417b
 004BB150	211	TLoadUpdate_Create	Global	void * TLoadUpdate_Create(void * param_1, char param_2, char param_3)	__register		USER_DEFINED	68	7abd745a8119f0432ce1d880c2af7cf2dcf87b85f40700c5de91f7160be35a09
 004BB250	250	TLoadUpdate_InstallTrunk	Global	char TLoadUpdate_InstallTrunk(void * self)	__register		USER_DEFINED	85	9263f2f0baa308c41a07c351e8e87029740d0fb5f4a7c4baa13a9bccd3ef3b34
 004BB390	1049	TLoadUpdate_CheckLoaded	Global	void TLoadUpdate_CheckLoaded(void * self)	__register		USER_DEFINED	314	efefff54ec9d11c2a853dc41bc549c45878e52e33d7d4b4c45b055bbc7f849e5

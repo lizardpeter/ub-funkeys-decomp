@@ -1,5 +1,4 @@
-{ Messages between the main movie and the program. The class and unit names are original, the others ours.
-  Not reconstructed yet: requests to the game server (uNetManagerThread). }
+{ Messages between the main movie and the program. The class and unit names are original, the others ours. }
 unit uFlashManager;
 
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
@@ -7,7 +6,8 @@ unit uFlashManager;
 interface
 
 uses
-  SysUtils, Classes, Timers, Desktop, XmlNodes, uConstances, uDataProcessing, uDebugWindow, uLogger;
+  SysUtils, Classes, Timers, Desktop, XmlNodes, uConstances, uDataProcessing, uDebugWindow, uLogger,
+  uNetManagerThread;
 
 type
   TFlashManager = class(TObject)
@@ -26,7 +26,8 @@ type
   public
     SendDelay, AnswerDelay: TTimer;          // 0004, 0008
     Commands: TDataProcessing;               // 00F0
-    NetThread: TObject;                      // 00F4
+    OnAnswer: TAnswerEvent;                  // 00E8: Send
+    NetThread: TNetManagerThread;            // 00F4
     constructor Create(Flash: TFlashPlayer);
     destructor Destroy; override;
     procedure Receive(const Packet: WideString);
@@ -58,6 +59,7 @@ begin
   Commands := TDataProcessing.Create;
   FFlash := Flash;
   LoadMain;
+  OnAnswer := Send;
 end;
 
 // 004C57FC
@@ -124,7 +126,9 @@ begin
   try
     // After an error above, Document is nil and this raises an access violation, which is logged too
     if Document.ChildNodes[1].NodeName = 'netcommands' then
-      if NetThread <> nil then
+      if NetThread = nil then
+        NetThread := TNetManagerThread.Create(Packet, OnAnswer)
+      else
       begin
         Text := '<error result="10">';
         if Document.ChildNodes[1].HasChildNodes then

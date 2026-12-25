@@ -99,7 +99,7 @@ LAB_004b850e:
   004B850E  5B                   POP EBX
   004B850F  C3                   RET
 
-; 004B8510  FUN_004b8510
+; 004B8510  TNetManagerThread_SendAnswer
   004B8510  55                   PUSH EBP
   004B8511  8BEC                 MOV EBP,ESP
   004B8513  6A00                 PUSH 0x0
@@ -131,7 +131,7 @@ LAB_004b850e:
   004B855B  E8E4C9F4FF           CALL 0x00404f44
   004B8560  C3                   RET
 
-; 004B8594  FUN_004b8594
+; 004B8594  TNetManagerThread_Run
   004B8594  53                   PUSH EBX
   004B8595  8BD8                 MOV EBX,EAX
   004B8597  8D4B44               LEA ECX,[EBX + 0x44]
@@ -148,7 +148,7 @@ LAB_004b85b5:
   004B85B5  5B                   POP EBX
   004B85B6  C3                   RET
 
-; 004B85B8  FUN_004b85b8
+; 004B85B8  NetAttribute
   004B85B8  55                   PUSH EBP
   004B85B9  8BEC                 MOV EBP,ESP
   004B85BB  33C9                 XOR ECX,ECX
@@ -195,7 +195,7 @@ LAB_004b85b5:
   004B8626  E80DC2F4FF           CALL 0x00404838
   004B862B  C3                   RET
 
-; 004B863C  FUN_004b863c
+; 004B863C  NetError
   004B863C  55                   PUSH EBP
   004B863D  8BEC                 MOV EBP,ESP
   004B863F  81EC60000000         SUB ESP,0x60
@@ -376,7 +376,7 @@ LAB_004b8839:
   004B88BE  E875BFF4FF           CALL 0x00404838
   004B88C3  C3                   RET
 
-; 004B89CC  FUN_004b89cc
+; 004B89CC  NetFolderAttribute
   004B89CC  55                   PUSH EBP
   004B89CD  8BEC                 MOV EBP,ESP
   004B89CF  81EC28000000         SUB ESP,0x28
@@ -483,7 +483,7 @@ LAB_004b8ae0:
   004B8AFD  E85ABDF4FF           CALL 0x0040485c
   004B8B02  C3                   RET
 
-; 004B8B64  FUN_004b8b64
+; 004B8B64  NetDownload
   004B8B64  55                   PUSH EBP
   004B8B65  8BEC                 MOV EBP,ESP
   004B8B67  51                   PUSH ECX
@@ -2286,7 +2286,7 @@ LAB_004ba403:
   004BAFE7  5B                   POP EBX
   004BAFE8  C3                   RET
 
-; 004BAFEC  FUN_004bafec
+; 004BAFEC  TNetManagerThread_Debug
   004BAFEC  55                   PUSH EBP
   004BAFED  8BEC                 MOV EBP,ESP
   004BAFEF  51                   PUSH ECX

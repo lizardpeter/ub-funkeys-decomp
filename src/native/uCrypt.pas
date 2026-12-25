@@ -63,7 +63,7 @@ begin
       begin
         BFEncryptStream(Source, Plain, FKey, False);
         Plain.Position := 0;
-        Text := LoadLines(Plain);
+        Text := LoadLines(Plain, True);
       end
       else
       begin

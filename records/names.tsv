@@ -202,7 +202,14 @@ UBFunkeys_v5	004B8218	TFlashAS3_Show	void(void *self,int number)	ours
 UBFunkeys_v5	004B8290	TFlashAS3_Error	void(void *self,wchar16 *text)	ours
 UBFunkeys_v5	004B83A8	TNetManagerThread_Create		ours
 UBFunkeys_v5	004B84EC	TNetManagerThread_TimeOut	void(void *self)	ours
-UBFunkeys_v5	004B8E9C	TNetManagerThread_Request		ours
+UBFunkeys_v5	004B8510	TNetManagerThread_SendAnswer	void(void *self)	ours
+UBFunkeys_v5	004B8594	TNetManagerThread_Run	void(void *self)	ours
+UBFunkeys_v5	004B85B8	NetAttribute	void(char *name,char **result,int unused,void *frame)	ours
+UBFunkeys_v5	004B863C	NetError	void(int code,char *text,int unused,void *frame)	ours
+UBFunkeys_v5	004B89CC	NetFolderAttribute	void(char *name,char **result,int unused,void *frame)	ours
+UBFunkeys_v5	004B8B64	NetDownload	char(char *url,char *folder,char *file,void *frame)	ours
+UBFunkeys_v5	004B8E9C	TNetManagerThread_Request	char(void *self,wchar16 *packet,wchar16 **answer)	ours
+UBFunkeys_v5	004BAFEC	TNetManagerThread_Debug	void(void *self,wchar16 *text,int kind,int source)	ours
 UBFunkeys_v5	004BB150	TLoadUpdate_Create		ours
 UBFunkeys_v5	004BB250	TLoadUpdate_InstallTrunk	char(void *self)	ours
 UBFunkeys_v5	004BB390	TLoadUpdate_CheckLoaded	void(void *self)	ours

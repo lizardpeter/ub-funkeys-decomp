@@ -43,7 +43,7 @@ the next is sent. Messages that come before the movie has sent `<loaded/>` are h
 `CCommunicator` can also send `opendialog`, `windowclose` and `cancelupdate`. No published method has those names in
 version 1, so they appear to do nothing.
 
-Commands for the server: `registercrib`, `savecrib`, `loadcrib`, `statistics`, `ping`.
+Commands for the servers are in [server](server.md).
 
 Commands added in version 5.0 (addresses for `UBFunkeys_v5`):
 

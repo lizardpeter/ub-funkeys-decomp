@@ -6,8 +6,9 @@ program ProgramTests;
 {$MODE DELPHI}
 
 uses
-  SysUtils, Classes, BaseUnix, Sockets, CodePage, XmlNodes, Timers, Desktop, Web, Threads, uConstances, uLogger,
-  uDebugWindow, uCrypt, uUtils, uLists, uSettings, uRadicaManager, uCheckUpdate, uLoadUpdate, uMainForm, WinFiles;
+  SysUtils, Classes, BaseUnix, Sockets, CodePage, DelphiText, XmlNodes, Timers, Desktop, Web, Threads, uConstances, uLogger,
+  uDebugWindow, uCrypt, uUtils, uLists, uSettings, uRadicaManager, uCheckUpdate, uLoadUpdate, uNetManagerThread,
+  uMainForm, WinFiles;
 
 type
   TParts = array[0..8] of Integer;
@@ -83,12 +84,20 @@ type
     Names, Pages: array of AnsiString;
     Kind, Data: AnsiString;
     At, Opened, Reads: Integer;
+    procedure Find(const Url: AnsiString);
     function Online: Boolean; override;
     function Start(const Agent: AnsiString; Timeout: Integer): Boolean; override;
     function Open(const Url: AnsiString): Boolean; override;
     function Status: AnsiString; override;
     function Read(var Buffer; Size: Integer; var Done: Integer): Boolean; override;
     procedure Close; override;
+    function NewHttp: TIdHTTP; override;
+  end;
+
+  TFakeHttp = class(TIdHTTP)
+    procedure DoRequest(Method: Byte; const Url: AnsiString; Source, Response: TStream); override;
+    destructor Destroy; override;
+    procedure FreeInstance; override;
   end;
 
 const
@@ -438,14 +447,10 @@ begin
     PutText('web ' + Agent + ' ' + Number(Timeout));
 end;
 
-function TFakeWeb.Open(const Url: AnsiString): Boolean;
+procedure TFakeWeb.Find(const Url: AnsiString);
 var
   I, J: Integer;
 begin
-  PutText('get ' + Url);
-  Inc(Opened);
-  if (Opened = StopAt) and (Running <> nil) then
-    Running.Terminate;
   Kind := '404 ';
   Data := '';
   At := 1;
@@ -459,6 +464,15 @@ begin
           Names[I] := '';  // the next time it is the next page with this address
       Break;
     end;
+end;
+
+function TFakeWeb.Open(const Url: AnsiString): Boolean;
+begin
+  PutText('get ' + Url);
+  Inc(Opened);
+  if (Opened = StopAt) and (Running <> nil) then
+    Running.Terminate;
+  Find(Url);
   Result := Kind <> 'none';
 end;
 
@@ -486,6 +500,45 @@ begin
 end;
 
 procedure TFakeWeb.Close;
+begin
+end;
+
+function TFakeWeb.NewHttp: TIdHTTP;
+begin
+  PutText('http new');
+  Result := TFakeHttp.Create;
+end;
+
+{ A page that is 'cut ' takes too long: the timer of the thread goes off }
+procedure TFakeHttp.DoRequest(Method: Byte; const Url: AnsiString; Source, Response: TStream);
+var
+  Web: TFakeWeb;
+  Sent: AnsiString;
+begin
+  PutText('http ' + Number(Method) + ' ' + Url);
+  PutText(BoolToStr(BasicAuthentication, '1', '0') + ' ' + Username + ' ' + Password + ' ' + ContentType);
+  SetLength(Sent, Source.Size - Source.Position);
+  if Sent <> '' then
+    Source.Read(Sent[1], Length(Sent));
+  Put(Sent);
+  Web := TFakeWeb(TheWeb);
+  Web.Find(Url);
+  if (Web.Kind = 'cut ') and (Running is TNetManagerThread) then
+    TNetManagerThread(Running).TimeLimit.OnTimer(nil);
+  if Web.Kind <> '200 ' then
+    raise Exception.Create('HTTP error');
+  if Web.Data <> '' then
+    Response.Write(Web.Data[1], Length(Web.Data));
+end;
+
+destructor TFakeHttp.Destroy;
+begin
+  PutText('http free');
+  inherited Destroy;
+end;
+
+{ Keeps the memory, because a time out frees it during DoRequest }
+procedure TFakeHttp.FreeInstance;
 begin
 end;
 
@@ -682,7 +735,7 @@ begin
       'T': if Form.FlashManager.SendDelay.Enabled then Form.FlashManager.SendDelay.OnTimer(nil);
       'A': if Form.FlashManager.AnswerDelay.Enabled then Form.FlashManager.AnswerDelay.OnTimer(nil);
       'Y': Form.FlashManager.Ready;
-      'N': Form.FlashManager.NetThread := Busy;
+      'N': Form.FlashManager.NetThread := TNetManagerThread(Busy);
       'W': if Form.FlashAS3.WaitDelay.Enabled then Form.FlashAS3.WaitDelay.OnTimer(nil);
       'U': if Form.FlashManager.Commands.UpdateDelay.Enabled then Form.FlashManager.Commands.UpdateDelay.OnTimer(nil);
       'C', 'F':
@@ -733,7 +786,7 @@ begin
           Running.Execute;
         end;
       'P':  // a progress report of the last thread, as if it still ran
-        if Running <> nil then
+        if (Running <> nil) and not (Running is TNetManagerThread) then
         begin
           CurrentUpdate := 1;
           Updates[1].State := IntPart(S, 0);
@@ -762,10 +815,13 @@ begin
     PutTimer(TCheckUpdate(Running).ProgressDelay);
   if Running is TLoadUpdate then
     PutTimer(TLoadUpdate(Running).ProgressDelay);
+  if Running is TNetManagerThread then
+    PutTimer(TNetManagerThread(Running).TimeLimit);
   Form.FormDestroy;
   Busy.Free;
   PutWide(FlashLog.Text);
   PutWide(UpdateLog.Text);
+  PutWide(NetLog.Text);
   PutFiles('');
 end;
 
@@ -777,6 +833,7 @@ var
   Node: IXMLNode;
   Settings: TSettings;
   List: TUpdateList;
+  Data: TMemoryStream;
 begin
   case Op of
     0:
@@ -858,6 +915,14 @@ begin
         Put(List.Url);
         List.Free;
       end;
+    16:
+      begin
+        Data := TMemoryStream.Create;
+        Data.Write(PAnsiChar(Input[0])^, Length(Input[0]));
+        Data.Position := 0;
+        Put(BoolToStr(IsUtf8(Data), '1', '0'));
+        Data.Free;
+      end;
     15:
       begin
         Files;
@@ -905,6 +970,7 @@ begin
     SysUtils.DeleteFile(Root + '/../Config.ini');
     FlashLog := TLogger.Create;
     UpdateLog := TLogger.Create;
+    NetLog := TLogger.Create;
     TheDesktop := TFakeDesktop.Create;
     TFakeDesktop(TheDesktop).Width := 1280;
     TFakeDesktop(TheDesktop).Height := 1024;
@@ -922,6 +988,7 @@ begin
     end;
     TheWeb.Free;
     TheDesktop.Free;
+    NetLog.Free;
     UpdateLog.Free;
     FlashLog.Free;
     N := Length(Output);

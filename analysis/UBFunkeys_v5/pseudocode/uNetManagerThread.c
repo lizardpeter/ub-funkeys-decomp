@@ -3,8 +3,7 @@
 // 004B83A8  TNetManagerThread_Create
 
 void TNetManagerThread_Create
-               (undefined4 *param_1,char param_2,wchar16 *param_3,undefined4 param_4,
-               undefined4 param_5)
+               (void *param_1,char param_2,wchar16 *param_3,undefined4 param_4,undefined4 param_5)
 
 {
   int *self;
@@ -12,7 +11,7 @@ void TNetManagerThread_Create
   undefined4 extraout_ECX_00;
   undefined4 extraout_EDX;
   undefined4 *in_FS_OFFSET;
-  undefined4 uVar1;
+  int source;
   undefined4 uStack_38;
   undefined1 *puStack_34;
   undefined1 *puStack_30;
@@ -34,26 +33,27 @@ void TNetManagerThread_Create
   puStack_34 = &LAB_004b8497;
   uStack_38 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_38;
-  uVar1 = 6;
+  source = 6;
   puStack_30 = (undefined1 *)((int)register0x00000010 + -4);
   WStrCat3(&local_c,L"NetMgr from flash: ",local_8);
-  FUN_004bafec(param_1,local_c,0,uVar1);
+  TNetManagerThread_Debug(param_1,local_c,0,source);
   WStrCat3(&local_10,L"NetMgr from flash: ",local_8);
   TLogger_Write(*(void **)PTR_DAT_004cc074,local_10);
-  WStrAsg((wchar16 **)(param_1 + 0x10),local_8);
-  param_1[0x18] = param_4;
-  param_1[0x19] = param_5;
-  param_1[0x15] = 0;
-  *(undefined1 *)(param_1 + 0x17) = 0;
+  WStrAsg((wchar16 **)((int)param_1 + 0x40),local_8);
+  *(undefined4 *)((int)param_1 + 0x60) = param_4;
+  *(undefined4 *)((int)param_1 + 100) = param_5;
+  *(undefined4 *)((int)param_1 + 0x54) = 0;
+  *(undefined1 *)((int)param_1 + 0x5c) = 0;
   self = TTimer_virtual_2C((int *)&VMT_TTimer,'\x01',(int *)0x0);
-  param_1[0x16] = self;
+  *(int **)((int)param_1 + 0x58) = self;
   TTimer_SetInterval(self,30000);
-  FUN_00433630(param_1[0x16],extraout_EDX,extraout_ECX_00,TNetManagerThread_TimeOut,param_1);
-  TTimer_SetEnabled((void *)param_1[0x16],'\0');
+  FUN_00433630(*(int *)((int)param_1 + 0x58),extraout_EDX,extraout_ECX_00,TNetManagerThread_TimeOut,
+               param_1);
+  TTimer_SetEnabled(*(void **)((int)param_1 + 0x58),'\0');
   TThread_Create(param_1,'\0','\0');
-  *in_FS_OFFSET = uVar1;
-  puStack_34 = &LAB_004b849e;
-  uStack_38 = 0x4b8496;
+  *in_FS_OFFSET = uStack_38;
+  puStack_30 = &LAB_004b849e;
+  puStack_34 = (undefined1 *)0x4b8496;
   WStrArrayClr(&local_10,3);
   return;
 }
@@ -74,9 +74,9 @@ void TNetManagerThread_TimeOut(void *self)
 }
 
 
-// 004B8510  FUN_004b8510
+// 004B8510  TNetManagerThread_SendAnswer
 
-void FUN_004b8510(int param_1)
+void TNetManagerThread_SendAnswer(void *self)
 
 {
   undefined4 *in_FS_OFFSET;
@@ -90,9 +90,10 @@ void FUN_004b8510(int param_1)
   puStack_14 = &LAB_004b8561;
   uStack_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_18;
-  WStrCat3((wchar16 **)&local_8,L"NetMgr to Flash: ",*(wchar16 **)(param_1 + 0x44));
+  WStrCat3((wchar16 **)&local_8,L"NetMgr to Flash: ",*(wchar16 **)((int)self + 0x44));
   DebugLog(local_8,'\x02','\x06');
-  (**(code **)(param_1 + 0x60))(*(undefined4 *)(param_1 + 100),*(undefined4 *)(param_1 + 0x44));
+  (**(code **)((int)self + 0x60))
+            (*(undefined4 *)((int)self + 100),*(undefined4 *)((int)self + 0x44));
   *in_FS_OFFSET = uStack_18;
   puStack_10 = &LAB_004b8568;
   puStack_14 = (undefined1 *)0x4b8560;
@@ -101,26 +102,27 @@ void FUN_004b8510(int param_1)
 }
 
 
-// 004B8594  FUN_004b8594
+// 004B8594  TNetManagerThread_Run
 
-void FUN_004b8594(undefined4 *param_1)
+void TNetManagerThread_Run(void *self)
 
 {
   char cVar1;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  cVar1 = TNetManagerThread_Request(param_1,(wchar16 *)param_1[0x10],(wchar16 **)(param_1 + 0x11));
+  cVar1 = TNetManagerThread_Request
+                    (self,*(wchar16 **)((int)self + 0x40),(wchar16 **)((int)self + 0x44));
   if (cVar1 != '\0') {
-    FUN_004236a0(param_1,extraout_EDX,extraout_ECX,FUN_004b8510,param_1);
+    FUN_004236a0(self,extraout_EDX,extraout_ECX,TNetManagerThread_SendAnswer,self);
   }
   return;
 }
 
 
-// 004B85B8  FUN_004b85b8
+// 004B85B8  NetAttribute
 
-void FUN_004b85b8(char *param_1,char **param_2,undefined4 param_3,int param_4)
+void NetAttribute(char *name,char **result,int unused,void *frame)
 
 {
   undefined4 *in_FS_OFFSET;
@@ -140,15 +142,15 @@ void FUN_004b85b8(char *param_1,char **param_2,undefined4 param_3,int param_4)
   local_18 = 0;
   local_1c = (wchar16 *)0x0;
   puStack_28 = (undefined1 *)0x4b85d2;
-  local_8 = param_1;
-  LStrAddRef(param_1);
+  local_8 = name;
+  LStrAddRef(name);
   puStack_2c = &LAB_004b862c;
   uStack_30 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_30;
   puStack_28 = (undefined1 *)((int)register0x00000010 + -4);
   WStrFromLStr(&local_1c,local_8);
-  (**(code **)(**(int **)(param_4 + -4) + 0xc))(*(int **)(param_4 + -4),local_1c,&local_18);
-  VarToLStr(param_2,&local_18);
+  (**(code **)(**(int **)((int)frame + -4) + 0xc))(*(int **)((int)frame + -4),local_1c,&local_18);
+  VarToLStr(result,&local_18);
   *in_FS_OFFSET = uStack_30;
   puStack_28 = &LAB_004b8633;
   puStack_2c = (undefined1 *)0x4b861b;
@@ -161,21 +163,19 @@ void FUN_004b85b8(char *param_1,char **param_2,undefined4 param_3,int param_4)
 }
 
 
-// 004B863C  FUN_004b863c
+// 004B863C  NetError
 
-void FUN_004b863c(undefined4 param_1,char *param_2,undefined4 param_3,int param_4)
+void NetError(int code,char *text,int unused,void *frame)
 
 {
   int *piVar1;
   char cVar2;
-  int iVar3;
   int value;
   undefined4 *in_FS_OFFSET;
-  bool bVar4;
-  undefined4 uStackY_8c;
-  undefined1 *puStackY_88;
+  bool bVar3;
+  undefined4 uStackY_88;
   undefined1 *puStackY_84;
-  undefined4 uVar5;
+  int iVar4;
   undefined4 uStack_7c;
   undefined1 *puStack_78;
   undefined1 *puStack_74;
@@ -193,114 +193,113 @@ void FUN_004b863c(undefined4 param_1,char *param_2,undefined4 param_3,int param_
   void *local_20;
   wchar16 *local_1c;
   wchar16 *local_18;
-  undefined4 local_14;
+  int local_14;
   undefined1 local_10;
   wchar16 *local_c;
   undefined4 local_8;
   
   puStack_74 = (undefined1 *)0x4b865b;
-  local_8 = param_2;
-  LStrAddRef(param_2);
+  local_8 = text;
+  LStrAddRef(text);
   puStack_78 = &LAB_004b88c4;
   uStack_7c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_7c;
-  *(undefined1 *)(param_4 + -5) = 1;
+  *(undefined1 *)((int)frame + -5) = 1;
   local_10 = 0;
   puStackY_84 = (undefined1 *)0x4b868a;
   puStack_74 = local_34 + 0x30;
-  local_14 = param_1;
+  local_14 = code;
   FUN_0040acbc(L"<error result=\"%d\">",&local_14,0,&local_c);
   WStrFromLStr(&local_18,local_8);
   TLogger_Write(*(void **)PTR_DAT_004cc074,local_18);
-  uVar5 = 6;
+  iVar4 = 6;
   puStackY_84 = (undefined1 *)0x4b86b1;
   WStrFromLStr(&local_1c,local_8);
   puStackY_84 = (undefined1 *)0x4b86c4;
-  FUN_004bafec(*(undefined4 **)(param_4 + -0xc),local_1c,1,uVar5);
-  puStackY_88 = &LAB_004b87a7;
-  uStackY_8c = *in_FS_OFFSET;
-  *in_FS_OFFSET = &uStackY_8c;
-  puStackY_84 = local_34 + 0x30;
-  (**(code **)(**(int **)(param_4 + -0x10) + 0x14))(*(int **)(param_4 + -0x10),&local_24);
+  TNetManagerThread_Debug(*(void **)((int)frame + -0xc),local_1c,1,iVar4);
+  puStackY_84 = &LAB_004b87a7;
+  uStackY_88 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStackY_88;
+  (**(code **)(**(int **)((int)frame + -0x10) + 0x14))(*(int **)((int)frame + -0x10),&local_24);
   VarFromInt(local_34,1,'\x01');
   (**(code **)(*local_24 + 0x10))(local_24,local_34,&local_20);
-  IntfCopy((void **)(param_4 + -0x14),local_20);
-  cVar2 = (**(code **)(**(int **)(param_4 + -0x14) + 0x24))();
+  IntfCopy((void **)((int)frame + -0x14),local_20);
+  cVar2 = (**(code **)(**(int **)((int)frame + -0x14) + 0x24))();
   if (cVar2 != '\0') {
-    (**(code **)(**(int **)(param_4 + -0x14) + 0x14))(*(int **)(param_4 + -0x14),&local_38);
-    iVar3 = (**(code **)(*local_38 + 0xc))();
-    if (-1 < iVar3 + -1) {
+    (**(code **)(**(int **)((int)frame + -0x14) + 0x14))(*(int **)((int)frame + -0x14),&local_38);
+    iVar4 = (**(code **)(*local_38 + 0xc))();
+    if (-1 < iVar4 + -1) {
       value = 0;
       do {
-        (**(code **)(**(int **)(param_4 + -0x14) + 0x14))(*(int **)(param_4 + -0x14),&local_44);
+        (**(code **)(**(int **)((int)frame + -0x14) + 0x14))
+                  (*(int **)((int)frame + -0x14),&local_44);
         piVar1 = local_44;
         VarFromInt(local_54,value,-4);
         (**(code **)(*piVar1 + 0x10))(piVar1,local_54,&local_40);
         (**(code **)(*local_40 + 0x54))(local_40,&local_3c);
         WStrCat(&local_c,local_3c);
         value = value + 1;
-        iVar3 = iVar3 + -1;
-      } while (iVar3 != 0);
+        iVar4 = iVar4 + -1;
+      } while (iVar4 != 0);
     }
   }
-  WStrCatN(*(wchar16 ***)(param_4 + -0x18),3);
-  bVar4 = true;
+  WStrCatN(*(wchar16 ***)((int)frame + -0x18),3);
+  bVar3 = true;
   *in_FS_OFFSET = L"</error></netcommands>";
-  LStrCmp(*(char **)(param_4 + -0x20),"0");
-  if (bVar4) {
-    *(undefined1 *)(param_4 + -0x19) = 0;
+  LStrCmp(*(char **)((int)frame + -0x20),"0");
+  if (bVar3) {
+    *(undefined1 *)((int)frame + -0x19) = 0;
   }
-  *in_FS_OFFSET = uStackY_8c;
-  puStackY_84 = &LAB_004b88ce;
-  puStackY_88 = (undefined1 *)0x4b884e;
+  *in_FS_OFFSET = uStackY_88;
+  puStackY_84 = (undefined1 *)0x4b884e;
   LStrClr(&local_64);
-  puStackY_88 = (undefined1 *)0x4b8856;
+  puStackY_84 = (undefined1 *)0x4b8856;
   WStrClr(&local_60);
-  puStackY_88 = (undefined1 *)0x4b885e;
+  puStackY_84 = (undefined1 *)0x4b885e;
   LStrClr(&local_5c);
-  puStackY_88 = (undefined1 *)0x4b8866;
+  puStackY_84 = (undefined1 *)0x4b8866;
   WStrClr(&local_58);
-  puStackY_88 = (undefined1 *)0x4b886e;
+  puStackY_84 = (undefined1 *)0x4b886e;
   VarClear(local_54);
-  puStackY_88 = (undefined1 *)0x4b8876;
+  puStackY_84 = (undefined1 *)0x4b8876;
   IntfClear(&local_44);
-  puStackY_88 = (undefined1 *)0x4b887e;
+  puStackY_84 = (undefined1 *)0x4b887e;
   IntfClear(&local_40);
-  puStackY_88 = (undefined1 *)0x4b8886;
+  puStackY_84 = (undefined1 *)0x4b8886;
   WStrClr(&local_3c);
-  puStackY_88 = (undefined1 *)0x4b888e;
+  puStackY_84 = (undefined1 *)0x4b888e;
   IntfClear(&local_38);
-  puStackY_88 = (undefined1 *)0x4b8896;
+  puStackY_84 = (undefined1 *)0x4b8896;
   VarClear(local_34);
-  puStackY_88 = (undefined1 *)0x4b889e;
+  puStackY_84 = (undefined1 *)0x4b889e;
   IntfClear(&local_24);
-  puStackY_88 = (undefined1 *)0x4b88a6;
+  puStackY_84 = (undefined1 *)0x4b88a6;
   IntfClear(&local_20);
-  puStackY_88 = (undefined1 *)0x4b88b3;
+  puStackY_84 = (undefined1 *)0x4b88b3;
   WStrArrayClr(&local_1c,2);
-  puStackY_88 = (undefined1 *)0x4b88bb;
+  puStackY_84 = (undefined1 *)0x4b88bb;
   WStrClr(&local_c);
-  puStackY_88 = (undefined1 *)0x4b88c3;
+  puStackY_84 = (undefined1 *)0x4b88c3;
   LStrClr((char **)&local_8);
   return;
 }
 
 
-// 004B89CC  FUN_004b89cc
+// 004B89CC  NetFolderAttribute
 
-void FUN_004b89cc(char *param_1,char **param_2,undefined4 param_3,int param_4)
+void NetFolderAttribute(char *name,char **result,int unused,void *frame)
 
 {
   char cVar1;
-  undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
-  undefined4 extraout_ECX_01;
-  undefined4 *in_FS_OFFSET;
-  char **ppcVar2;
-  int iVar3;
-  undefined4 uStack_40;
-  undefined1 *puStack_3c;
-  undefined1 *puStack_38;
+  int iVar2;
+  int unused_00;
+  int unused_01;
+  int unused_02;
+  int unaff_EBX;
+  int *in_FS_OFFSET;
+  char **result_00;
+  undefined1 *frame_00;
+  undefined1 auStack_36 [2];
   char *local_30;
   char *local_2c;
   undefined1 local_28;
@@ -311,66 +310,62 @@ void FUN_004b89cc(char *param_1,char **param_2,undefined4 param_3,int param_4)
   char *local_14;
   char *local_10;
   char *local_c;
-  undefined4 local_8;
+  char *local_8;
   
   local_30 = (char *)0x0;
-  puStack_38 = (undefined1 *)0x4b89ea;
-  local_8 = param_1;
-  LStrAddRef(param_1);
-  puStack_3c = &LAB_004b8b03;
-  uStack_40 = *in_FS_OFFSET;
-  *in_FS_OFFSET = &uStack_40;
-  iVar3 = 1;
-  ppcVar2 = &local_c;
-  puStack_38 = (undefined1 *)((int)register0x00000010 + -4);
-  FUN_004b85b8(local_8,&local_10,extraout_ECX,param_4);
-  StringReplace(local_10,"/","\\",ppcVar2,iVar3);
-  LStrAsg(param_2,local_c);
-  iVar3 = LStrLen(*param_2);
-  if ((*param_2)[iVar3 + -1] != '\\') {
-    LStrCat(param_2,"\\");
+  local_8 = name;
+  LStrAddRef(name);
+  frame_00 = &LAB_004b8b03;
+  iVar2 = *in_FS_OFFSET;
+  *in_FS_OFFSET = (int)(auStack_36 + -10);
+  result_00 = (char **)0x1;
+  NetAttribute(local_8,&local_10,unused_00,frame);
+  StringReplace(local_10,"/","\\",result_00,iVar2);
+  LStrAsg(result,local_c);
+  iVar2 = LStrLen(*result);
+  if ((*result)[iVar2 + -1] != '\\') {
+    LStrCat(result,"\\");
   }
-  LStrCat3(&local_14,*(char **)PTR_DAT_004cbf50,*param_2);
+  LStrCat3(&local_14,*(char **)PTR_DAT_004cbf50,*result);
   cVar1 = DirectoryExists(local_14);
   if (cVar1 == '\0') {
-    MakeFolders(*(char **)PTR_DAT_004cbf50,*param_2);
+    MakeFolders(*(char **)PTR_DAT_004cbf50,*result);
   }
-  LStrCat3(&local_18,*(char **)PTR_DAT_004cbf50,*param_2);
+  LStrCat3(&local_18,*(char **)PTR_DAT_004cbf50,*result);
   cVar1 = DirectoryExists(local_18);
   if (cVar1 == '\0') {
-    ppcVar2 = &local_1c;
     local_2c = local_8;
     local_28 = 0xb;
-    FUN_004b85b8(local_8,&local_30,extraout_ECX_00,param_4);
+    NetAttribute(local_8,&local_30,unused_01,frame);
     local_24 = local_30;
     local_20 = 0xb;
-    Format("NetMgr ERROR: can\'t create directory (%s=\"%s\")",&local_2c,1,ppcVar2);
-    FUN_004b863c(6,local_1c,extraout_ECX_01,param_4);
+    Format("NetMgr ERROR: can\'t create directory (%s=\"%s\")",&local_2c,1,frame);
+    NetError(6,local_1c,unused_02,frame_00);
   }
-  *in_FS_OFFSET = uStack_40;
-  puStack_38 = &LAB_004b8b0a;
-  puStack_3c = (undefined1 *)0x4b8af5;
+  *in_FS_OFFSET = unaff_EBX;
+  local_2c = &LAB_004b8b0a;
+  local_30 = (char *)0x4b8af5;
   LStrClr(&local_30);
-  puStack_3c = (undefined1 *)0x4b8b02;
+  local_30 = (char *)0x4b8b02;
   LStrArrayClr(&local_1c,6);
   return;
 }
 
 
-// 004B8B64  FUN_004b8b64
+// 004B8B64  NetDownload
 
-void FUN_004b8b64(char *param_1,char *param_2,char *param_3,int param_4)
+char NetDownload(char *url,char *folder,char *file,void *frame)
 
 {
   char cVar1;
-  undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
-  int iVar2;
+  char **ppcVar2;
+  int unused;
+  int unused_00;
+  int iVar3;
   undefined4 *in_FS_OFFSET;
-  char **result;
-  char *pcVar3;
   char *pcVar4;
-  undefined4 uVar5;
+  char *pcVar5;
+  int source;
   undefined4 uStack_60;
   undefined1 *puStack_5c;
   undefined1 *puStack_58;
@@ -397,10 +392,10 @@ void FUN_004b8b64(char *param_1,char *param_2,char *param_3,int param_4)
   LOCK();
   UNLOCK();
   puStack_58 = (undefined1 *)0x4b8b8b;
-  local_10 = param_3;
-  local_c = param_2;
-  local_8 = param_1;
-  LStrAddRef(param_1);
+  local_10 = file;
+  local_c = folder;
+  local_8 = url;
+  LStrAddRef(url);
   puStack_58 = (undefined1 *)0x4b8b93;
   LStrAddRef(local_c);
   puStack_58 = (undefined1 *)0x4b8b9b;
@@ -408,48 +403,48 @@ void FUN_004b8b64(char *param_1,char *param_2,char *param_3,int param_4)
   puStack_5c = &LAB_004b8db7;
   uStack_60 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_60;
-  iVar2 = 0;
+  iVar3 = 0;
   puStack_58 = (undefined1 *)((int)register0x00000010 + -4);
   NewGuid(&local_14);
   LStrCat3(&local_1c,"NetMgr: Start download file: ",local_8);
   WStrFromLStr(&local_18,local_1c);
   TLogger_Write(*(void **)PTR_DAT_004cc074,local_18);
-  uVar5 = 6;
+  source = 6;
   LStrCat3(&local_24,"NetMgr: Start download file: ",local_8);
   WStrFromLStr(&local_20,local_24);
-  FUN_004bafec(*(undefined4 **)(param_4 + -0xc),local_20,0,uVar5);
+  TNetManagerThread_Debug(*(void **)((int)frame + -0xc),local_20,0,source);
   do {
-    iVar2 = iVar2 + 1;
-    pcVar3 = local_14;
-    pcVar4 = local_c;
+    iVar3 = iVar3 + 1;
+    pcVar4 = local_14;
+    pcVar5 = local_c;
     LStrCatN(&local_2c,3);
-    cVar1 = (char)pcVar4;
+    cVar1 = (char)pcVar5;
     WStrFromLStr(&local_28,local_2c);
-    cVar1 = DownloadFile(local_8,local_28,30000,(undefined4 *)pcVar3,cVar1);
+    cVar1 = DownloadFile(local_8,local_28,30000,(undefined4 *)pcVar4,cVar1);
     if (cVar1 != '\0') break;
-  } while (iVar2 < 6);
+  } while (iVar3 < 6);
   if (cVar1 == '\0') {
     local_38 = local_8;
     local_34 = 0xb;
     Format("NetMgr ERROR: Can\'t download file (tnurl=\"%s\")",&local_38,0,&local_30);
-    FUN_004b863c(7,local_30,extraout_ECX,param_4);
+    NetError(7,local_30,unused,frame);
   }
   else {
     LStrCatN(&local_3c,3);
-    pcVar3 = local_14;
+    pcVar4 = local_14;
     LStrCatN(&local_40,3);
-    cVar1 = CopyFile(local_40,pcVar3,'\0');
+    cVar1 = CopyFile(local_40,pcVar4,'\0');
     if (cVar1 == '\0') {
-      result = &local_44;
+      ppcVar2 = &local_44;
       LStrCat3(&local_48,local_c,local_10);
       local_38 = local_48;
       local_34 = 0xb;
-      Format("NetMgr ERROR: File locked (Local path = \"%s\")",&local_38,0,result);
-      FUN_004b863c(8,local_44,extraout_ECX_00,param_4);
+      Format("NetMgr ERROR: File locked (Local path = \"%s\")",&local_38,0,ppcVar2);
+      NetError(8,local_44,unused_00,frame);
     }
     else {
       TLogger_Write(*(void **)PTR_DAT_004cc074,L"NetMgr: Downloaded success.");
-      FUN_004bafec(*(undefined4 **)(param_4 + -0xc),L"NetMgr: Downloaded success.",0,6);
+      TNetManagerThread_Debug(*(void **)((int)frame + -0xc),L"NetMgr: Downloaded success.",0,6);
     }
   }
   LStrCatN(&local_4c,3);
@@ -462,96 +457,89 @@ void FUN_004b8b64(char *param_1,char *param_2,char *param_3,int param_4)
   WStrClr(&local_20);
   LStrClr(&local_1c);
   WStrClr(&local_18);
-  LStrArrayClr(&local_14,4);
-  return;
+  ppcVar2 = &local_14;
+  LStrArrayClr(ppcVar2,4);
+  return (char)ppcVar2;
 }
 
 
 // 004B8E9C  TNetManagerThread_Request
 
-void TNetManagerThread_Request(undefined4 *param_1,wchar16 *param_2,wchar16 **param_3)
+char TNetManagerThread_Request(void *self,wchar16 *packet,wchar16 **answer)
 
 {
-  int iVar1;
-  char cVar2;
+  char cVar1;
   undefined3 extraout_var;
-  int *piVar3;
-  int iVar4;
-  char **ppcVar5;
-  undefined4 uVar6;
-  undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
-  undefined4 extraout_ECX_01;
-  undefined1 *extraout_ECX_02;
-  undefined4 extraout_ECX_03;
-  undefined4 extraout_ECX_04;
-  undefined4 extraout_ECX_05;
-  undefined4 extraout_ECX_06;
-  undefined4 extraout_ECX_07;
-  undefined1 *extraout_ECX_08;
-  undefined4 extraout_ECX_09;
-  undefined4 extraout_ECX_10;
-  undefined4 extraout_ECX_11;
-  undefined1 *extraout_ECX_12;
+  int *piVar2;
+  int iVar3;
+  char **ppcVar4;
+  undefined3 extraout_var_00;
+  undefined3 extraout_var_01;
+  void **i;
+  int unused;
+  int unused_00;
+  int unused_01;
+  char **extraout_ECX;
+  int unused_02;
+  int extraout_ECX_00;
+  int extraout_ECX_01;
+  int unused_03;
+  int unused_04;
+  char **extraout_ECX_02;
+  int unused_05;
+  int unused_06;
+  int unused_07;
+  char **extraout_ECX_03;
+  int unused_08;
+  int unused_09;
+  char **extraout_ECX_04;
+  int unused_10;
+  int unused_11;
+  int unused_12;
+  char **extraout_ECX_05;
+  int unused_13;
+  char **extraout_ECX_06;
+  int unused_14;
+  int unused_15;
+  char **extraout_ECX_07;
+  int unused_16;
+  char **extraout_ECX_08;
+  int unused_17;
+  char **extraout_ECX_09;
+  int unused_18;
+  char **extraout_ECX_10;
+  int unused_19;
+  char **extraout_ECX_11;
+  int unused_20;
+  undefined4 extraout_ECX_12;
+  int unused_21;
+  int unused_22;
   undefined4 extraout_ECX_13;
-  undefined4 extraout_ECX_14;
-  undefined1 *extraout_ECX_15;
-  undefined4 extraout_ECX_16;
-  undefined4 extraout_ECX_17;
-  undefined4 extraout_ECX_18;
-  undefined1 *extraout_ECX_19;
-  undefined4 extraout_ECX_20;
-  undefined1 *extraout_ECX_21;
-  undefined4 extraout_ECX_22;
-  undefined4 extraout_ECX_23;
-  undefined1 *extraout_ECX_24;
-  undefined4 extraout_ECX_25;
-  undefined1 *extraout_ECX_26;
-  undefined4 extraout_ECX_27;
-  undefined1 *extraout_ECX_28;
-  undefined4 extraout_ECX_29;
-  undefined1 *extraout_ECX_30;
-  undefined4 extraout_ECX_31;
-  undefined1 *extraout_ECX_32;
-  undefined4 extraout_ECX_33;
-  undefined1 *puVar7;
-  undefined4 extraout_ECX_34;
-  undefined1 *extraout_ECX_35;
-  undefined4 extraout_ECX_36;
-  undefined1 *puVar8;
-  undefined4 extraout_ECX_37;
-  undefined4 extraout_ECX_38;
+  int unused_23;
   undefined4 extraout_EDX;
   undefined4 extraout_EDX_00;
   undefined4 extraout_EDX_01;
   undefined4 extraout_EDX_02;
-  int iVar9;
+  undefined4 uVar5;
+  int iVar6;
   int *in_FS_OFFSET;
-  undefined1 uVar10;
-  int iStack_41c;
-  undefined1 *puStack_418;
-  undefined1 *puStack_414;
-  char *pcVar11;
-  undefined1 *puVar12;
-  undefined1 *puVar13;
-  undefined1 *puVar14;
-  undefined1 *puVar15;
-  undefined1 *puVar16;
-  undefined1 *puVar17;
-  undefined1 *puVar18;
+  undefined1 uVar7;
+  int iStack_414;
+  undefined1 *puStack_410;
+  char **ppcVar8;
+  undefined1 *puVar9;
+  undefined1 *frame;
+  void *frame_00;
   wchar16 **result;
-  undefined1 *puVar19;
-  undefined1 *puVar20;
-  undefined1 *puVar21;
-  undefined1 *puVar22;
-  undefined1 *puVar23;
-  undefined1 *puVar24;
+  char **result_00;
+  undefined1 *unused_24;
   wchar16 *value;
-  wchar16 *pwVar25;
-  undefined1 auStack_3da [2];
-  wchar_t *pwStack_3d4;
-  wchar16 *pwStack_3d0;
-  undefined1 *puStack_3cc;
+  char **result_01;
+  char **ppcVar10;
+  char **ppcVar11;
+  undefined1 *frame_01;
+  wchar_t *result_02;
+  undefined1 auStack_3ca [2];
   char *local_3bc;
   wchar16 *local_3b8;
   wchar16 *local_3b4;
@@ -651,7 +639,7 @@ void TNetManagerThread_Request(undefined4 *param_1,wchar16 *param_2,wchar16 **pa
   char *local_1b8;
   char *local_1b4;
   char *local_1b0;
-  wchar16 *local_1ac;
+  char **local_1ac;
   wchar16 *local_1a8;
   undefined1 local_1a4 [16];
   int *local_194;
@@ -734,38 +722,28 @@ void TNetManagerThread_Request(undefined4 *param_1,wchar16 *param_2,wchar16 **pa
   wchar16 **local_1c;
   int *local_18;
   int *local_14;
-  undefined4 *local_10;
+  void *local_10;
   char local_9;
   undefined4 local_8;
   
-  puVar19 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar20 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar12 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar13 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar14 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar21 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar15 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar16 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar17 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar22 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar23 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar18 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar7 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar8 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar24 = (undefined1 *)((int)register0x00000010 + -4);
+  ppcVar8 = (char **)((int)register0x00000010 + -4);
+  frame_01 = (undefined1 *)((int)register0x00000010 + -4);
+  ppcVar10 = (char **)((int)register0x00000010 + -4);
+  ppcVar11 = (char **)((int)register0x00000010 + -4);
+  unused_24 = (undefined1 *)((int)register0x00000010 + -4);
+  puVar9 = (undefined1 *)((int)register0x00000010 + -4);
+  frame = (undefined1 *)((int)register0x00000010 + -4);
   local_3bc = (char *)0x0;
   LOCK();
   local_8 = (int *)0x0;
   UNLOCK();
-  puStack_3cc = (undefined1 *)0x4b8ec4;
-  local_28 = param_2;
-  local_1c = param_3;
-  local_10 = param_1;
+  local_28 = packet;
+  local_1c = answer;
+  local_10 = self;
   WStrAddRef(&local_28);
-  pwStack_3d0 = L"듩\xf498\xe9ffﰌ\xffff䖊忧孞\xe58b썝؀";
-  pwStack_3d4 = (wchar_t *)*in_FS_OFFSET;
-  *in_FS_OFFSET = (int)&pwStack_3d4;
-  puStack_3cc = (undefined1 *)((int)register0x00000010 + -4);
+  result_02 = (wchar_t *)&LAB_004ba7ff;
+  ppcVar4 = (char **)*in_FS_OFFSET;
+  *in_FS_OFFSET = (int)(auStack_3ca + -10);
   CoInitialize((LPVOID)0x0);
   local_1d = 1;
   local_9 = '\0';
@@ -774,16 +752,16 @@ void TNetManagerThread_Request(undefined4 *param_1,wchar16 *param_2,wchar16 **pa
   local_3c = (int *)0x0;
   local_40 = (int *)0x0;
   local_44 = (int *)0x0;
-  cVar2 = IsOnline();
-  if (CONCAT31(extraout_var,cVar2) == 0) {
-    FUN_004b863c(1,"NetMgr Error: Internet connection is not established.",extraout_ECX,
-                 (int)register0x00000010 + -4);
+  cVar1 = IsOnline();
+  if (CONCAT31(extraout_var,cVar1) == 0) {
+    NetError(1,"NetMgr Error: Internet connection is not established.",unused,
+             (void *)((int)register0x00000010 + -4));
     goto LAB_004ba403;
   }
-  pwVar25 = (wchar16 *)*in_FS_OFFSET;
-  *in_FS_OFFSET = (int)(auStack_3da + -6);
-  piVar3 = TIdCustomHTTP_virtual_2C((int *)&VMT_TIdHTTP,'\x01',(int *)0x0);
-  local_10[0x15] = piVar3;
+  result_01 = (char **)&LAB_004ba372;
+  *in_FS_OFFSET = (int)(auStack_3ca + -0x16);
+  piVar2 = TIdCustomHTTP_virtual_2C((int *)&VMT_TIdHTTP,'\x01',(int *)0x0);
+  *(int **)((int)local_10 + 0x54) = piVar2;
   local_3c = TObject_Create(&VMT_TMemoryStream,'\x01');
   local_40 = TObject_Create(&VMT_TMemoryStream,'\x01');
   local_44 = FUN_00479f98(&VMT_TWideStringList,'\x01');
@@ -809,16 +787,16 @@ void TNetManagerThread_Request(undefined4 *param_1,wchar16 *param_2,wchar16 **pa
   WStrCat3(&local_64,L"<?xml version=\"1.0\" encoding=\"UTF-8\"?>",local_b0);
   CloseTag(local_18,'\x01',&local_68);
   (**(code **)(*local_18 + 0x10))(local_18,&local_b4);
-  iVar4 = (**(code **)(*local_b4 + 0xc))();
-  uVar10 = iVar4 == 1;
-  if (-1 < iVar4 + -1) {
-    iVar9 = 0;
-    uVar10 = true;
+  iVar3 = (**(code **)(*local_b4 + 0xc))();
+  uVar7 = iVar3 == 1;
+  if (-1 < iVar3 + -1) {
+    iVar6 = 0;
+    uVar7 = true;
     do {
       (**(code **)(*local_18 + 0x10))(local_18,&local_c0);
-      piVar3 = local_c0;
-      VarFromInt(local_d0,iVar9,-4);
-      (**(code **)(*piVar3 + 0x10))(piVar3,local_d0,&local_bc);
+      piVar2 = local_c0;
+      VarFromInt(local_d0,iVar6,-4);
+      (**(code **)(*piVar2 + 0x10))(piVar2,local_d0,&local_bc);
       (**(code **)(*local_bc + 0x34))(local_bc,&local_b8);
       LStrFromWStr(&local_30,local_b8);
       WStrFromLStr(&local_ec,local_30);
@@ -829,32 +807,32 @@ void TNetManagerThread_Request(undefined4 *param_1,wchar16 *param_2,wchar16 **pa
       LowerCase(local_30,&local_f0);
       LStrLAsg(&local_30,local_f0);
       LStrCmp(local_30,"h");
-      if ((bool)uVar10) {
+      if ((bool)uVar7) {
         LStrLAsg(&local_7c,local_34);
       }
       else {
         LStrCmp(local_30,"installationid");
-        if ((bool)uVar10) {
+        if ((bool)uVar7) {
           LStrLAsg(&local_6c,local_34);
         }
         else {
           LStrCmp(local_30,"name");
-          if ((bool)uVar10) {
+          if ((bool)uVar7) {
             LStrLAsg(&local_74,local_34);
           }
           else {
             LStrCmp(local_30,"confirm");
-            if ((bool)uVar10) {
+            if ((bool)uVar7) {
               LStrLAsg(&local_24,local_34);
             }
             else {
               LStrCmp(local_30,"userid");
-              if ((bool)uVar10) {
+              if ((bool)uVar7) {
                 LStrLAsg(&local_70,local_34);
               }
               else {
                 LStrCmp(local_30,"pass");
-                if ((bool)uVar10) {
+                if ((bool)uVar7) {
                   LStrLAsg(&local_78,local_34);
                 }
               }
@@ -862,341 +840,302 @@ void TNetManagerThread_Request(undefined4 *param_1,wchar16 *param_2,wchar16 **pa
           }
         }
       }
-      iVar9 = iVar9 + 1;
-      iVar4 = iVar4 + -1;
-      uVar10 = iVar4 == 0;
-    } while (!(bool)uVar10);
+      iVar6 = iVar6 + 1;
+      iVar3 = iVar3 + -1;
+      uVar7 = iVar3 == 0;
+    } while (!(bool)uVar7);
   }
   LStrCmp(local_7c,"1");
-  if ((bool)uVar10) {
+  if ((bool)uVar7) {
     LStrLAsg(&local_54,*(char **)(*(int *)(*(int *)PTR_DAT_004cbe4c + 0x30c) + 0xc));
   }
   LStrCmp(local_7c,"1");
-  if ((bool)uVar10) {
-    cVar2 = (**(code **)(*local_18 + 0x24))();
-    if (cVar2 != '\0') {
+  if ((bool)uVar7) {
+    cVar1 = (**(code **)(*local_18 + 0x24))();
+    if (cVar1 != '\0') {
       (**(code **)(*local_18 + 0x14))(local_18,&local_f4);
-      uVar10 = 1;
+      uVar7 = 1;
       VarFromInt(local_104,0,'\x01');
       (**(code **)(*local_f4 + 0x10))(local_f4,local_104,&local_8);
+      result_00 = (char **)0x4b9279;
       (**(code **)(*local_8 + 0x34))(local_8,&local_10c);
       LStrFromWStr(&local_108,local_10c);
       LowerCase(local_108,&local_38);
       LStrCmp(local_38,"add_level");
-      if ((bool)uVar10) {
-        ppcVar5 = &local_58;
-        FUN_004b85b8("gn",&local_124,extraout_ECX_00,(int)register0x00000010 + -4);
+      if ((bool)uVar7) {
+        NetAttribute("gn",&local_124,unused_00,(void *)((int)register0x00000010 + -4));
         Base64ForUrl(local_124,&local_120);
         local_11c = local_120;
         local_118 = 0xb;
-        FUN_004b85b8("n",&local_12c,extraout_ECX_01,(int)register0x00000010 + -4);
+        NetAttribute("n",&local_12c,unused_01,(void *)((int)register0x00000010 + -4));
         Base64ForUrl(local_12c,&local_128);
         local_114 = local_128;
         local_110 = 0xb;
-        Format("/usergames/%s/%s",&local_11c,1,ppcVar5);
+        Format("/usergames/%s/%s",&local_11c,1,result_01);
         local_46 = 1;
+        result_01 = (char **)0x4b933c;
         WStrClr(&local_4c);
-        puVar7 = extraout_ECX_02;
+        result_00 = extraout_ECX;
       }
       else {
         LStrCmp(local_38,"save_level");
-        if ((bool)uVar10) {
-          FUN_004b85b8("id",&local_130,extraout_ECX_03,(int)register0x00000010 + -4);
+        if ((bool)uVar7) {
+          NetAttribute("id",&local_130,unused_02,(void *)((int)register0x00000010 + -4));
           LStrLAsg(&local_98,local_130);
-          uVar6 = extraout_ECX_04;
+          iVar3 = extraout_ECX_00;
+          result_00 = ppcVar4;
           if (local_98 == (char *)0x0) {
             LStrLAsg(&local_98,"0");
-            uVar6 = extraout_ECX_05;
+            iVar3 = extraout_ECX_01;
+            result_00 = ppcVar4;
           }
-          ppcVar5 = &local_58;
           local_11c = local_98;
           local_118 = 0xb;
-          FUN_004b85b8("uid",&local_134,uVar6,(int)register0x00000010 + -4);
+          NetAttribute("uid",&local_134,iVar3,(void *)((int)register0x00000010 + -4));
           local_114 = local_134;
           local_110 = 0xb;
-          Format("/usergames/save?levelid=%s&userid=%s",&local_11c,1,ppcVar5);
-          ppcVar5 = &local_80;
-          LStrClr(ppcVar5);
-          iVar4 = CONCAT31((int3)((uint)ppcVar5 >> 8),1);
-          ppcVar5 = &local_138;
-          FUN_004b85b8("tnurl",&local_13c,extraout_ECX_06,(int)register0x00000010 + -4);
-          StringReplace(local_13c,"/","\\",ppcVar5,iVar4);
+          Format("/usergames/save?levelid=%s&userid=%s",&local_11c,1,result_01);
+          ppcVar4 = &local_80;
+          LStrClr(ppcVar4);
+          ppcVar4 = (char **)CONCAT31((int3)((uint)ppcVar4 >> 8),1);
+          NetAttribute("tnurl",&local_13c,unused_03,(void *)((int)register0x00000010 + -4));
+          StringReplace(local_13c,"/","\\",ppcVar4,(int)ppcVar8);
           LStrCat3(&local_88,*(char **)PTR_DAT_004cbf50,local_138);
-          cVar2 = LoadBase64File(local_88,&local_80);
-          if (cVar2 == '\0') {
+          cVar1 = LoadBase64File(local_88,&local_80);
+          if (cVar1 == '\0') {
             local_148 = local_88;
             local_144 = 0xb;
             Format("Can\'t convert file to Base64 (FilePath=%s)",&local_148,0,&local_140);
-            puVar7 = puVar19;
-            FUN_004b863c(3,local_140,extraout_ECX_07,(int)puVar19);
+            result_01 = (char **)0x4b9485;
+            NetError(3,local_140,unused_04,frame_01);
           }
           else {
             local_46 = 2;
-            iVar4 = FUN_004984ac(local_10[0x15]);
-            LStrAsg((char **)(iVar4 + 0x24),"text/xml");
+            iVar3 = FUN_004984ac(*(int *)((int)local_10 + 0x54));
+            LStrAsg((char **)(iVar3 + 0x24),"text/xml");
             OpenTag(local_8,'\x01',(char *)0x0,&local_14c,(wchar16 *)0x0);
             WStrCat3(&local_4c,L"<?xml version=\"1.0\" encoding=\"UTF-8\"?>",local_14c);
             (**(code **)(*local_8 + 0x14))(local_8,&local_150);
-            iVar4 = (**(code **)(*local_150 + 0xc))();
-            if (-1 < iVar4 + -1) {
-              iVar9 = 0;
-              uVar10 = true;
+            iVar3 = (**(code **)(*local_150 + 0xc))();
+            if (-1 < iVar3 + -1) {
+              iVar6 = 0;
+              uVar7 = true;
               do {
-                pwStack_3d0 = 
-                L"薋ﺨ\xffff赐颅\xfffe诿뇖\xe8fc쩞\xfff5閍ﺘ\xffff趍ﺬ\xffff識Ｘၗ薋ﺬ\xffff閍ﺰ\xffffࢋ凿謴낅\xfffe뫿ꨌK⯨\xf4bd痿赗貕\xfffe诿ﱅࢋ凿謔貅\xfffe僿薍ﹼ\xffff횋ﲱר\xf5ca跿粕\xfffe跿邍\xfffe壿㢋埿謐邅\xfffe跿钕\xfffe\xe8ff睦"
-                ;
                 (**(code **)(*local_8 + 0x14))(local_8,&local_15c);
-                pwStack_3d0 = (wchar16 *)local_15c;
-                pwStack_3d4 = 
-                L"閍ﺘ\xffff趍ﺬ\xffff識Ｘၗ薋ﺬ\xffff閍ﺰ\xffffࢋ凿謴낅\xfffe뫿ꨌK⯨\xf4bd痿赗貕\xfffe诿ﱅࢋ凿謔貅\xfffe僿薍ﹼ\xffff횋ﲱר\xf5ca跿粕\xfffe跿邍\xfffe壿㢋埿謐邅\xfffe跿钕\xfffe\xe8ff睦"
-                ;
-                VarFromInt(local_16c,iVar9,-4);
-                pwVar25 = pwStack_3d0;
-                iVar1 = *(int *)pwStack_3d0;
-                pwStack_3d0 = 
-                L"薋ﺬ\xffff閍ﺰ\xffffࢋ凿謴낅\xfffe뫿ꨌK⯨\xf4bd痿赗貕\xfffe诿ﱅࢋ凿謔貅\xfffe僿薍ﹼ\xffff횋ﲱר\xf5ca跿粕\xfffe跿邍\xfffe壿㢋埿謐邅\xfffe跿钕\xfffe\xe8ff睦"
-                ;
-                (**(code **)(iVar1 + 0x10))(pwVar25,local_16c,&local_158);
-                pwStack_3d0 = 
-                L"薋ﺰ\xffff಺䮪\xe800봫\xfff4坵閍ﺌ\xffff䖋诼（ᑑ薋ﺌ\xffff赐粅\xfffe诿뇖\xe8fc쨅\xfff5閍ﹼ\xffff趍ﺐ\xffff識Ｘၗ薋ﺐ\xffff閍ﺔ\xffff曨w謀钕\xfffe跿롅죨\xf4bb\xebff赕炕\xfffe诿ﱅࢋ凿謔炅\xfffe僿薍﹠\xffff횋ﲱ껨\xf5c9跿悕\xfffe跿璍\xfffe壿㢋埿謐璅\xfffe跿碕\xfffe诿（呑開ﹸ\xffff䖍\xe8b8뭱\xfff4䭆蔏ﻳ\xffff痿梸ꨨK薍﹜\xffff喋\xe884못\xfff4뗿﹜\xffff㡨䮪贀墍\xfffe닿謁ﱅ⣨v＀墵\xfffe跿롅ֺ"
-                ;
+                piVar2 = local_15c;
+                VarFromInt(local_16c,iVar6,-4);
+                (**(code **)(*piVar2 + 0x10))(piVar2,local_16c,&local_158);
                 (**(code **)(*local_158 + 0x34))(local_158,&local_154);
-                pwStack_3d0 = 
-                L"坵閍ﺌ\xffff䖋诼（ᑑ薋ﺌ\xffff赐粅\xfffe诿뇖\xe8fc쨅\xfff5閍ﹼ\xffff趍ﺐ\xffff識Ｘၗ薋ﺐ\xffff閍ﺔ\xffff曨w謀钕\xfffe跿롅죨\xf4bb\xebff赕炕\xfffe诿ﱅࢋ凿謔炅\xfffe僿薍﹠\xffff횋ﲱ껨\xf5c9跿悕\xfffe跿璍\xfffe壿㢋埿謐璅\xfffe跿碕\xfffe诿（呑開ﹸ\xffff䖍\xe8b8뭱\xfff4䭆蔏ﻳ\xffff痿梸ꨨK薍﹜\xffff喋\xe884못\xfff4뗿﹜\xffff㡨䮪贀墍\xfffe닿謁ﱅ⣨v＀墵\xfffe跿롅ֺ"
-                ;
                 WStrCmp(local_154,L"level_data");
-                if ((bool)uVar10) {
-                  pwStack_3d0 = 
-                  L"薋ﺌ\xffff赐粅\xfffe诿뇖\xe8fc쨅\xfff5閍ﹼ\xffff趍ﺐ\xffff識Ｘၗ薋ﺐ\xffff閍ﺔ\xffff曨w謀钕\xfffe跿롅죨\xf4bb\xebff赕炕\xfffe诿ﱅࢋ凿謔炅\xfffe僿薍﹠\xffff횋ﲱ껨\xf5c9跿悕\xfffe跿璍\xfffe壿㢋埿謐璅\xfffe跿碕\xfffe诿（呑開ﹸ\xffff䖍\xe8b8뭱\xfff4䭆蔏ﻳ\xffff痿梸ꨨK薍﹜\xffff喋\xe884못\xfff4뗿﹜\xffff㡨䮪贀墍\xfffe닿謁ﱅ⣨v＀墵\xfffe跿롅ֺ"
-                  ;
+                if ((bool)uVar7) {
                   (**(code **)(*local_8 + 0x14))(local_8,&local_178);
-                  pwStack_3d0 = (wchar16 *)local_178;
-                  pwStack_3d4 = 
-                  L"閍ﹼ\xffff趍ﺐ\xffff識Ｘၗ薋ﺐ\xffff閍ﺔ\xffff曨w謀钕\xfffe跿롅죨\xf4bb\xebff赕炕\xfffe诿ﱅࢋ凿謔炅\xfffe僿薍﹠\xffff횋ﲱ껨\xf5c9跿悕\xfffe跿璍\xfffe壿㢋埿謐璅\xfffe跿碕\xfffe诿（呑開ﹸ\xffff䖍\xe8b8뭱\xfff4䭆蔏ﻳ\xffff痿梸ꨨK薍﹜\xffff喋\xe884못\xfff4뗿﹜\xffff㡨䮪贀墍\xfffe닿謁ﱅ⣨v＀墵\xfffe跿롅ֺ"
-                  ;
-                  VarFromInt(local_188,iVar9,-4);
-                  pwVar25 = pwStack_3d0;
-                  iVar1 = *(int *)pwStack_3d0;
-                  pwStack_3d0 = 
-                  L"薋ﺐ\xffff閍ﺔ\xffff曨w謀钕\xfffe跿롅죨\xf4bb\xebff赕炕\xfffe诿ﱅࢋ凿謔炅\xfffe僿薍﹠\xffff횋ﲱ껨\xf5c9跿悕\xfffe跿璍\xfffe壿㢋埿謐璅\xfffe跿碕\xfffe诿（呑開ﹸ\xffff䖍\xe8b8뭱\xfff4䭆蔏ﻳ\xffff痿梸ꨨK薍﹜\xffff喋\xe884못\xfff4뗿﹜\xffff㡨䮪贀墍\xfffe닿謁ﱅ⣨v＀墵\xfffe跿롅ֺ"
-                  ;
-                  (**(code **)(iVar1 + 0x10))(pwVar25,local_188,&local_174);
-                  pwStack_3d0 = 
-                  L"開ﺔ\xffff䖍\xe8b8믈\xfff4嗫閍ﹰ\xffff䖋诼（ᑑ薋ﹰ\xffff赐悅\xfffe诿뇖\xe8fc즮\xfff5閍﹠\xffff趍ﹴ\xffff識Ｘၗ薋ﹴ\xffff閍ﹸ\xffffࢋ凿譔碕\xfffe跿롅燨\xf4bb䛿ཋ\xf385\xfffe\xffff롵⡨䮪贀岅\xfffe诿葕믨\xf4ba\xffff岵\xfffe棿꨸K趍﹘\xffffƲ䖋\xe8fc瘨"
-                  ;
+                  piVar2 = local_178;
+                  VarFromInt(local_188,iVar6,-4);
+                  (**(code **)(*piVar2 + 0x10))(piVar2,local_188,&local_174);
                   CDataElement(local_174,&local_170);
-                  pwStack_3d0 = 
-                  L"嗫閍ﹰ\xffff䖋诼（ᑑ薋ﹰ\xffff赐悅\xfffe诿뇖\xe8fc즮\xfff5閍﹠\xffff趍ﹴ\xffff識Ｘၗ薋ﹴ\xffff閍ﹸ\xffffࢋ凿譔碕\xfffe跿롅燨\xf4bb䛿ཋ\xf385\xfffe\xffff롵⡨䮪贀岅\xfffe诿葕믨\xf4ba\xffff岵\xfffe棿꨸K趍﹘\xffffƲ䖋\xe8fc瘨"
-                  ;
                   WStrCat(&local_4c,local_170);
                 }
                 else {
-                  pwStack_3d0 = 
-                  L"薋ﹰ\xffff赐悅\xfffe诿뇖\xe8fc즮\xfff5閍﹠\xffff趍ﹴ\xffff識Ｘၗ薋ﹴ\xffff閍ﹸ\xffffࢋ凿譔碕\xfffe跿롅燨\xf4bb䛿ཋ\xf385\xfffe\xffff롵⡨䮪贀岅\xfffe诿葕믨\xf4ba\xffff岵\xfffe棿꨸K趍﹘\xffffƲ䖋\xe8fc瘨"
-                  ;
                   (**(code **)(*local_8 + 0x14))(local_8,&local_194);
-                  pwStack_3d0 = (wchar16 *)local_194;
-                  pwStack_3d4 = 
-                  L"閍﹠\xffff趍ﹴ\xffff識Ｘၗ薋ﹴ\xffff閍ﹸ\xffffࢋ凿譔碕\xfffe跿롅燨\xf4bb䛿ཋ\xf385\xfffe\xffff롵⡨䮪贀岅\xfffe诿葕믨\xf4ba\xffff岵\xfffe棿꨸K趍﹘\xffffƲ䖋\xe8fc瘨"
-                  ;
-                  VarFromInt(local_1a4,iVar9,-4);
-                  pwVar25 = pwStack_3d0;
-                  iVar1 = *(int *)pwStack_3d0;
-                  pwStack_3d0 = 
-                  L"薋ﹴ\xffff閍ﹸ\xffffࢋ凿譔碕\xfffe跿롅燨\xf4bb䛿ཋ\xf385\xfffe\xffff롵⡨䮪贀岅\xfffe诿葕믨\xf4ba\xffff岵\xfffe棿꨸K趍﹘\xffffƲ䖋\xe8fc瘨"
-                  ;
-                  (**(code **)(iVar1 + 0x10))(pwVar25,local_1a4,&local_190);
-                  pwStack_3d0 = 
-                  L"開ﹸ\xffff䖍\xe8b8뭱\xfff4䭆蔏ﻳ\xffff痿梸ꨨK薍﹜\xffff喋\xe884못\xfff4뗿﹜\xffff㡨䮪贀墍\xfffe닿謁ﱅ⣨v＀墵\xfffe跿롅ֺ"
-                  ;
+                  piVar2 = local_194;
+                  VarFromInt(local_1a4,iVar6,-4);
+                  (**(code **)(*piVar2 + 0x10))(piVar2,local_1a4,&local_190);
                   (**(code **)(*local_190 + 0x54))(local_190,&local_18c);
-                  pwStack_3d0 = 
-                  L"䭆蔏ﻳ\xffff痿梸ꨨK薍﹜\xffff喋\xe884못\xfff4뗿﹜\xffff㡨䮪贀墍\xfffe닿謁ﱅ⣨v＀墵\xfffe跿롅ֺ"
-                  ;
                   WStrCat(&local_4c,local_18c);
                 }
-                iVar9 = iVar9 + 1;
-                iVar4 = iVar4 + -1;
-                uVar10 = iVar4 == 0;
-              } while (!(bool)uVar10);
+                iVar6 = iVar6 + 1;
+                iVar3 = iVar3 + -1;
+                uVar7 = iVar3 == 0;
+              } while (!(bool)uVar7);
             }
-            pwStack_3d0 = local_4c;
-            pwStack_3d4 = L"<tn>";
+            result_02 = L"<tn>";
             WStrFromLStr(&local_1a8,local_80);
-            CloseTag(local_8,'\x01',&local_1ac);
+            CloseTag(local_8,'\x01',(wchar16 **)&local_1ac);
             WStrCatN(&local_4c,5);
-            puVar7 = extraout_ECX_08;
-            pwVar25 = local_1ac;
+            result_00 = extraout_ECX_02;
+            result_01 = local_1ac;
           }
         }
         else {
           LStrCmp(local_38,"get_sh_levels");
-          if ((bool)uVar10) {
-            ppcVar5 = &local_58;
-            FUN_004b85b8("gn",&local_1b4,extraout_ECX_09,(int)register0x00000010 + -4);
+          if ((bool)uVar7) {
+            NetAttribute("gn",&local_1b4,unused_05,(void *)((int)register0x00000010 + -4));
             Base64ForUrl(local_1b4,&local_1b0);
             local_11c = local_1b0;
             local_118 = 0xb;
-            FUN_004b85b8("uid",&local_1b8,extraout_ECX_10,(int)register0x00000010 + -4);
+            NetAttribute("uid",&local_1b8,unused_06,(void *)((int)register0x00000010 + -4));
             local_114 = local_1b8;
             local_110 = 0xb;
-            Format("/usergames/%s?userid=%s",&local_11c,1,ppcVar5);
-            FUN_004b89cc("tnpath",&local_8c,extraout_ECX_11,(int)register0x00000010 + -4);
-            FUN_004b85b8("save",&local_1bc,puVar20,(int)register0x00000010 + -4);
+            Format("/usergames/%s?userid=%s",&local_11c,1,result_01);
+            NetFolderAttribute("tnpath",&local_8c,unused_07,(void *)((int)register0x00000010 + -4));
+            result_01 = (char **)0x4b96f6;
+            NetAttribute("save",&local_1bc,(int)ppcVar8,(void *)((int)register0x00000010 + -4));
             LStrCmp(local_1bc,"0");
-            if (!(bool)uVar10) {
+            if (!(bool)uVar7) {
               local_8d = '\x01';
             }
             local_46 = 1;
             WStrClr(&local_4c);
-            puVar7 = extraout_ECX_12;
+            result_00 = extraout_ECX_03;
           }
           else {
             LStrCmp(local_38,"get_top");
-            if ((bool)uVar10) {
-              ppcVar5 = &local_58;
-              FUN_004b85b8("gn",&local_1dc,extraout_ECX_13,(int)register0x00000010 + -4);
+            if ((bool)uVar7) {
+              NetAttribute("gn",&local_1dc,unused_08,(void *)((int)register0x00000010 + -4));
               Base64ForUrl(local_1dc,&local_1d8);
               local_1d4 = local_1d8;
               local_1d0 = 0xb;
-              FUN_004b85b8("t",&local_1e0,extraout_ECX_14,(int)register0x00000010 + -4);
+              NetAttribute("t",&local_1e0,unused_09,(void *)((int)register0x00000010 + -4));
               local_1cc = local_1e0;
               local_1c8 = 0xb;
-              FUN_004b85b8("c",&local_1e4,puVar12,(int)register0x00000010 + -4);
+              NetAttribute("c",&local_1e4,(int)result_00,(void *)((int)register0x00000010 + -4));
               local_1c4 = local_1e4;
               local_1c0 = 0xb;
-              Format("/usergames/%s/%s/%s",&local_1d4,2,ppcVar5);
+              result_01 = (char **)0x4b97cd;
+              Format("/usergames/%s/%s/%s",&local_1d4,2,ppcVar8);
               local_46 = 1;
               WStrClr(&local_4c);
-              puVar7 = extraout_ECX_15;
+              result_00 = extraout_ECX_04;
             }
             else {
               LStrCmp(local_38,"search");
-              if ((bool)uVar10) {
-                ppcVar5 = &local_58;
-                FUN_004b85b8("gn",&local_214,extraout_ECX_16,(int)register0x00000010 + -4);
+              if ((bool)uVar7) {
+                NetAttribute("gn",&local_214,unused_10,(void *)((int)register0x00000010 + -4));
                 Base64ForUrl(local_214,&local_210);
                 local_20c = local_210;
                 local_208 = 0xb;
-                FUN_004b85b8("t",&local_218,extraout_ECX_17,(int)register0x00000010 + -4);
+                NetAttribute("t",&local_218,unused_11,(void *)((int)register0x00000010 + -4));
                 local_204 = local_218;
                 local_200 = 0xb;
-                FUN_004b85b8("w",&local_220,puVar13,(int)register0x00000010 + -4);
+                NetAttribute("w",&local_220,(int)result_00,(void *)((int)register0x00000010 + -4));
                 Base64ForUrl(local_220,&local_21c);
                 local_1fc = local_21c;
                 local_1f8 = 0xb;
-                FUN_004b85b8("ps",&local_224,extraout_ECX_18,(int)register0x00000010 + -4);
+                NetAttribute("ps",&local_224,unused_12,(void *)((int)register0x00000010 + -4));
                 local_1f4 = local_224;
                 local_1f0 = 0xb;
-                FUN_004b85b8("pn",&local_228,puVar14,(int)register0x00000010 + -4);
+                result_01 = (char **)0x4b98bc;
+                NetAttribute("pn",&local_228,(int)ppcVar8,(void *)((int)register0x00000010 + -4));
                 local_1ec = local_228;
                 local_1e8 = 0xb;
-                Format("/usergames/%s/search/%s?word=%s&size=%s&page=%s",&local_20c,4,ppcVar5);
+                Format("/usergames/%s/search/%s?word=%s&size=%s&page=%s",&local_20c,4,
+                       (char **)result_02);
                 local_46 = 1;
+                result_02 = (wchar_t *)0x4b98f1;
                 WStrClr(&local_4c);
-                puVar7 = extraout_ECX_19;
+                result_00 = extraout_ECX_05;
               }
               else {
                 LStrCmp(local_38,"get_level");
-                if ((bool)uVar10) {
-                  ppcVar5 = &local_58;
-                  FUN_004b85b8("id",&local_22c,extraout_ECX_20,(int)register0x00000010 + -4);
+                if ((bool)uVar7) {
+                  NetAttribute("id",&local_22c,unused_13,(void *)((int)register0x00000010 + -4));
                   local_148 = local_22c;
                   local_144 = 0xb;
-                  Format("/usergames/%s",&local_148,0,ppcVar5);
+                  Format("/usergames/%s",&local_148,0,result_00);
                   local_46 = 1;
                   WStrClr(&local_4c);
-                  puVar7 = extraout_ECX_21;
+                  result_00 = extraout_ECX_06;
                 }
                 else {
                   LStrCmp(local_38,"get_level_info");
-                  if ((bool)uVar10) {
-                    ppcVar5 = &local_58;
-                    FUN_004b85b8("id",&local_230,extraout_ECX_22,(int)register0x00000010 + -4);
+                  if ((bool)uVar7) {
+                    NetAttribute("id",&local_230,unused_14,(void *)((int)register0x00000010 + -4));
                     local_148 = local_230;
                     local_144 = 0xb;
-                    uVar10 = 1;
-                    Format("/usergames/info?levelid=%s",&local_148,0,ppcVar5);
-                    FUN_004b89cc("tnpath",&local_8c,extraout_ECX_23,(int)register0x00000010 + -4);
-                    FUN_004b85b8("save",&local_234,puVar21,(int)register0x00000010 + -4);
+                    uVar7 = 1;
+                    Format("/usergames/info?levelid=%s",&local_148,0,result_00);
+                    NetFolderAttribute("tnpath",&local_8c,unused_15,
+                                       (void *)((int)register0x00000010 + -4));
+                    NetAttribute("save",&local_234,(int)result_01,
+                                 (void *)((int)register0x00000010 + -4));
                     LStrCmp(local_234,"0");
-                    if (!(bool)uVar10) {
+                    if (!(bool)uVar7) {
                       local_8d = '\x01';
                     }
                     local_46 = 1;
                     WStrClr(&local_4c);
-                    puVar7 = extraout_ECX_24;
+                    result_00 = extraout_ECX_07;
+                    result_01 = ppcVar10;
                   }
                   else {
                     LStrCmp(local_38,"del_level");
-                    if ((bool)uVar10) {
-                      ppcVar5 = &local_58;
-                      FUN_004b85b8("id",&local_238,extraout_ECX_25,(int)register0x00000010 + -4);
+                    if ((bool)uVar7) {
+                      NetAttribute("id",&local_238,unused_16,(void *)((int)register0x00000010 + -4))
+                      ;
                       local_148 = local_238;
                       local_144 = 0xb;
-                      Format("/usergames/delete?levelid=%s",&local_148,0,ppcVar5);
+                      Format("/usergames/delete?levelid=%s",&local_148,0,result_00);
                       local_46 = 1;
                       WStrClr(&local_4c);
-                      puVar7 = extraout_ECX_26;
+                      result_00 = extraout_ECX_08;
                     }
                     else {
                       LStrCmp(local_38,"end_level");
-                      if ((bool)uVar10) {
-                        ppcVar5 = &local_58;
-                        FUN_004b85b8("id",&local_25c,extraout_ECX_27,(int)register0x00000010 + -4);
+                      if ((bool)uVar7) {
+                        ppcVar8 = &local_58;
+                        NetAttribute("id",&local_25c,unused_17,
+                                     (void *)((int)register0x00000010 + -4));
                         local_258 = local_25c;
                         local_254 = 0xb;
-                        FUN_004b85b8("uid",&local_260,puVar15,(int)register0x00000010 + -4);
+                        NetAttribute("uid",&local_260,(int)ppcVar8,
+                                     (void *)((int)register0x00000010 + -4));
                         local_250 = local_260;
                         local_24c = 0xb;
-                        FUN_004b85b8("rat",&local_264,puVar16,(int)register0x00000010 + -4);
+                        NetAttribute("rat",&local_264,(int)result_00,
+                                     (void *)((int)register0x00000010 + -4));
                         local_248 = local_264;
                         local_244 = 0xb;
-                        FUN_004b85b8("end",&local_268,puVar17,(int)register0x00000010 + -4);
+                        NetAttribute("end",&local_268,(int)result_01,
+                                     (void *)((int)register0x00000010 + -4));
                         local_240 = local_268;
                         local_23c = 0xb;
                         Format("/usergames/%s/endlevel?userid=%s&rating=%s&endlevel=%s",&local_258,3
-                               ,ppcVar5);
+                               ,ppcVar4);
                         local_46 = 1;
                         WStrClr(&local_4c);
-                        puVar7 = extraout_ECX_28;
+                        result_00 = extraout_ECX_09;
+                        result_01 = ppcVar11;
                       }
                       else {
                         LStrCmp(local_38,"get_coins");
-                        if ((bool)uVar10) {
-                          ppcVar5 = &local_58;
-                          FUN_004b85b8("uid",&local_26c,extraout_ECX_29,(int)register0x00000010 + -4
-                                      );
+                        if ((bool)uVar7) {
+                          NetAttribute("uid",&local_26c,unused_18,
+                                       (void *)((int)register0x00000010 + -4));
                           local_148 = local_26c;
                           local_144 = 0xb;
-                          Format("/usergames/getcoins?userid=%s",&local_148,0,ppcVar5);
+                          Format("/usergames/getcoins?userid=%s",&local_148,0,result_00);
                           local_46 = 1;
                           WStrClr(&local_4c);
-                          puVar7 = extraout_ECX_30;
+                          result_00 = extraout_ECX_10;
                         }
                         else {
                           LStrCmp(local_38,"load_tn");
-                          if ((bool)uVar10) {
-                            FUN_004b89cc("tnpath",&local_8c,extraout_ECX_31,
-                                         (int)register0x00000010 + -4);
-                            FUN_004b85b8("n",&local_270,puVar22,(int)register0x00000010 + -4);
-                            FUN_004b85b8("tnurl",&local_274,puVar18,(int)register0x00000010 + -4);
-                            puVar7 = puVar23;
-                            uVar6 = FUN_004b8b64(local_274,local_8c,local_270,(int)puVar23);
-                            if ((char)uVar6 != '\0') {
+                          if ((bool)uVar7) {
+                            NetFolderAttribute("tnpath",&local_8c,unused_19,
+                                               (void *)((int)register0x00000010 + -4));
+                            NetAttribute("n",&local_270,(int)result_00,
+                                         (void *)((int)register0x00000010 + -4));
+                            NetAttribute("tnurl",&local_274,(int)unused_24,
+                                         (void *)((int)register0x00000010 + -4));
+                            ppcVar11 = (char **)0x4b9bd7;
+                            result_00 = ppcVar4;
+                            cVar1 = NetDownload(local_274,local_8c,(char *)result_01,ppcVar8);
+                            result_01 = ppcVar11;
+                            if (cVar1 != '\0') {
                               local_45 = '\x01';
-                              iVar4 = CONCAT31((int3)((uint)uVar6 >> 8),1);
-                              ppcVar5 = &local_278;
+                              iVar3 = CONCAT31(extraout_var_00,1);
+                              ppcVar4 = &local_278;
                               LStrFromWStr(&local_27c,local_28);
-                              StringReplace(local_27c,"<load_tn ","<load_tn r=\"0\" ",ppcVar5,iVar4)
+                              result_01 = (char **)0x4b9c10;
+                              StringReplace(local_27c,"<load_tn ","<load_tn r=\"0\" ",ppcVar4,iVar3)
                               ;
                               WStrFromLStr(local_1c,local_278);
-                              puVar7 = extraout_ECX_32;
+                              result_00 = extraout_ECX_11;
                             }
                           }
                           else {
                             LStrCat3(&local_280,"NetMgr ERROR: Unrecognized netcommand: ",local_38);
-                            FUN_004b863c(4,local_280,extraout_ECX_33,(int)puVar7);
+                            NetError(4,local_280,unused_20,puVar9);
                           }
                         }
                       }
@@ -1209,73 +1148,72 @@ void TNetManagerThread_Request(undefined4 *param_1,wchar16 *param_2,wchar16 **pa
         }
       }
       if (local_54 == (char *)0x0) {
-        FUN_004b863c(0xb,"NetMgr ERROR: Invalid \"config.rdf\" file (not defined \"host1\" node)",
-                     puVar7,(int)register0x00000010 + -4);
+        NetError(0xb,"NetMgr ERROR: Invalid \"config.rdf\" file (not defined \"host1\" node)",
+                 (int)result_00,(void *)((int)register0x00000010 + -4));
       }
       if ((local_9 == '\0') && (local_45 == '\0')) {
         LStrLAsg(&local_5c,local_74);
         LStrLAsg(&local_60,local_58);
         UrlEncode(local_58,&local_284);
         LStrCat(&local_54,local_284);
-        iVar4 = FUN_004984ac(local_10[0x15]);
-        *(undefined1 *)(iVar4 + 0x7c) = 1;
-        iVar4 = FUN_004984ac(local_10[0x15]);
-        LStrAsg((char **)(iVar4 + 0x74),local_5c);
-        iVar4 = FUN_004984ac(local_10[0x15]);
-        LStrAsg((char **)(iVar4 + 0x68),local_60);
+        iVar3 = FUN_004984ac(*(int *)((int)local_10 + 0x54));
+        *(undefined1 *)(iVar3 + 0x7c) = 1;
+        iVar3 = FUN_004984ac(*(int *)((int)local_10 + 0x54));
+        LStrAsg((char **)(iVar3 + 0x74),local_5c);
+        iVar3 = FUN_004984ac(*(int *)((int)local_10 + 0x54));
+        LStrAsg((char **)(iVar3 + 0x68),local_60);
       }
     }
   }
   if ((local_9 == '\0') && (local_45 == '\0')) {
+    iVar3 = 0;
     TWideStrings_LoadFromStream(local_4c,local_3c);
-    FUN_0041f288(local_3c,extraout_EDX,extraout_ECX_34,0,0);
-    pcVar11 = local_54;
+    FUN_0041f288(local_3c,extraout_EDX,extraout_ECX_12,0,0);
     LStrCatN(&local_28c,7);
     WStrFromLStr(&local_288,local_28c);
     WStrCatN(&local_94,3);
     TLogger_Write(*(void **)PTR_DAT_004cc074,local_94);
-    puStack_414 = (undefined1 *)0x4b9d87;
-    FUN_004bafec(local_10,local_94,2,6);
-    puStack_414 = (undefined1 *)0x4b9d94;
-    TTimer_SetEnabled((void *)local_10[0x16],'\x01');
-    puStack_418 = &LAB_004b9dc8;
-    iStack_41c = *in_FS_OFFSET;
-    *in_FS_OFFSET = (int)&iStack_41c;
-    puStack_414 = (undefined1 *)((int)register0x00000010 + -4);
-    (**(code **)(*(int *)local_10[0x15] + 0xa8))
-              ((int *)local_10[0x15],local_46,local_54,local_40,local_3c);
-    *in_FS_OFFSET = (int)pcVar11;
-    TTimer_SetEnabled((void *)local_10[0x16],'\0');
-    if (*(char *)(local_10 + 0x17) == '\0') {
-      puVar8 = extraout_ECX_35;
-      uVar6 = extraout_EDX_00;
+    puStack_410 = (undefined1 *)0x4b9d87;
+    TNetManagerThread_Debug(local_10,local_94,2,6);
+    TTimer_SetEnabled(*(void **)((int)local_10 + 0x58),'\x01');
+    puStack_410 = &LAB_004b9dc8;
+    iStack_414 = *in_FS_OFFSET;
+    *in_FS_OFFSET = (int)&iStack_414;
+    (**(code **)(**(int **)((int)local_10 + 0x54) + 0xa8))
+              (*(int **)((int)local_10 + 0x54),local_46,local_54,local_40,local_3c);
+    *in_FS_OFFSET = (int)"\"; Login=\"";
+    TTimer_SetEnabled(*(void **)((int)local_10 + 0x58),'\0');
+    if (*(char *)((int)local_10 + 0x5c) == '\0') {
+      iVar6 = unused_21;
+      uVar5 = extraout_EDX_00;
       if (local_50 != (char *)0x0) {
         LStrCat3(&local_290,"NetMgr Exception: ",local_50);
-        puVar8 = puVar24;
-        FUN_004b863c(2,local_290,extraout_ECX_36,(int)puVar24);
-        uVar6 = extraout_EDX_02;
+        iVar6 = iVar3;
+        NetError(2,local_290,unused_22,frame);
+        uVar5 = extraout_EDX_02;
       }
     }
     else {
-      FUN_004b863c(9,"NetMgr: HTTP request time out!",extraout_ECX_35,(int)register0x00000010 + -4);
-      uVar6 = extraout_EDX_01;
+      iVar6 = iVar3;
+      NetError(9,"NetMgr: HTTP request time out!",unused_21,(void *)((int)register0x00000010 + -4));
+      uVar5 = extraout_EDX_01;
     }
-    uVar10 = local_9 == '\0';
-    if ((bool)uVar10) {
-      FUN_0041f288(local_40,uVar6,puVar8,0,0);
-      FUN_0047c284(local_44,local_40,extraout_ECX_37);
+    uVar7 = local_9 == '\0';
+    if ((bool)uVar7) {
+      FUN_0041f288(local_40,uVar5,iVar6,0,0);
+      FUN_0047c284(local_44,local_40,extraout_ECX_13);
       (**(code **)(*local_44 + 0x20))(local_44,&local_294);
       WStrAsg(local_1c,local_294);
       WStrCat3(&local_298,L"Response packet from HTTP server\'s: ",*local_1c);
       TLogger_Write(*(void **)PTR_DAT_004cc074,local_298);
-      pwVar25 = (wchar16 *)0x6;
+      iVar3 = 6;
       WStrCat3(&local_29c,L"NetMgr from HTTP: ",*local_1c);
-      FUN_004bafec(local_10,local_29c,3,pwVar25);
+      TNetManagerThread_Debug(local_10,local_29c,3,iVar3);
     }
     LStrCmp(local_7c,"1");
-    if (((bool)uVar10) && (uVar10 = local_9 == '\0', (bool)uVar10)) {
+    if (((bool)uVar7) && (uVar7 = local_9 == '\0', (bool)uVar7)) {
       LStrCmp(local_38,"get_level");
-      if ((bool)uVar10) {
+      if ((bool)uVar7) {
         ReplaceFirst(local_1c,L"<level_data><![CDATA[",L"<level_data>");
         ReplaceFirst(local_1c,L"]]></level_data>",L"</level_data>");
       }
@@ -1285,87 +1223,87 @@ void TNetManagerThread_Request(undefined4 *param_1,wchar16 *param_2,wchar16 **pa
       VarFromInt(local_2b0,1,'\x01');
       (**(code **)(*local_2a0 + 0x10))(local_2a0,local_2b0,&local_18);
       LStrCmp(local_38,"get_sh_levels");
-      if ((bool)uVar10) {
+      if ((bool)uVar7) {
 LAB_004b9f8f:
-        uVar10 = 1;
+        uVar7 = 1;
         OpenTag(local_18,'\x01',(char *)0x0,&local_2b4,(wchar16 *)0x0);
         WStrCat3(local_1c,local_64,local_2b4);
         (**(code **)(*local_18 + 0x34))(local_18,&local_2c0);
         LStrFromWStr(&local_2bc,local_2c0);
         LowerCase(local_2bc,&local_2b8);
         LStrCmp(local_2b8,local_38);
-        if ((bool)uVar10) {
+        if ((bool)uVar7) {
           (**(code **)(*local_18 + 0xc))(local_18,&DAT_004baf54,local_2d0);
-          puVar7 = local_2d0;
+          puVar9 = local_2d0;
           local_2e4[1] = 0x30;
           local_2e4[0] = '\x01';
           VarFromPStr(local_2e0,local_2e4);
-          VarCmpEQ(puVar7,local_2e0);
-          if ((bool)uVar10) {
+          VarCmpEQ(puVar9,local_2e0);
+          if ((bool)uVar7) {
             (**(code **)(*local_18 + 0x14))(local_18,&local_2e8);
-            iVar4 = (**(code **)(*local_2e8 + 0xc))();
-            if (-1 < iVar4 + -1) {
-              iVar9 = 0;
+            iVar3 = (**(code **)(*local_2e8 + 0xc))();
+            if (-1 < iVar3 + -1) {
+              iVar6 = 0;
               do {
-                uVar10 = local_8d == '\0';
-                if ((bool)uVar10) {
+                uVar7 = local_8d == '\0';
+                if ((bool)uVar7) {
 LAB_004ba2ac:
                   (**(code **)(*local_18 + 0x14))(local_18,&local_3a0);
-                  piVar3 = local_3a0;
-                  VarFromInt(local_3b0,iVar9,-4);
-                  (**(code **)(*piVar3 + 0x10))(piVar3,local_3b0,&local_39c);
+                  piVar2 = local_3a0;
+                  VarFromInt(local_3b0,iVar6,-4);
+                  (**(code **)(*piVar2 + 0x10))(piVar2,local_3b0,&local_39c);
                   (**(code **)(*local_39c + 0x54))(local_39c,&local_398);
                   WStrCat(local_1c,local_398);
                 }
                 else {
                   (**(code **)(*local_18 + 0x14))(local_18,&local_2fc);
-                  piVar3 = local_2fc;
-                  VarFromInt(local_30c,iVar9,-4);
-                  (**(code **)(*piVar3 + 0x10))(piVar3,local_30c,&local_2f8);
+                  piVar2 = local_2fc;
+                  VarFromInt(local_30c,iVar6,-4);
+                  (**(code **)(*piVar2 + 0x10))(piVar2,local_30c,&local_2f8);
                   (**(code **)(*local_2f8 + 0x34))(local_2f8,&local_2f4);
                   LStrFromWStr(&local_2f0,local_2f4);
                   LowerCase(local_2f0,&local_2ec);
                   LStrCmp(local_2ec,"level");
-                  if (!(bool)uVar10) goto LAB_004ba2ac;
+                  if (!(bool)uVar7) goto LAB_004ba2ac;
                   (**(code **)(*local_18 + 0x14))(local_18,&local_324);
-                  piVar3 = local_324;
-                  VarFromInt(local_334,iVar9,-4);
-                  (**(code **)(*piVar3 + 0x10))(piVar3,local_334,&local_320);
+                  piVar2 = local_324;
+                  VarFromInt(local_334,iVar6,-4);
+                  (**(code **)(*piVar2 + 0x10))(piVar2,local_334,&local_320);
                   (**(code **)(*local_320 + 0xc))(local_320,&DAT_004baf6c,local_31c);
-                  puVar7 = local_31c;
+                  puVar9 = local_31c;
                   VarFromLStr(local_344,".jpg");
-                  VarAdd(puVar7,local_344);
+                  VarAdd(puVar9,local_344);
                   VarToLStr(&local_84,local_31c);
-                  puVar7 = (undefined1 *)((int)register0x00000010 + -4);
                   (**(code **)(*local_18 + 0x14))(local_18,&local_360);
-                  piVar3 = local_360;
-                  VarFromInt(local_370,iVar9,-4);
-                  (**(code **)(*piVar3 + 0x10))(piVar3,local_370,&local_35c);
+                  piVar2 = local_360;
+                  VarFromInt(local_370,iVar6,-4);
+                  (**(code **)(*piVar2 + 0x10))(piVar2,local_370,&local_35c);
+                  frame_00 = (void *)0x4ba1d4;
                   (**(code **)(*local_35c + 0xc))(local_35c,L"tnurl",local_358);
                   VarToLStr(&local_348,local_358);
-                  uVar6 = FUN_004b8b64(local_348,local_8c,local_84,(int)puVar7);
-                  if ((char)uVar6 == '\0') break;
-                  StringReplace(local_8c,"\\","/",&local_37c,CONCAT31((int3)((uint)uVar6 >> 8),1));
+                  cVar1 = NetDownload(local_348,local_8c,local_84,frame_00);
+                  if (cVar1 == '\0') break;
+                  StringReplace(local_8c,"\\","/",&local_37c,CONCAT31(extraout_var_01,1));
                   LStrCat(&local_37c,local_84);
                   WStrFromLStr(&local_378,local_37c);
                   result = &local_374;
                   value = local_378;
                   (**(code **)(*local_18 + 0x14))(local_18,&local_384);
-                  piVar3 = local_384;
-                  VarFromInt(local_394,iVar9,-4);
-                  (**(code **)(*piVar3 + 0x10))(piVar3,local_394,&local_380);
+                  piVar2 = local_384;
+                  VarFromInt(local_394,iVar6,-4);
+                  (**(code **)(*piVar2 + 0x10))(piVar2,local_394,&local_380);
                   OpenTag(local_380,'\0',"tnurl",result,value);
                   WStrCat(local_1c,local_374);
                 }
-                iVar9 = iVar9 + 1;
-                iVar4 = iVar4 + -1;
-              } while (iVar4 != 0);
+                iVar6 = iVar6 + 1;
+                iVar3 = iVar3 + -1;
+              } while (iVar3 != 0);
             }
           }
         }
         else {
-          FUN_004b863c(5,"NetMgr ERROR: Incorrect response from HTTP server.",extraout_ECX_38,
-                       (int)register0x00000010 + -4);
+          NetError(5,"NetMgr ERROR: Incorrect response from HTTP server.",unused_23,
+                   (void *)((int)register0x00000010 + -4));
         }
         if (local_9 == '\0') {
           CloseTag(local_18,'\x01',&local_3b4);
@@ -1374,7 +1312,7 @@ LAB_004ba2ac:
       }
       else {
         LStrCmp(local_38,"get_level_info");
-        if ((bool)uVar10) goto LAB_004b9f8f;
+        if ((bool)uVar7) goto LAB_004b9f8f;
         (**(code **)(*local_18 + 0x54))(local_18,&local_3b8);
         WStrCat3(local_1c,local_64,local_3b8);
       }
@@ -1383,7 +1321,7 @@ LAB_004ba2ac:
       }
     }
   }
-  *in_FS_OFFSET = (int)pwVar25;
+  *in_FS_OFFSET = (int)result_01;
   if (local_44 != (int *)0x0) {
     TObject_Free(local_44);
   }
@@ -1393,253 +1331,98 @@ LAB_004ba2ac:
   if (local_3c != (int *)0x0) {
     TObject_Free(local_3c);
   }
-  if ((void *)local_10[0x15] != (void *)0x0) {
-    TObject_Free((void *)local_10[0x15]);
+  if (*(void **)((int)local_10 + 0x54) != (void *)0x0) {
+    TObject_Free(*(void **)((int)local_10 + 0x54));
   }
-  local_10[0x15] = 0;
+  *(undefined4 *)((int)local_10 + 0x54) = 0;
 LAB_004ba403:
   CoUninitialize();
-  *in_FS_OFFSET = (int)pwStack_3d4;
-  puStack_3cc = &LAB_004ba809;
-  pwStack_3d0 = L"薍ﱌ\xffffʺ";
+  *in_FS_OFFSET = (int)result_02;
   LStrClr(&local_3bc);
-  pwStack_3d0 = 
-  L"薍ﱔ\xffff㇨\xf577跿撅￼\xe8ff쉖\xfff4薍ﱨ\xffff䯨\xf4c2跿沅￼\xe8ffꫨ\xfff4薍ﱰ\xffffר\xf577跿肅￼\xe8ff숪\xfff4薍ﲄ\xffffῨ\xf4c2跿袅￼\xe8ffꎰ\xfff4薍ﲌ\xffffʺ"
-  ;
   WStrArrayClr(&local_3b8,2);
-  pwStack_3d0 = 
-  L"薍ﱤ\xffff囨\xf4c2跿梅￼\xe8ff쉋\xfff4薍ﱬ\xffff\xe8e8\xf4aa跿炅￼\xe8ff眅\xfff5薍ﲀ\xffff⫨\xf4c2跿蒅￼\xe8ff숟\xfff4薍ﲈ\xffff냨\xf4a3跿貅￼뫿\x02"
-  ;
   VarClear(local_3b0);
-  pwStack_3d0 = 
-  L"薍ﱨ\xffff䯨\xf4c2跿沅￼\xe8ffꫨ\xfff4薍ﱰ\xffffר\xf577跿肅￼\xe8ff숪\xfff4薍ﲄ\xffffῨ\xf4c2跿袅￼\xe8ffꎰ\xfff4薍ﲌ\xffffʺ"
-  ;
   IntfClear(&local_3a0);
-  pwStack_3d0 = 
-  L"薍ﱬ\xffff\xe8e8\xf4aa跿炅￼\xe8ff眅\xfff5薍ﲀ\xffff⫨\xf4c2跿蒅￼\xe8ff숟\xfff4薍ﲈ\xffff냨\xf4a3跿貅￼뫿\x02"
-  ;
   IntfClear(&local_39c);
-  pwStack_3d0 = 
-  L"薍ﱰ\xffffר\xf577跿肅￼\xe8ff숪\xfff4薍ﲄ\xffffῨ\xf4c2跿袅￼\xe8ffꎰ\xfff4薍ﲌ\xffffʺ"
-  ;
   WStrClr(&local_398);
-  pwStack_3d0 = 
-  L"薍ﲀ\xffff⫨\xf4c2跿蒅￼\xe8ff숟\xfff4薍ﲈ\xffff냨\xf4a3跿貅￼뫿\x02";
   VarClear(local_394);
-  pwStack_3d0 = L"薍ﲄ\xffffῨ\xf4c2跿袅￼\xe8ffꎰ\xfff4薍ﲌ\xffffʺ";
   IntfClear(&local_384);
-  pwStack_3d0 = L"薍ﲈ\xffff냨\xf4a3跿貅￼뫿\x02";
   IntfClear(&local_380);
-  pwStack_3d0 = L"薍ﲌ\xffffʺ";
   LStrClr(&local_37c);
-  pwStack_3d0 = 
-  L"薍ﲔ\xffff짨\xf576跿ꒅ￼\xe8ff쇮\xfff4薍ﲨ\xffff\xe3e8\xf4c1跿겅￼\xe8ff皨\xfff5薍ﲼ\xffff槨\xf4a3跿삅￼诿㐕䀑뤀\x02"
-  ;
   WStrArrayClr(&local_378,2);
-  pwStack_3d0 = 
-  L"薍ﲤ\xffff\xeee8\xf4c1跿ꢅ￼\xe8ff쇣\xfff4薍ﲬ\xffff꣨\xf576跿벅￼\xe8ffꍩ\xfff4薍ﳀ\xffffᖋᄴ@ʹ"
-  ;
   VarClear(local_370);
-  pwStack_3d0 = 
-  L"薍ﲨ\xffff\xe3e8\xf4c1跿겅￼\xe8ff皨\xfff5薍ﲼ\xffff槨\xf4a3跿삅￼诿㐕䀑뤀\x02";
   IntfClear(&local_360);
-  pwStack_3d0 = L"薍ﲬ\xffff꣨\xf576跿벅￼\xe8ffꍩ\xfff4薍ﳀ\xffffᖋᄴ@ʹ";
   IntfClear(&local_35c);
-  pwStack_3d0 = L"薍ﲼ\xffff槨\xf4a3跿삅￼诿㐕䀑뤀\x02";
   VarClear(local_358);
-  pwStack_3d0 = L"薍ﳀ\xffffᖋᄴ@ʹ";
   LStrClr(&local_348);
-  pwStack_3d0 = L"薍ﳠ\xffff골\xf4c1跿\xe485￼\xe8ff송\xfff4薍ﳨ\xffffᖋᄴ@ʹ";
   FinalizeArray(local_344,&DAT_00401138,2);
-  pwStack_3d0 = L"薍ﳤ\xffffꇨ\xf4c1跿\xe885￼诿㐕䀑뤀\x02";
   IntfClear(&local_324);
-  pwStack_3d0 = L"薍ﳨ\xffffᖋᄴ@ʹ";
   IntfClear(&local_320);
-  pwStack_3d0 = (wchar16 *)0x4ba511;
   FinalizeArray(local_31c,&DAT_00401138,2);
-  pwStack_3d0 = (wchar16 *)0x4ba51c;
   IntfClear(&local_2fc);
-  pwStack_3d0 = (wchar16 *)0x4ba527;
   IntfClear(&local_2f8);
-  pwStack_3d0 = L"薍ﴔ\xffffʺ";
   WStrClr(&local_2f4);
-  pwStack_3d0 = (wchar16 *)0x4ba542;
   LStrArrayClr(&local_2f0,2);
-  pwStack_3d0 = L"薍ﴤ\xffffᖋᄴ@ʹ";
   IntfClear(&local_2e8);
-  pwStack_3d0 = (wchar16 *)0x4ba563;
   FinalizeArray(local_2e0,&DAT_00401138,2);
-  pwStack_3d0 = L"薍﵈\xffffʺ";
   WStrClr(&local_2c0);
-  pwStack_3d0 = (wchar16 *)0x4ba57e;
   LStrArrayClr(&local_2bc,2);
-  pwStack_3d0 = (wchar16 *)0x4ba589;
   WStrClr(&local_2b4);
-  pwStack_3d0 = (wchar16 *)0x4ba594;
   VarClear(local_2b0);
-  pwStack_3d0 = L"薍ﵨ\xffffκ";
   IntfClear(&local_2a0);
-  pwStack_3d0 = L"薍ﵴ\xffffʺ";
   WStrArrayClr(&local_29c,3);
-  pwStack_3d0 = (wchar16 *)0x4ba5bf;
   LStrArrayClr(&local_290,2);
-  pwStack_3d0 = L"薍ﶀ\xffff஺";
   WStrClr(&local_288);
-  pwStack_3d0 = L"薍﷌\xffff஺";
   LStrArrayClr(&local_284,0xb);
-  pwStack_3d0 = L"薍︠\xffffҺ";
   LStrArrayClr(&local_238,0xb);
-  pwStack_3d0 = L"薍﹈\xffffҺ";
   LStrArrayClr(&local_1e4,4);
-  pwStack_3d0 = L"薍﹘\xffffʺ";
   LStrArrayClr(&local_1bc,4);
-  pwStack_3d0 = 
-  L"薍﹠\xffff䟨\xf575跿炅\xfffe\xe8ff쁬\xfff4薍ﹴ\xffff懨\xf4c0跿碅\xfffe\xe8ffꣾ\xfff4薍ﹼ\xffffᯨ\xf575跿貅\xfffe\xe8ff쁀\xfff4薍ﺐ\xffff㗨\xf4c0跿钅\xfffe\xe8ff꣒\xfff4薍ﺘ\xffff\xefe8\xf574跿ꢅ\xfffe\xe8ff쀔\xfff4薍ﺬ\xffff২\xf4c0跿낅\xfffe\xe8ffꢦ\xfff4薍ﺴ\xffff\xf3e8\xf4bf跿뢅\xfffe\xe8ffꢐ\xfff4薍ﻄ\xffff঺"
-  ;
-  WStrArrayClr(&local_1ac,2);
-  pwStack_3d0 = 
-  L"薍ﹰ\xffff注\xf4c0跿璅\xfffe\xe8ff쁡\xfff4薍ﹸ\xffffﻨ\xf4a8跿粅\xfffe\xe8ff甛\xfff5薍ﺌ\xffff䃨\xf4c0跿邅\xfffe\xe8ff쀵\xfff4薍ﺔ\xffff틨\xf4a8跿颅\xfffe\xe8ff瓯\xfff5薍ﺨ\xffffᓨ\xf4c0跿겅\xfffe\xe8ff쀉\xfff4薍ﺰ\xffffꛨ\xf4a8跿뒅\xfffe\xe8ff뿳\xfff4薍ﺸ\xffff部\xf4a8跿쒅\xfffe뫿\t"
-  ;
+  WStrArrayClr((wchar16 **)&local_1ac,2);
   VarClear(local_1a4);
-  pwStack_3d0 = 
-  L"薍ﹴ\xffff懨\xf4c0跿碅\xfffe\xe8ffꣾ\xfff4薍ﹼ\xffffᯨ\xf575跿貅\xfffe\xe8ff쁀\xfff4薍ﺐ\xffff㗨\xf4c0跿钅\xfffe\xe8ff꣒\xfff4薍ﺘ\xffff\xefe8\xf574跿ꢅ\xfffe\xe8ff쀔\xfff4薍ﺬ\xffff২\xf4c0跿낅\xfffe\xe8ffꢦ\xfff4薍ﺴ\xffff\xf3e8\xf4bf跿뢅\xfffe\xe8ffꢐ\xfff4薍ﻄ\xffff঺"
-  ;
   IntfClear(&local_194);
-  pwStack_3d0 = 
-  L"薍ﹸ\xffffﻨ\xf4a8跿粅\xfffe\xe8ff甛\xfff5薍ﺌ\xffff䃨\xf4c0跿邅\xfffe\xe8ff쀵\xfff4薍ﺔ\xffff틨\xf4a8跿颅\xfffe\xe8ff瓯\xfff5薍ﺨ\xffffᓨ\xf4c0跿겅\xfffe\xe8ff쀉\xfff4薍ﺰ\xffffꛨ\xf4a8跿뒅\xfffe\xe8ff뿳\xfff4薍ﺸ\xffff部\xf4a8跿쒅\xfffe뫿\t"
-  ;
   IntfClear(&local_190);
-  pwStack_3d0 = 
-  L"薍ﹼ\xffffᯨ\xf575跿貅\xfffe\xe8ff쁀\xfff4薍ﺐ\xffff㗨\xf4c0跿钅\xfffe\xe8ff꣒\xfff4薍ﺘ\xffff\xefe8\xf574跿ꢅ\xfffe\xe8ff쀔\xfff4薍ﺬ\xffff২\xf4c0跿낅\xfffe\xe8ffꢦ\xfff4薍ﺴ\xffff\xf3e8\xf4bf跿뢅\xfffe\xe8ffꢐ\xfff4薍ﻄ\xffff঺"
-  ;
   WStrClr(&local_18c);
-  pwStack_3d0 = 
-  L"薍ﺌ\xffff䃨\xf4c0跿邅\xfffe\xe8ff쀵\xfff4薍ﺔ\xffff틨\xf4a8跿颅\xfffe\xe8ff瓯\xfff5薍ﺨ\xffffᓨ\xf4c0跿겅\xfffe\xe8ff쀉\xfff4薍ﺰ\xffffꛨ\xf4a8跿뒅\xfffe\xe8ff뿳\xfff4薍ﺸ\xffff部\xf4a8跿쒅\xfffe뫿\t"
-  ;
   VarClear(local_188);
-  pwStack_3d0 = 
-  L"薍ﺐ\xffff㗨\xf4c0跿钅\xfffe\xe8ff꣒\xfff4薍ﺘ\xffff\xefe8\xf574跿ꢅ\xfffe\xe8ff쀔\xfff4薍ﺬ\xffff২\xf4c0跿낅\xfffe\xe8ffꢦ\xfff4薍ﺴ\xffff\xf3e8\xf4bf跿뢅\xfffe\xe8ffꢐ\xfff4薍ﻄ\xffff঺"
-  ;
   IntfClear(&local_178);
-  pwStack_3d0 = 
-  L"薍ﺔ\xffff틨\xf4a8跿颅\xfffe\xe8ff瓯\xfff5薍ﺨ\xffffᓨ\xf4c0跿겅\xfffe\xe8ff쀉\xfff4薍ﺰ\xffffꛨ\xf4a8跿뒅\xfffe\xe8ff뿳\xfff4薍ﺸ\xffff部\xf4a8跿쒅\xfffe뫿\t"
-  ;
   IntfClear(&local_174);
-  pwStack_3d0 = 
-  L"薍ﺘ\xffff\xefe8\xf574跿ꢅ\xfffe\xe8ff쀔\xfff4薍ﺬ\xffff২\xf4c0跿낅\xfffe\xe8ffꢦ\xfff4薍ﺴ\xffff\xf3e8\xf4bf跿뢅\xfffe\xe8ffꢐ\xfff4薍ﻄ\xffff঺"
-  ;
   WStrClr(&local_170);
-  pwStack_3d0 = 
-  L"薍ﺨ\xffffᓨ\xf4c0跿겅\xfffe\xe8ff쀉\xfff4薍ﺰ\xffffꛨ\xf4a8跿뒅\xfffe\xe8ff뿳\xfff4薍ﺸ\xffff部\xf4a8跿쒅\xfffe뫿\t"
-  ;
   VarClear(local_16c);
-  pwStack_3d0 = 
-  L"薍ﺬ\xffff২\xf4c0跿낅\xfffe\xe8ffꢦ\xfff4薍ﺴ\xffff\xf3e8\xf4bf跿뢅\xfffe\xe8ffꢐ\xfff4薍ﻄ\xffff঺"
-  ;
   IntfClear(&local_15c);
-  pwStack_3d0 = 
-  L"薍ﺰ\xffffꛨ\xf4a8跿뒅\xfffe\xe8ff뿳\xfff4薍ﺸ\xffff部\xf4a8跿쒅\xfffe뫿\t";
   IntfClear(&local_158);
-  pwStack_3d0 = L"薍ﺴ\xffff\xf3e8\xf4bf跿뢅\xfffe\xe8ffꢐ\xfff4薍ﻄ\xffff঺";
   WStrClr(&local_154);
-  pwStack_3d0 = L"薍ﺸ\xffff部\xf4a8跿쒅\xfffe뫿\t";
   IntfClear(&local_150);
-  pwStack_3d0 = L"薍ﻄ\xffff঺";
   WStrClr(&local_14c);
-  pwStack_3d0 = 
-  L"薍ﻼ\xffff槨\xf4a1跿\xf885\xfffe\xe8ffꡪ\xfff4薍＀\xffff蟨\xf574跿ႅ\xffff\xe8ff뾬\xfff4薍４\xffff㷨\xf4a1跿ᢅ\xffff\xe8ff꠾\xfff4薍＜\xffff寨\xf574跿ⲅ\xffff뫿\x02"
-  ;
   LStrArrayClr(&local_140,9);
-  pwStack_3d0 = 
-  L"薍ﻸ\xffff櫨\xf4a8跿\x85\xffff\xe8ff璇\xfff5薍０\xffff골\xf4bf跿ᒅ\xffff\xe8ffꄽ\xfff4薍８\xffff㻨\xf4a8跿ᲅ\xffff\xe8ff瑛\xfff5薍Ｌ\xffffʺ"
-  ;
   LStrClr(&local_108);
-  pwStack_3d0 = 
-  L"薍＀\xffff蟨\xf574跿ႅ\xffff\xe8ff뾬\xfff4薍４\xffff㷨\xf4a1跿ᢅ\xffff\xe8ff꠾\xfff4薍＜\xffff寨\xf574跿ⲅ\xffff뫿\x02"
-  ;
   WStrClr(&local_10c);
-  pwStack_3d0 = 
-  L"薍０\xffff골\xf4bf跿ᒅ\xffff\xe8ffꄽ\xfff4薍８\xffff㻨\xf4a8跿ᲅ\xffff\xe8ff瑛\xfff5薍Ｌ\xffffʺ"
-  ;
   VarClear(local_104);
-  pwStack_3d0 = 
-  L"薍４\xffff㷨\xf4a1跿ᢅ\xffff\xe8ff꠾\xfff4薍＜\xffff寨\xf574跿ⲅ\xffff뫿\x02";
   IntfClear(&local_f4);
-  pwStack_3d0 = L"薍８\xffff㻨\xf4a8跿ᲅ\xffff\xe8ff瑛\xfff5薍Ｌ\xffffʺ";
   LStrClr(&local_f0);
-  pwStack_3d0 = L"薍＜\xffff寨\xf574跿ⲅ\xffff뫿\x02";
   WStrClr(&local_ec);
-  pwStack_3d0 = L"薍Ｌ\xffffʺ";
   VarClear(local_e8);
-  pwStack_3d0 = 
-  L"薍Ｔ\xffff䃨\xf574跿䒅\xffff\xe8ff뽥\xfff4薍ｈ\xffff嫨\xf4bf跿䲅\xffff\xe8ffꟷ\xfff4薍ｐ\xffff䓨\xf4bf跿咅\xffff\xe8ff꟡\xfff4薍ｘ\xffffﻨ\xf573跿梅\xffff\xe8ff뼣\xfff4薍ｬ\xffff듨\xf4a0跿炅\xffff\xe8ffꞵ\xfff4薍ｸ\xffff঺"
-  ;
   LStrArrayClr(&local_d8,2);
-  pwStack_3d0 = 
-  L"薍ｄ\xffff旨\xf4bf跿䢅\xffff\xe8ff뽚\xfff4薍ｌ\xffff\xf7e8\xf4a7跿傅\xffff\xe8ff뽄\xfff4薍ｔ\xffff\xe1e8\xf4a7跿墅\xffff\xe8ff現\xfff5薍ｨ\xffff⏨\xf4bf跿沅\xffff\xe8ffꂴ\xfff4薍ｰ\xffff뗨\xf4a7跿碅\xffff뫿\t"
-  ;
   VarClear(local_d0);
-  pwStack_3d0 = 
-  L"薍ｈ\xffff嫨\xf4bf跿䲅\xffff\xe8ffꟷ\xfff4薍ｐ\xffff䓨\xf4bf跿咅\xffff\xe8ff꟡\xfff4薍ｘ\xffffﻨ\xf573跿梅\xffff\xe8ff뼣\xfff4薍ｬ\xffff듨\xf4a0跿炅\xffff\xe8ffꞵ\xfff4薍ｸ\xffff঺"
-  ;
   IntfClear(&local_c0);
-  pwStack_3d0 = 
-  L"薍ｌ\xffff\xf7e8\xf4a7跿傅\xffff\xe8ff뽄\xfff4薍ｔ\xffff\xe1e8\xf4a7跿墅\xffff\xe8ff現\xfff5薍ｨ\xffff⏨\xf4bf跿沅\xffff\xe8ffꂴ\xfff4薍ｰ\xffff뗨\xf4a7跿碅\xffff뫿\t"
-  ;
   IntfClear(&local_bc);
-  pwStack_3d0 = 
-  L"薍ｐ\xffff䓨\xf4bf跿咅\xffff\xe8ff꟡\xfff4薍ｘ\xffffﻨ\xf573跿梅\xffff\xe8ff뼣\xfff4薍ｬ\xffff듨\xf4a0跿炅\xffff\xe8ffꞵ\xfff4薍ｸ\xffff঺"
-  ;
   WStrClr(&local_b8);
-  pwStack_3d0 = 
-  L"薍ｔ\xffff\xe1e8\xf4a7跿墅\xffff\xe8ff現\xfff5薍ｨ\xffff⏨\xf4bf跿沅\xffff\xe8ffꂴ\xfff4薍ｰ\xffff뗨\xf4a7跿碅\xffff뫿\t"
-  ;
   IntfClear(&local_b4);
-  pwStack_3d0 = 
-  L"薍ｘ\xffffﻨ\xf573跿梅\xffff\xe8ff뼣\xfff4薍ｬ\xffff듨\xf4a0跿炅\xffff\xe8ffꞵ\xfff4薍ｸ\xffff঺"
-  ;
   WStrClr(&local_b0);
-  pwStack_3d0 = 
-  L"薍ｨ\xffff⏨\xf4bf跿沅\xffff\xe8ffꂴ\xfff4薍ｰ\xffff뗨\xf4a7跿碅\xffff뫿\t";
   VarClear(local_ac);
-  pwStack_3d0 = L"薍ｬ\xffff듨\xf4a0跿炅\xffff\xe8ffꞵ\xfff4薍ｸ\xffff঺";
   IntfClear(&local_9c);
-  pwStack_3d0 = L"薍ｰ\xffff뗨\xf4a7跿碅\xffff뫿\t";
   LStrClr(&local_98);
-  pwStack_3d0 = L"薍ｸ\xffff঺";
   WStrClr(&local_94);
-  pwStack_3d0 = L"䖍몜\x02";
   LStrArrayClr(&local_8c,9);
-  pwStack_3d0 = L"䖍몤\x05";
   WStrArrayClr(&local_68,2);
-  pwStack_3d0 = L"䖍\xe8b8ꞃ\xfff4䖍뫌\x03";
   LStrArrayClr(&local_60,5);
-  pwStack_3d0 = L"䖍뫌\x03";
   WStrClr(&local_4c);
-  pwStack_3d0 = 
-  L"䖍\xe8d8뻆\xfff4䖍\xe8dcꝦ\xfff4䖍\xe8e0ꁒ\xfff4䖍\xe8ec뺮\xfff4䖍\xe8f0뺦\xfff4䖍\xe8fc뺞\xfff4\xe9c3颴\xfff4೩￼諿\xe745幟譛工Ã\x06"
-  ;
   LStrArrayClr(&local_38,3);
-  pwStack_3d0 = 
-  L"䖍\xe8dcꝦ\xfff4䖍\xe8e0ꁒ\xfff4䖍\xe8ec뺮\xfff4䖍\xe8f0뺦\xfff4䖍\xe8fc뺞\xfff4\xe9c3颴\xfff4೩￼諿\xe745幟譛工Ã\x06"
-  ;
   IntfClear(&local_2c);
-  pwStack_3d0 = 
-  L"䖍\xe8e0ꁒ\xfff4䖍\xe8ec뺮\xfff4䖍\xe8f0뺦\xfff4䖍\xe8fc뺞\xfff4\xe9c3颴\xfff4೩￼諿\xe745幟譛工Ã\x06"
-  ;
   WStrClr(&local_28);
-  pwStack_3d0 = 
-  L"䖍\xe8ec뺮\xfff4䖍\xe8f0뺦\xfff4䖍\xe8fc뺞\xfff4\xe9c3颴\xfff4೩￼諿\xe745幟譛工Ã\x06"
-  ;
   LStrClr(&local_24);
-  pwStack_3d0 = L"䖍\xe8f0뺦\xfff4䖍\xe8fc뺞\xfff4\xe9c3颴\xfff4೩￼諿\xe745幟譛工Ã\x06"
-  ;
   IntfClear(&local_18);
-  pwStack_3d0 = L"䖍\xe8fc뺞\xfff4\xe9c3颴\xfff4೩￼諿\xe745幟譛工Ã\x06";
   IntfClear(&local_14);
-  pwStack_3d0 = L"\xe9c3颴\xfff4೩￼諿\xe745幟譛工Ã\x06";
-  IntfClear((void **)&local_8);
-  return;
+  i = (void **)&local_8;
+  IntfClear(i);
+  return (char)i;
 }
 
 
@@ -1651,15 +1434,15 @@ void TNetManagerThread_virtual_04(undefined4 *param_1)
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   
-  FUN_004b8594(param_1);
+  TNetManagerThread_Run(param_1);
   FUN_004236a0(param_1,extraout_EDX,extraout_ECX,&LAB_004bb06c,param_1);
   return;
 }
 
 
-// 004BAFEC  FUN_004bafec
+// 004BAFEC  TNetManagerThread_Debug
 
-void FUN_004bafec(undefined4 *param_1,wchar16 *param_2,undefined4 param_3,undefined4 param_4)
+void TNetManagerThread_Debug(void *self,wchar16 *text,int kind,int source)
 
 {
   undefined4 extraout_ECX;
@@ -1671,17 +1454,17 @@ void FUN_004bafec(undefined4 *param_1,wchar16 *param_2,undefined4 param_3,undefi
   undefined4 local_8;
   
   puStack_14 = (undefined1 *)0x4bb001;
-  local_8 = param_2;
+  local_8 = text;
   WStrAddRef((wchar16 **)&local_8);
   puStack_18 = &LAB_004bb04e;
   uStack_1c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_1c;
   puStack_14 = (undefined1 *)((int)register0x00000010 + -4);
-  WStrAsg((wchar16 **)(param_1 + 0x14),local_8);
-  param_1[0x12] = param_3;
-  param_1[0x13] = param_4;
-  FUN_004236a0(param_1,extraout_EDX,extraout_ECX,&LAB_004bb05c,param_1);
-  WStrClr((wchar16 **)(param_1 + 0x14));
+  WStrAsg((wchar16 **)((int)self + 0x50),local_8);
+  *(int *)((int)self + 0x48) = kind;
+  *(int *)((int)self + 0x4c) = source;
+  FUN_004236a0(self,extraout_EDX,extraout_ECX,&LAB_004bb05c,self);
+  WStrClr((wchar16 **)((int)self + 0x50));
   *in_FS_OFFSET = uStack_1c;
   puStack_14 = &LAB_004bb055;
   puStack_18 = (undefined1 *)0x4bb04d;

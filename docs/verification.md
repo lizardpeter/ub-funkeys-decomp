@@ -13,7 +13,7 @@ files, files cut at every length, and random keys. Files whose last byte makes t
 (B0006) have no fixed answer and are skipped.
 
 `tests/native/test_program.py` covers the program from its start to its end: the main window, commands and messages, windows
-for ActionScript 3 games, looking for, downloading and installing updates. Both sides get the same files, web pages and
+for ActionScript 3 games, updates, requests to the servers. Both sides get the same files, web pages and
 sequence of events, some random, and must do the same in the same order: messages, changes to windows, downloads, programs
 started, log entries, files left behind. Windows is answered as above, including exceptions, so the original's own error
 handling runs. These are stand-ins on both sides and not tested:

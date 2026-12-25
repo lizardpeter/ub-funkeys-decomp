@@ -6,7 +6,19 @@ unit Web;
 
 interface
 
+uses
+  Classes;
+
 type
+  { Indy's TIdHTTP, as far as the game uses it. The first four belong to its Request }
+  TIdHTTP = class(TObject)
+  public
+    ContentType, Username, Password: AnsiString;
+    BasicAuthentication: Boolean;
+    { Method: 1 is GET, 2 is POST }
+    procedure DoRequest(Method: Byte; const Url: AnsiString; Source, Response: TStream); virtual; abstract;
+  end;
+
   TWeb = class(TObject)
   public
     function Online: Boolean; virtual; abstract;                                     // InternetGetConnectedState
@@ -15,6 +27,7 @@ type
     function Status: AnsiString; virtual; abstract;                                  // HttpQueryInfo; '' is an error
     function Read(var Buffer; Size: Integer; var Done: Integer): Boolean; virtual; abstract;
     procedure Close; virtual; abstract;                                              // both handles
+    function NewHttp: TIdHTTP; virtual; abstract;
   end;
 
 var

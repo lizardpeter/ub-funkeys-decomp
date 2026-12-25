@@ -17,6 +17,7 @@ const
   dkNormal = 0;
   dkError = 1;
   dkSent = 2;
+  dkFromServer = 3;
 
   dsProgram = 0;
   dsHub = 1;

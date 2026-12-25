@@ -13,7 +13,8 @@ uses
 function Utf8Encode7(const S: WideString): AnsiString;
 function Utf8Decode7(const S: AnsiString): WideString;
 procedure SaveUtf8(const S: WideString; Stream: TStream);
-function LoadLines(Stream: TStream): WideString;
+function IsUtf8(Stream: TStream): Boolean;
+function LoadLines(Stream: TStream; Utf8: Boolean): WideString;
 
 implementation
 
@@ -105,9 +106,66 @@ begin
     Stream.Write(Text[1], Length(Text));
 end;
 
+// 0047C090, 0047BDE0, 0047BDA8. A byte order mark, or the first character above ASCII in the first 16 KB is good UTF-8 and
+// not among the last ones there. Plain ASCII counts as no
+function IsUtf8(Stream: TStream): Boolean;
+var
+  Data: array of Byte;
+  I, N: Integer;
+
+  // how many bytes of the form 10xxxxxx follow; steps over them
+  function Trailing: Integer;
+  begin
+    Result := 0;
+    Inc(I);
+    while (I < N) and (Result < 4) do
+    begin
+      if not (Data[I] in [$80..$BF]) then
+        Break;
+      Inc(Result);
+      Inc(I);
+    end;
+  end;
+
+  function Second(First, Last: Byte): Boolean;
+  begin
+    Inc(I);
+    Result := (I < N) and (Data[I] >= First) and (Data[I] <= Last);
+  end;
+
+begin
+  Result := False;
+  N := Stream.Size - Stream.Position;
+  if N > $4000 then
+    N := $4000;
+  if N <= 0 then
+    Exit;
+  SetLength(Data, N);
+  Stream.ReadBuffer(Data[0], N);
+  Stream.Position := Stream.Position - N;
+  if (N >= 3) and (Data[0] = $EF) and (Data[1] = $BB) and (Data[2] = $BF) then
+    Exit(True);
+  I := 0;
+  while (I < N) and (Data[I] < $80) do
+    Inc(I);
+  if I = N then
+    Exit;
+  case Data[I] of
+    $C2..$DF: Result := Trailing = 1;
+    $E0: Result := Second($A0, $BF) and (Trailing = 1);
+    $E1..$EC, $EE, $EF: Result := Trailing = 2;
+    $ED: Result := Second($80, $9F) and (Trailing = 1);
+    $F0: Result := Second($90, $BF) and (Trailing = 2);
+    $F1..$F3: Result := Trailing = 3;
+    $F4: Result := Second($80, $8F) and (Trailing = 2);
+  end;
+  Result := Result and (I + 1 < N);
+end;
+
 // 0047C4C4, 0047C2C4, 0047AE3C, 0047A78C: a TWideStringList loaded from UTF-8, then read back as one text. This turns
-// every kind of line end into CR LF, drops the last one, and ends the text at the first zero character.
-function LoadLines(Stream: TStream): WideString;
+// every kind of line end into CR LF, drops the last one, and ends the text at the first zero character. Text that is not
+// UTF-8 is ANSI; the original also knows UTF-16 with a byte order mark.
+function LoadLines(Stream: TStream; Utf8: Boolean): WideString;
 var
   Raw: AnsiString;
   Text: WideString;
@@ -127,9 +185,14 @@ begin
   SetLength(Raw, Stream.Size - Stream.Position);
   if Raw <> '' then
     Stream.Read(Raw[1], Length(Raw));
-  if Copy(Raw, 1, 3) = #$EF#$BB#$BF then
-    Delete(Raw, 1, 3);
-  Text := Utf8Decode7(Raw);
+  if Utf8 then
+  begin
+    if Copy(Raw, 1, 3) = #$EF#$BB#$BF then
+      Delete(Raw, 1, 3);
+    Text := Utf8Decode7(Raw);
+  end
+  else
+    Text := Raw;
   I := 1;
   Started := False;
   while Unit_(I) <> 0 do

@@ -175,7 +175,7 @@ class Original:
         return self.uc.reg_read(UC_X86_REG_EAX)
 
     def _invalid(self, uc, access, va, size, value, _):
-        if va < 0x1000 and uc.reg_read(UC_X86_REG_EIP) > 0x1000:
+        if (va < 0x1000 or va >= 0xFFFFF000) and uc.reg_read(UC_X86_REG_EIP) > 0x1000:
             self.nil = True
             return False
         self.failure = self.failure or RuntimeError(
@@ -211,7 +211,7 @@ class Original:
             return
         uc.reg_write(UC_X86_REG_EAX, (result or 0) & 0xFFFFFFFF)
         uc.reg_write(UC_X86_REG_ESP, sp + 4 * n)
-        uc.mem_write(sp + 4 * n, struct.pack("<I", back))
+        uc.mem_write(sp + 4 * n, struct.pack("<I", self._by_way_of(back)))
 
     def jump(self, sp, target, *stack):
         """Continue at target when the current stub returns, with these values on the stack."""
@@ -322,10 +322,12 @@ class Original:
         uc.mem_write(sp + 4 * n, struct.pack("<I", self._by_way_of(back)))
 
     def _by_way_of(self, back):
-        """Where to go on after a Windows function: first to self.interrupt (code, EAX, EDX), if a test has set that."""
+        """Where to go on after a stand-in: first to self.interrupt (code, EAX, EDX and maybe another stand-in), if a test
+        has set that."""
         if not self.interrupt:
             return back
-        (code, eax, edx), self.interrupt = self.interrupt, None
+        (code, eax, edx, *then), self.interrupt = self.interrupt, None
+        back = then[0] if then else back
         return self.alloc(b"\x68" + struct.pack("<I", back) + b"\x60\xB8" + struct.pack("<I", eax) + b"\xBA" +
                           struct.pack("<I", edx) + b"\xB9" + struct.pack("<I", code) + b"\xFF\xD1\x61\xC3")
 
@@ -533,7 +535,7 @@ class Original:
 
     def w_CopyFileA(self, old, new, keep):
         old, new = path(self.text(old)), path(self.text(new))
-        if old not in self.files or keep and new in self.files or new.rpartition("\\")[0] not in self.folders:
+        if old not in self.files or new in self.folders or keep and new in self.files or new.rpartition("\\")[0] not in self.folders:
             return 0
         self.files[new] = bytearray(self.files[old])
         return 1

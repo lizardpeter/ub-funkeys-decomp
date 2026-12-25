@@ -1,5 +1,5 @@
-2026-12-25 13:21:23 INFO  PrepAnalysis.java> JVM max heap: 5120 MB, processors: 2  
-2026-12-25 13:21:24 INFO  FixLocals.java> replaced 82 loops that clear local variables  
-2026-12-25 13:21:27 INFO  ApplyDelphi.java> 263 prototypes from records/names.tsv  
-2026-12-25 13:21:27 INFO  ApplyDelphi.java> named 1095 functions, 0 failed  
-2026-12-25 13:22:24 INFO  ExportAll.java> functions: 4729  
+2026-12-25 13:30:38 INFO  PrepAnalysis.java> JVM max heap: 5120 MB, processors: 2  
+2026-12-25 13:30:40 INFO  FixLocals.java> replaced 82 loops that clear local variables  
+2026-12-25 13:30:43 INFO  ApplyDelphi.java> 271 prototypes from records/names.tsv  
+2026-12-25 13:30:43 INFO  ApplyDelphi.java> named 1095 functions, 0 failed  
+2026-12-25 13:31:34 INFO  ExportAll.java> functions: 4729  
