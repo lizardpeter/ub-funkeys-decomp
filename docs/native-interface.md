@@ -13,7 +13,7 @@ string (`00403B98`). The string is 16 characters, two groups of 8:
 | String | Meaning |
 |---|---|
 | `0000000000000000` | sent while `004A6D14` is 0, probably "no hub open" |
-| `FFFFFFFFFFFFFFFF` | sent from the device code, meaning not traced yet |
+| `FFFFFFFFFFFFFFFF` | a USB read from the hub failed (`0040310C`) |
 | `FFFFFFF0FFFFFFFF` | hub reads `FFFF` |
 | `FFFFFFF000000000` | hub reads `FFF0` |
 | `FFFFFFF0` + 8 hex digits | the figure with this id |
