@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>U.B. Funkeys</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font: 16px/1.5 system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #note { position: fixed; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; pointer-events: none; }
+  #note[hidden] { display: none; }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+<p id="note" role="status">Loading</p>
+<script type="module">
+import init, { start } from "./funkeys.js";
+
+// ?files= is the address of the original's RadicaGame folder, ?movie= a movie in it to look at instead of playing
+const ask = new URLSearchParams(location.search);
+const files = ask.get("files") ?? "https://raw.githubusercontent.com/lizardpeter/ub-funkeys-decomp/main/originals/v5/RadicaGame";
+const movie = ask.get("movie") ?? undefined;
+
+const note = document.getElementById("note");
+window.funkeysReady = () => { note.hidden = true; document.body.dataset.ready = "yes"; };
+window.funkeysFailed = message => { note.hidden = false; note.textContent = message; };
+try {
+  await init();
+  start(files, movie);
+} catch (e) {
+  window.funkeysFailed(`This browser can't run the game: ${e.message ?? e}`);
+}
+</script>
+</body>
+</html>
