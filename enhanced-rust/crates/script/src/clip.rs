@@ -716,7 +716,11 @@ impl Vm {
                 if vm.is_waiting(o) {
                     return Ok(0.into());
                 }
-                Ok(vm.live(o).and_then(|id| vm.stage.get(id)).map_or(Value::Undefined, |o| o.movie.size.into()))
+                let Some(id) = vm.live(o) else { return Ok(Value::Undefined) };
+                let size = vm.stage.get(id).zip(vm.stage.clip(id)).map(|(o, clip)| {
+                    if Arc::ptr_eq(&clip.timeline, &o.movie.root) { o.movie.size } else { clip.timeline.bytes }
+                });
+                Ok(size.map_or(Value::Undefined, Into::into))
             });
         }
         self.method(p, "hitTest", hit_test);
@@ -896,7 +900,7 @@ impl Vm {
 
     /// Queues a method of an object that may not be on the stage.
     pub fn later(&mut self, o: Obj, name: &'static str, args: Vec<Value>) {
-        self.queue[1].push_back(Act { clip: o, what: What::Method(name, args), always: true });
+        self.queue[crate::LATER].push_back(Act { clip: o, what: What::Method(name, args), always: true });
     }
 }
 

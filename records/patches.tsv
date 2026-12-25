@@ -1,3 +1,9 @@
 id	functions	kind	description	tests
 P0001	Flash Player	modernize	Vector art is drawn for the size of the window instead of enlarged, and the window can have any size. Pictures are always smoothed when enlarged; the original asks for blocky enlargement in many places, which was the Flash editor's default.	enhanced-rust/tests/browser.py; enhanced-rust/tests/compare_ffdec.py and the capture example, by eye
-P0002	Flash Player	modernize	Fonts that the original expects in Windows are replaced by the complete Comic Sans in misc/font_lib.swf or by Liberation fonts, so text looks the same on every system.	enhanced-rust/crates/client/src/fonts.rs the_shipped_fonts_have_letters_the_right_way_up
+P0002	Flash Player	modernize	Fonts that the original expects in Windows are replaced by the complete Comic Sans in misc/font_lib.swf or by Liberation fonts, so text looks the same on every system.	enhanced-rust/crates/game/src/fonts.rs the_shipped_fonts_have_letters_the_right_way_up
+P0003	MegaByte.exe	feature	The hub isn't needed: keys choose which figure is on it.	enhanced-rust/crates/game/tests/play.rs
+P0004	UBFunkeys_v5 004B8E9C TNetManagerThread.Request	security	Nothing connects to a server. Requests are answered as if there were no internet, and web pages don't open.	enhanced-rust/crates/game/src/program.rs
+P0005	UBFunkeys_v5 TFlashManager	security	Only files with the SHA-256 of a verified original are loaded.	enhanced-rust/crates/game/src/originals.rs
+P0006	UBFunkeys_v5 0048685C TCrypt.SaveToFile	bugfix	A save is written completely before it takes the place of the old one (B0007).	enhanced-rust/crates/client/src/keep.rs saves_come_back
+P0007	UBFunkeys_v5	feature	The player is also saved every minute and when the window loses the focus, because a browser's tab can just be gone.	enhanced-rust/crates/game/tests/play.rs
+P0008	Main.swf games.CGameForAS3	robustness	A game in ActionScript 3, which can't run yet, goes back to the place before it instead of leaving a black screen.	enhanced-rust/crates/game/tests/play.rs

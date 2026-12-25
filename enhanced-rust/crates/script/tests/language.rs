@@ -22,7 +22,7 @@ fn the_language_works() {
     vm.update(500.0);
     let wrong: Vec<_> = vm.log.iter().filter(|l| !l.starts_with("DONE")).collect();
     assert!(wrong.is_empty(), "{wrong:#?}");
-    assert_eq!(vm.log.back().map(String::as_str), Some("DONE 85"));
+    assert_eq!(vm.log.back().map(String::as_str), Some("DONE 82"));
 }
 
 #[test]

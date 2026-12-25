@@ -48,7 +48,9 @@ impl Vm {
         self.method(object, "registerClass", |vm, _, args| {
             let name = vm.text(&arg(args, 0))?;
             let base = vm.base;
-            let movie = vm.live(base).and_then(|id| vm.stage.get(id)).map(|o| o.movie.id);
+            // A movie that is starting gets its own, also through a function of the movie that it was loaded into. The
+            // component classes do that: they are shared, and whoever comes first brings their functions.
+            let movie = vm.starting.or_else(|| Some(vm.stage.get(vm.live(base)?)?.movie.id));
             if let Some(movie) = movie {
                 match arg(args, 1) {
                     v @ Value::Object(_) => _ = vm.classes.insert((movie, name), v),

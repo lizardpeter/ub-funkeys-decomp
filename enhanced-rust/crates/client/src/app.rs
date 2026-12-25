@@ -394,6 +394,11 @@ impl ApplicationHandler<Message> for App {
                 }
                 _ => event_loop.exit(),
             },
+            WindowEvent::Focused(false) | WindowEvent::Occluded(true) => {
+                if let Show::Game(s) = &mut self.show {
+                    s.save();
+                }
+            }
             WindowEvent::Resized(size) => self.resize(size.width, size.height),
             WindowEvent::RedrawRequested => {
                 self.draw();

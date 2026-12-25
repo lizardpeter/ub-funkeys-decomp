@@ -7,5 +7,5 @@ cd "$(dirname "$0")/../.."
 cargo build --release --lib --target wasm32-unknown-unknown
 rm -rf dist
 wasm-bindgen --target web --no-typescript --out-name funkeys --out-dir dist target/wasm32-unknown-unknown/release/funkeys.wasm
-cp crates/client/web/index.html crates/client/assets/OFL.txt dist/
+cp crates/client/web/index.html crates/game/assets/OFL.txt dist/
 ls -l dist

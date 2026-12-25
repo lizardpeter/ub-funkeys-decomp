@@ -198,6 +198,13 @@ impl Game {
         self.send(format!("<commands><rightclick x=\"{}\" y=\"{}\"/></commands>", x.round(), y.round()));
     }
 
+    /// Saves the player at once. The scripts save after everything that counts and when the game is closed, but a tab of a
+    /// browser is just gone.
+    pub fn save(&mut self) {
+        self.vm.poke("User.forceSaveProfile", &[]);
+        self.asked();
+    }
+
     /// The player wants to close the window. The scripts save first, and then close it.
     pub fn close(&mut self) {
         self.send("<commands><radicaclose/></commands>".into());

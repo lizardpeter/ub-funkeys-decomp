@@ -3,8 +3,8 @@
 //!     cargo run --release --example play -- <RadicaGame folder> <command>...
 //!
 //! Commands: `wait:<seconds>`, `tree`, `log`, `look:<a.b.c>`, `poke:<a.b.method>,<text>...`, `click:<name or x,y>`,
-//! `type:<text>`, `figure:<number>`, `counts`, `shot:<file.png>`, `save:<folder>`, `quiet`
-use funkeys::{player::fit, shot::Camera};
+//! `type:<text>`, `figure:<hexadecimal number>`, `counts`, `shot:<file.png>`. `saves:<folder>` starts with the players in there.
+use funkeys::{keep::Keep, player::fit, shot::Camera};
 use funkeys_game::{Clock, FONT_LIBRARY, Game, Key, MAIN, Reader, Saves};
 use std::{path::Path, time::Instant};
 
@@ -14,7 +14,9 @@ fn main() {
     let read = |name: &str| std::fs::read(folder.join(name)).map_err(|e| format!("{name}: {e}"));
     let reader = Reader::new(read(FONT_LIBRARY).ok().as_deref());
     let clock = Clock { now: 1.25e12, zone: -300.0 };
-    let mut game = Game::new(&read(MAIN).expect(MAIN), reader, Saves::default(), clock, 1).expect("the game");
+    let saves = args.iter().find_map(|a| a.strip_prefix("saves:"));
+    let saves = saves.map_or_else(Saves::default, |f| Keep::new(Some(f.into())).load());
+    let mut game = Game::new(&read(MAIN).expect(MAIN), reader, saves, clock, 1).expect("the game");
     let wait = |game: &mut Game, seconds: f64| {
         let start = Instant::now();
         for _ in 0..(seconds * 30.0) as u32 {
@@ -34,6 +36,7 @@ fn main() {
         let (name, value) = command.split_once(':').unwrap_or((command, ""));
         println!("> {command}");
         match name {
+            "saves" => {}
             "wait" => wait(&mut game, value.parse().expect("seconds")),
             "tree" => game.vm.tree().iter().filter(|l| l.contains(value)).for_each(|l| println!("{l}")),
             "log" => game.vm.log.drain(..).for_each(|l| println!("  {l}")),
@@ -62,7 +65,7 @@ fn main() {
                     game.vm.key(&key, false);
                 }
             }
-            "figure" => game.figure(value.parse().ok()),
+            "figure" => game.figure(u32::from_str_radix(value, 16).ok()),
             "counts" => println!("{:?}", game.vm.counts()),
             "shot" => {
                 let camera = camera.get_or_insert_with(|| Camera::new().expect("a graphics card or a stand-in"));

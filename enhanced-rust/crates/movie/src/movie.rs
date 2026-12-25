@@ -42,6 +42,8 @@ pub struct Timeline {
     /// Lower case, as Flash finds them in any case. Frames count from 0.
     pub labels: HashMap<String, usize>,
     pub stream: Option<Stream>,
+    /// How long its part of the file is. Scripts take a clip without any for one that nothing was loaded into.
+    pub bytes: usize,
 }
 
 /// Sound that goes along with a timeline, in one piece.
@@ -132,6 +134,7 @@ struct Reader<'l> {
     init_scripts: Vec<(u16, Arc<[u8]>)>,
     background: [u8; 4],
     script3: bool,
+    clip_bytes: HashMap<u16, usize>,
 }
 
 impl Movie {
@@ -153,6 +156,7 @@ impl Movie {
             init_scripts: Vec::new(),
             background: [255; 4],
             script3: false,
+            clip_bytes: clip_bytes(&open.data),
         };
         let root = Arc::new(reader.timeline(&movie.tags, movie.header.num_frames().into()));
         for sounds in std::mem::take(&mut reader.button_sounds) {
@@ -235,6 +239,25 @@ impl Movie {
         found.sort_by_key(|(id, f)| (f.bold != bold, f.italic != italic, **id));
         found.first().map(|(_, f)| *f)
     }
+}
+
+/// The lengths of the clips in a file, by their numbers.
+fn clip_bytes(mut tags: &[u8]) -> HashMap<u16, usize> {
+    const DEFINE_SPRITE: u16 = 39;
+    let mut out = HashMap::new();
+    while let [a, b, rest @ ..] = tags {
+        let head = u16::from_le_bytes([*a, *b]);
+        let (length, rest) = match (head & 63, rest) {
+            (63, [a, b, c, d, rest @ ..]) => (u32::from_le_bytes([*a, *b, *c, *d]) as usize, rest),
+            (length, rest) => (length.into(), rest),
+        };
+        let (body, after) = rest.split_at(length.min(rest.len()));
+        if let (DEFINE_SPRITE, [a, b, _, _, inside @ ..]) = (head >> 6, body) {
+            out.insert(u16::from_le_bytes([*a, *b]), inside.len());
+        }
+        tags = after;
+    }
+    out
 }
 
 impl Reader<'_> {
@@ -320,7 +343,8 @@ impl Reader<'_> {
                 self.characters.insert(m.id, Character::Morph(Arc::new(morph)));
             }
             Tag::DefineSprite(s) => {
-                let timeline = self.timeline(&s.tags, s.num_frames.into());
+                let mut timeline = self.timeline(&s.tags, s.num_frames.into());
+                timeline.bytes = self.clip_bytes.get(&s.id).copied().unwrap_or_default();
                 self.characters.insert(s.id, Character::Clip(Arc::new(timeline)));
             }
             Tag::DefineButton(b) | Tag::DefineButton2(b) => {

@@ -73,6 +73,9 @@ struct Act {
     always: bool,
 }
 
+/// The queue for all but what sets up a clip (its settings, then its constructor), which goes first.
+const LATER: usize = 2;
+
 enum What {
     Script(Rc<Code>),
     Method(&'static str, Vec<Value>),
@@ -127,8 +130,10 @@ pub struct Vm {
     depth: u32,
     /// How many ops the running script has left.
     budget: u64,
-    /// Constructors first, everything else after them.
-    queue: [VecDeque<Act>; 2],
+    /// What sets up a clip first, everything else after that (see [`LATER`]).
+    queue: [VecDeque<Act>; 3],
+    /// The movie that is making its classes.
+    starting: Option<u64>,
     timers: Vec<Timer>,
     next_number: u32,
     /// Milliseconds since the start.
@@ -209,7 +214,8 @@ impl Vm {
             base: global,
             depth: 0,
             budget: BUDGET,
-            queue: [VecDeque::new(), VecDeque::new()],
+            queue: Default::default(),
+            starting: None,
             timers: Vec::new(),
             next_number: 1,
             time: 0.0,
@@ -362,23 +368,30 @@ impl Vm {
         let Kind::Clip(id, _) = self.heap[clip].kind else { return };
         let Some(object) = self.stage.get(id) else { return };
         let movie = object.parent.and_then(|p| self.stage.get(p)).unwrap_or(object).movie.clone();
+        let queue = match flag {
+            ClipEventFlag::INITIALIZE => 0,
+            ClipEventFlag::CONSTRUCT => 1,
+            _ => LATER,
+        };
         for e in object.events.clone().iter().filter(|e| e.on.intersects(flag)) {
             let code = self.code(&e.script, &movie);
-            self.queue[1].push_back(Act { clip, what: What::Script(code), always: false });
+            self.queue[queue].push_back(Act { clip, what: What::Script(code), always: false });
         }
         // only those that have one: most clips have nothing to say most of the time
         if matches!(self.has(clip, method), Ok(true)) {
-            self.queue[1].push_back(Act { clip, what: What::Method(method, args.to_vec()), always: false });
+            self.queue[LATER].push_back(Act { clip, what: What::Method(method, args.to_vec()), always: false });
         }
     }
 
     /// Queues the scripts that a movie runs before anything else.
     fn begin_movie(&mut self, id: Id, movie: &Arc<Movie>) {
         let clip = self.clip_object(id);
+        let before = self.starting.replace(movie.id);
         for (_, script) in &movie.init_scripts {
             let code = self.code(script, movie);
             self.guard("a class", |vm| vm.run_script(clip, &code));
         }
+        self.starting = before;
     }
 
     /// Takes note of what has happened on the stage.
@@ -397,7 +410,7 @@ impl Vm {
                     Happening::Script(id, script) => {
                         let Some(movie) = self.stage.get(id).map(|o| o.movie.clone()) else { continue };
                         let (clip, code) = (self.clip_object(id), self.code(&script, &movie));
-                        self.queue[1].push_back(Act { clip, what: What::Script(code), always: false });
+                        self.queue[LATER].push_back(Act { clip, what: What::Script(code), always: false });
                     }
                     Happening::Sound(movie, character, info) => {
                         if let Some(Character::Sound(s)) = movie.characters.get(&character) {
@@ -420,15 +433,17 @@ impl Vm {
         }
         let class = self.class_of(id);
         let has_class = class.is_some();
-        if let Some(class) = class {
-            if let Ok(Value::Object(proto)) = self.get(&class, "prototype") {
-                self.heap[clip].proto = Some(proto);
-            }
-            if let Value::Object(class) = class {
-                self.queue[0].push_back(Act { clip, what: What::Construct(class), always: false });
-            }
+        if let Some(class) = &class
+            && let Ok(Value::Object(proto)) = self.get(class, "prototype")
+        {
+            self.heap[clip].proto = Some(proto);
         }
-        self.event(clip, ClipEventFlag::CONSTRUCT | ClipEventFlag::INITIALIZE, "", &[]);
+        self.event(clip, ClipEventFlag::INITIALIZE, "", &[]);
+        // its settings come right before its own constructor: a later clip's may already change them
+        self.event(clip, ClipEventFlag::CONSTRUCT, "", &[]);
+        if let Some(Value::Object(class)) = class {
+            self.queue[1].push_back(Act { clip, what: What::Construct(class), always: false });
+        }
         self.loaded_event(clip, has_class);
     }
 
@@ -436,7 +451,7 @@ impl Vm {
         self.event(clip, ClipEventFlag::LOAD, if has_class { "" } else { "onLoad" }, &[]);
         if has_class {
             // its constructor can still bring the method
-            self.queue[1].push_back(Act { clip, what: What::Method("onLoad", Vec::new()), always: false });
+            self.queue[LATER].push_back(Act { clip, what: What::Method("onLoad", Vec::new()), always: false });
         }
     }
 

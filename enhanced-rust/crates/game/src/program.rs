@@ -144,6 +144,8 @@ impl Game {
                 // The Paradox Green games are ActionScript 3, which doesn't run yet.
                 let (id, path) = (escape(get("id")), escape(get("path")));
                 self.send(format!("<commands><as3_loaded id=\"{id}\" path=\"{path}\" result=\"3\" err=\"\"/></commands>"));
+                // The movie would wait for the game on a black screen, so say what the game says when the player leaves it.
+                self.send(format!("<commands><as3_transit idfrom=\"{id}\"><leavegame/></as3_transit></commands>"));
             }
             // Web pages of servers that are gone, and what belongs to updates and ActionScript 3.
             _ => log::info!("nothing to do for {name}"),

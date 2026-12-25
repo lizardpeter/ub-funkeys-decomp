@@ -40,7 +40,8 @@ tests/native/, tests/swf/   the tests behind every `matches` (docs/verification.
 enhanced-rust/              AUTHORED enhanced build: Rust and wgpu, for computers and browsers (enhanced-rust/README.md).
                             The name enhanced/ is reserved for an enhanced build in C++; never put Rust there
 docs/<topic>.md             method notes and findings: topic names, never dates
-tools/                      fetch_originals.py, inventory.py, delphi/, ghidra/, swf/ (with our ActionScript compiler), formats/, model.py, status.py
+tools/                      fetch_originals.py, inventory.py, delphi/, ghidra/, swf/ (with our ActionScript compiler), formats/, model.py, status.py,
+                            trusted.py (which originals the enhanced build may load)
 ```
 
 `.work/` and `build/` are local scratch and ignored by git.

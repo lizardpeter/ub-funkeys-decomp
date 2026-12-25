@@ -57,7 +57,9 @@ jobs:
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
         with: { workspaces: enhanced-rust }
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libasound2-dev >/dev/null
       - run: cargo fmt --check
+      - run: python3 tests/language.py check && python3 ../tools/trusted.py && git diff --exit-code crates/game/src/originals.tsv
       - run: cargo clippy --release --workspace --all-targets -- -D warnings
       - run: cargo test --release --workspace
       - name: Browser version
@@ -90,4 +92,21 @@ jobs:
           name: ub-funkeys-windows
           path: |
             enhanced-rust/target/release/UB-Funkeys.exe
-            enhanced-rust/crates/client/assets/OFL.txt
+            enhanced-rust/crates/game/assets/OFL.txt
+  # The browser version on the web, as the only commit of its own branch: https://lizardpeter.github.io/ub-funkeys-decomp/
+  page:
+    needs: [check, enhanced]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: ub-funkeys-web, path: page }
+      - working-directory: page
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          touch .nojekyll
+          git init -q -b gh-pages && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Browser version of $GITHUB_SHA"
+          git push -q -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" gh-pages

@@ -122,7 +122,7 @@ impl Vm {
                     let clip = self.clip_object(parent);
                     for (_, script) in button.actions.iter().filter(|(on, _)| on.intersects(buttons)) {
                         let code = self.code(script, &movie);
-                        self.queue[1].push_back(Act { clip, what: What::Script(code), always: false });
+                        self.queue[crate::LATER].push_back(Act { clip, what: What::Script(code), always: false });
                     }
                 }
             }
@@ -277,7 +277,7 @@ impl Vm {
             run.extend(object.events.iter().filter(fits).map(|e| (id, e.script.clone())));
             for (clip, script) in run {
                 let (clip, code) = (self.clip_object(clip), self.code(&script, &movie));
-                self.queue[1].push_back(Act { clip, what: What::Script(code), always: false });
+                self.queue[crate::LATER].push_back(Act { clip, what: What::Script(code), always: false });
             }
         }
     }
