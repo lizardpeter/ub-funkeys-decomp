@@ -1,0 +1,34 @@
+class _arkadium_eek.SharedObjectManager
+{
+   var _cSharedObject;
+   function SharedObjectManager()
+   {
+   }
+   function onInitialize(sSOName)
+   {
+      this._cSharedObject = SharedObject.getLocal(sSOName);
+   }
+   function saveData(sDataName, oDataValue)
+   {
+      this._cSharedObject.data[sDataName] = oDataValue;
+      this._cSharedObject.flush();
+   }
+   function loadData(sDataName)
+   {
+      return this._cSharedObject.data[sDataName];
+   }
+   function clearData()
+   {
+      this._cSharedObject.clear();
+   }
+   function loadOrSetDefaultData(sDataName, oDataDefaultValue)
+   {
+      trace(this.loadData(sDataName) + "   " + sDataName);
+      if(this.loadData(sDataName) == undefined)
+      {
+         this.saveData(sDataName,oDataDefaultValue);
+         return oDataDefaultValue;
+      }
+      return this.loadData(sDataName);
+   }
+}

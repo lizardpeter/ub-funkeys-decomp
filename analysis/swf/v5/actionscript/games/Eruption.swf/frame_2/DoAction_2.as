@@ -1,0 +1,15 @@
+_parent.gameStart(true);
+this._lockroot = true;
+var globalSound = new Sound(this);
+_quality = "BEST";
+fscommand("showmenu","false");
+System.security.allowDomain(domainToAllow);
+System.security.allowDomain("http://freeplay.gamedek.com/");
+stop();
+sndI1 = new Sound();
+sndI1.attachSound("introOne");
+sndI3 = new Sound();
+sndI3.attachSound("introOne");
+sndI2 = new Sound();
+sndI2.attachSound("introTwo");
+a = 200;

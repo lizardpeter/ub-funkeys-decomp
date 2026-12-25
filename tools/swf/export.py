@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Decompile the code of every Flash movie of the main disc with FFDec into analysis/swf/.
+"""Decompile the code of every Flash movie of one disc with FFDec into analysis/swf/<disc>/.
 
-    FFDEC=/path/to/ffdec.jar python3 tools/swf/export.py
+    FFDEC=/path/to/ffdec.jar python3 tools/swf/export.py <disc-id>
 
   index.tsv        every script of every movie: movie, script, sha256 of its text, the file holding that text, library
   actionscript/    each distinct script once. The movies share most classes, so copies are only listed in the index.
@@ -22,8 +22,9 @@ LIBRARIES = {"mx": "Macromedia components", "org/as2lib": "as2lib"}
 
 
 def main():
-    game = fetch(next(d for d in config()["disc"] if d.get("game"))) / "RadicaGame"
-    out, work = ROOT / "analysis" / "swf", ROOT / ".work" / "swf"
+    disc = sys.argv[1]
+    game = fetch(next(d for d in config()["disc"] if d["id"] == disc)) / "RadicaGame"
+    out, work = ROOT / "analysis" / "swf" / disc, ROOT / ".work" / "swf" / disc
     shutil.rmtree(work, ignore_errors=True)
     movies = sorted(p.relative_to(game).as_posix() for p in game.rglob("*.swf"))
     exported = {}
@@ -48,7 +49,7 @@ def main():
             script = path.relative_to(base).as_posix().removeprefix("scripts/")
             text = path.read_bytes().replace(b"\r\n", b"\n")
             sha = hashlib.sha256(text).hexdigest()
-            cls = script.removeprefix("__Packages/") if script.startswith("__Packages/") else ""
+            cls = script.removeprefix("__Packages/")
             library = next((n for p, n in LIBRARIES.items() if cls.startswith(p + "/")), "")
             if sha not in stored:
                 stored[sha] = "" if cls.startswith("mx/") else f"{movie}/{script}"

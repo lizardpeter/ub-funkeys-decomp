@@ -1,0 +1,1 @@
+_btn.useHandCursor = false;

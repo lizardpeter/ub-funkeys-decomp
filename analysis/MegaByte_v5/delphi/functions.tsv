@@ -1,0 +1,731 @@
+va	name	unit	kind
+00402004	TfMain.virtual_2C	Main	virtual
+004020CC	TfMain.FormCreate	Main	published
+00402660	TfMain.tChkGameTimer	Main	published
+004027B0	TfMain.FormClose	Main	published
+004027CC	TfMain.FormDestroy	Main	published
+00402808	TfMain.tDebounceTimer	Main	published
+00402880	TfMain.tChkHIDTimer	Main	published
+00402A3C	TfMain.Destroy	Main	virtual
+00402A88	TfMain.virtual_1C	Main	virtual
+00402B50	TfMain.virtual_F0	Main	virtual
+00404CCC	TThemeServices.virtual_04		virtual
+00404D50	TThemeServices.Destroy		virtual
+00404E24	TThemeServices.virtual_00		virtual
+00406AF0	THintAction.virtual_2C	StdActns	virtual
+00406D44	TCustomImageList.virtual_2C	ImgList	virtual
+00406DA8	TCustomImageList.Destroy	ImgList	virtual
+00406E38	TCustomImageList.virtual_34	ImgList	virtual
+0040748C	TCustomImageList.virtual_30	ImgList	virtual
+00407940	TCustomImageList.virtual_08	ImgList	virtual
+00407A40	TCustomImageList.virtual_00	ImgList	virtual
+00407BE8	TCustomImageList.virtual_40	ImgList	virtual
+00407EC8	TCustomImageList.virtual_04	ImgList	virtual
+00408398	TCustomImageList.virtual_38	ImgList	virtual
+0040842C	TCustomImageList.virtual_3C	ImgList	virtual
+004085C0	TChangeLink.Destroy		virtual
+00408B60	TContainedAction.Destroy	ActnList	virtual
+00408C50	TContainedAction.virtual_14	ActnList	virtual
+00408E34	TContainedAction.virtual_44	ActnList	virtual
+00408EA0	TCustomActionList.virtual_2C	ActnList	virtual
+00408F28	TCustomActionList.Destroy	ActnList	virtual
+00409068	TCustomActionList.virtual_34	ActnList	virtual
+004090E8	TCustomActionList.virtual_10	ActnList	virtual
+004091A4	TCustomActionList.virtual_30	ActnList	virtual
+00409378	TCustomActionList.virtual_38	ActnList	virtual
+0040945C	TActionLink.virtual_20		virtual
+00409480	TActionLink.virtual_24		virtual
+004094A4	TActionLink.virtual_28		virtual
+004094C8	TActionLink.virtual_2C		virtual
+004094EC	TActionLink.virtual_30		virtual
+00409510	TActionLink.virtual_34		virtual
+00409534	TActionLink.virtual_38		virtual
+00409558	TActionLink.virtual_3C		virtual
+0040957C	TActionLink.virtual_40		virtual
+004095A0	TActionLink.virtual_44		virtual
+004095C4	TActionLink.virtual_48		virtual
+004095D4	TActionLink.virtual_4C		virtual
+004095E4	TActionLink.virtual_50		virtual
+004095F4	TActionLink.virtual_54		virtual
+00409604	TActionLink.virtual_58		virtual
+00409614	TActionLink.virtual_5C		virtual
+00409624	TActionLink.virtual_60		virtual
+00409634	TActionLink.virtual_64		virtual
+00409644	TActionLink.virtual_68		virtual
+00409654	TActionLink.virtual_6C		virtual
+00409664	TActionLink.virtual_70		virtual
+00409678	TActionLink.virtual_74		virtual
+00409688	TCustomAction.virtual_2C	ActnList	virtual
+004096F8	TCustomAction.Destroy	ActnList	virtual
+00409760	TCustomAction.virtual_00	ActnList	virtual
+00409AB4	TCustomAction.virtual_4C	ActnList	virtual
+00409B40	TCustomAction.virtual_48	ActnList	virtual
+00409DD4	TCustomAction.virtual_18	ActnList	virtual
+00409F4C	TCustomAction.virtual_50	ActnList	virtual
+00409F70	TShortCutList.virtual_38	ActnList	virtual
+0040C950	TCustomLabel.virtual_2C	StdCtrls	virtual
+0040CA18	TCustomLabel.virtual_94	StdCtrls	virtual
+0040CDC0	TCustomLabel.virtual_90	StdCtrls	virtual
+0040CEE4	TCustomLabel.virtual_0C	StdCtrls	virtual
+0040D070	TCustomLabel.virtual_60	StdCtrls	virtual
+0040D21C	TCustomLabel.virtual_10	StdCtrls	virtual
+0040D36C	TCustomEdit.virtual_2C	StdCtrls	virtual
+0040D458	TCustomEdit.virtual_D8	StdCtrls	virtual
+0040D484	TCustomEdit.virtual_60	StdCtrls	virtual
+0040D75C	TCustomEdit.virtual_E0	StdCtrls	virtual
+0040D788	TCustomEdit.virtual_EC	StdCtrls	virtual
+0040D7B4	TCustomEdit.virtual_DC	StdCtrls	virtual
+0040D7E8	TCustomEdit.virtual_E8	StdCtrls	virtual
+0040D850	TCustomEdit.virtual_F0	StdCtrls	virtual
+0040D898	TCustomEdit.virtual_F4	StdCtrls	virtual
+0040D93C	TCustomEdit.virtual_E4	StdCtrls	virtual
+0040D9E4	TCustomEdit.virtual_9C	StdCtrls	virtual
+0040DACC	TCustomEdit.virtual_A0	StdCtrls	virtual
+0040DB5C	TCustomEdit.virtual_A4	StdCtrls	virtual
+0040DC40	TCustomEdit.virtual_B8	StdCtrls	virtual
+0040DDF0	TCustomEdit.DefaultHandler	StdCtrls	virtual
+0040E004	TButtonActionLink.virtual_00		virtual
+0040E034	TButtonActionLink.virtual_24		virtual
+0040E084	TButtonActionLink.virtual_50		virtual
+0040E0F0	TButtonControl.virtual_2C	StdCtrls	virtual
+0040E1CC	TButtonControl.virtual_D8	StdCtrls	virtual
+0040E1E0	TButtonControl.virtual_DC	StdCtrls	virtual
+0040E1F0	TButtonControl.virtual_78	StdCtrls	virtual
+0040E334	TButtonControl.virtual_9C	StdCtrls	virtual
+0040E39C	TButton.virtual_2C	StdCtrls	virtual
+0040E468	TButton.virtual_E0	StdCtrls	virtual
+0040E524	TButton.virtual_9C	StdCtrls	virtual
+0040E570	TButton.virtual_A4	StdCtrls	virtual
+0040E800	TCustomStaticText.virtual_2C	StdCtrls	virtual
+0040E890	TCustomStaticText.virtual_9C	StdCtrls	virtual
+0040EA3C	TCustomStaticText.virtual_0C	StdCtrls	virtual
+0040EB78	TCustomStaticText.virtual_10	StdCtrls	virtual
+0040EBEC	TCustomStaticText.virtual_60	StdCtrls	virtual
+00410498	TMenuActionLink.virtual_00		virtual
+004104BC	TMenuActionLink.virtual_78		virtual
+004104F4	TMenuActionLink.virtual_20		virtual
+00410540	TMenuActionLink.virtual_24		virtual
+00410584	TMenuActionLink.virtual_28		virtual
+004105C8	TMenuActionLink.virtual_30		virtual
+0041060C	TMenuActionLink.virtual_38		virtual
+00410658	TMenuActionLink.virtual_2C		virtual
+004106AC	TMenuActionLink.virtual_3C		virtual
+004106F4	TMenuActionLink.virtual_40		virtual
+00410740	TMenuActionLink.virtual_44		virtual
+00410788	TMenuActionLink.virtual_08		virtual
+004107C4	TMenuActionLink.virtual_48		virtual
+004107F0	TMenuActionLink.virtual_4C		virtual
+0041081C	TMenuActionLink.virtual_50		virtual
+00410848	TMenuActionLink.virtual_54		virtual
+00410874	TMenuActionLink.virtual_5C		virtual
+0041089C	TMenuActionLink.virtual_68		virtual
+004108CC	TMenuActionLink.virtual_6C		virtual
+004108F8	TMenuActionLink.virtual_70		virtual
+00410924	TMenuActionLink.virtual_74		virtual
+00410950	TMenuActionLink.virtual_10		virtual
+00410980	TMenuItem.virtual_2C	Menus	virtual
+00410A20	TMenuItem.Destroy	Menus	virtual
+00410F60	TMenuItem.virtual_0C	Menus	virtual
+004111A0	TMenuItem.virtual_04	Menus	virtual
+0041144C	TMenuItem.virtual_34	Menus	virtual
+00412780	TMenuItem.virtual_30	Menus	virtual
+00412988	TMenuItem.virtual_38	Menus	virtual
+00413128	TMenuItem.virtual_40	Menus	virtual
+004132CC	TMenuItem.virtual_44	Menus	virtual
+0041344C	TMenuItem.virtual_3C	Menus	virtual
+00413B40	TMenuItem.virtual_00	Menus	virtual
+00413BDC	TMenuItem.virtual_10	Menus	virtual
+004147D0	TMenu.virtual_2C	Menus	virtual
+004148C0	TMenu.Destroy	Menus	virtual
+00414934	TMenu.virtual_34	Menus	virtual
+0041551C	TMenu.virtual_30	Menus	virtual
+00415550	TMenu.virtual_0C	Menus	virtual
+00415570	TMenu.virtual_38	Menus	virtual
+00415640	TMenu.virtual_10	Menus	virtual
+00415D58	TMainMenu.virtual_38	Menus	virtual
+00415E64	TMainMenu.virtual_34	Menus	virtual
+00415EE8	TPopupList.virtual_10		virtual
+00416544	TPopupMenu.virtual_2C	Menus	virtual
+004165E0	TPopupMenu.Destroy	Menus	virtual
+00416620	TPopupMenu.virtual_3C	Menus	virtual
+00416754	TPopupMenu.virtual_40	Menus	virtual
+00417C74	TResourceManager.Destroy		virtual
+004189B4	TFont.Destroy	Graphics	virtual
+00418A10	TFont.virtual_08	Graphics	virtual
+00419110	TPen.Destroy	Graphics	virtual
+00419144	TPen.virtual_08	Graphics	virtual
+00419484	TBrush.Destroy	Graphics	virtual
+004194B8	TBrush.virtual_08	Graphics	virtual
+004198D0	TCanvas.Destroy	Graphics	virtual
+00419FF4	TCanvas.virtual_14	Graphics	virtual
+0041A110	TCanvas.virtual_10	Graphics	virtual
+0041A134	TCanvas.virtual_0C	Graphics	virtual
+0041B8A8	TGraphic.virtual_48	Graphics	virtual
+0041B8EC	TGraphic.virtual_10	Graphics	virtual
+0041B980	TGraphic.virtual_04	Graphics	virtual
+0041B9CC	TGraphic.virtual_18	Graphics	virtual
+0041BB1C	TGraphic.virtual_24	Graphics	virtual
+0041BB34	TGraphic.virtual_28	Graphics	virtual
+0041BB50	TGraphic.virtual_4C	Graphics	virtual
+0041BBEC	TGraphic.virtual_30	Graphics	virtual
+0041BC08	TGraphic.virtual_50	Graphics	virtual
+0041BC68	TGraphic.virtual_38	Graphics	virtual
+0041BC78	TGraphic.virtual_64	Graphics	virtual
+0041BCA4	TGraphic.virtual_3C	Graphics	virtual
+0041BCD4	TGraphic.virtual_44	Graphics	virtual
+0041BF24	TBitmapCanvas.Destroy	Graphics	virtual
+0041C010	TBitmapCanvas.virtual_14	Graphics	virtual
+0041C15C	TBitmapImage.Destroy		virtual
+0041C1DC	TBitmapImage.virtual_00		virtual
+0041CCAC	TBitmap.virtual_48	Graphics	virtual
+0041CD28	TBitmap.Destroy	Graphics	virtual
+0041CD78	TBitmap.virtual_08	Graphics	virtual
+0041CF90	TBitmap.virtual_10	Graphics	virtual
+0041D03C	TBitmap.virtual_14	Graphics	virtual
+0041D380	TBitmap.virtual_1C	Graphics	virtual
+0041D430	TBitmap.virtual_68	Graphics	virtual
+0041D4C0	TBitmap.virtual_20	Graphics	virtual
+0041D4E4	TBitmap.virtual_6C	Graphics	virtual
+0041D544	TBitmap.virtual_24	Graphics	virtual
+0041D5D0	TBitmap.virtual_2C	Graphics	virtual
+0041D94C	TBitmap.virtual_5C	Graphics	virtual
+0041D9E4	TBitmap.virtual_54	Graphics	virtual
+0041DB20	TBitmap.virtual_30	Graphics	virtual
+0041E28C	TBitmap.virtual_70	Graphics	virtual
+0041E458	TBitmap.virtual_34	Graphics	virtual
+0041E52C	TBitmap.virtual_38	Graphics	virtual
+0041E638	TBitmap.virtual_40	Graphics	virtual
+0041E660	TBitmap.virtual_44	Graphics	virtual
+0041E9C0	TBitmap.virtual_58	Graphics	virtual
+0041E9E0	TBitmap.virtual_60	Graphics	virtual
+0041EA9C	TBitmap.virtual_64	Graphics	virtual
+0041EB28	TIconImage.Destroy		virtual
+0041EB64	TIconImage.virtual_00		virtual
+0041EB8C	TIcon.virtual_48	Graphics	virtual
+0041EBF4	TIcon.Destroy	Graphics	virtual
+0041EC30	TIcon.virtual_08	Graphics	virtual
+0041ECA8	TIcon.virtual_14	Graphics	virtual
+0041ECFC	TIcon.virtual_1C	Graphics	virtual
+0041ED54	TIcon.virtual_20	Graphics	virtual
+0041ED80	TIcon.virtual_2C	Graphics	virtual
+0041EF04	TIcon.virtual_54	Graphics	virtual
+0041F074	TIcon.virtual_34	Graphics	virtual
+0041F0A8	TIcon.virtual_64	Graphics	virtual
+0041F0E8	TIcon.virtual_3C	Graphics	virtual
+0041F0F8	TIcon.virtual_40	Graphics	virtual
+0041F12C	TIcon.virtual_58	Graphics	virtual
+0041F168	TIcon.virtual_5C	Graphics	virtual
+0041F188	TIcon.virtual_60	Graphics	virtual
+0041F460	TPatternManager.Destroy		virtual
+00422BA8	TControlScrollBar.virtual_08	Forms	virtual
+004239F4	TScrollingWinControl.virtual_2C	Forms	virtual
+00423A90	TScrollingWinControl.Destroy	Forms	virtual
+00423AE0	TScrollingWinControl.virtual_9C	Forms	virtual
+00423B04	TScrollingWinControl.virtual_A4	Forms	virtual
+00423B4C	TScrollingWinControl.virtual_94	Forms	virtual
+00423B78	TScrollingWinControl.virtual_D8	Forms	virtual
+00423EC0	TScrollingWinControl.virtual_DC	Forms	virtual
+004241BC	TScrollingWinControl.virtual_E0	Forms	virtual
+00424354	TScrollingWinControl.virtual_90	Forms	virtual
+004244A4	TScrollBox.virtual_2C	Forms	virtual
+0042452C	TScrollBox.virtual_9C	Forms	virtual
+00424620	TScrollBox.virtual_C4	Forms	virtual
+00424630	TCustomForm.virtual_2C	Forms	virtual
+004247C0	TCustomForm.AfterConstruction	Forms	virtual
+00424808	TCustomForm.virtual_F0	Forms	virtual
+004249E0	TCustomForm.BeforeDestruction	Forms	virtual
+00424A60	TCustomForm.Destroy	Forms	virtual
+00424B60	TCustomForm.virtual_E4	Forms	virtual
+00424BDC	TCustomForm.virtual_E8	Forms	virtual
+00424C3C	TCustomForm.virtual_0C	Forms	virtual
+00424CA4	TCustomForm.virtual_10	Forms	virtual
+00424E60	TCustomForm.virtual_14	Forms	virtual
+00425118	TCustomForm.virtual_04	Forms	virtual
+0042559C	TCustomForm.virtual_44	Forms	virtual
+004256C4	TCustomForm.virtual_54	Forms	virtual
+004257D8	TCustomForm.virtual_70	Forms	virtual
+00425994	TCustomForm.virtual_100	Forms	virtual
+004259B0	TCustomForm.virtual_6C	Forms	virtual
+00425A78	TCustomForm.virtual_20	Forms	virtual
+00425AC8	TCustomForm.virtual_78	Forms	virtual
+004262AC	TCustomForm.virtual_94	Forms	virtual
+00427B38	TCustomForm.virtual_9C	Forms	virtual
+00427FAC	TCustomForm.virtual_A4	Forms	virtual
+004281E8	TCustomForm.virtual_A0	Forms	virtual
+004283A8	TCustomForm.virtual_B0	Forms	virtual
+004284B4	TCustomForm.virtual_B4	Forms	virtual
+00428504	TCustomForm.DefaultHandler	Forms	virtual
+00428714	TCustomForm.virtual_F8	Forms	virtual
+00428E14	TCustomForm.virtual_C4	Forms	virtual
+00429708	TCustomForm.virtual_E0	Forms	virtual
+0042A958	TCustomForm.virtual_F4	Forms	virtual
+0042AAA0	TCustomForm.virtual_D4	Forms	virtual
+0042ABA8	TCustomForm.virtual_FC	Forms	virtual
+0042AF3C	TCustomForm.virtual_EC	Forms	virtual
+0042AFD0	TCustomForm.virtual_5C	Forms	virtual
+0042B3A4	TCustomForm.virtual_28	Forms	virtual
+0042B74C	TCustomDockForm.virtual_2C	Forms	virtual
+0042B910	TCustomDockForm.virtual_0C	Forms	virtual
+0042BDE4	TScreen.virtual_2C	Forms	virtual
+0042BF88	TScreen.Destroy	Forms	virtual
+0042D4C8	TApplication.virtual_2C	Forms	virtual
+0042D750	TApplication.Destroy	Forms	virtual
+004322A8	TBevel.virtual_2C	ExtCtrls	virtual
+00432510	TBevel.virtual_90	ExtCtrls	virtual
+004327D8	TTimer.virtual_2C	ExtCtrls	virtual
+00432844	TTimer.Destroy	ExtCtrls	virtual
+00432A5C	TCustomPanel.virtual_2C	ExtCtrls	virtual
+00432B64	TCustomPanel.virtual_9C	ExtCtrls	virtual
+00432DEC	TCustomPanel.virtual_D8	ExtCtrls	virtual
+0043310C	TCustomPanel.virtual_90	ExtCtrls	virtual
+004332E8	TCustomPanel.virtual_34	ExtCtrls	virtual
+00433328	TCustomPanel.virtual_C8	ExtCtrls	virtual
+0043358C	TCommonDialog.virtual_2C	Dialogs	virtual
+004335F0	TCommonDialog.Destroy	Dialogs	virtual
+00433658	TCommonDialog.virtual_3C	Dialogs	virtual
+004336B8	TCommonDialog.virtual_34	Dialogs	virtual
+004336FC	TCommonDialog.DefaultHandler	Dialogs	virtual
+004337A4	TCommonDialog.virtual_30	Dialogs	virtual
+00433838	TCommonDialog.virtual_38	Dialogs	virtual
+00436BB0	TSiteList.virtual_08		virtual
+00436C88	TDragObject.virtual_10		virtual
+00436D24	TDragObject.virtual_00		virtual
+00436D3C	TDragObject.virtual_14		virtual
+00436D90	TDragObject.virtual_0C		virtual
+00436ED4	TDragObject.virtual_08		virtual
+00436EEC	TDragObject.virtual_04		virtual
+00436F1C	TDragObject.virtual_18		virtual
+00436F28	TDragObject.virtual_1C		virtual
+00436F40	TDragObject.virtual_20		virtual
+00436FA0	TDragObject.BeforeDestruction		virtual
+00436FBC	TDragObject.AfterConstruction		virtual
+00436FD8	TDragObjectEx.BeforeDestruction		virtual
+00436FE4	TBaseDragControlObject.virtual_28		virtual
+00437028	TBaseDragControlObject.virtual_10		virtual
+00437064	TBaseDragControlObject.virtual_24		virtual
+004370A0	TBaseDragControlObject.virtual_00		virtual
+004370E8	TDragControlObject.virtual_04		virtual
+00437120	TDragControlObject.virtual_08		virtual
+00437140	TDragControlObject.virtual_18		virtual
+0043716C	TDragControlObject.virtual_20		virtual
+00437198	TDragControlObjectEx.BeforeDestruction		virtual
+004371A4	TDragDockObject.virtual_28		virtual
+00437220	TDragDockObject.Destroy		virtual
+0043725C	TDragDockObject.virtual_10		virtual
+004372E4	TDragDockObject.virtual_24		virtual
+0043734C	TDragDockObject.virtual_2C		virtual
+004373FC	TDragDockObject.virtual_30		virtual
+0043741C	TDragDockObject.virtual_34		virtual
+0043743C	TDragDockObject.virtual_04		virtual
+0043745C	TDragDockObject.virtual_3C		virtual
+00437470	TDragDockObject.virtual_38		virtual
+00437488	TDragDockObjectEx.BeforeDestruction		virtual
+00438934	TControlCanvas.Destroy	Controls	virtual
+00438970	TControlCanvas.virtual_14	Controls	virtual
+00438AC8	TSizeConstraints.virtual_10	Controls	virtual
+00438B18	TSizeConstraints.virtual_00	Controls	virtual
+00438CA0	TSizeConstraints.virtual_0C	Controls	virtual
+00438CC4	TControlActionLink.virtual_00		virtual
+00438CE8	TControlActionLink.virtual_84		virtual
+00438DEC	TControlActionLink.virtual_20		virtual
+00438E70	TControlActionLink.virtual_78		virtual
+00438E94	TControlActionLink.virtual_28		virtual
+00438EE0	TControlActionLink.virtual_7C		virtual
+00438F04	TControlActionLink.virtual_38		virtual
+00438F50	TControlActionLink.virtual_80		virtual
+00438FA4	TControlActionLink.virtual_44		virtual
+00438FEC	TControlActionLink.virtual_08		virtual
+00439028	TControlActionLink.virtual_4C		virtual
+00439054	TControlActionLink.virtual_88		virtual
+00439064	TControlActionLink.virtual_54		virtual
+00439090	TControlActionLink.virtual_8C		virtual
+004390A0	TControlActionLink.virtual_68		virtual
+004390D0	TControlActionLink.virtual_74		virtual
+004390FC	TControlActionLink.virtual_10		virtual
+0043912C	TControlActionLink.virtual_34		virtual
+004391B0	TControlActionLink.virtual_60		virtual
+004391DC	TControlActionLink.virtual_5C		virtual
+00439208	TControlActionLink.virtual_64		virtual
+00439234	TControlActionLink.virtual_90		virtual
+00439264	TControl.virtual_2C	Controls	virtual
+004393B4	TControl.Destroy	Controls	virtual
+004394B8	TControl.virtual_4C	Controls	virtual
+004394D0	TControl.virtual_50	Controls	virtual
+0043960C	TControl.virtual_3C	Controls	virtual
+0043983C	TControl.virtual_64	Controls	virtual
+00439858	TControl.virtual_5C	Controls	virtual
+004398A8	TControl.virtual_14	Controls	virtual
+00439954	TControl.virtual_10	Controls	virtual
+00439AF0	TControl.virtual_88	Controls	virtual
+0043A1C8	TControl.virtual_44	Controls	virtual
+0043A2A8	TControl.virtual_40	Controls	virtual
+0043A794	TControl.virtual_60	Controls	virtual
+0043A7CC	TControl.virtual_18	Controls	virtual
+0043A8E0	TControl.virtual_6C	Controls	virtual
+0043A99C	TControl.virtual_68	Controls	virtual
+0043ABA8	TControl.virtual_74	Controls	virtual
+0043AE50	TControl.virtual_70	Controls	virtual
+0043B060	TControl.virtual_48	Controls	virtual
+0043B250	TControl.virtual_80	Controls	virtual
+0043B358	TControl.virtual_8C	Controls	virtual
+0043B37C	TControl.virtual_84	Controls	virtual
+0043C0E8	TControl.virtual_34	Controls	virtual
+0043C104	TControl.virtual_30	Controls	virtual
+0043C200	TControl.virtual_38	Controls	virtual
+0043C534	TControl.virtual_78	Controls	virtual
+0043C87C	TControl.DefaultHandler	Controls	virtual
+0043CC08	TControl.virtual_04	Controls	virtual
+0043DE20	TControl.virtual_0C	Controls	virtual
+0043DE60	TControl.virtual_00	Controls	virtual
+0043E044	TControl.virtual_54	Controls	virtual
+0043E088	TControl.virtual_58	Controls	virtual
+0043E160	TControl.virtual_7C	Controls	virtual
+0043E708	TWinControlActionLink.virtual_00		virtual
+0043E738	TWinControlActionLink.virtual_30		virtual
+0043E754	TWinControlActionLink.virtual_5C		virtual
+0043E770	TWinControl.virtual_2C	Controls	virtual
+0043E8FC	TWinControl.Destroy	Controls	virtual
+0043EB1C	TWinControl.virtual_14	Controls	virtual
+0043EB94	TWinControl.virtual_90	Controls	virtual
+0043F4F4	TWinControl.virtual_94	Controls	virtual
+0043FD38	TWinControl.virtual_10	Controls	virtual
+0043FED4	TWinControl.virtual_9C	Controls	virtual
+00440060	TWinControl.virtual_A4	Controls	virtual
+00440278	TWinControl.virtual_A0	Controls	virtual
+004404E8	TWinControl.virtual_04	Controls	virtual
+00440544	TWinControl.virtual_B8	Controls	virtual
+004405BC	TWinControl.virtual_B4	Controls	virtual
+0044068C	TWinControl.virtual_98	Controls	virtual
+0044074C	TWinControl.virtual_A8	Controls	virtual
+00440794	TWinControl.virtual_AC	Controls	virtual
+00440848	TWinControl.virtual_B0	Controls	virtual
+004410D4	TWinControl.virtual_78	Controls	virtual
+0044157C	TWinControl.DefaultHandler	Controls	virtual
+004418FC	TWinControl.virtual_C4	Controls	virtual
+004440B4	TWinControl.virtual_88	Controls	virtual
+004443E4	TWinControl.virtual_CC	Controls	virtual
+00444614	TWinControl.virtual_48	Controls	virtual
+00444684	TWinControl.virtual_80	Controls	virtual
+00444760	TWinControl.virtual_8C	Controls	virtual
+00444788	TWinControl.virtual_84	Controls	virtual
+00444848	TWinControl.virtual_D4	Controls	virtual
+00444930	TWinControl.virtual_C0	Controls	virtual
+00444AAC	TWinControl.virtual_40	Controls	virtual
+00444AE0	TWinControl.virtual_44	Controls	virtual
+004451D4	TWinControl.virtual_30	Controls	virtual
+004457F0	TWinControl.virtual_38	Controls	virtual
+004458A0	TWinControl.virtual_00	Controls	virtual
+004458E0	TWinControl.virtual_34	Controls	virtual
+004461A8	TWinControl.virtual_C8	Controls	virtual
+00446288	TWinControl.virtual_BC	Controls	virtual
+004463DC	TWinControl.virtual_D0	Controls	virtual
+00446494	TWinControl.virtual_6C	Controls	virtual
+00446510	TGraphicControl.virtual_2C	Controls	virtual
+00446580	TGraphicControl.Destroy	Controls	virtual
+00446680	TGraphicControl.virtual_90	Controls	virtual
+0044668C	THintWindow.virtual_2C	Controls	virtual
+00446710	THintWindow.virtual_9C	Controls	virtual
+00446810	THintWindow.virtual_D8	Controls	virtual
+004468C0	THintWindow.virtual_EC	Controls	virtual
+00446A20	THintWindow.virtual_E0	Controls	virtual
+00446C54	THintWindow.virtual_E4	Controls	virtual
+00446C88	THintWindow.virtual_E8	Controls	virtual
+00446CF0	THintWindow.virtual_DC	Controls	virtual
+00446D98	THintWindow.virtual_F0	Controls	virtual
+004470E8	TCustomControl.virtual_2C	Controls	virtual
+00447158	TCustomControl.Destroy	Controls	virtual
+004471C8	TCustomControl.virtual_C4	Controls	virtual
+00447274	TCustomControl.virtual_D8	Controls	virtual
+00447C18	TDockTree.virtual_44		virtual
+00447D8C	TDockTree.Destroy		virtual
+00447E00	TDockTree.virtual_00		virtual
+00448014	TDockTree.virtual_08		virtual
+00448054	TDockTree.virtual_0C		virtual
+00448684	TDockTree.virtual_40		virtual
+00448A88	TDockTree.virtual_10		virtual
+00448FB0	TDockTree.virtual_20		virtual
+00449150	TDockTree.virtual_48		virtual
+0044929C	TDockTree.virtual_24		virtual
+00449518	TDockTree.virtual_2C		virtual
+00449934	TDockTree.virtual_38		virtual
+00449C68	TDockTree.virtual_30		virtual
+0044A6BC	TDockTree.virtual_3C		virtual
+0044AA50	TDockTree.virtual_28		virtual
+0044AA94	TDockTree.virtual_04		virtual
+0044AB14	TDockTree.virtual_14		virtual
+0044AD58	TDockTree.virtual_18		virtual
+0044ADAC	TDockTree.virtual_1C		virtual
+0044AE34	TDockTree.virtual_34		virtual
+0044B034	TMouse.Destroy		virtual
+0044B8B8	TMargins.virtual_18	Controls	virtual
+0044B910	TMargins.virtual_00	Controls	virtual
+0044B978	TMargins.virtual_0C	Controls	virtual
+0044B99C	TMargins.virtual_14	Controls	virtual
+0044BB74	TMargins.virtual_10	Controls	virtual
+0044BE08	TPadding.virtual_14	Controls	virtual
+0044CD50	TStatusPanel.virtual_1C	ComCtrls	virtual
+0044CDB8	TStatusPanel.virtual_08	ComCtrls	virtual
+0044CF58	TStatusPanel.virtual_0C	ComCtrls	virtual
+0044D154	TStatusPanels.virtual_1C	ComCtrls	virtual
+0044D194	TCustomStatusBar.virtual_2C	ComCtrls	virtual
+0044D270	TCustomStatusBar.Destroy	ComCtrls	virtual
+0044D2C0	TCustomStatusBar.virtual_9C	ComCtrls	virtual
+0044D360	TCustomStatusBar.virtual_A4	ComCtrls	virtual
+0044D400	TCustomStatusBar.virtual_E0	ComCtrls	virtual
+0044DFF4	TCustomStatusBar.virtual_88	ComCtrls	virtual
+0044E02C	TCustomStatusBar.virtual_6C	ComCtrls	virtual
+0044E0F4	TCustomStatusBar.virtual_D8	ComCtrls	virtual
+0044E14C	TCustomStatusBar.virtual_DC	ComCtrls	virtual
+0044E170	TCustomStatusBar.virtual_E4	ComCtrls	virtual
+0044E1F0	TConversion.virtual_00		virtual
+0044E21C	TConversion.virtual_04		virtual
+00451450	THelpManager.Destroy		virtual
+00453088	TRegGroup.Destroy		virtual
+004534E0	TRegGroups.Destroy		virtual
+00453A88	TClassFinder.Destroy		virtual
+00454490	TList.Destroy		virtual
+00454514	TList.virtual_08		virtual
+004545D0	TList.virtual_0C		virtual
+00454704	TList.virtual_00		virtual
+00454AC8	TList.virtual_04		virtual
+00454B44	TThreadList.Destroy		virtual
+00454CE0	TBits.Destroy		virtual
+00454F20	TPersistent.Destroy	Classes	virtual
+00454F5C	TPersistent.virtual_08	Classes	virtual
+00455060	TPersistent.virtual_00	Classes	virtual
+0045507C	TPersistent.virtual_04	Classes	virtual
+0045515C	TInterfacedPersistent.AfterConstruction	Classes	virtual
+00455218	TInterfacedPersistent.virtual_0C	Classes	virtual
+00455364	TCollectionItem.virtual_1C	Classes	virtual
+004553AC	TCollectionItem.Destroy	Classes	virtual
+00455468	TCollectionItem.virtual_0C	Classes	virtual
+00455578	TCollectionItem.virtual_10	Classes	virtual
+004555BC	TCollectionItem.virtual_18	Classes	virtual
+004555D8	TCollectionItem.virtual_14	Classes	virtual
+00455684	TCollection.Destroy	Classes	virtual
+00455714	TCollection.virtual_08	Classes	virtual
+004557B8	TCollection.virtual_20	Classes	virtual
+00455850	TCollection.virtual_24	Classes	virtual
+00455C10	TCollection.virtual_18	Classes	virtual
+00455C20	TCollection.virtual_1C	Classes	virtual
+00455C30	TCollection.virtual_0C	Classes	virtual
+00455C40	TCollection.virtual_10	Classes	virtual
+00455C50	TCollection.virtual_14	Classes	virtual
+00455C88	TStrings.Destroy	Classes	virtual
+00455CC4	TStrings.virtual_38	Classes	virtual
+00455CF4	TStrings.virtual_3C	Classes	virtual
+00455D28	TStrings.virtual_40	Classes	virtual
+00455DE8	TStrings.virtual_08	Classes	virtual
+00455F30	TStrings.virtual_04	Classes	virtual
+004560FC	TStrings.virtual_4C	Classes	virtual
+004561E8	TStrings.virtual_10	Classes	virtual
+00456204	TStrings.virtual_18	Classes	virtual
+0045621C	TStrings.virtual_50	Classes	virtual
+00456278	TStrings.virtual_1C	Classes	virtual
+00456404	TStrings.virtual_54	Classes	virtual
+00456490	TStrings.virtual_58	Classes	virtual
+0045656C	TStrings.virtual_5C	Classes	virtual
+004565B8	TStrings.virtual_64	Classes	virtual
+004565EC	TStrings.virtual_68	Classes	virtual
+00456648	TStrings.virtual_6C	Classes	virtual
+004566FC	TStrings.virtual_70	Classes	virtual
+004567B8	TStrings.virtual_20	Classes	virtual
+004567F8	TStrings.virtual_24	Classes	virtual
+004568BC	TStrings.virtual_74	Classes	virtual
+0045691C	TStrings.virtual_78	Classes	virtual
+0045698C	TStrings.virtual_28	Classes	virtual
+004569E8	TStrings.virtual_7C	Classes	virtual
+00456A40	TStrings.virtual_2C	Classes	virtual
+00456C20	TStrings.virtual_30	Classes	virtual
+00456D3C	TStrings.virtual_34	Classes	virtual
+00456E14	TStringList.Destroy	Classes	virtual
+00456E90	TStringList.virtual_38	Classes	virtual
+00456EB8	TStringList.virtual_3C	Classes	virtual
+00456F30	TStringList.virtual_80	Classes	virtual
+00456F5C	TStringList.virtual_84	Classes	virtual
+00456F88	TStringList.virtual_44	Classes	virtual
+00456FDC	TStringList.virtual_48	Classes	virtual
+0045707C	TStringList.virtual_4C	Classes	virtual
+00457164	TStringList.virtual_8C	Classes	virtual
+004571FC	TStringList.virtual_0C	Classes	virtual
+00457248	TStringList.virtual_10	Classes	virtual
+00457264	TStringList.virtual_14	Classes	virtual
+00457280	TStringList.virtual_18	Classes	virtual
+00457320	TStringList.virtual_54	Classes	virtual
+0045736C	TStringList.virtual_60	Classes	virtual
+00457394	TStringList.virtual_64	Classes	virtual
+004573FC	TStringList.virtual_88	Classes	virtual
+004574A4	TStringList.virtual_20	Classes	virtual
+0045751C	TStringList.virtual_24	Classes	virtual
+0045763C	TStringList.virtual_28	Classes	virtual
+004576A0	TStringList.virtual_30	Classes	virtual
+0045770C	TStringList.virtual_90	Classes	virtual
+00457728	TStringList.virtual_94	Classes	virtual
+00457778	TStringList.virtual_34	Classes	virtual
+004578A0	TStream.virtual_00		virtual
+004578EC	TStream.virtual_04		virtual
+00457918	TStream.virtual_08		virtual
+004579BC	TStream.virtual_14		virtual
+00457A48	TStream.virtual_18		virtual
+00457CF4	THandleStream.virtual_0C		virtual
+00457D2C	THandleStream.virtual_10		virtual
+00457D64	THandleStream.virtual_18		virtual
+00457D98	THandleStream.virtual_04		virtual
+00457DB8	THandleStream.virtual_08		virtual
+00457FBC	TFileStream.Destroy		virtual
+0045802C	TCustomMemoryStream.virtual_0C		virtual
+0045809C	TCustomMemoryStream.virtual_14		virtual
+004580F4	TMemoryStream.Destroy		virtual
+004581D0	TMemoryStream.virtual_04		virtual
+00458218	TMemoryStream.virtual_1C		virtual
+004582C8	TMemoryStream.virtual_10		virtual
+004584E8	TResourceStream.Destroy		virtual
+00458528	TResourceStream.virtual_10		virtual
+004585B4	TFiler.Destroy		virtual
+004585F4	TFiler.virtual_00		virtual
+004587C8	TPropFixup.virtual_00		virtual
+004587EC	TPropIntfFixup.virtual_00		virtual
+00458DFC	TReader.Destroy		virtual
+00458E7C	TReader.virtual_04		virtual
+00458EC4	TReader.virtual_08		virtual
+00458FD0	TReader.virtual_10		virtual
+00459008	TReader.virtual_18		virtual
+004590A8	TReader.virtual_1C		virtual
+00459318	TReader.virtual_0C		virtual
+0045A27C	TReader.virtual_28		virtual
+0045B5B0	TReader.virtual_14		virtual
+0045B678	TReader.virtual_24		virtual
+0045B6A4	TReader.virtual_20		virtual
+0045C1B8	TComponent.virtual_2C	Classes	virtual
+0045C214	TComponent.Destroy	Classes	virtual
+0045C2B8	TComponent.BeforeDestruction	Classes	virtual
+0045C664	TComponent.virtual_10	Classes	virtual
+0045C6EC	TComponent.virtual_04	Classes	virtual
+0045C88C	TComponent.virtual_0C	Classes	virtual
+0045C8AC	TComponent.virtual_14	Classes	virtual
+0045C8C8	TComponent.virtual_24	Classes	virtual
+0045C8E4	TComponent.virtual_20	Classes	virtual
+0045CA18	TComponent.virtual_18	Classes	virtual
+0045CD1C	TComponent.SafeCallException	Classes	virtual
+0045CD64	TComponent.virtual_1C	Classes	virtual
+0045CD7C	TComponent.virtual_28	Classes	virtual
+0045CE44	TBasicActionLink.virtual_14		virtual
+0045CE94	TBasicActionLink.virtual_00		virtual
+0045CEA4	TBasicActionLink.Destroy		virtual
+0045CEEC	TBasicActionLink.virtual_04		virtual
+0045CF14	TBasicActionLink.virtual_18		virtual
+0045CF4C	TBasicActionLink.virtual_0C		virtual
+0045CF98	TBasicActionLink.virtual_08		virtual
+0045CFAC	TBasicActionLink.virtual_10		virtual
+0045CFB8	TBasicActionLink.virtual_1C		virtual
+0045CFD8	TBasicAction.virtual_2C	Classes	virtual
+0045D034	TBasicAction.Destroy	Classes	virtual
+0045D0B4	TBasicAction.virtual_38	Classes	virtual
+0045D0CC	TBasicAction.virtual_40	Classes	virtual
+0045D0DC	TBasicAction.virtual_10	Classes	virtual
+0045D118	TBasicAction.virtual_3C	Classes	virtual
+0045D15C	TBasicAction.virtual_44	Classes	virtual
+0045D190	TBasicAction.virtual_34	Classes	virtual
+0045D208	TBasicAction.virtual_30	Classes	virtual
+0045D35C	TStreamAdapter.Destroy		virtual
+0045D3AC	TStreamAdapter.virtual_00		virtual
+0045D428	TStreamAdapter.virtual_04		virtual
+0045D4A4	TStreamAdapter.virtual_08		virtual
+0045D534	TStreamAdapter.virtual_0C		virtual
+0045D5A4	TStreamAdapter.virtual_10		virtual
+0045D7C8	TStreamAdapter.virtual_14		virtual
+0045D7DC	TStreamAdapter.virtual_18		virtual
+0045D7F0	TStreamAdapter.virtual_1C		virtual
+0045D804	TStreamAdapter.virtual_20		virtual
+0045D818	TStreamAdapter.virtual_24		virtual
+0045D8B8	TStreamAdapter.virtual_28		virtual
+0045E780	TPublishableVariantType.virtual_48		virtual
+0045E7FC	TPublishableVariantType.virtual_4C		virtual
+0045FF48	TRegistry.Destroy		virtual
+00460804	TCustomIniFile.virtual_08		virtual
+004608F4	TCustomIniFile.virtual_0C		virtual
+00460958	TCustomIniFile.virtual_10		virtual
+0046098C	TCustomIniFile.virtual_1C		virtual
+00460A48	TCustomIniFile.virtual_20		virtual
+00460B04	TCustomIniFile.virtual_24		virtual
+00460BC0	TCustomIniFile.virtual_28		virtual
+00460C7C	TCustomIniFile.virtual_30		virtual
+00460CEC	TCustomIniFile.virtual_34		virtual
+00460D58	TCustomIniFile.virtual_38		virtual
+00460DC4	TCustomIniFile.virtual_3C		virtual
+00460E4C	TCustomIniFile.virtual_14		virtual
+00460E80	TCustomIniFile.virtual_5C		virtual
+00460EF0	TCustomIniFile.virtual_18		virtual
+00461094	TCustomIniFile.virtual_2C		virtual
+00461214	TCustomIniFile.virtual_48		virtual
+004612DC	TIniFile.Destroy		virtual
+00461318	TIniFile.virtual_00		virtual
+00461378	TIniFile.virtual_04		virtual
+004613E8	TIniFile.virtual_44		virtual
+004614F4	TIniFile.virtual_40		virtual
+0046160C	TIniFile.virtual_4C		virtual
+00461760	TIniFile.virtual_50		virtual
+004617BC	TIniFile.virtual_54		virtual
+004617F4	TIniFile.virtual_58		virtual
+00461A88	TObjectList.virtual_04		virtual
+00461B54	TOrderedList.Destroy		virtual
+00461B90	TOrderedList.virtual_08		virtual
+00461BB8	TOrderedList.virtual_04		virtual
+00461BE8	TStack.virtual_00		virtual
+00462F90	TSynchroObject.virtual_00		virtual
+00462F9C	TSynchroObject.virtual_04		virtual
+00462FF8	TCriticalSection.Destroy		virtual
+00463038	TCriticalSection.virtual_00		virtual
+00463050	TCriticalSection.virtual_04		virtual
+00468550	EHeapException.FreeInstance		virtual
+0046A044	TThreadLocalCounter.Destroy		virtual
+0046A2AC	TMultiReadExclusiveWriteSynchronizer.Destroy		virtual
+004720AC	TCustomVariantType.virtual_2C		virtual
+004720B8	TCustomVariantType.virtual_18		virtual
+004720F0	TCustomVariantType.virtual_1C		virtual
+00472138	TCustomVariantType.virtual_38		virtual
+00472144	TCustomVariantType.virtual_34		virtual
+0047217C	TCustomVariantType.virtual_20		virtual
+00472484	TCustomVariantType.Destroy		virtual
+00472510	TCustomVariantType.virtual_14		virtual
+00472514	TCustomVariantType.virtual_04		virtual
+00472528	TCustomVariantType.virtual_0C		virtual
+00472548	TCustomVariantType.virtual_08		virtual
+0047255C	TCustomVariantType.virtual_30		virtual
+0047259C	TCustomVariantType.virtual_10		virtual
+004725D8	TCustomVariantType.virtual_00		virtual
+00472620	TInvokeableVariantType.virtual_3C		virtual
+00472930	TInvokeableVariantType.virtual_10		virtual
+00472BDC	TInvokeableVariantType.virtual_48		virtual
+00472BE8	TInvokeableVariantType.virtual_4C		virtual
+00472BF4	TInvokeableVariantType.virtual_40		virtual
+00472C00	TInvokeableVariantType.virtual_44		virtual
+00474FC0	TSharedImage.virtual_00		virtual
+00475828	TObject.NewInstance		virtual
+00475844	TObject.FreeInstance		virtual
+00475880	TObject.Destroy		virtual
+00475AC0	TObject.SafeCallException		virtual
+00475AC8	TObject.DefaultHandler		virtual
+00475ACC	TObject.AfterConstruction		virtual
+00475AD0	TObject.BeforeDestruction		virtual
+00475AD4	TObject.Dispatch		virtual
+00478020	TInterfacedObject.AfterConstruction		virtual
+0047802C	TInterfacedObject.BeforeDestruction		virtual
+0047803C	TInterfacedObject.NewInstance		virtual
+0049655C	TfMain.virtual_48	Main	virtual
+00496564	TfMain.virtual_C4	Main	virtual
+00497328	TSQLTimeStampVariantType.virtual_24		virtual
+0049734C	TSQLTimeStampVariantType.virtual_18		virtual
+0049747C	TSQLTimeStampVariantType.virtual_1C		virtual
+004975BC	TSQLTimeStampVariantType.virtual_28		virtual
+0049761C	TSQLTimeStampVariantType.virtual_50		virtual
+00497638	TSQLTimeStampVariantType.virtual_2C		virtual
+00497688	TSQLTimeStampVariantType.virtual_38		virtual
+00498560	TFMTBcdVariantType.virtual_24		virtual
+00498584	TFMTBcdVariantType.virtual_18		virtual
+004986BC	TFMTBcdVariantType.virtual_1C		virtual
+004987FC	TFMTBcdVariantType.virtual_28		virtual
+0049885C	TFMTBcdVariantType.virtual_2C		virtual
+004988D8	TFMTBcdVariantType.virtual_50		virtual
+004988F4	TFMTBcdVariantType.virtual_38		virtual
+0049D430	TLoginDialog.FormShow	DBLogDlg	published

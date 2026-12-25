@@ -1,0 +1,2 @@
+stop();
+btnAvatar.useHandCursor = false;

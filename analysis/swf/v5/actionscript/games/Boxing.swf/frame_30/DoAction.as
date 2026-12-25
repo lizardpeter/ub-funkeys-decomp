@@ -1,0 +1,10 @@
+Mouse.show();
+musicLoop.stop();
+if(blnYouWon)
+{
+   stop();
+}
+else
+{
+   gotoAndStop("leaderBoardFrame");
+}

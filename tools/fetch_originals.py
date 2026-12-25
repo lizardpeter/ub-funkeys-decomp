@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the original discs, check them, and unpack disc and installer. Nothing is executed.
 
-    python3 tools/fetch_originals.py [<disc-id> ...]      all discs when none is named
+    python3 tools/fetch_originals.py [<disc-id> ...]      every disc with a public address when none is named
 
 Writes .work/originals/<disc>/files/ (the installed game) and .work/originals/<disc>/disc/ (the CD itself).
 Needs 7z and the pycdlib package.
@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+import zipfile
 from pathlib import Path
 
 from model import ROOT, config
@@ -27,6 +28,8 @@ def sha256(path):
 def download(disc, image):
     if image.exists() and sha256(image) == disc["sha256"]:
         return
+    if "url" not in disc:
+        sys.exit(f"{disc['id']} has no public address: put a copy with sha256 {disc['sha256']} at {image}")
     req = urllib.request.Request(disc["url"], headers={"User-Agent": "ub-funkeys-decomp"})
     for attempt in range(4):  # archive.org is sometimes briefly unavailable
         try:
@@ -72,6 +75,19 @@ def unpack_iso(iso_path, dest):
     iso.close()
 
 
+def unpack_zip(archive, root, dest):
+    with zipfile.ZipFile(archive) as z:
+        for info in z.infolist():
+            if info.is_dir() or not info.filename.startswith(root + "/"):
+                continue
+            target = (dest / info.filename[len(root) + 1:]).resolve()
+            if not target.is_relative_to(dest.resolve()):
+                sys.exit(f"unsafe path in archive: {info.filename}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with z.open(info) as source, open(target, "wb") as out:
+                shutil.copyfileobj(source, out)
+
+
 def fetch(disc):
     top = WORK / disc["id"]
     done = top / "complete"
@@ -81,6 +97,10 @@ def fetch(disc):
     top.mkdir(parents=True)
     image, iso = WORK / f"{disc['id']}.img", top / "disc.iso"
     download(disc, image)
+    if disc.get("kind") == "zip":
+        unpack_zip(image, disc["root"], top / "files")
+        done.write_text(disc["sha256"])
+        return top / "files"
     to_iso(image, iso)
     unpack_iso(iso, top / "disc")
     iso.unlink()
@@ -108,5 +128,5 @@ if __name__ == "__main__":
         print(build_path(sys.argv[2]))
     else:
         for d in config()["disc"]:
-            if not sys.argv[1:] or d["id"] in sys.argv[1:]:
+            if d["id"] in sys.argv[1:] or not sys.argv[1:] and "url" in d:
                 print(fetch(d))

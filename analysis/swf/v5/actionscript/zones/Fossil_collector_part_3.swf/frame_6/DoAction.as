@@ -1,0 +1,7 @@
+function onPressBtn()
+{
+   var _loc2_ = {x:70,y:30};
+   localToGlobal(_loc2_);
+   this._parent._parent.clickOnObject(this._parent,_loc2_,"left");
+}
+stop();

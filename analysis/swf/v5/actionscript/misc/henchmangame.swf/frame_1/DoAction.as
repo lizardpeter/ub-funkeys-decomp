@@ -1,0 +1,13 @@
+back_btn.useHandCursor = false;
+var _fmt = this.title_txt.getTextFormat();
+_fmt.font = "DefFont";
+this.title_txt.setTextFormat(_fmt);
+this.title_txt.setNewTextFormat(_fmt);
+this.title_txt.embedFonts = true;
+delete _fmt;
+var _fmt = this.go_txt.getTextFormat();
+_fmt.font = "DefFont";
+this.go_txt.setTextFormat(_fmt);
+this.go_txt.setNewTextFormat(_fmt);
+this.go_txt.embedFonts = true;
+delete _fmt;

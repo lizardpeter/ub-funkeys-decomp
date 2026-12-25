@@ -1,0 +1,1 @@
+myTextField.myTextField.text = "FIGHT!";

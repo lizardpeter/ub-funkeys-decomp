@@ -1,0 +1,2 @@
+var blnUserLeave = false;
+play();

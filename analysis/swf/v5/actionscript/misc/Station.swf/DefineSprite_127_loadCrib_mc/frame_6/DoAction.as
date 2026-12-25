@@ -1,0 +1,17 @@
+stop();
+cribsName_txt.maxChars = 30;
+cribsName_txt.restrict = "A-Za-z0-9ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜøØáíóúñÑÁÂÀãÃðÐÊËÈıÍÎÏÌÓßÔÒõÕþÞÚÛÙýÝ";
+var _fmt = this.label_txt.getTextFormat();
+_fmt.font = "DefFont_bi";
+this.label_txt.setTextFormat(_fmt);
+this.label_txt.setNewTextFormat(_fmt);
+this.label_txt.embedFonts = true;
+delete _fmt;
+var _fmt = this.cribsName_txt.getTextFormat();
+_fmt.font = "DefFont_bi";
+this.cribsName_txt.setTextFormat(_fmt);
+this.cribsName_txt.setNewTextFormat(_fmt);
+this.cribsName_txt.embedFonts = true;
+delete _fmt;
+Selection.setFocus(cribsName_txt);
+this.label_txt.text = this._parent.message_cl.getMsgById("label_name");

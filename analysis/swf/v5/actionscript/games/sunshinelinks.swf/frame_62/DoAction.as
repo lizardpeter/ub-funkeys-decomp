@@ -1,0 +1,11 @@
+trace("êàäð øåñòüäåñÿò ïåðâûé!");
+_root.blnGame = false;
+stop();
+_root.mcBall._visible = false;
+_root.createText(_root.numKick,_root.numDone);
+_root.mcPresent._visible = true;
+_root.setTable();
+_root.clearField();
+_root.ind = 0;
+_root.Timer.SetInterval(_root.delay,100);
+_root.mcBackGround.btn.btn.useHandCursor = false;

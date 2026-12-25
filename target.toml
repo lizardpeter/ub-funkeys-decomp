@@ -6,13 +6,18 @@ title = "U.B. Funkeys (Windows)"
 ghidra = "12.2"
 ffdec = "26.6.0"
 
-# Final version is 5.0 (Paradox Green, July 2009), an online update. No copy with a known origin yet; it becomes the
-# target when there is one. Until then the first release is reconstructed.
+# Final version, 5.0 (Paradox Green): the target. A fan-preserved copy, checked file by file against the update list the
+# game itself downloaded (docs/builds.md). It has no public address, so put it at .work/originals/v5.img yourself.
+[[disc]]
+id = "v5"
+kind = "zip"
+root = "U.B. Funkeys"
+size = 837559487
+sha256 = "ad94dd3a1ca9f90b4528c8199b07405696d5868bfda9bbfcdf5ed7295006f2b2"
 
-# US starter kit CD. game = the disc whose Flash movies are decompiled into analysis/swf/.
+# First release, for comparison. US starter kit CD.
 [[disc]]
 id = "v1_us"
-game = true
 url = "https://archive.org/download/UBFunkeys/U%2CB%2C%20Funkeys.iso"
 size = 192542720
 sha256 = "83eb34d651a0062ba7b91277fcf5ffb5239f5b1bbe43e3c69e3513f6c2d388d1"
@@ -24,10 +29,28 @@ url = "https://archive.org/download/redump-id-78984/U.B.%20Funkeys%20%28Europe%2
 size = 197492736
 sha256 = "a0b78a23051a0004418b492f2842f63073ad891607945eb11d774896542727d1"
 
+# The game window: hosts Flash Player and answers the movie. Delphi.
+[[build]]
+id = "UBFunkeys_v5"
+kind = "retail"
+disc = "v5"
+path = "RadicaGame/UBFunkeys.exe"
+size = 979968
+sha256 = "8621faaf8280f543caa1c208dcf01624524f11db00d44dcc7b6ceb1b9d6f595a"
+
+# Reads the USB hub and tells the game which figure is on it. C++Builder.
+[[build]]
+id = "MegaByte_v5"
+kind = "retail"
+disc = "v5"
+path = "MegaByte/MegaByte.EXE"
+size = 757248
+sha256 = "3e4f3cb371337be300849291f6cbb807e39f7a9ff06b5126313d44018f370e66"
+
 # The game window: hosts Flash Player and answers the movie. Delphi. Identical on both discs.
 [[build]]
 id = "UBFunkeys_v1"
-kind = "retail"
+kind = "related"
 disc = "v1_us"
 path = "RadicaGame/UBFunkeys.exe"
 size = 741376
@@ -37,7 +60,7 @@ sha256 = "f57e1c87382f7f1ed31ecf84212f72d382884a0e8f7a1a2f750ab285da9aec6a"
 # The European copy is the same code plus a Mattel signature (docs/builds.md).
 [[build]]
 id = "MegaByte_v1"
-kind = "retail"
+kind = "related"
 disc = "v1_us"
 path = "MegaByte/MegaByte.exe"
 size = 752640

@@ -1,0 +1,5 @@
+function nextFrameLoad()
+{
+   nextFrame();
+}
+stop();

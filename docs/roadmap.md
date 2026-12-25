@@ -1,11 +1,10 @@
 # Roadmap
 
-1. **Done:** both version 1 discs unpacked and compared ([builds](builds.md)); native programs through Ghidra with their
+1. **Done:** version 5.0 verified file by file, version 1 discs unpacked and compared ([builds](builds.md)); native programs through Ghidra with their
    original class, method and unit names; all Flash code decompiled; the interface between them
    ([native-interface](native-interface.md)); the data file format ([rdf](rdf.md)).
-2. **Find a trustworthy 5.0** and repeat the analysis on it ([builds](builds.md)).
-3. **Native side:** attribute the remaining game units (`uFlashManager`, `uCrypt`, `uNetManager`, `uCheckUpdate`,
-   `uLoadUpdate`, `uSettings`), then reconstruct them, starting with `TCrypt`, which `tools/formats/rdf.py` can test. Read
+2. **Trace what 5.0 added** to the interface: ActionScript 3 window, multiplayer (`Arkone` server), Funkey Trunk, updater.
+3. **Native side:** attribute the remaining game units (`analysis/UBFunkeys_v5/delphi/units.txt`, names starting with `u`), then reconstruct them, starting with `TCrypt`, which `tools/formats/rdf.py` can test. Read
    the hub protocol in `MegaByte.exe`.
 4. **Flash side:** rebuild the ActionScript so that it compiles, starting with the shared classes in `Main.swf`, and
    compare it with the original byte code.

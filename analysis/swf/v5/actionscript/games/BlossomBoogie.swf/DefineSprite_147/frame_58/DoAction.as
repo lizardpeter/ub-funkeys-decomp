@@ -1,0 +1,9 @@
+if(_parent.imPaused)
+{
+   gotoAndPlay(57);
+}
+else
+{
+   _global.myFlowerGame.start_level();
+   this.gotoAndStop(1);
+}

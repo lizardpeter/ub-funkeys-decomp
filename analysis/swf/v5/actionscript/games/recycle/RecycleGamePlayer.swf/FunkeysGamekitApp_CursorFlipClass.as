@@ -1,0 +1,15 @@
+package
+{
+   import mx.core.BitmapAsset;
+   
+   [Embed(source="/_assets/26_FunkeysGamekitApp_CursorFlipClass.png")]
+   public class FunkeysGamekitApp_CursorFlipClass extends BitmapAsset
+   {
+      
+      public function FunkeysGamekitApp_CursorFlipClass()
+      {
+         super();
+      }
+   }
+}
+

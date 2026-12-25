@@ -1,0 +1,1 @@
+this.strLetter = "E";

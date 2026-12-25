@@ -1,0 +1,203 @@
+va	name	parent	unit	instance_size
+00404AC4	TThemeServices	TObject		112
+00406A48	THintAction	TCustomAction	StdActns	160
+00406BC4	TChangeLink	TObject		16
+00406C40	TCustomImageList	TComponent	ImgList	104
+004086B4	TContainedAction	TBasicAction	ActnList	96
+004087D8	TCustomActionList	TComponent	ActnList	104
+004088B8	TShortCutList	TStringList	ActnList	56
+004089D4	TCustomAction	TContainedAction	ActnList	160
+00408ADC	TActionLink	TBasicActionLink		24
+0040A214	TCustomLabel	TGraphicControl	StdCtrls	420
+0040A350	TLabel	TCustomLabel	StdCtrls	424
+0040AA8C	TCustomEdit	TWinControl	StdCtrls	624
+0040AC58	TEdit	TCustomEdit	StdCtrls	624
+0040B61C	TButtonActionLink	TWinControlActionLink		44
+0040B710	TButtonControl	TWinControl	StdCtrls	596
+0040B894	TButton	TButtonControl	StdCtrls	608
+0040C058	TCustomStaticText	TWinControl	StdCtrls	604
+0040C1D4	TStaticText	TCustomStaticText	StdCtrls	608
+0040EE78	EMenuError	Exception		12
+0040F12C	TMenuActionLink	TActionLink		28
+0040F204	TMenuItem	TComponent	Menus	172
+0040F628	TMenu	TComponent	Menus	88
+0040F724	TMainMenu	TMenu	Menus	96
+0040FA08	TPopupMenu	TMenu	Menus	120
+0040FCAC	TPopupList	TList		20
+0040FD18	TMenuItemStack	TStack		8
+00416E80	EInvalidGraphic	Exception		12
+00416EDC	EInvalidGraphicOperation	Exception		12
+004171D4	TGraphicsObject	TPersistent	Graphics	24
+004172A8	TFont	TGraphicsObject	Graphics	36
+00417448	TPen	TGraphicsObject	Graphics	28
+00417548	TBrush	TGraphicsObject	Graphics	24
+0041760C	TCanvas	TPersistent	Graphics	88
+00417790	TGraphic	TInterfacedPersistent	Graphics	40
+0041787C	TSharedImage	TObject		8
+004178DC	TBitmapImage	TSharedImage		116
+0041793C	TBitmap	TGraphic	Graphics	60
+00417A28	TIconImage	TSharedImage		24
+00417A84	TIcon	TGraphic	Graphics	52
+00417B84	TResourceManager	TObject		36
+00417BEC	TBrushResourceManager	TResourceManager		36
+0041BD3C	TBitmapCanvas	TCanvas	Graphics	100
+0041F40C	TPatternManager	TObject		32
+0041F9FC	TControlScrollBar	TPersistent	Forms	72
+0041FC98	TScrollingWinControl	TWinControl	Forms	612
+0041FF68	TScrollBox	TScrollingWinControl	Forms	620
+00420D78	TCustomForm	TScrollingWinControl	Forms	860
+004210F4	TForm	TCustomForm	Forms	864
+00421FE0	TCustomDockForm	TCustomForm	Forms	864
+004221C8	TMonitor	TObject		12
+00422220	TScreen	TComponent	Forms	160
+00422324	TApplication	TComponent	Forms	360
+00431264	TBevel	TGraphicControl	ExtCtrls	412
+00431484	TTimer	TComponent	ExtCtrls	68
+00431598	TCustomPanel	TCustomControl	ExtCtrls	620
+00431724	TPanel	TCustomPanel	ExtCtrls	624
+00433468	TCommonDialog	TComponent	Dialogs	96
+00433CAC	TDragObject	TObject		60
+00433D50	TDragObjectEx	TDragObject		64
+00433DD0	TBaseDragControlObject	TDragObject		68
+00433E94	TDragControlObject	TBaseDragControlObject		72
+00433F20	TDragControlObjectEx	TDragControlObject		72
+00433FB0	TDragDockObject	TBaseDragControlObject		120
+00434078	TDragDockObjectEx	TDragDockObject		120
+00434118	TControlCanvas	TCanvas	Controls	100
+004341B8	TCustomControlAction	TCustomAction	Controls	172
+004342A0	TControlActionLink	TActionLink		28
+004345A4	TSizeConstraints	TPersistent	Controls	32
+004346F0	TMargins	TPersistent	Controls	32
+00434808	TPadding	TMargins	Controls	32
+0043515C	TControl	TComponent	Controls	400
+004355CC	TWinControlActionLink	TControlActionLink		36
+004359F0	TWinControl	TControl	Controls	588
+00435E00	TGraphicControl	TControl	Controls	404
+00435F24	TCustomControl	TWinControl	Controls	596
+00436090	THintWindow	TCustomControl	Controls	608
+00436220	TDockZone	TObject		40
+0043636C	TDockTree	TInterfacedObject		124
+00436410	TMouse	TObject		48
+00436A6C	TSiteList	TList		16
+0044C01C	TStatusPanel	TCollectionItem	ComCtrls	28
+0044C1C0	TStatusPanels	TCollection	ComCtrls	28
+0044C2D4	TCustomStatusBar	TWinControl	ComCtrls	640
+0044C510	TStatusBar	TCustomStatusBar	ComCtrls	640
+0044CCC0	TConversion	TObject		4
+00450380	EHelpSystemException	Exception		12
+0045050C	THelpManager	TInterfacedObject		48
+004517B8	EStreamError	Exception		12
+00451814	EFileStreamError	EStreamError		12
+00451874	EFCreateError	EFileStreamError		12
+004518D0	EFOpenError	EFileStreamError		12
+00451928	EFilerError	EStreamError		12
+00451980	EReadError	EFilerError		12
+004519D8	EWriteError	EFilerError		12
+00451A30	EClassNotFound	EFilerError		12
+00451A8C	EResNotFound	Exception		12
+00451AE8	EListError	Exception		12
+00451B40	EBitsError	Exception		12
+00451B98	EStringListError	Exception		12
+00451BF8	EComponentError	Exception		12
+00451C54	EOutOfResources	EOutOfMemory		16
+00451CB0	EInvalidOperation	Exception		12
+00451D10	TList	TObject		16
+00451D74	TThreadList	TObject		36
+00451DCC	TBits	TObject		12
+00451E20	TPersistent	TObject	Classes	4
+00451F10	TInterfacedPersistent	TPersistent	Classes	12
+00451FC4	TCollectionItem	TPersistent	Classes	12
+0045207C	TCollection	TPersistent	Classes	24
+00452188	TStrings	TPersistent	Classes	24
+004522C0	TStringList	TStrings	Classes	56
+004523D8	TStream	TObject		4
+00452448	THandleStream	TStream		8
+004524C0	TFileStream	THandleStream		12
+00452548	TCustomMemoryStream	TStream		16
+004525C4	TMemoryStream	TCustomMemoryStream		20
+00452640	TResourceStream	TCustomMemoryStream		24
+004527CC	TStreamAdapter	TInterfacedObject		24
+00452854	TClassFinder	TObject		8
+004528B0	TFiler	TObject		40
+00452914	TReader	TFiler		140
+004529A8	EThread	Exception		12
+00452AF0	TComponent	TPersistent	Classes	48
+00452C50	TBasicActionLink	TObject		20
+00452CD0	TBasicAction	TComponent	Classes	84
+00452E98	TRegGroup	TObject		20
+00452EF0	TRegGroups	TObject		36
+00453E7C	TIntConst	TObject		16
+0045865C	TPropFixup	TObject		24
+004586D4	TPropIntfFixup	TPropFixup		24
+0045DDA8	TPublishableVariantType	TInvokeableVariantType		20
+0045DE60	EPropertyError	Exception		12
+0045DEBC	EPropertyConvertError	Exception		12
+0045FD84	ERegistryException	Exception		12
+0045FDE4	TRegistry	TObject		28
+00460620	EIniFileException	Exception		12
+00460680	TCustomIniFile	TObject		8
+00460750	TIniFile	TCustomIniFile		8
+00461938	TObjectList	TList		20
+004619A0	TOrderedList	TObject		8
+00461A08	TStack	TOrderedList		8
+00461DDC	EOleError	Exception		12
+00461E34	EOleSysError	EOleError		16
+00461E90	EOleException	EOleSysError		24
+00462F10	TSynchroObject	TObject		4
+00462F74	TCriticalSection	TSynchroObject		28
+00463114	Exception	TObject		12
+0046317C	EAbort	Exception		12
+004631D0	EHeapException	Exception		16
+0046322C	EOutOfMemory	EHeapException		16
+00463288	EInOutError	Exception		16
+004632E0	EExternal	Exception		16
+00463338	EExternalException	EExternal		16
+00463398	EIntError	EExternal		16
+004633F0	EDivByZero	EIntError		16
+00463448	ERangeError	EIntError		16
+004634A0	EIntOverflow	EIntError		16
+004634FC	EMathError	EExternal		16
+00463554	EInvalidOp	EMathError		16
+004635AC	EZeroDivide	EMathError		16
+00463604	EOverflow	EMathError		16
+0046365C	EUnderflow	EMathError		16
+004636B4	EInvalidPointer	EHeapException		16
+00463710	EInvalidCast	Exception		12
+0046376C	EConvertError	Exception		12
+004637C8	EAccessViolation	EExternal		16
+00463828	EPrivilege	EExternal		16
+00463880	EStackOverflow	EExternal		16
+004638DC	EControlC	EExternal		16
+00463934	EVariantError	Exception		12
+00463990	EAssertionFailed	Exception		12
+004639F0	EAbstractError	Exception		12
+00463A4C	EIntfCastError	Exception		12
+00463AA8	EOSError	Exception		16
+00463B00	ESafecallException	Exception		12
+00463BB4	TThreadLocalCounter	TObject		68
+00463C90	TMultiReadExclusiveWriteSynchronizer	TInterfacedObject		48
+0046B898	TCustomVariantType	TObject		12
+0046BA24	TInvokeableVariantType	TCustomVariantType		16
+0046BAD8	EVariantInvalidOpError	EVariantError		12
+0046BB3C	EVariantTypeCastError	EVariantError		12
+0046BBA0	EVariantOverflowError	EVariantError		12
+0046BC04	EVariantInvalidArgError	EVariantError		12
+0046BC68	EVariantBadVarTypeError	EVariantError		12
+0046BCCC	EVariantBadIndexError	EVariantError		12
+0046BD30	EVariantArrayLockedError	EVariantError		12
+0046BD98	EVariantArrayCreateError	EVariantError		12
+0046BE00	EVariantNotImplError	EVariantError		12
+0046BE64	EVariantOutOfMemoryError	EVariantError		12
+0046BECC	EVariantUnexpectedError	EVariantError		12
+0046BF30	EVariantDispatchError	EVariantError		12
+00473010	TObject			4
+00473104	TInterfacedObject	TObject		12
+0049691C	TSQLTimeStampVariantType	TPublishableVariantType		20
+004969D8	TSQLTimeStampData	TPersistent	SqlTimSt	20
+00497B34	EBcdException	Exception		12
+00497B90	EBcdOverflowException	EBcdException		12
+00497CD0	TFMTBcdVariantType	TPublishableVariantType		20
+00497D84	TFMTBcdData	TPersistent	FMTBcd	40
+0049CB68	TDefaultDBScreenApplication	TInterfacedObject		28
+0049CDE8	TLoginDialog	TForm	DBLogDlg	908
+0049E798	TfMain	TForm	Main	912

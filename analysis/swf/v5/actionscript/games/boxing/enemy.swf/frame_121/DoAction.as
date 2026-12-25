@@ -1,0 +1,2 @@
+play();
+_isEnemyBeforeKick = true;

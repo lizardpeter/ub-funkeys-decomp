@@ -1,0 +1,4 @@
+goTime.onRelease = function()
+{
+   playIt();
+};

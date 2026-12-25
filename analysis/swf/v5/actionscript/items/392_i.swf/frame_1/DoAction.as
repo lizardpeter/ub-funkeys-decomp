@@ -1,0 +1,2 @@
+stop();
+_mc.stop();

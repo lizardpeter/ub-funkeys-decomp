@@ -1,5 +1,10 @@
 # How the programs talk to each other
 
+Traced in version 1; addresses are for `UBFunkeys_v1` and `MegaByte_v1`. Version 5.0 keeps the same design and adds the
+commands `del_file`, `rename_file`, `radicarestart`, `terminatecheck`, `terminateload`, `checktrunkupdate`, `openurl`,
+`as3_load`, `as3_close`, `as3_transit` and `as3_setcurrentid`, plus a second Flash window for `MainAS3.swf` (the Paradox
+Green games are ActionScript 3). Its details still need tracing.
+
 ```
 USB hub --(driver)--> MegaByte.exe --(WM_COPYDATA)--> UBFunkeys.exe <--(XML text)--> Main.swf
 ```

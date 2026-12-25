@@ -1,0 +1,4 @@
+if(!blnFranticLights)
+{
+   stop();
+}

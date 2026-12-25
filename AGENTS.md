@@ -4,6 +4,8 @@ Decompilation of U.B. Funkeys for Windows. Read this before changing anything. T
 sister repos (`black-ops-3-decomp`, `a-christmas-santa-decomp`; the Flash side from `black-ops-1-press-kit-decomp`).
 This repo owns its copy of the tools.
 
+The target is version 5.0 (`v5`, builds `*_v5`). Version 1 is analysed too, for comparison.
+
 ## The one rule: generated vs authored
 
 | Kind | Where | Who writes it |
@@ -18,10 +20,11 @@ If a generated file is wrong, fix the script that wrote it and re-run.
 ```
 target.toml                 the discs (URL, sha256), the native builds on them, tool versions
 analysis/inventory/<disc>.tsv  GENERATED every installed file: size, sha256, what it is
+analysis/inventory/v5_verified.tsv  GENERATED how each 5.0 file was verified
 analysis/<build>/           GENERATED per native build: functions.tsv, delphi/ (original class, method and unit names),
                             ghidra/ (exports + saved project), pseudocode/<unit>.c, disasm/, logs/
-analysis/swf/index.tsv      GENERATED every script of every Flash movie, and which file holds its text
-analysis/swf/actionscript/  GENERATED each distinct script once, as <movie>/<script>
+analysis/swf/<disc>/index.tsv  GENERATED every script of every Flash movie, and which file holds its text
+analysis/swf/<disc>/actionscript/  GENERATED each distinct script once, as <movie>/<script>
 records/functions.tsv       status of each reconstructed native function
 records/scripts.tsv         status of each reconstructed ActionScript file
 records/bugs.tsv            everything in the original worth fixing, for the enhanced build
@@ -45,7 +48,7 @@ description, evidence, enhanced (`planned`, `fixed <patch id>`, `keep`).
 ## Addresses
 
 Native: virtual addresses, 8 upper-case hex digits without `0x` (`00401000`). ActionScript: movie + script path as
-in `analysis/swf/index.tsv`.
+in `analysis/swf/v5/index.tsv`.
 
 ## Status ladder
 
@@ -57,9 +60,9 @@ in `analysis/swf/index.tsv`.
 
 ```
 pip install pycdlib; apt install p7zip-full
-python3 tools/fetch_originals.py
-GHIDRA=<ghidra 12.2 folder> tools/ghidra/run.sh UBFunkeys_v1        needs JDK 25
-FFDEC=<ffdec.jar> python3 tools/swf/export.py
+python3 tools/fetch_originals.py            version 1 discs; for v5 see target.toml
+GHIDRA=<ghidra 12.2 folder> tools/ghidra/run.sh UBFunkeys_v5        needs JDK 25
+FFDEC=<ffdec.jar> python3 tools/swf/export.py v5
 python3 tools/status.py
 ```
 
@@ -67,6 +70,7 @@ python3 tools/status.py
 
 - Analysis stays in git, Ghidra project included.
 - There is no graph database for this repo.
+- `trunk/popup_trunk.swf` in `v5` is modified (docs/builds.md). Never reconstruct from it without checking.
 - Never run the original executables in CI; tools only read them.
 - Originals are never committed; `tools/fetch_originals.py` downloads and unpacks them.
 - Libraries (Delphi VCL, Indy, LockBox, as2lib, Macromedia components) and the Flash player itself are not reconstructed.

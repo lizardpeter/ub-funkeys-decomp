@@ -1,0 +1,2 @@
+this.numCnt++;
+play();

@@ -1,0 +1,2605 @@
+va	type	value
+004011C8	string	System
+004011D5	string	 IInterface
+00401302	string	System
+0040386C	string	SOFTWARE\\Borland\\Delphi\\RTL
+00403888	string	FPUMaskValue
+0040629C	string	kernel32.dll
+004062AC	string	GetLongPathNameA
+004064F0	string	Software\\Borland\\Locales
+0040650C	string	Software\\Borland\\Delphi\\Locales
+00407D5C	string	Magellan MSWHEEL
+00407D70	string	MouseZ
+00407D78	string	MSWHEEL_ROLLMSG
+00407D88	string	MSH_WHEELSUPPORT_MSG
+00407DA0	string	MSH_SCROLL_LINES_MSG
+00408222	string	SysUtils
+004086A9	string	EZeroDivide
+00409970	string	False
+0040C424	string	AM/PM
+0040D074	string	AM/PM
+0040F744	string	m/d/yy
+0040F754	string	mmmm d, yyyy
+0040F79C	string	 AMPM
+0040F7AC	string	AMPM 
+0040F7C8	string	:mm:ss
+0040FA2C	string	kernel32.dll
+0040FA3C	string	GetDiskFreeSpaceExA
+00410B38	string	oleaut32.dll
+00410B48	string	VariantChangeTypeEx
+00410B5C	string	VarNeg
+00410B64	string	VarNot
+00410B6C	string	VarAdd
+00410B74	string	VarSub
+00410B7C	string	VarMul
+00410B84	string	VarDiv
+00410B8C	string	VarIdiv
+00410B94	string	VarMod
+00410B9C	string	VarAnd
+00410BA4	string	VarOr
+00410BAC	string	VarXor
+00410BB4	string	VarCmp
+00410BBC	string	VarI4FromStr
+00410BCC	string	VarR4FromStr
+00410BDC	string	VarR8FromStr
+00410BEC	string	VarDateFromStr
+00410BFC	string	VarCyFromStr
+00410C0C	string	VarBoolFromStr
+00410C1C	string	VarBstrFromCy
+00410C2C	string	VarBstrFromDate
+00410C3C	string	VarBstrFromBool
+00410D7E	string	TCustomVariantType( A
+00410D9B	string	Variants
+00417C70	string	Empty
+00417C90	string	Smallint
+00417CA4	string	Integer
+00417CB4	string	Single
+00417CC4	string	Double
+00417CD4	string	Currency
+00417CF8	string	OleStr
+00417D08	string	Dispatch
+00417D1C	string	Error
+00417D2C	string	Boolean
+00417D3C	string	Variant
+00417D4C	string	Unknown
+00417D5C	string	Decimal
+00417D78	string	ShortInt
+00417DAC	string	LongWord
+00417DC0	string	Int64
+00417F04	string	String
+00417F20	string	Array 
+00417F30	string	ByRef 
+00418794	string	False
+00419010	string	ActiveX 
+004190DB	string	ActiveX 
+004190EE	string	tagEXCEPINFO 
+0041967E	string	TNotifyEvent
+00419695	string	TObject
+00419F48	string	Classes
+0041A052	string	Classes
+0041A108	string	Classes
+0041A1DC	string	Classes
+0041A299	string	Classes
+0041A3DD	string	Classes
+0041A4F1	string	TStringList
+0041A518	string	Classes
+0041A5AC	string	Classes
+0041AFD5	string	Classes
+0041D5B0	string	%s[%d]
+0041DDD8	string	Strings
+00420140	string	Owner
+004214F8	string	False
+00421E2C	string	%s_%d
+004248D8	string	TPUtilWindow
+004251C4	string	Graphics
+00425286	string	TFontTRB
+004252FD	string	Height
+004256A6	string	TProgressEvent
+004256BF	string	TObject
+004256CE	string	TProgressStage
+00425710	string	String
+00425881	string	Graphics
+00425986	string	TPictureDYB
+00425999	string	Graphics
+00425A38	string	Graphics
+00425BC5	string	 TMetafileP[B
+00425BDA	string	Graphics
+00425D20	string	Graphics
+00425E56	string	Graphics
+004262F8	string	clBlack
+00426308	string	clMaroon
+0042631C	string	clGreen
+0042632C	string	clOlive
+0042634C	string	clPurple
+00426360	string	clTeal
+00426370	string	clGray
+00426380	string	clSilver
+00426394	string	clRed
+004263A4	string	clLime
+004263B4	string	clYellow
+004263C8	string	clBlue
+004263D8	string	clFuchsia
+004263FC	string	clWhite
+0042640C	string	clMoneyGreen
+00426424	string	clSkyBlue
+00426438	string	clCream
+00426448	string	clMedGray
+0042645C	string	clActiveBorder
+00426474	string	clActiveCaption
+0042648C	string	clAppWorkSpace
+004264A4	string	clBackground
+004264BC	string	clBtnFace
+004264D0	string	clBtnHighlight
+004264E8	string	clBtnShadow
+004264FC	string	clBtnText
+00426510	string	clCaptionText
+00426528	string	clDefault
+0042653C	string	clGradientActiveCaption
+0042655C	string	clGradientInactiveCaption
+00426580	string	clGrayText
+00426594	string	clHighlight
+004265A8	string	clHighlightText
+004265C0	string	clHotLight
+004265D4	string	clInactiveBorder
+004265F0	string	clInactiveCaption
+0042660C	string	clInactiveCaptionText
+0042662C	string	clInfoBk
+00426640	string	clInfoText
+00426654	string	clMenu
+00426664	string	clMenuBar
+00426678	string	clMenuHighlight
+00426690	string	clMenuText
+004266A4	string	clNone
+004266B4	string	clScrollBar
+004266C8	string	cl3DDkShadow
+004266E0	string	cl3DLight
+004266F4	string	clWindow
+00426708	string	clWindowFrame
+00426720	string	clWindowText
+0042679C	string	ANSI_CHARSET
+004267B4	string	DEFAULT_CHARSET
+004267CC	string	SYMBOL_CHARSET
+004267E4	string	MAC_CHARSET
+004267F8	string	SHIFTJIS_CHARSET
+00426814	string	HANGEUL_CHARSET
+0042682C	string	JOHAB_CHARSET
+00426844	string	GB2312_CHARSET
+0042685C	string	CHINESEBIG5_CHARSET
+00426878	string	GREEK_CHARSET
+00426890	string	TURKISH_CHARSET
+004268A8	string	HEBREW_CHARSET
+004268C0	string	ARABIC_CHARSET
+004268D8	string	BALTIC_CHARSET
+004268F0	string	RUSSIAN_CHARSET
+00426908	string	THAI_CHARSET
+00426920	string	EASTEUROPE_CHARSET
+0042693C	string	OEM_CHARSET
+00426DA4	string	Default
+0042B0AA	string	Graphics
+0042EBD0	string	GetMonitorInfoA
+0042EC54	string	GetSystemMetrics
+0042ECE8	string	MonitorFromRect
+0042ED7C	string	MonitorFromWindow
+0042EE14	string	MonitorFromPoint
+0042EEE4	string	GetMonitorInfo
+0042EEF4	string	DISPLAY
+0042EFB8	string	GetMonitorInfoA
+0042EFC8	string	DISPLAY
+0042F08C	string	GetMonitorInfoW
+0042F09C	string	DISPLAY
+0042F1C0	string	EnumDisplayMonitors
+0042F234	string	USER32.DLL
+0042F34F	string	: HelpIntfs 
+004304EC	string	comctl32.dll
+004304FC	string	InitializeFlatSB
+00430510	string	UninitializeFlatSB
+00430524	string	FlatSB_GetScrollProp
+0043053C	string	FlatSB_SetScrollProp
+00430554	string	FlatSB_EnableScrollBar
+0043056C	string	FlatSB_ShowScrollBar
+00430584	string	FlatSB_GetScrollRange
+0043059C	string	FlatSB_GetScrollInfo
+004305B4	string	FlatSB_GetScrollPos
+004305C8	string	FlatSB_SetScrollPos
+004305DC	string	FlatSB_SetScrollInfo
+004305F4	string	FlatSB_SetScrollRange
+00430D74	string	uxtheme.dll
+00430D80	string	OpenThemeData
+00430D90	string	CloseThemeData
+00430DA0	string	DrawThemeBackground
+00430DB4	string	DrawThemeText
+00430DC4	string	GetThemeBackgroundContentRect
+00430DE4	string	GetThemePartSize
+00430DF8	string	GetThemeTextExtent
+00430E0C	string	GetThemeTextMetrics
+00430E20	string	GetThemeBackgroundRegion
+00430E3C	string	HitTestThemeBackground
+00430E54	string	DrawThemeEdge
+00430E64	string	DrawThemeIcon
+00430E74	string	IsThemePartDefined
+00430E88	string	IsThemeBackgroundPartiallyTransparent
+00430EB0	string	GetThemeColor
+00430EC0	string	GetThemeMetric
+00430ED0	string	GetThemeString
+00430EE0	string	GetThemeBool
+00430EF0	string	GetThemeInt
+00430EFC	string	GetThemeEnumValue
+00430F10	string	GetThemePosition
+00430F24	string	GetThemeFont
+00430F34	string	GetThemeRect
+00430F44	string	GetThemeMargins
+00430F54	string	GetThemeIntList
+00430F64	string	GetThemePropertyOrigin
+00430F7C	string	SetWindowTheme
+00430F8C	string	GetThemeFilename
+00430FA0	string	GetThemeSysColor
+00430FB4	string	GetThemeSysColorBrush
+00430FCC	string	GetThemeSysBool
+00430FDC	string	GetThemeSysSize
+00430FEC	string	GetThemeSysFont
+00430FFC	string	GetThemeSysString
+00431010	string	GetThemeSysInt
+00431020	string	IsThemeActive
+00431030	string	IsAppThemed
+0043103C	string	GetWindowTheme
+0043104C	string	EnableThemeDialogTexture
+00431068	string	IsThemeDialogTextureEnabled
+00431084	string	GetThemeAppProperties
+0043109C	string	SetThemeAppProperties
+004310B4	string	GetCurrentThemeName
+004310C8	string	GetThemeDocumentationProperty
+004310E8	string	DrawThemeParentBackground
+00431104	string	EnableTheming
+00431A89	string	Dialogs
+00431EB0	string	%s%s%s%s%s%s%s%s%s%s
+00431EF4	string	Cancel
+00431F04	string	Abort
+00431F14	string	Retry
+00431F24	string	Ignore
+00431F40	string	NoToAll
+00431F50	string	YesToAll
+004324F8	string	Image
+00432508	string	Message
+00432690	string	commdlg_help
+004326A0	string	commdlg_FindReplace
+004326B4	string	WndProcPtr%.8X%.8X
+00432916	string	TImageh(C
+0043296C	string	Anchors
+0043298E	string	AutoSize
+00432A40	string	DragMode
+00432A63	string	Enabled
+00432A85	string	IncrementalDisplay
+00432AFC	string	 PopupMenu
+00432B21	string	Proportional
+00432B48	string	ShowHint
+00432B6B	string	Stretch
+00432B8D	string	Transparent
+00433A70	string	Delphi Picture
+00433A80	string	Delphi Component
+00435BB8	string	MAPI32.DLL
+00435D74	string	comctl32.dll
+00436047	string	 2001, 2002 Mike Lischke
+00436060	unicode	button
+00436070	unicode	clock
+0043607C	unicode	combobox
+00436090	unicode	edit
+0043609C	unicode	explorerbar
+004360B4	unicode	header
+004360C4	unicode	listview
+004360D8	unicode	menu
+004360E4	unicode	page
+004360F0	unicode	progress
+00436104	unicode	rebar
+00436110	unicode	scrollbar
+00436124	unicode	spin
+00436130	unicode	startpanel
+00436148	unicode	status
+00436160	unicode	taskband
+00436174	unicode	taskbar
+00436184	unicode	toolbar
+00436194	unicode	tooltip
+004361A4	unicode	trackbar
+004361B8	unicode	traynotify
+004361D0	unicode	treeview
+004361E4	unicode	window
+00436B3A	string	TCustomLabeldjC
+00436B51	string	StdCtrls
+00436C5B	string	StdCtrls'
+00436CC4	string	Anchors
+00436DDC	string	DragMode
+00436E67	string	ParentBiDiMode
+00436E90	string	ParentColor
+00436EB5	string	 ParentFont
+00436F03	string	 PopupMenu
+00436F27	string	 ShowAccelChar
+00436F99	string	Layout
+00436FBA	string	Visible
+004371E5	string	OnStartDrag<rC
+00437433	string	StdCtrls
+0043761C	string	BiDiMode
+00437682	string	Constraints
+00437712	string	DragMode
+00437776	string	ModalResult
+0043779C	string	ParentBiDiMode
+004377C4	string	 ParentFont
+00437812	string	 PopupMenu
+0043785A	string	TabOrder
+0043787D	string	TabStop
+0043789F	string	Visible
+00438534	string	BUTTON
+00438E38	string	IE(AL("%s",4),"AL(\\"%0:s\\",3)","JK(\\"%1:s\\",\\"%0:s\\")")
+0043902C	string	JumpID("","%s")
+00439290	string	MS_WINHELP
+004392EC	string	#32770
+00439710	string	Controls
+004397D3	string	Controls
+004399B4	string	Controls
+00439AEF	string	Controls
+00439EAE	string	TMouseEvent
+00439EC4	string	TObject
+00439ED4	string	TMouseButton
+00439EE8	string	TShiftState
+00439EF7	string	Integer
+00439F02	string	Integer
+00439F26	string	TMouseMoveEvent
+00439F40	string	TObject
+00439F4F	string	TShiftState
+00439F5E	string	Integer
+00439F69	string	Integer
+00439F89	string	 TKeyEvent
+00439FB7	string	TShiftState
+00439FD6	string	TKeyPressEvent
+0043A012	string	TDragOverEvent
+0043A03B	string	TObject
+0043A046	string	Integer
+0043A051	string	Integer
+0043A073	string	Boolean
+0043A09A	string	TDragDropEvent
+0043A0C3	string	TObject
+0043A0CE	string	Integer
+0043A0D9	string	Integer
+0043A0FA	string	TStartDragEvent
+0043A128	string	TDragObject
+0043A141	string	 TEndDragEvent
+0043A16A	string	TObject
+0043A175	string	Integer
+0043A180	string	Integer
+0043A19E	string	TDockDropEvent
+0043A1C7	string	TDragDockObject
+0043A1DA	string	Integer
+0043A1E5	string	Integer
+0043A206	string	TDockOverEvent
+0043A22F	string	TDragDockObject
+0043A242	string	Integer
+0043A24D	string	Integer
+0043A26F	string	Boolean
+0043A296	string	TUnDockEvent
+0043A2E4	string	Boolean
+0043A302	string	TStartDockEvent
+0043A330	string	TDragDockObject
+0043A34E	string	TGetSiteInfoEvent
+0043A3B6	string	Boolean
+0043A3DA	string	TCanResizeEvent
+0043A429	string	Boolean
+0043A44A	string	TConstrainedResizeEvent
+0043A4B6	string	Integer
+0043A4DA	string	TMouseWheelEvent
+0043A4F5	string	TObject
+0043A504	string	TShiftState
+0043A53E	string	Boolean
+0043A562	string	TMouseWheelUpDownEvent
+0043A583	string	TObject
+0043A5B8	string	Boolean
+0043A5D6	string	TContextPopupEvent
+0043A615	string	Boolean
+0043A905	string	Controls 
+0043AF4C	string	Controls
+0043B06C	string	Controls
+0043B1C7	string	Controls
+0043B344	string	Controls
+0043B700	string	crDefault
+0043B714	string	crArrow
+0043B724	string	crCross
+0043B734	string	crIBeam
+0043B744	string	crSizeNESW
+0043B758	string	crSizeNS
+0043B76C	string	crSizeNWSE
+0043B780	string	crSizeWE
+0043B794	string	crUpArrow
+0043B7A8	string	crHourGlass
+0043B7BC	string	crDrag
+0043B7CC	string	crNoDrop
+0043B7E0	string	crHSplit
+0043B7F4	string	crVSplit
+0043B808	string	crMultiDrag
+0043B81C	string	crSQLWait
+0043B840	string	crAppStart
+0043B854	string	crHelp
+0043B864	string	crHandPoint
+0043B878	string	crSizeAll
+0043B88C	string	crSize
+0043D5DC	string	%s (%s)
+0043FCB4	string	IsControl
+004422FC	string	DesignSize
+004499D0	string	USER32
+004499D8	string	WINNLSEnableIME
+004499E8	string	imm32.dll
+004499F4	string	ImmGetContext
+00449A04	string	ImmReleaseContext
+00449A18	string	ImmGetConversionStatus
+00449A30	string	ImmSetConversionStatus
+00449A48	string	ImmSetOpenStatus
+00449A5C	string	ImmSetCompositionWindow
+00449A74	string	ImmSetCompositionFontA
+00449A8C	string	ImmGetCompositionStringA
+00449AA8	string	ImmIsIME
+00449AB4	string	ImmNotifyIME
+00449DE4	string	Delphi%.8X
+00449DF8	string	ControlOfs%.8X%.8X
+00449E0C	string	USER32
+00449E14	string	AnimateWindow
+0044A046	string	TActionEvent
+0044A073	string	Boolean
+0044A156	string	ActnList
+0044A272	string	ActnList
+0044A37A	string	ActnList
+0044B33D	string	ImgList
+0044C1FC	string	Bitmap
+0044C7FC	string	comctl32.dll
+0044C80C	string	comctl32.dll
+0044C81C	string	ImageList_WriteEx
+0044C976	string	TMenuChangeEvent
+0044C99A	string	Source TMenuItem
+0044C9B4	string	Boolean
+0044C9CE	string	TMenuDrawItemEvent
+0044CA0B	string	TRect
+0044CA1B	string	Boolean
+0044CA3A	string	TAdvancedMenuDrawItemEvent
+0044CA7F	string	TRect
+0044CA8C	string	TOwnerDrawState
+0044CAB2	string	TMenuMeasureItemEvent
+0044CB02	string	Integer
+0044CD84	string	Action
+0044CE5C	string	Caption
+0044CE9F	string	 SubMenuImages
+0044CEC8	string	Default
+0044CF75	string	 ImageIndex
+0044CFBF	string	ShortCut
+0044D272	string	AutoLineReduction
+0044D2E5	string	Images
+0044D305	string	 OwnerDraw
+0044D517	string	Menus 
+0044D583	string	AutoLineReduction
+0044D63C	string	 MenuAnimation
+0044D664	string	 OwnerDraw
+0044D7E0	string	1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ
+0044E818	string	ShortCutText
+0045308E	string	TControlScrollBarh0E
+00453135	string	Margin
+0045319F	string	Range
+0045321E	string	 ThumbSize
+00453243	string	Tracking
+0045379A	string	TCloseEvent
+004537C0	string	TCloseAction
+004537DE	string	TCloseQueryEvent
+0045380B	string	Boolean
+00453822	string	TShortCutEvent
+00453848	string	Boolean
+00453899	string	Boolean
+00453B9A	string	TCustomForm
+00453D81	string	Align
+00453DF0	string	Anchors
+00453E11	string	 AutoScroll
+00453F5E	string	Color
+00453FD9	string	Constraints
+00454048	string	DefaultMonitor
+004540B7	string	DragMode
+004540DA	string	Enabled
+004541A7	string	 HorzScrollBar@^B
+0045425C	string	ObjectMenuItem
+0045431C	string	 PrintScale
+00454342	string	Scaled
+00454362	string	 ScreenSnap
+004543CF	string	 VertScrollBar
+00454624	string	 OnDockDrop
+00454C45	string	 THintInfo@
+00454C65	string	 TMessageEvent
+00454C8B	string	Boolean
+00454CA2	string	TExceptionEvent
+00454CC5	string	E Exception
+00454CE1	string	 TIdleEvent
+00454D05	string	Boolean
+00454D1E	string	TShowHintEvent
+00454D51	string	HintInfo THintInfo
+00454D76	string	TSettingChangeEvent
+00454D94	string	TObject
+00454DC2	string	Integer
+00454EA6	string	TApplication(NE
+00457150	string	PixelsPerInch
+00457168	string	TextHeight
+0045717C	string	IgnoreFontProperty
+00458DEC	string	MDICLIENT
+0045BFAC	string	System\\CurrentControlSet\\Control\\Keyboard Layouts\\%.8x
+0045BFE4	string	layout text
+0045CA28	string	TApplication
+0045CC18	string	MAINICON
+0045D9A0	string	vcltest3.dll
+0045D9B0	string	RegisterAutomation
+0045F4C8	string	User32.dll
+0045F4D4	string	SetLayeredWindowAttributes
+0045F5C0	string	TaskbarCreated
+0045F8A8	string	Apartment
+0045F8DC	string	Neutral
+0045FE94	string	ole32.dll
+0045FEA0	string	CoCreateInstanceEx
+0045FEB4	string	CoInitializeEx
+0045FEC4	string	CoAddRefServerProcess
+0045FEDC	string	CoReleaseServerProcess
+0045FEF4	string	CoResumeClassObjects
+0045FF0C	string	CoSuspendClassObjects
+00460DCA	string	TOleGraphic@ F
+00461F58	string	olepro32.dll
+00461F68	string	OleCreatePropertyFrame
+00461F80	string	OleCreateFontIndirect
+00461F98	string	OleCreatePictureIndirect
+00461FB4	string	OleLoadPicture
+004629A4	string	OleCtrls
+00463644	string	ControlData
+00465871	string	AppEvnts
+00465A5B	string	OnHint`LE
+00465B0D	string	 OnShortCutpME
+00465BED	string	AppEvnts
+00466CAD	string	 TOleServerDlF
+004672EA	string	IShockwaveFlash
+0046730F	string	ShockwaveFlashObjects_TLB]
+00467331	string	!TShockwaveFlashOnReadyStateChange
+0046735F	string	TObject
+00467371	string	Integer
+0046738A	string	TShockwaveFlashOnProgress
+004673AF	string	TObject
+004673C4	string	Integer
+004673DA	string	TShockwaveFlashFSCommand
+0046741B	string	args WideString
+0046743E	string	TShockwaveFlashFlashCall
+0046746B	string	request WideString
+004675FC	string	ShockwaveFlashObjects_TLB/
+00467632	string	Anchors
+004676BB	string	DragMode
+00467706	string	 PopupMenu
+0046774E	string	TabOrder
+00467C0C	string	AllowFullScreen,sF
+00467C88	string	OnFSCommand8tF
+00468082	string	IXMLDOMImplementation
+004680BE	string	IXMLDOMNode
+004680EE	string	IXMLDOMNodeList
+00468122	string	IXMLDOMNamedNodeMap
+0046AA8C	string	msxmldom
+0046AF2C	string	MSXML
+0046AF3C	string	createDocumentType
+0046B91C	string	MSXML
+0046B92C	string	normalize
+0046BAF0	string	MSXML
+0046BB00	string	supports
+0046C7FC	string	get_ownerElement
+0046CDC8	string	MSXML
+0046CDD8	string	getElementsByTagNameNS
+0046D670	string	MSXML
+0046D680	string	get_internalSubset
+0046D804	string	MSXML
+0046D814	string	get_publicId
+0046D878	string	MSXML
+0046D888	string	get_systemId
+0046E718	string	MSXML
+0046E728	string	getElementById
+0046E814	string	MSXML
+0046E824	string	getElementsByTagNameNS
+0046E8A0	string	MSXML
+0046E8B0	string	importNode
+0046F774	string	MSXML
+0046FA26	string	TAsyncEventHandler
+0046FA43	string	TObject
+0046FA5B	string	Integer
+004705A0	string	XMLIntf.
+004705B4	string	Element
+004705C4	string	Attribute
+004705E8	string	CDATASection
+00470600	string	EntityRef
+00470614	string	Entity
+00470624	string	ProcessingInstr
+0047063C	string	Comment
+0047064C	string	Document
+00470660	string	DocumentType
+00470678	string	DocumentFragment
+00470694	string	Notation
+004706F4	unicode	string
+00470708	unicode	boolean
+0047071C	unicode	decimal
+00470730	unicode	float
+00470740	unicode	double
+00470754	unicode	duration
+0047076C	unicode	dateTime
+00470784	unicode	time
+00470794	unicode	date
+004707A4	unicode	gYearMonth
+004707C0	unicode	gYear
+004707D0	unicode	gMonthDay
+004707E8	unicode	gDay
+004707F8	unicode	gMonth
+0047080C	unicode	hexBinary
+00470824	unicode	base64Binary
+00470844	unicode	anyURI
+00470858	unicode	QName
+00470868	unicode	NOTATION
+00470880	unicode	normalizedString
+004708A8	unicode	token
+004708B8	unicode	language
+004708D0	unicode	IDREFS
+004708E4	unicode	ENTITIES
+004708FC	unicode	NMTOKEN
+00470910	unicode	NMTOKENS
+00470928	unicode	Name
+00470938	unicode	NCName
+00470958	unicode	IDREF
+00470968	unicode	ENTITY
+0047097C	unicode	integer
+00470990	unicode	nonPositiveInteger
+004709BC	unicode	negativeInteger
+004709E0	unicode	long
+004709FC	unicode	short
+00470A0C	unicode	byte
+00470A1C	unicode	nonNegativeInteger
+00470A48	unicode	unsignedLong
+00470A68	unicode	unsignedInt
+00470A84	unicode	unsignedShort
+00470AA4	unicode	unsignedByte
+00470AC4	unicode	positiveInteger
+00470AE8	unicode	anySimpleType
+00470B08	unicode	anyType
+00470B1C	unicode	timeDuration
+00470B3C	unicode	binary
+00470B50	unicode	uriReference
+00470B70	unicode	timeInstant
+00470B8C	unicode	recurringDate
+00470BAC	unicode	recurringDay
+00470BCC	unicode	month
+00470BDC	unicode	year
+00470BEC	unicode	timePeriod
+00470C08	unicode	recurringDuration
+00470C30	unicode	century
+00470E80	unicode	http://www.w3.org/2001/XMLSchema
+00470ED4	unicode	choice
+00470EE8	unicode	sequence
+00470F00	unicode	complexContent
+00470F24	unicode	simpleContent
+00470F44	unicode	extension
+00470F5C	unicode	restriction
+00470F84	unicode	choice
+00470F98	unicode	sequence
+00470FB0	unicode	qualified
+00470FC8	unicode	unqualified
+00471816	string	TNodeChangeEvent
+0047182F	string	IXMLNode
+00471844	string	TNodeChange
+00472738	unicode	#xmldecl
+004731D4	string	encoding
+004731E4	unicode	encoding
+00473200	string	ISO-8859-1
+00473214	string	US-ASCII
+00473228	string	UTF-16
+00473238	string	UCS-2
+00473248	string	UNICODE
+004733F4	string	%s="%s"
+00475AA4	unicode	xmlns
+00475C5C	unicode	xmlns
+00475D38	unicode	http://www.w3.org/2000/xmlns/
+00475E54	unicode	xmlns
+004770A4	string	DOMVendorDesc
+00477280	string	UTF-16
+00477290	string	UCS-2
+004772A0	string	UNICODE
+00477690	string	%s%s%s: %d%s%s
+00477D98	string	version
+00477DA8	string	standalone
+00477DBC	string	UTF-8
+00477DCC	string	encoding
+00477DE0	string	<?xml 
+00477DFC	string	<?xml
+00478C48	unicode	SYSTEM
+00478D58	unicode	http://www.w3.org/2001/XMLSchema-instance
+00478E28	unicode	schemaLocation
+00478E4C	unicode	noNamespaceSchemaLocation
+004791FC	string	version
+0047920C	string	encoding
+00479220	string	standalone
+00479378	string	version
+00479388	string	encoding
+0047939C	string	standalone
+004798FC	unicode	0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_
+004799A0	unicode	^$.[()|?+*\\{]}
+00479D84	string	 SynUnicode
+00479F13	string	 SynUnicode
+0047A1CC	string	X:\\Program Files\\Borland\\UniSynEdit\\Source\\SynUnicode.pas
+0047A210	string	Assertion failure
+0047A504	string	WideStrings
+0047A604	string	X:\\Program Files\\Borland\\UniSynEdit\\Source\\SynUnicode.pas
+0047A648	string	Assertion failure
+0047C708	string	Main.swf
+0047C71C	string	data\\system\\guide.rdf
+0047C73C	string	data\\system\\options.rdf
+0047C75C	string	data\\system\\config.rdf
+0047C77C	string	misc\\MainMenu.swf
+0047C905	string	checkupdate loadupdate
+0047C91D	string	checktrunkupdate
+0047E21C	string	WSACleanup
+0047E228	string	accept
+0047E238	string	closesocket
+0047E244	string	connect
+0047E24C	string	ioctlsocket
+0047E258	string	getpeername
+0047E264	string	getsockname
+0047E270	string	getsockopt
+0047E27C	string	htonl
+0047E284	string	htons
+0047E28C	string	inet_addr
+0047E298	string	inet_ntoa
+0047E2A4	string	listen
+0047E2AC	string	ntohl
+0047E2B4	string	ntohs
+0047E2C4	string	recvfrom
+0047E2D0	string	select
+0047E2E0	string	sendto
+0047E2E8	string	setsockopt
+0047E2F4	string	shutdown
+0047E300	string	socket
+0047E308	string	gethostbyaddr
+0047E318	string	gethostbyname
+0047E328	string	gethostname
+0047E334	string	getservbyport
+0047E344	string	getservbyname
+0047E354	string	getprotobynumber
+0047E368	string	getprotobyname
+0047E378	string	WSASetLastError
+0047E388	string	WSAGetLastError
+0047E398	string	WSAIsBlocking
+0047E3A8	string	WSAUnhookBlockingHook
+0047E3C0	string	WSASetBlockingHook
+0047E3D4	string	WSACancelBlockingCall
+0047E3EC	string	WSAAsyncGetServByName
+0047E404	string	WSAAsyncGetServByPort
+0047E41C	string	WSAAsyncGetProtoByName
+0047E434	string	WSAAsyncGetProtoByNumber
+0047E450	string	WSAAsyncGetHostByName
+0047E468	string	WSAAsyncGetHostByAddr
+0047E480	string	WSACancelAsyncRequest
+0047E498	string	WSAAsyncSelect
+0047E4A8	string	__WSAFDIsSet
+0047E4B8	string	WSAAccept
+0047E4C4	string	WSACloseEvent
+0047E4D4	string	WSAConnect
+0047E4E0	string	WSACreateEvent 
+0047E4F0	string	WSADuplicateSocketA
+0047E504	string	WSADuplicateSocketW
+0047E518	string	WSAEnumNetworkEvents
+0047E530	string	WSAEnumProtocolsA
+0047E544	string	WSAEnumProtocolsW
+0047E558	string	WSAEventSelect
+0047E568	string	WSAGetOverlappedResult
+0047E580	string	WSAGetQosByName
+0047E590	string	WSAHtonl
+0047E59C	string	WSAHtons
+0047E5A8	string	WSAIoctl
+0047E5B4	string	WSAJoinLeaf
+0047E5C0	string	WSANtohl
+0047E5CC	string	WSANtohs
+0047E5D8	string	WSARecv
+0047E5E0	string	WSARecvDisconnect
+0047E5F4	string	WSARecvFrom
+0047E600	string	WSAResetEvent
+0047E610	string	WSASend
+0047E618	string	WSASendDisconnect
+0047E62C	string	WSASendTo
+0047E638	string	WSASetEvent
+0047E644	string	WSASocketA
+0047E650	string	WSASocketW
+0047E65C	string	WSAWaitForMultipleEvents
+0047E678	string	WSAAddressToStringA
+0047E68C	string	WSAAddressToStringW
+0047E6A0	string	WSAStringToAddressA
+0047E6B4	string	WSAStringToAddressW
+0047E6C8	string	WSALookupServiceBeginA
+0047E6E0	string	WSALookupServiceBeginW
+0047E6F8	string	WSALookupServiceNextA
+0047E710	string	WSALookupServiceNextW
+0047E728	string	WSALookupServiceEnd
+0047E73C	string	WSAInstallServiceClassA
+0047E754	string	WSAInstallServiceClassW
+0047E76C	string	WSARemoveServiceClass
+0047E784	string	WSAGetServiceClassInfoA
+0047E79C	string	WSAGetServiceClassInfoW
+0047E7B4	string	WSAEnumNameSpaceProvidersA
+0047E7D0	string	WSAEnumNameSpaceProvidersW
+0047E7EC	string	WSAGetServiceClassNameByClassIdA
+0047E810	string	WSAGetServiceClassNameByClassIdW
+0047E834	string	WSASetServiceA
+0047E844	string	WSASetServiceW
+0047E854	string	WSAProviderConfigChange
+0047E86C	string	TransmitFile
+0047E87C	string	AcceptEx
+0047E888	string	GetAcceptExSockaddrs
+0047E8A0	string	WSARecvEx
+0047EA64	string	WS2_32.DLL
+0047EA78	string	WS2_32.DLL
+0047EA84	string	WSAStartup
+0047EF38	string	LOCALHOST
+0047EF4C	string	127.0.0.1
+004815A4	string	HH":"NN":"SS
+004815BC	string	%s, %d %s %d %s %s
+00481E3C	string	 %0.2d%0.2d
+004826B0	string	FALSE
+00482779	string	IdBaseComponent
+0048286B	string	IdCoder
+0048291B	string	IdCoder
+00482ACE	string	TIdEncoder3to4p*H
+0048315B	string	IdCoderMIME
+00483217	string	IdCoderMIME
+0048322C	string	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+0048356C	string	-debug
+0048357C	string	mm/dd/yyyy
+00483590	string	hh:nn:ss.zzz
+00483984	string	UBFunkeys.log
+0048399C	string	UBFunkeysUpdate.log
+004839B8	string	UBFunkeysNet.log
+00483AB0	string	LbCipher
+00485254	string	Invalid file format
+004854E4	string	Invalid file format
+004856CC	string	Invalid Base64 Character
+00485B8A	string	TLBBaseComponent@[H
+00485CAD	string	 TLbCipherP\\H
+00485CC2	string	LbClass
+00485DA3	string	LbClass
+00485E4D	string	TLbBlowfish\\^H
+00485F50	string	LbClass
+00486007	string	LbClass
+00487944	unicode	result
+00487958	unicode	reason
+00487DE9	string	 TIdHeaderList,}H
+00487E02	string	IdHeaderList
+00488812	string	IdAuthentication
+004888EF	string	IdAuthentication
+00488CF0	string	password
+00488D1C	string	username
+00488D40	string	Password
+00488D64	string	Username
+00488E54	string	Basic 
+00488F88	string	Basic
+00488FC0	string	realm
+00489074	string	Basic
+004896D4	string	AcceptLanguage
+00489B50	string	text/html
+00489D6C	string	Connection
+00489D80	string	Content-Version
+00489D98	string	Content-Encoding
+00489DB4	string	Content-Language
+00489DD0	string	Content-Type
+00489DE8	string	Content-Length
+00489E10	string	Last-Modified
+00489E28	string	Expires
+00489E38	string	Pragma
+0048A008	string	Connection
+0048A01C	string	Content-Version
+0048A034	string	Content-Encoding
+0048A050	string	Content-Language
+0048A06C	string	Content-Type
+0048A084	string	Content-Length
+0048A09C	string	Cache-control
+0048A0C8	string	Expires
+0048A0D8	string	Pragma
+0048A2A8	string	Proxy-Authorization
+0048A2C4	string	Username
+0048A2D8	string	Password
+0048A4C8	string	Accept
+0048A4D8	string	Accept-Charset
+0048A4F0	string	Accept-Encoding
+0048A508	string	Accept-Language
+0048A540	string	Referer
+0048A550	string	User-Agent
+0048A564	string	Range
+0048A66C	string	text/html, */*
+0048A684	string	Mozilla/3.0 (compatible; Indy Library)
+0048A958	string	Proxy-Connection
+0048A984	string	Accept
+0048A994	string	Accept-Charset
+0048A9AC	string	Accept-Encoding
+0048A9C4	string	Accept-Language
+0048A9EC	string	Referer
+0048A9FC	string	User-Agent
+0048AA14	string	If-Modified-Since
+0048AA30	string	bytes=
+0048AA4C	string	Range
+0048AA5C	string	Authorization
+0048AA74	string	Username
+0048AA88	string	Password
+0048AC80	string	Location
+0048AC94	string	Server
+0048ACA4	string	Proxy-Connection
+0048ACC0	string	Content-Range
+0048ACFC	string	WWW-Authenticate
+0048AD18	string	Proxy-Authenticate
+0048AEA3	string	Active
+0048AEF5	string	IdleTimeOut
+0048B14E	string	TIdStatusEvent
+0048B190	string	String
+0048B1E2	string	TWorkBeginEvent
+0048B1FC	string	TObject
+0048B228	string	Integer
+0048B241	string	 TWorkEndEvent
+0048B25A	string	TObject
+0048B262	string	 AWorkMode TWorkMode
+0048B285	string	 TWorkEvent
+0048B29B	string	TObject
+0048B2C4	string	Integer
+0048C9A8	string	libeay32.dll
+0048C9B8	string	ssleay32.dll
+0048C9D0	string	SSL_CTX_set_cipher_list
+0048C9F0	string	SSL_CTX_new
+0048CA04	string	SSL_CTX_free
+0048CA1C	string	SSL_set_fd
+0048CA30	string	SSL_CTX_use_PrivateKey_file
+0048CA54	string	SSL_CTX_use_certificate_file
+0048CA7C	string	SSL_load_error_strings
+0048CA9C	string	SSL_state_string_long
+0048CABC	string	SSL_get_peer_certificate
+0048CAE0	string	SSL_CTX_set_verify
+0048CAFC	string	SSL_CTX_set_verify_depth
+0048CB20	string	SSL_CTX_get_verify_depth
+0048CB44	string	SSL_CTX_set_default_passwd_cb
+0048CB6C	string	SSL_CTX_set_default_passwd_cb_userdata
+0048CB9C	string	SSL_CTX_check_private_key
+0048CBC0	string	SSL_new
+0048CBD0	string	SSL_free
+0048CBE4	string	SSL_accept
+0048CBF8	string	SSL_connect
+0048CC0C	string	SSL_read
+0048CC20	string	SSL_peek
+0048CC34	string	SSL_write
+0048CC48	string	SSL_get_error
+0048CC60	string	SSLv2_method
+0048CC78	string	SSLv2_server_method
+0048CC94	string	SSLv2_client_method
+0048CCB0	string	SSLv3_method
+0048CCC8	string	SSLv3_server_method
+0048CCE4	string	SSLv3_client_method
+0048CD00	string	SSLv23_method
+0048CD18	string	SSLv23_server_method
+0048CD38	string	SSLv23_client_method
+0048CD58	string	TLSv1_method
+0048CD70	string	TLSv1_server_method
+0048CD8C	string	TLSv1_client_method
+0048CDA8	string	SSL_shutdown
+0048CDC0	string	SSL_set_connect_state
+0048CDE0	string	SSL_set_accept_state
+0048CE00	string	SSL_set_shutdown
+0048CE1C	string	SSL_CTX_load_verify_locations
+0048CE44	string	SSL_get_session
+0048CE5C	string	SSL_library_init
+0048CE78	string	SSL_CTX_set_info_callback_indy
+0048CEA0	string	X509_STORE_CTX_get_app_data_indy
+0048CECC	string	SSL_SESSION_get_id_indy
+0048CEEC	string	SSL_SESSION_get_id_ctx_indy
+0048CF10	string	SSL_CTX_get_version_indy
+0048CF34	string	SSL_CTX_set_options_indy
+0048CF58	string	X509_NAME_oneline
+0048CF74	string	X509_NAME_hash
+0048CF8C	string	X509_set_issuer_name
+0048CFAC	string	X509_get_issuer_name
+0048CFCC	string	X509_set_subject_name
+0048CFEC	string	X509_get_subject_name
+0048D00C	string	X509_digest
+0048D020	string	EVP_md5
+0048D030	string	X509_get_notBefore_indy
+0048D050	string	X509_get_notAfter_indy
+0048D070	string	X509_STORE_CTX_get_error
+0048D094	string	X509_STORE_CTX_set_error
+0048D0B8	string	X509_STORE_CTX_get_error_depth
+0048D0E0	string	X509_STORE_CTX_get_current_cert
+0048D108	string	RAND_screen
+0048D11C	string	des_set_odd_parity
+0048D138	string	des_set_key
+0048D14C	string	des_ecb_encrypt
+0048D164	string	SSL_set_ex_data
+0048D17C	string	SSL_get_ex_data
+0048D194	string	SSL_load_client_CA_file
+0048D1B4	string	SSL_CTX_set_client_CA_list
+0048D1D8	string	SSL_CTX_set_default_verify_paths
+0048D204	string	SSL_CTX_set_session_id_context
+0048D22C	string	SSL_CIPHER_description
+0048D24C	string	SSL_get_current_cipher
+0048D26C	string	SSL_CIPHER_get_name
+0048D288	string	SSL_CIPHER_get_version
+0048D2A8	string	SSL_CIPHER_get_bits
+0048D455	string	IdIOHandler
+0048D4E2	string	TIdInterceptNotifyEvent
+0048D505	string	TIdConnectionIntercept
+0048D526	string	TIdInterceptStreamEvent
+0048D569	string	TStream
+0048E170	string	0.0.0.1
+0048E92C	string	 SocksInfo
+004912A7	string	IdServerIOHandler
+0049154E	string	TCallbackEvent
+00491564	string	String
+00491576	string	TPasswordEvent
+00491591	string	String
+004915CA	string	Boolean
+00491692	string	IdSSLOpenSSL 
+00491C6C	string	IdSSLOpenSSL
+00493064	string	ALL:!ADH:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv2:+EXP
+0049362C	string	Cipher: name = 
+00493650	string	description = 
+00493668	string	bits = 
+00493678	string	version = 
+00493820	string	Cipher: name = 
+00493844	string	description = 
+0049385C	string	bits = 
+0049386C	string	version = 
+004940CD	string	 TIdCookieList @I
+004940E6	string	IdCookie
+004941C6	string	TIdNetscapeCookie<AI
+004941E2	string	IdCookie
+004942A2	string	TIdCookieRFC21098BI
+004942BD	string	IdCookie
+004943A2	string	TIdCookieRFC29658CI
+004943BD	string	IdCookie
+00494463	string	IdCookie
+004949A4	string	expires
+004949B4	string	domain
+004949C4	string	secure
+00494AD4	string	EXPIRES
+00494AE4	string	DOMAIN
+00494AF4	string	SECURE
+00494F58	string	max-age
+00494F68	string	comment
+00494F78	string	version
+004950A0	string	MAX-AGE
+004950B0	string	VERSION
+004950C0	string	COMMENT
+004952B4	string	CommentURL
+004952C8	string	DISCARD
+00495350	string	Index out of range.
+004956D2	string	TOnNewCookieEvent
+0049571A	string	Boolean
+00495736	string	TOnManagerEvent
+0049575A	string	ACookieCollection TIdCookies
+00495869	string	OnCreate0WI
+00495FAA	string	TIdAuthenticationIteml_I
+00495FCA	string	IdAuthenticationManager
+00496282	string	TIdHTTPOnRedirectEvent
+004962DF	string	VMethod TIdHTTPMethod
+00496312	string	TIdOnSelectAuthorization
+0049636A	string	AuthInfo TIdHeaderList
+00496396	string	TIdOnAuthorization
+004963E6	string	Boolean
+00496492	string	TIdHTTPResponseHdI
+0049654A	string	TIdHTTPRequest
+00496833	string	AuthRetries
+00496859	string	AllowCookies
+00496880	string	HandleRedirects@bI
+004968FE	string	ProxyParamsDeI
+00496924	string	Request$bI
+00496946	string	HTTPOptions|bI
+00496DDC	string	Cookie
+0049705C	string	HTTPS
+00497288	string	Transfer-Encoding
+004972A4	string	chunked
+004975E4	string	https
+00497600	string	This request method is supported in HTTP 1.1
+00497A1C	string	keep-alive
+00497A30	string	no-cache
+00497A5C	string	HTTP/1.0 200 OK
+00497A74	string	close
+00497D2C	string	Undefined situation
+00497ED8	string	Set-cookie
+00497EEC	string	Set-cookie2
+004981B4	string	Authorization
+00498780	string	CLOSE
+00498790	string	KEEP-ALIVE
+00498C0C	string	HEAD 
+00498C1C	string	 HTTP/
+00498C3C	string	POST 
+00498C4C	string	OPTIONS 
+00498C60	string	TRACE 
+00498C80	string	CONNECT 
+00499590	unicode	value
+004997D8	string	data\\system\\config.rdf
+00499808	string	host1
+00499818	string	store
+00499828	string	trunkstore
+0049983C	string	Exception: 
+00499885	string	 IHTMLTxtRange
+00499A38	string	SHDOCLC.DLL
+00499A4C	string	SHDOCLC.DLL
+00499AE6	string	IWebBrowser
+00499B92	string	TEWBStatusTextChange
+00499BBB	string	Text WideString
+00499BDA	string	TEWBProgressChange
+00499BF8	string	TObject
+00499C0A	string	Integer
+00499C1F	string	Integer
+00499C3A	string	TEWBCommandStateChange
+00499C5C	string	TObject
+00499C6D	string	Integer
+00499C7D	string	WordBool
+00499C9A	string	TEWBTitleChange
+00499CBE	string	Text WideString
+00499CDE	string	TEWBPropertyChange
+00499D04	string	 szProperty WideString
+00499D2A	string	TEWBBeforeNavigate2
+00499DD1	string	WordBool
+00499E02	string	TEWBNewWindow2
+00499E3E	string	WordBool
+00499E5A	string	TEWBNavigateComplete2
+00499E95	string	URL OleVariant
+00499EB6	string	TEWBDocumentComplete
+00499EF0	string	URL OleVariant
+00499F11	string	 TEWBOnVisible
+00499F2B	string	TObject
+00499F3C	string	WordBool
+00499F55	string	 TEWBOnToolBar
+00499F6F	string	TObject
+00499F80	string	WordBool
+00499F99	string	 TEWBOnMenuBar
+00499FB3	string	TObject
+00499FC4	string	WordBool
+00499FDE	string	TEWBOnStatusBar
+00499FF9	string	TObject
+0049A00C	string	WordBool
+0049A026	string	TEWBOnFullScreen
+0049A042	string	TObject
+0049A056	string	WordBool
+0049A06E	string	TEWBOnTheaterMode
+0049A08B	string	TObject
+0049A0A0	string	WordBool
+0049A0BA	string	TEWBOnAddressBar
+0049A0D6	string	TObject
+0049A0EA	string	WordBool
+0049A102	string	TEWBWindowSetResizable
+0049A124	string	TObject
+0049A137	string	WordBool
+0049A14E	string	TEWBWindowSetLeft
+0049A16B	string	TObject
+0049A179	string	Integer
+0049A192	string	TEWBWindowSetTop
+0049A1AE	string	TObject
+0049A1BB	string	Integer
+0049A1D2	string	TEWBWindowSetWidth
+0049A1F0	string	TObject
+0049A1FF	string	Integer
+0049A216	string	TEWBWindowSetHeight
+0049A235	string	TObject
+0049A245	string	Integer
+0049A25E	string	TEWBWindowClosing
+0049A27B	string	TObject
+0049A2A3	string	WordBool
+0049A2BE	string	TEWBClientToHostWindow
+0049A2F8	string	Integer
+0049A312	string	TEWBSetSecureLockIcon
+0049A333	string	TObject
+0049A34B	string	Integer
+0049A362	string	TEWBFileDownload
+0049A38E	string	WordBool
+0049A3A6	string	TEWBNavigateError
+0049A41D	string	WordBool
+0049A446	string	TEWBPrintTemplateInstantiation
+0049A479	string	pDisp IDispatch
+0049A49A	string	TEWBPrintTemplateTeardown
+0049A4C8	string	pDisp IDispatch
+0049A4E6	string	TEWBUpdatePageStatus
+0049A532	string	fDone OleVariant
+0049A55A	string	TEWBPrivacyImpactedStateChange
+0049A584	string	TObject
+0049A597	string	WordBool
+0049A5AE	string	TEWBNewWindow3
+0049A5EA	string	WordBool
+0049A621	string	bstrUrl WideString
+0049A7D1	string	Anchors
+0049A85A	string	DragMode
+0049A8A5	string	 PopupMenu
+0049BA3A	string	TMenuPreprocess
+0049BA50	string	Cardinal
+0049BA66	string	Context IDispatch
+0049BA8A	string	TMaskedCtrlCharEvent
+0049BAA9	string	TCustomEmbeddedWB
+0049BADA	string	TOMWindowMoveEvent
+0049BAF7	string	TCustomEmbeddedWB
+0049BB0D	string	Integer
+0049BB19	string	Integer
+0049BB91	string	Integer
+0049BC06	string	Pointer
+0049BC19	string	Integer
+0049BC2B	string	Integer
+0049BC6A	string	TInvokeEvent
+0049BC9E	string	Integer
+0049BCB3	string	Params tagDISPPARAMS
+0049BCD3	string	Pointer
+0049BCE6	string	Pointer
+0049BCF6	string	Pointer
+0049BD06	string	HRESULT
+0049BD51	string	Cardinal
+0049BD5B	string	pszHelpFile PWideChar
+0049BD7B	string	Integer
+0049BE08	string	Cardinal
+0049BE11	string	 lpstrText PWideChar
+0049BE27	string	lpstrCaption PWideChar
+0049BE46	string	Integer
+0049BE4E	string	 lpstrHelpFile PWideChar
+0049BF5A	string	TGetDropTargetEvent
+0049BF7C	string	IDropTarget
+0049C362	string	IDataObject
+0049C3DF	string	IDataObject
+0049C4A5	string	 TRefreshEvent
+0049C4BE	string	TObject
+0049C4DD	string	Boolean
+0049C4FA	string	TUnloadEvent
+0049C511	string	TObject
+0049C526	string	TComTargetExecEvent
+0049C554	string	Cardinal
+0049C59E	string	HRESULT
+0049C63D	string	pszUrl PWideChar
+0049C64F	string	pszName PWideChar
+0049C661	string	 pszUrlContext PWideChar
+0049C67B	string	pszFeatures PWideChar
+0049C69B	string	LongBool
+0049C6AD	string	Cardinal
+0049C73B	string	Cardinal
+0049C74E	string	Cardinal
+0049C757	string	 pBindInfo PBindInfo
+0049C76C	string	 pszHeaders PWideChar
+0049C783	string	pszRedir PWideChar
+0049CFCE	string	EwbCore.
+0049D06D	string	 OptionKeyPath
+0049D0F1	string	DisabledPopupMenus
+0049DBF0	string	It's not html document
+0049E4CC	string	Inherit
+0049E748	string	Internet Explorer_Server
+0049EF58	string	'%s' not supported.
+0049F194	unicode	errorCharacter
+0049F1B8	unicode	errorCode
+0049F1D0	unicode	errorMessage
+0049F1F0	unicode	errorUrl
+0049F208	unicode	errorline
+004B27C0	string	ftp://
+004B27D0	string	http://
+004B27E0	string	https://
+004B27F4	string	gopher://
+004B2808	string	mailto:
+004B2818	string	news:
+004B2828	string	nntp://
+004B2838	string	telnet://
+004B284C	string	wais://
+004B285C	string	file://
+004B286C	string	prospero://
+004B2950	string	<local>
+004B2A78	string	<local>
+004B2B1C	string	 Embedded Web Browser from: http://bsalsa.com/
+004B2B54	string	\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\User Agent\\Post Platform
+004B2CE0	string	AppEvents\\Schemes\\Apps\\Explorer\\Navigating\\
+004B2D14	string	.Current
+004B2D28	string	Old_Current
+004B2DEA	string	TShowDialogEvent
+004B2E05	string	TObject
+004B2E10	string	Cardinal
+004B2E8D	string	 TShortCutsp.K
+004B2ECA	string	CtrlCharMask
+004B2EF0	string	 DisableCTRL_A
+004B2F18	string	 DisableCTRL_C
+004B2F40	string	 DisableCTRL_F
+004B2F68	string	 DisableCTRL_N
+004B3186	string	TDialogBoxesT1K
+004B31C3	string	 DisableAll
+004B31E9	string	ReplaceCaption
+004B32F1	string	 EnableDDE
+004B3316	string	fpExceptions
+004B3402	string	TextSize
+004B36D7	string	Footer44K
+004B3CCE	string	PrintOptions,0K
+004B4014	string	\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\User Agent
+004B4064	string	Post Platform
+004B407C	string	\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\User Agent\\Post Platform
+004B40DC	string	Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1) 
+004B41B0	string	<local>
+004B42C8	string	kernel32.dll
+004B42D8	string	VerifyVersionInfoA
+004B42EC	string	VerSetConditionMask
+004B466C	string	 Embedded Web Browser from: http://bsalsa.com/
+004B46A4	string	<HTML></HTML>
+004B4A70	unicode	Undo
+004B4EF0	string	#32770
+004B4F00	string	Internet Explorer_TridentDlgFrame
+004B4F2C	string	Web Browser
+004B4F44	string	Microsoft 
+004B4F58	string	Internet Explorer
+004B4F80	string	SCRIPT
+004B4F90	string	ERROR
+004B4F98	string	Button
+004B51E0	string	0.750000
+004B539C	string	Software\\Microsoft\\Internet Explorer\\PageSetup
+004B53D4	string	header
+004B53E4	string	footer
+004B53F4	string	margin_left
+004B5408	string	margin_right
+004B5420	string	margin_top
+004B5434	string	margin_bottom
+004B5450	string	Error while getting page print values from the registry!
+004B5929	string	 uIEWindow
+004B5DE4	string	USER32.DLL
+004B5DF0	string	SetLayeredWindowAttributes
+004B5E10	unicode	about:blank
+004B5E30	string	misc\\hourglass.swf
+004B5FF4	string	<?xml version="1.0" encoding="UTF-8"?><commands><closedurl id="
+004B603C	string	"/></commands>
+004B62C0	unicode	complete
+004B64F2	string	 TFlashAS3
+004B6516	string	uFlashManagerAS3
+004B6658	string	Sorry, time out for "loaded" message.
+004B6684	unicode	Error: uFlashManager3::OnWaitTimer
+004B6A24	string	Sorry, previous game is not loaded.
+004B6A50	string	Sorry, game Id allready exist.
+004B6A78	string	Sorry, file not exist.
+004B6A98	string	TFlashAS3.Run_AS3 exception: 
+004B6C0C	unicode	ERROR: (TFlashAS3.Close_AS3) check closeid
+004B6C68	unicode	<as3_closed closeid="%d" />
+004B6D30	unicode	<string>as3_transit</string><string>%d</string><string>%s</string>
+004B6DF4	unicode	ERROR: (TFlashAS3.SetCurrentId_AS3) check id
+004B6F20	unicode	<?xml version="1.0" encoding="UTF-8"?><commands>
+004B6F88	unicode	</commands>
+004B6FA4	unicode	Send to main Flash: 
+004B7168	unicode	ERROR: (TFlashAS3.SendToAS3) check IdTo
+004B71BC	unicode	<invoke name="WrapperCall" returntype="xml"><arguments>%s</arguments></invoke>
+004B7264	string	Send to AS3: (id=%d) %s
+004B7284	string	EXCEPTION: (TFlashAS3.SendToAS3) 
+004B7398	unicode	<?xml version="1.0" encoding="UTF-8"?><commands><as3_loaded id="%d" path="%s" result="%d" err="%s" /></commands>
+004B7480	unicode	Send to main Flash: 
+004B7940	unicode	invoke
+004B7954	unicode	name
+004B7964	unicode	as3_loaded
+004B7980	unicode	as3_transit
+004B79A0	string	arguments
+004B79B0	unicode	<as3_transit idfrom="%d" xml="%s" />
+004B7A00	unicode	ERROR: (TFlashAS3.FlashCallProc) check idfrom
+004B7A64	string	EXCEPTION: (TFlashAS3.FlashCallProc exception) 
+004B7DFC	unicode	commands
+004B7E18	string	save_jpeg
+004B7E28	unicode	idfrom
+004B7E48	unicode	name
+004B7E78	string	Error occured when saving the JPEG file.
+004B7EA8	unicode	<string>save_jpeg</string><string>%d</string><string>%s</string>
+004B7F34	string	as3_transit
+004B7F44	unicode	ERROR: (TFlashAS3.FSCommandProc) check idfrom
+004B7FA8	string	EXCEPTION: (TFlashAS3.FSCommandProc exception) 
+004B8064	unicode	Receive from Flash_AS3 (FlashCall): 
+004B80B4	unicode	Flash_AS3 (FlashCall): 
+004B8184	unicode	SendMsg
+004B8198	unicode	Receive from Flash_AS3 (FSCommand): 
+004B81E8	unicode	Flash_AS3 (FSCommand): 
+004B84C4	unicode	NetMgr from flash: 
+004B8570	unicode	NetMgr to Flash: 
+004B88DC	unicode	<error result="%d">
+004B8908	unicode	<?xml version="1.0" encoding="UTF-8"?><netcommands>
+004B8974	unicode	</error></netcommands>
+004B89AC	string	NetMgr Exception: 
+004B8B34	string	NetMgr ERROR: can't create directory (%s="%s")
+004B8DD0	string	NetMgr: Start download file: 
+004B8DF8	string	NetMgr ERROR: Can't download file (tnurl="%s")
+004B8E2C	unicode	NetMgr: Downloaded success.
+004B8E6C	string	NetMgr ERROR: File locked (Local path = "%s")
+004BA824	unicode	<?xml version="1.0" encoding="UTF-8"?>
+004BA888	string	installationid
+004BA8B0	string	confirm
+004BA8C0	string	userid
+004BA8EC	string	add_level
+004BA918	string	/usergames/%s/%s
+004BA934	string	save_level
+004BA96C	string	/usergames/save?levelid=%s&userid=%s
+004BA9A0	string	tnurl
+004BA9C8	string	Can't convert file to Base64 (FilePath=%s)
+004BA9FC	string	text/xml
+004BAA0C	unicode	level_data
+004BAA28	unicode	<tn>
+004BAA38	unicode	</tn>
+004BAA4C	string	get_sh_levels
+004BAA64	string	/usergames/%s?userid=%s
+004BAA84	string	tnpath
+004BAAA4	string	get_top
+004BAACC	string	/usergames/%s/%s/%s
+004BAAE8	string	search
+004BAB1C	string	/usergames/%s/search/%s?word=%s&size=%s&page=%s
+004BAB54	string	get_level
+004BAB68	string	/usergames/%s
+004BAB80	string	get_level_info
+004BAB98	string	/usergames/info?levelid=%s
+004BABBC	string	del_level
+004BABD0	string	/usergames/delete?levelid=%s
+004BABF8	string	end_level
+004BAC24	string	/usergames/%s/endlevel?userid=%s&rating=%s&endlevel=%s
+004BAC64	string	get_coins
+004BAC78	string	/usergames/getcoins?userid=%s
+004BACA0	string	load_tn
+004BACB0	string	<load_tn r="0" 
+004BACC8	string	<load_tn 
+004BACDC	string	NetMgr ERROR: Unrecognized netcommand: 
+004BAD0C	string	NetMgr ERROR: Invalid "config.rdf" file (not defined "host1" node)
+004BAD58	string	Sending to HTTP server: URL="
+004BAD80	string	"; Login="
+004BAD94	string	"; Pass="
+004BADA8	string	"; Packet="
+004BADC4	string	NetMgr: HTTP request time out!
+004BADEC	string	NetMgr Exception: 
+004BAE04	unicode	Response packet from HTTP server's: 
+004BAE54	unicode	NetMgr from HTTP: 
+004BAE80	unicode	<level_data>
+004BAEA0	unicode	<level_data><![CDATA[
+004BAED0	unicode	</level_data>
+004BAEF0	unicode	]]></level_data>
+004BAF1C	string	NetMgr ERROR: Incorrect response from HTTP server.
+004BAF60	string	level
+004BAF84	unicode	tnurl
+004BAF98	string	NetMgr Error: Internet connection is not established.
+004BB22C	string	loadtrunkupdate
+004BB244	string	loadupdate
+004BB7D8	string	Loaded.enc
+004BB7E8	unicode	filelist
+004BB840	string	UBFunkeys.exe
+004BBA98	string	<%s %s="%s" %s="%s" %s="%s" %s="%d" />
+004BBAE0	string	<filelist>  
+004BBAF8	string	</filelist>
+004BBB0C	string	Loaded.enc
+004BBED8	string	: DownloadFile: src=
+004BBEF4	unicode	;dest=
+004BBF0C	string	: DownloadFile: ERROR!
+004BBF2C	string	: DownloadFile: TERMINATED!
+004BBF50	string	: DownloadFile: success!
+004BBF74	string	UBFunkeys.exe
+004BC37C	unicode	-------------------------------------------------
+004BC3E8	string	: start
+004BC3F8	string	: not internet connection
+004BC41C	string	: end
+004BC428	unicode	Error occured on downloading files. (trunk update process)
+004BC4A4	unicode	Error occured on downloading files.
+004BC604	string	trunk
+004BC620	string	<?xml version="1.0" encoding="UTF-8"?>
+004BC64C	unicode	%s<commands><%sprogress percent="%s" name="%s" /></commands>
+004BC798	unicode	checktrunkupdate
+004BC7C0	unicode	loadupdate
+004BC816	string	TUpdateItem 
+004BC904	string	uLists
+004BCD04	unicode	checktrunkupdate
+004BCD2C	unicode	checkupdate
+004BCD48	unicode	fast
+004BD06C	unicode	: preparation for check start
+004BD0AC	unicode	Error occured when creating a folder for update process.
+004BD124	unicode	: not create update dir: 
+004BD15C	unicode	: preparation for check end
+004BD198	unicode	: get store XML start
+004BD1C8	unicode	Error occured when downloading the file list from the server.
+004BD248	unicode	: not loaded
+004BD268	unicode	: get store XML end
+004BD64C	unicode	: CheckChangesFile start: 
+004BD688	unicode	: CheckChangesFile end
+004BD6BC	unicode	: file not exist
+004BD6E4	unicode	: incorrect CRC
+004BDEEC	unicode	: CheckUpdate start
+004BDF1C	string	Store.xml
+004BDF38	unicode	extversion
+004BDF54	unicode	date
+004BDF64	unicode	version
+004BDF78	unicode	extname
+004BDFE4	unicode	: CheckUpdate end
+004BE124	unicode	Error occured on checking new version.
+004BE17C	string	Store.xml
+004BE190	string	Store.xml.bak
+004BE1A4	unicode	Error occured  when configuring file list.
+004BE200	unicode	New files have been found on the server. Downloading...
+004BE274	unicode	New files have not been found on the server, the game is loading.
+004BE85C	string	Store.xml
+004BE86C	unicode	: file not exists (
+004BE8B0	string	update
+004BE8C8	unicode	date
+004BE8D8	unicode	version
+004BE8EC	unicode	: not find new files
+004BE91C	unicode	: find new files
+004BE944	unicode	: Exception: 
+004BEA14	unicode	: DoFastCheckUpdate
+004BEA40	unicode	Error occured on checking new version.
+004BEA94	unicode	New files have not been found on the server, the game is loading.
+004BEB1C	unicode	New files have been found on the server. Downloading...
+004BEF54	string	(FAST)
+004BEF64	string	(FULL)
+004BEF70	unicode	-------------------------------------------------
+004BEFD8	unicode	: start 
+004BEFF0	unicode	: not internet connection
+004BF028	unicode	: end
+004BF03C	string	Trunk.xml
+004BF050	string	Store.xml
+004BF060	unicode	version="%s" size="%d" curversion="%s" extversion="%s" extname="%s"
+004BF1C0	string	<?xml version="1.0" encoding="UTF-8"?>
+004BF1EC	unicode	%s<commands><progress percent="%s" /></commands>
+004BF768	unicode	ERROR InternetOpen() uUtils function: DownloadFile()
+004BF7D8	unicode	ERROR InternetOpenURL() uUtils function: DownloadFile()
+004BF850	string	ERROR: HTTP status code = %d
+004BF874	unicode	ERROR InternetReadFile() uUtils function: DownLoadFile()
+004BF8F0	string	EXCEPTION: 
+004BF904	string	 uUtils function: DownloadFile()
+004BFA20	unicode	<?xml version="1.0" encoding="UTF-8"?><commands><
+004BFA90	unicode	result
+004BFABC	unicode	reason
+004BFAE8	unicode	commands
+004C018C	string	Unknown
+004C019C	string	Win95
+004C01AC	string	Win98
+004C01BC	string	Win98SE
+004C01CC	string	WinNT
+004C01DC	string	WinME
+004C01EC	string	Win2000
+004C01FC	string	WinXP
+004C020C	string	WinVista
+004C066C	string	Base64ToJpeg EXCEPTION: 
+004C0800	string	JpegToBase64 EXCEPTION: 
+004C0944	string	StringToBase64 EXCEPTION: 
+004C0E90	unicode	<![CDATA[
+004C10D0	string	misc\\update_screen.swf
+004C151C	string	update\\
+004C1970	string	update
+004C198C	string	Loaded.enc
+004C199C	unicode	filelist
+004C19F4	string	UBFunkeys.exe
+004C1A1C	string	Store.xml
+004C1D74	string	U.B. Funkeys
+004C1D84	string	TMainForm
+004C1E28	string	ShockwaveFlash.ShockwaveFlash.10
+004C2158	string	Please install Adobe Flash Player 10 or higher (http://get.adobe.com/flashplayer/).
+004C21AC	string	http://get.adobe.com/flashplayer/
+004C21E0	string	UBFunkeys_Update.exe
+004C2200	string	misc\\update_screen.swf
+004C2220	string	UBFunkeys.exe
+004C2238	string	update
+004C23EC	string	Store.xml
+004C2408	unicode	date
+004C2418	unicode	version
+004C2430	string	unknown
+004C2BFC	string	Sorry, this update process is allready running.
+004C2C34	string	Sorry, update request is overfeed.
+004C3118	unicode	load
+004C3128	unicode	section
+004C314C	unicode	name
+004C3170	unicode	File loaded successfuly.(load)
+004C31B8	string	Exception(loadfromfile): 
+004C31D8	unicode	Error occured on file loading.
+004C3224	unicode	Error occured on file loading.(loadfromfile)
+004C35F4	unicode	save
+004C3610	string	data\\
+004C361C	unicode	name
+004C3648	unicode	section
+004C3684	unicode	File saved successfuly. (savetofile)
+004C36D4	unicode	Error occured on file saving. (savetofile)
+004C38B4	unicode	del_file
+004C38D8	unicode	path
+004C38F8	unicode	Error occured deleting file (%s)
+004C3B74	unicode	rename_file
+004C3BB8	unicode	name
+004C3BC8	unicode	Error occured deleting file (%s)
+004C3C1C	string	RenameFile() error. OldPath=%s; NewName=%s
+004C3DCC	unicode	createuser
+004C3DE8	unicode	name
+004C3DF8	unicode	Sorry, someone has already taken that name
+004C3E5C	unicode	Sorry, someone has already taken that name(createuser)
+004C3ED0	unicode	Error occured creating user
+004C3F0C	unicode	Error occured creating user(createuser)
+004C3F68	unicode	User folder created successfuly.(createuser)
+004C41A0	unicode	type
+004C438C	unicode	state
+004C4624	unicode	path
+004C4634	unicode	Main Flash recv: 
+004C4774	unicode	closeid
+004C4788	unicode	showid
+004C479C	unicode	Main Flash recv: 
+004C48D8	unicode	idto
+004C48F4	unicode	Main Flash recv: 
+004C4A08	unicode	Main Flash recv: 
+004C4B0D	string	 uFlashManager
+004C4CB4	string	<?xml version="1.0" encoding="UTF-8"?>
+004C4CE4	string	%s<version exebuild="%d" filesbuild="%s" />
+004C4D8C	string	Main.swf
+004C552C	unicode	Flash packet is empty
+004C555C	unicode	<loaded
+004C5570	unicode	Flash load packet: 
+004C55A8	unicode	<?xml version="1.0" encoding="UTF-8"?><commands><bitybyte id="
+004C562C	unicode	"/></commands>
+004C5654	string	<?xml version="1.0" encoding="UTF-8"?><commands/>
+004C5690	string	Exception: 
+004C56A0	unicode	netcommands
+004C56BC	unicode	<error result="10">
+004C56E8	unicode	<?xml version="1.0" encoding="UTF-8"?><netcommands>
+004C5754	unicode	</error></netcommands>
+004C5788	unicode	NetMgr: previous netcommand is not completed
+004C57E8	unicode	commands
+004C5A58	unicode	Send to Flash: 
+004C60F4	string	Application Build: 
+004C6110	string	Files Build: 
+004C6128	string	Your OS System: 
+004C6144	string	Is running as Administrator: 
+004C616C	string	Store.xml
+004C6180	string	update
+004C6190	string	Trunk.xml
+004C61A4	string	trunkupdate
+004C623C	unicode	SendMsg
+004C6250	unicode	Receive from Flash: command = 
+004C6294	unicode	 with args = 
+004C63A0	string	The Funkey Hub does not seem to be connected. Please check and try again.
+004C63F0	unicode	MegaByte is not connected. Please check and try again.
+004C64AC	unicode	<?xml version="1.0" encoding="UTF-8"?><commands><radicaclose /></commands>
+004C6654	unicode	BityByte recv: 
+004C680C	string	..\\Config.ini
+004C6820	unicode	Error occured on loading configuration file.
+004C6884	string	Error occured processing the configuration file.
+004C68C0	string	ClientType
+004C68D4	string	Common
+004C68E0	unicode	Error occured on processing configuration file.
+004C6948	string	ClassName
+004C695C	string	WindowName
+004C6970	string	ExePath
+004C697C	unicode	Error occured on processing parameters of configuration file.
+004C6B84	string	<?xml version="1.0" encoding="UTF-8"?><commands><rightclick x="
+004C6BCC	string	" y="
+004C6BDC	string	"/></commands>
+004C6D38	string	UBFunkeys_Update.exe
+004C6D58	string	update
+004C7958	string	There are problems with the U.B. Funkeys game software. In order to fix any potential issues, please re-install the game software.
+004C79E4	string	U.B. Funkeys
+004C79FC	string	Error occured at application start
+004C808C	string	Error
+004C8094	string	Runtime error     at 00000000
+004C8548	string	0123456789ABCDEF
+004C8603	string	 MS Sans Serif
+004CF984	TerminatedCString	kernel32.dll
+004CF994	TerminatedCString	DeleteCriticalSection
+004CF9AC	TerminatedCString	LeaveCriticalSection
+004CF9C4	TerminatedCString	EnterCriticalSection
+004CF9DC	TerminatedCString	InitializeCriticalSection
+004CF9F8	TerminatedCString	VirtualFree
+004CFA06	TerminatedCString	VirtualAlloc
+004CFA16	TerminatedCString	LocalFree
+004CFA22	TerminatedCString	LocalAlloc
+004CFA30	TerminatedCString	GetTickCount
+004CFA40	TerminatedCString	QueryPerformanceCounter
+004CFA5A	TerminatedCString	GetVersion
+004CFA68	TerminatedCString	GetCurrentThreadId
+004CFA7E	TerminatedCString	InterlockedDecrement
+004CFA96	TerminatedCString	InterlockedIncrement
+004CFAAE	TerminatedCString	VirtualQuery
+004CFABE	TerminatedCString	WideCharToMultiByte
+004CFAD4	TerminatedCString	MultiByteToWideChar
+004CFAEA	TerminatedCString	lstrlenA
+004CFAF6	TerminatedCString	lstrcpynA
+004CFB02	TerminatedCString	LoadLibraryExA
+004CFB14	TerminatedCString	GetThreadLocale
+004CFB26	TerminatedCString	GetStartupInfoA
+004CFB38	TerminatedCString	GetProcAddress
+004CFB4A	TerminatedCString	GetModuleHandleA
+004CFB5E	TerminatedCString	GetModuleFileNameA
+004CFB74	TerminatedCString	GetLocaleInfoA
+004CFB86	TerminatedCString	GetLastError
+004CFB96	TerminatedCString	GetCommandLineA
+004CFBA8	TerminatedCString	FreeLibrary
+004CFBB6	TerminatedCString	FindFirstFileA
+004CFBC8	TerminatedCString	FindClose
+004CFBD4	TerminatedCString	ExitProcess
+004CFBE2	TerminatedCString	ExitThread
+004CFBF0	TerminatedCString	CreateThread
+004CFC00	TerminatedCString	WriteFile
+004CFC0C	TerminatedCString	UnhandledExceptionFilter
+004CFC28	TerminatedCString	SetFilePointer
+004CFC3A	TerminatedCString	SetEndOfFile
+004CFC4A	TerminatedCString	RtlUnwind
+004CFC56	TerminatedCString	ReadFile
+004CFC62	TerminatedCString	RaiseException
+004CFC74	TerminatedCString	GetStdHandle
+004CFC84	TerminatedCString	GetFileSize
+004CFC92	TerminatedCString	GetFileType
+004CFCA0	TerminatedCString	CreateFileA
+004CFCAE	TerminatedCString	CloseHandle
+004CFCBA	TerminatedCString	user32.dll
+004CFCC8	TerminatedCString	GetKeyboardType
+004CFCDA	TerminatedCString	LoadStringA
+004CFCE8	TerminatedCString	MessageBoxA
+004CFCF6	TerminatedCString	CharNextA
+004CFD00	TerminatedCString	advapi32.dll
+004CFD10	TerminatedCString	RegQueryValueExA
+004CFD24	TerminatedCString	RegOpenKeyExA
+004CFD34	TerminatedCString	RegCloseKey
+004CFD40	TerminatedCString	oleaut32.dll
+004CFD50	TerminatedCString	SysFreeString
+004CFD60	TerminatedCString	SysReAllocStringLen
+004CFD76	TerminatedCString	SysAllocStringLen
+004CFD88	TerminatedCString	kernel32.dll
+004CFD98	TerminatedCString	TlsSetValue
+004CFDA6	TerminatedCString	TlsGetValue
+004CFDB4	TerminatedCString	LocalAlloc
+004CFDC2	TerminatedCString	GetModuleHandleA
+004CFDD4	TerminatedCString	advapi32.dll
+004CFDE4	TerminatedCString	RegSetValueExA
+004CFDF6	TerminatedCString	RegQueryValueExA
+004CFE0A	TerminatedCString	RegQueryInfoKeyA
+004CFE1E	TerminatedCString	RegOpenKeyExA
+004CFE2E	TerminatedCString	RegFlushKey
+004CFE3C	TerminatedCString	RegEnumValueA
+004CFE4C	TerminatedCString	RegEnumKeyExA
+004CFE5C	TerminatedCString	RegDeleteKeyA
+004CFE6C	TerminatedCString	RegCreateKeyExA
+004CFE7E	TerminatedCString	RegCloseKey
+004CFE8C	TerminatedCString	OpenThreadToken
+004CFE9E	TerminatedCString	OpenProcessToken
+004CFEB2	TerminatedCString	GetTokenInformation
+004CFEC8	TerminatedCString	FreeSid
+004CFED2	TerminatedCString	EqualSid
+004CFEDE	TerminatedCString	AllocateAndInitializeSid
+004CFEF8	TerminatedCString	kernel32.dll
+004CFF08	TerminatedCString	lstrcpyA
+004CFF14	TerminatedCString	WritePrivateProfileStringA
+004CFF32	TerminatedCString	WriteFile
+004CFF3E	TerminatedCString	WaitForSingleObject
+004CFF54	TerminatedCString	VirtualQuery
+004CFF64	TerminatedCString	VirtualAlloc
+004CFF74	TerminatedCString	Sleep
+004CFF7C	TerminatedCString	SizeofResource
+004CFF8E	TerminatedCString	SetThreadLocale
+004CFFA0	TerminatedCString	SetLastError
+004CFFB0	TerminatedCString	SetFilePointer
+004CFFC2	TerminatedCString	SetFileAttributesA
+004CFFD8	TerminatedCString	SetEvent
+004CFFE4	TerminatedCString	SetErrorMode
+004CFFF4	TerminatedCString	SetEndOfFile
+004D0004	TerminatedCString	ResumeThread
+004D0014	TerminatedCString	ResetEvent
+004D0022	TerminatedCString	RemoveDirectoryA
+004D0036	TerminatedCString	ReadFile
+004D0042	TerminatedCString	MultiByteToWideChar
+004D0058	TerminatedCString	MulDiv
+004D0062	TerminatedCString	MoveFileA
+004D006E	TerminatedCString	LockResource
+004D007E	TerminatedCString	LoadResource
+004D008E	TerminatedCString	LoadLibraryA
+004D009E	TerminatedCString	LeaveCriticalSection
+004D00B6	TerminatedCString	InitializeCriticalSection
+004D00D2	TerminatedCString	GlobalUnlock
+004D00E2	TerminatedCString	GlobalSize
+004D00F0	TerminatedCString	GlobalReAlloc
+004D0100	TerminatedCString	GlobalHandle
+004D0110	TerminatedCString	GlobalLock
+004D011E	TerminatedCString	GlobalFree
+004D012C	TerminatedCString	GlobalFindAtomA
+004D013E	TerminatedCString	GlobalDeleteAtom
+004D0152	TerminatedCString	GlobalAlloc
+004D0160	TerminatedCString	GlobalAddAtomA
+004D0172	TerminatedCString	GetVersionExA
+004D0182	TerminatedCString	GetVersion
+004D0190	TerminatedCString	GetUserDefaultLCID
+004D01A6	TerminatedCString	GetTimeZoneInformation
+004D01C0	TerminatedCString	GetTickCount
+004D01D0	TerminatedCString	GetThreadLocale
+004D01E2	TerminatedCString	GetTempPathA
+004D01F2	TerminatedCString	GetSystemInfo
+004D0202	TerminatedCString	GetStringTypeExA
+004D0216	TerminatedCString	GetStdHandle
+004D0226	TerminatedCString	GetProcAddress
+004D0238	TerminatedCString	GetPrivateProfileStringA
+004D0254	TerminatedCString	GetModuleHandleA
+004D0268	TerminatedCString	GetModuleFileNameA
+004D027E	TerminatedCString	GetLocaleInfoA
+004D0290	TerminatedCString	GetLocalTime
+004D02A0	TerminatedCString	GetLastError
+004D02B0	TerminatedCString	GetFullPathNameA
+004D02C4	TerminatedCString	GetFileSize
+004D02D2	TerminatedCString	GetFileAttributesA
+004D02E8	TerminatedCString	GetExitCodeThread
+004D02FC	TerminatedCString	GetDiskFreeSpaceA
+004D0310	TerminatedCString	GetDateFormatA
+004D0322	TerminatedCString	GetCurrentThreadId
+004D0338	TerminatedCString	GetCurrentThread
+004D034C	TerminatedCString	GetCurrentProcessId
+004D0362	TerminatedCString	GetCurrentProcess
+004D0376	TerminatedCString	GetComputerNameA
+004D038A	TerminatedCString	GetCPInfo
+004D0396	TerminatedCString	GetACP
+004D03A0	TerminatedCString	FreeResource
+004D03B0	TerminatedCString	InterlockedIncrement
+004D03C8	TerminatedCString	InterlockedExchange
+004D03DE	TerminatedCString	InterlockedDecrement
+004D03F6	TerminatedCString	FreeLibrary
+004D0404	TerminatedCString	FormatMessageA
+004D0416	TerminatedCString	FindResourceA
+004D0426	TerminatedCString	FindNextFileA
+004D0436	TerminatedCString	FindFirstFileA
+004D0448	TerminatedCString	FindClose
+004D0454	TerminatedCString	FileTimeToLocalFileTime
+004D046E	TerminatedCString	FileTimeToDosDateTime
+004D0486	TerminatedCString	EnumCalendarInfoA
+004D049A	TerminatedCString	EnterCriticalSection
+004D04B2	TerminatedCString	DeleteFileA
+004D04C0	TerminatedCString	DeleteCriticalSection
+004D04D8	TerminatedCString	CreateThread
+004D04E8	TerminatedCString	CreateProcessA
+004D04FA	TerminatedCString	CreateFileW
+004D0508	TerminatedCString	CreateFileA
+004D0516	TerminatedCString	CreateEventA
+004D0526	TerminatedCString	CreateDirectoryA
+004D053A	TerminatedCString	CopyFileA
+004D0546	TerminatedCString	CompareStringW
+004D0558	TerminatedCString	CompareStringA
+004D056A	TerminatedCString	CloseHandle
+004D0576	TerminatedCString	version.dll
+004D0584	TerminatedCString	VerQueryValueA
+004D0596	TerminatedCString	GetFileVersionInfoSizeA
+004D05B0	TerminatedCString	GetFileVersionInfoA
+004D05C4	TerminatedCString	gdi32.dll
+004D05D0	TerminatedCString	UnrealizeObject
+004D05E2	TerminatedCString	StretchBlt
+004D05F0	TerminatedCString	SetWindowOrgEx
+004D0602	TerminatedCString	SetWinMetaFileBits
+004D0618	TerminatedCString	SetViewportOrgEx
+004D062C	TerminatedCString	SetTextColor
+004D063C	TerminatedCString	SetStretchBltMode
+004D0650	TerminatedCString	SetROP2
+004D065A	TerminatedCString	SetPixel
+004D0666	TerminatedCString	SetMapMode
+004D0674	TerminatedCString	SetEnhMetaFileBits
+004D068A	TerminatedCString	SetDIBColorTable
+004D069E	TerminatedCString	SetBrushOrgEx
+004D06AE	TerminatedCString	SetBkMode
+004D06BA	TerminatedCString	SetBkColor
+004D06C8	TerminatedCString	SelectPalette
+004D06D8	TerminatedCString	SelectObject
+004D06E8	TerminatedCString	SaveDC
+004D06F2	TerminatedCString	RestoreDC
+004D06FE	TerminatedCString	Rectangle
+004D070A	TerminatedCString	RectVisible
+004D0718	TerminatedCString	RealizePalette
+004D072A	TerminatedCString	PlayEnhMetaFile
+004D073C	TerminatedCString	PatBlt
+004D0746	TerminatedCString	MoveToEx
+004D0752	TerminatedCString	MaskBlt
+004D075C	TerminatedCString	LineTo
+004D0766	TerminatedCString	LPtoDP
+004D0770	TerminatedCString	IntersectClipRect
+004D0784	TerminatedCString	GetWindowOrgEx
+004D0796	TerminatedCString	GetWinMetaFileBits
+004D07AC	TerminatedCString	GetTextMetricsA
+004D07BE	TerminatedCString	GetTextExtentPointA
+004D07D4	TerminatedCString	GetTextExtentPoint32A
+004D07EC	TerminatedCString	GetSystemPaletteEntries
+004D0806	TerminatedCString	GetStockObject
+004D0818	TerminatedCString	GetPixel
+004D0824	TerminatedCString	GetPaletteEntries
+004D0838	TerminatedCString	GetObjectA
+004D0846	TerminatedCString	GetEnhMetaFilePaletteEntries
+004D0866	TerminatedCString	GetEnhMetaFileHeader
+004D087E	TerminatedCString	GetEnhMetaFileDescriptionA
+004D089C	TerminatedCString	GetEnhMetaFileBits
+004D08B2	TerminatedCString	GetDeviceCaps
+004D08C2	TerminatedCString	GetDIBits
+004D08CE	TerminatedCString	GetDIBColorTable
+004D08E2	TerminatedCString	GetDCOrgEx
+004D08F0	TerminatedCString	GetCurrentPositionEx
+004D0908	TerminatedCString	GetClipBox
+004D0916	TerminatedCString	GetBrushOrgEx
+004D0926	TerminatedCString	GetBitmapBits
+004D0936	TerminatedCString	GdiFlush
+004D0942	TerminatedCString	ExcludeClipRect
+004D0954	TerminatedCString	DeleteObject
+004D0964	TerminatedCString	DeleteEnhMetaFile
+004D0978	TerminatedCString	DeleteDC
+004D0984	TerminatedCString	CreateSolidBrush
+004D0998	TerminatedCString	CreatePenIndirect
+004D09AC	TerminatedCString	CreatePalette
+004D09BC	TerminatedCString	CreateHalftonePalette
+004D09D4	TerminatedCString	CreateFontIndirectA
+004D09EA	TerminatedCString	CreateEnhMetaFileA
+004D0A00	TerminatedCString	CreateDIBitmap
+004D0A12	TerminatedCString	CreateDIBSection
+004D0A26	TerminatedCString	CreateCompatibleDC
+004D0A3C	TerminatedCString	CreateCompatibleBitmap
+004D0A56	TerminatedCString	CreateBrushIndirect
+004D0A6C	TerminatedCString	CreateBitmap
+004D0A7C	TerminatedCString	CopyEnhMetaFileA
+004D0A90	TerminatedCString	CloseEnhMetaFile
+004D0AA4	TerminatedCString	BitBlt
+004D0AAC	TerminatedCString	user32.dll
+004D0ABA	TerminatedCString	CreateWindowExA
+004D0ACC	TerminatedCString	WindowFromPoint
+004D0ADE	TerminatedCString	WinHelpA
+004D0AEA	TerminatedCString	WaitMessage
+004D0AF8	TerminatedCString	UpdateWindow
+004D0B08	TerminatedCString	UnregisterClassA
+004D0B1C	TerminatedCString	UnhookWindowsHookEx
+004D0B32	TerminatedCString	TranslateMessage
+004D0B46	TerminatedCString	TranslateMDISysAccel
+004D0B5E	TerminatedCString	TrackPopupMenuEx
+004D0B72	TerminatedCString	TrackPopupMenu
+004D0B84	TerminatedCString	SystemParametersInfoA
+004D0B9C	TerminatedCString	ShowWindow
+004D0BAA	TerminatedCString	ShowScrollBar
+004D0BBA	TerminatedCString	ShowOwnedPopups
+004D0BCC	TerminatedCString	ShowCursor
+004D0BDA	TerminatedCString	SetWindowsHookExA
+004D0BEE	TerminatedCString	SetWindowTextA
+004D0C00	TerminatedCString	SetWindowPos
+004D0C10	TerminatedCString	SetWindowPlacement
+004D0C26	TerminatedCString	SetWindowLongA
+004D0C38	TerminatedCString	SetTimer
+004D0C44	TerminatedCString	SetScrollRange
+004D0C56	TerminatedCString	SetScrollPos
+004D0C66	TerminatedCString	SetScrollInfo
+004D0C76	TerminatedCString	SetRect
+004D0C80	TerminatedCString	SetPropA
+004D0C8C	TerminatedCString	SetParent
+004D0C98	TerminatedCString	SetMenuItemInfoA
+004D0CAC	TerminatedCString	SetMenu
+004D0CB6	TerminatedCString	SetForegroundWindow
+004D0CCC	TerminatedCString	SetFocus
+004D0CD8	TerminatedCString	SetDlgItemTextA
+004D0CEA	TerminatedCString	SetCursor
+004D0CF6	TerminatedCString	SetClipboardData
+004D0D0A	TerminatedCString	SetClassLongA
+004D0D1A	TerminatedCString	SetCapture
+004D0D28	TerminatedCString	SetActiveWindow
+004D0D3A	TerminatedCString	SendMessageA
+004D0D4A	TerminatedCString	SendDlgItemMessageA
+004D0D60	TerminatedCString	ScrollWindow
+004D0D70	TerminatedCString	ScreenToClient
+004D0D82	TerminatedCString	RemovePropA
+004D0D90	TerminatedCString	RemoveMenu
+004D0D9E	TerminatedCString	ReleaseDC
+004D0DAA	TerminatedCString	ReleaseCapture
+004D0DBC	TerminatedCString	RegisterWindowMessageA
+004D0DD6	TerminatedCString	RegisterClipboardFormatA
+004D0DF2	TerminatedCString	RegisterClassA
+004D0E04	TerminatedCString	RedrawWindow
+004D0E14	TerminatedCString	PtInRect
+004D0E20	TerminatedCString	PostQuitMessage
+004D0E32	TerminatedCString	PostMessageA
+004D0E42	TerminatedCString	PeekMessageA
+004D0E52	TerminatedCString	OpenClipboard
+004D0E62	TerminatedCString	OffsetRect
+004D0E70	TerminatedCString	OemToCharA
+004D0E7E	TerminatedCString	MsgWaitForMultipleObjects
+004D0E9A	TerminatedCString	MoveWindow
+004D0EA8	TerminatedCString	MessageBoxA
+004D0EB6	TerminatedCString	MessageBeep
+004D0EC4	TerminatedCString	MapWindowPoints
+004D0ED6	TerminatedCString	MapVirtualKeyA
+004D0EE8	TerminatedCString	LoadStringA
+004D0EF6	TerminatedCString	LoadMenuA
+004D0F02	TerminatedCString	LoadKeyboardLayoutA
+004D0F18	TerminatedCString	LoadIconA
+004D0F24	TerminatedCString	LoadCursorA
+004D0F32	TerminatedCString	LoadBitmapA
+004D0F40	TerminatedCString	KillTimer
+004D0F4C	TerminatedCString	IsZoomed
+004D0F58	TerminatedCString	IsWindowVisible
+004D0F6A	TerminatedCString	IsWindowEnabled
+004D0F7C	TerminatedCString	IsWindow
+004D0F88	TerminatedCString	IsRectEmpty
+004D0F96	TerminatedCString	IsIconic
+004D0FA2	TerminatedCString	IsDialogMessageA
+004D0FB6	TerminatedCString	IsChild
+004D0FC0	TerminatedCString	InvalidateRect
+004D0FD2	TerminatedCString	IntersectRect
+004D0FE2	TerminatedCString	InsertMenuItemA
+004D0FF4	TerminatedCString	InsertMenuA
+004D1002	TerminatedCString	InflateRect
+004D1010	TerminatedCString	GetWindowThreadProcessId
+004D102C	TerminatedCString	GetWindowTextLengthA
+004D1044	TerminatedCString	GetWindowTextA
+004D1056	TerminatedCString	GetWindowRect
+004D1066	TerminatedCString	GetWindowPlacement
+004D107C	TerminatedCString	GetWindowLongA
+004D108E	TerminatedCString	GetWindowDC
+004D109C	TerminatedCString	GetTopWindow
+004D10AC	TerminatedCString	GetSystemMetrics
+004D10C0	TerminatedCString	GetSystemMenu
+004D10D0	TerminatedCString	GetSysColorBrush
+004D10E4	TerminatedCString	GetSysColor
+004D10F2	TerminatedCString	GetSubMenu
+004D1100	TerminatedCString	GetScrollRange
+004D1112	TerminatedCString	GetScrollPos
+004D1122	TerminatedCString	GetScrollInfo
+004D1132	TerminatedCString	GetPropA
+004D113E	TerminatedCString	GetParent
+004D114A	TerminatedCString	GetWindow
+004D1156	TerminatedCString	GetMessageTime
+004D1168	TerminatedCString	GetMenuStringA
+004D117A	TerminatedCString	GetMenuState
+004D118A	TerminatedCString	GetMenuItemInfoA
+004D119E	TerminatedCString	GetMenuItemID
+004D11AE	TerminatedCString	GetMenuItemCount
+004D11C2	TerminatedCString	GetMenu
+004D11CC	TerminatedCString	GetLastActivePopup
+004D11E2	TerminatedCString	GetKeyboardState
+004D11F6	TerminatedCString	GetKeyboardLayoutList
+004D120E	TerminatedCString	GetKeyboardLayout
+004D1222	TerminatedCString	GetKeyState
+004D1230	TerminatedCString	GetKeyNameTextA
+004D1242	TerminatedCString	GetIconInfo
+004D1250	TerminatedCString	GetForegroundWindow
+004D1266	TerminatedCString	GetFocus
+004D1272	TerminatedCString	GetDesktopWindow
+004D1286	TerminatedCString	GetDCEx
+004D1290	TerminatedCString	GetDC
+004D1298	TerminatedCString	GetCursorPos
+004D12A8	TerminatedCString	GetCursor
+004D12B4	TerminatedCString	GetClipboardData
+004D12C8	TerminatedCString	GetClientRect
+004D12D8	TerminatedCString	GetClassNameA
+004D12E8	TerminatedCString	GetClassInfoA
+004D12F8	TerminatedCString	GetCapture
+004D1306	TerminatedCString	GetActiveWindow
+004D1318	TerminatedCString	FrameRect
+004D1324	TerminatedCString	FindWindowExA
+004D1334	TerminatedCString	FindWindowA
+004D1342	TerminatedCString	FillRect
+004D134E	TerminatedCString	EqualRect
+004D135A	TerminatedCString	EnumWindows
+004D1368	TerminatedCString	EnumThreadWindows
+004D137C	TerminatedCString	EndPaint
+004D1388	TerminatedCString	EnableWindow
+004D1398	TerminatedCString	EnableScrollBar
+004D13AA	TerminatedCString	EnableMenuItem
+004D13BC	TerminatedCString	EmptyClipboard
+004D13CE	TerminatedCString	DrawTextA
+004D13DA	TerminatedCString	DrawMenuBar
+004D13E8	TerminatedCString	DrawIconEx
+004D13F6	TerminatedCString	DrawIcon
+004D1402	TerminatedCString	DrawFrameControl
+004D1416	TerminatedCString	DrawEdge
+004D1422	TerminatedCString	DispatchMessageA
+004D1436	TerminatedCString	DestroyWindow
+004D1446	TerminatedCString	DestroyMenu
+004D1454	TerminatedCString	DestroyIcon
+004D1462	TerminatedCString	DestroyCursor
+004D1472	TerminatedCString	DeleteMenu
+004D1480	TerminatedCString	DefWindowProcA
+004D1492	TerminatedCString	DefMDIChildProcA
+004D14A6	TerminatedCString	DefFrameProcA
+004D14B6	TerminatedCString	CreatePopupMenu
+004D14C8	TerminatedCString	CreateMenu
+004D14D6	TerminatedCString	CreateIcon
+004D14E4	TerminatedCString	CloseClipboard
+004D14F6	TerminatedCString	ClientToScreen
+004D1508	TerminatedCString	CheckMenuItem
+004D1518	TerminatedCString	ChangeDisplaySettingsA
+004D1532	TerminatedCString	CallWindowProcA
+004D1544	TerminatedCString	CallNextHookEx
+004D1556	TerminatedCString	BeginPaint
+004D1564	TerminatedCString	CharNextA
+004D1570	TerminatedCString	CharLowerBuffA
+004D1582	TerminatedCString	CharLowerA
+004D1590	TerminatedCString	CharUpperBuffA
+004D15A2	TerminatedCString	CharToOemA
+004D15B0	TerminatedCString	AdjustWindowRectEx
+004D15C6	TerminatedCString	ActivateKeyboardLayout
+004D15DE	TerminatedCString	ole32.dll
+004D15EA	TerminatedCString	IsEqualGUID
+004D15F6	TerminatedCString	kernel32.dll
+004D1606	TerminatedCString	Sleep
+004D160C	TerminatedCString	oleaut32.dll
+004D161C	TerminatedCString	SafeArrayPtrOfIndex
+004D1632	TerminatedCString	SafeArrayGetUBound
+004D1648	TerminatedCString	SafeArrayGetLBound
+004D165E	TerminatedCString	SafeArrayCreate
+004D1670	TerminatedCString	VariantChangeType
+004D1684	TerminatedCString	VariantCopyInd
+004D1696	TerminatedCString	VariantCopy
+004D16A4	TerminatedCString	VariantClear
+004D16B4	TerminatedCString	VariantInit
+004D16C0	TerminatedCString	ole32.dll
+004D16CC	TerminatedCString	CreateStreamOnHGlobal
+004D16E4	TerminatedCString	IsAccelerator
+004D16F4	TerminatedCString	OleDraw
+004D16FE	TerminatedCString	OleSetMenuDescriptor
+004D1716	TerminatedCString	RevokeDragDrop
+004D1728	TerminatedCString	RegisterDragDrop
+004D173C	TerminatedCString	OleUninitialize
+004D174E	TerminatedCString	OleInitialize
+004D175E	TerminatedCString	CoTaskMemFree
+004D176E	TerminatedCString	CoTaskMemAlloc
+004D1780	TerminatedCString	CoCreateGuid
+004D1790	TerminatedCString	ProgIDFromCLSID
+004D17A2	TerminatedCString	StringFromCLSID
+004D17B4	TerminatedCString	CoCreateInstance
+004D17C8	TerminatedCString	CoGetClassObject
+004D17DC	TerminatedCString	CoUninitialize
+004D17EE	TerminatedCString	CoInitialize
+004D17FE	TerminatedCString	IsEqualGUID
+004D180A	TerminatedCString	oleaut32.dll
+004D181A	TerminatedCString	CreateErrorInfo
+004D182C	TerminatedCString	GetErrorInfo
+004D183C	TerminatedCString	SetErrorInfo
+004D184C	TerminatedCString	GetActiveObject
+004D185E	TerminatedCString	SysFreeString
+004D186C	TerminatedCString	comctl32.dll
+004D187C	TerminatedCString	ImageList_SetIconSize
+004D1894	TerminatedCString	ImageList_GetIconSize
+004D18AC	TerminatedCString	ImageList_Write
+004D18BE	TerminatedCString	ImageList_Read
+004D18D0	TerminatedCString	ImageList_GetDragImage
+004D18EA	TerminatedCString	ImageList_DragShowNolock
+004D1906	TerminatedCString	ImageList_SetDragCursorImage
+004D1926	TerminatedCString	ImageList_DragMove
+004D193C	TerminatedCString	ImageList_DragLeave
+004D1952	TerminatedCString	ImageList_DragEnter
+004D1968	TerminatedCString	ImageList_EndDrag
+004D197C	TerminatedCString	ImageList_BeginDrag
+004D1992	TerminatedCString	ImageList_Remove
+004D19A6	TerminatedCString	ImageList_DrawEx
+004D19BA	TerminatedCString	ImageList_Draw
+004D19CC	TerminatedCString	ImageList_GetBkColor
+004D19E4	TerminatedCString	ImageList_SetBkColor
+004D19FC	TerminatedCString	ImageList_ReplaceIcon
+004D1A14	TerminatedCString	ImageList_Add
+004D1A24	TerminatedCString	ImageList_GetImageCount
+004D1A3E	TerminatedCString	ImageList_Destroy
+004D1A52	TerminatedCString	ImageList_Create
+004D1A64	TerminatedCString	shell32.dll
+004D1A72	TerminatedCString	ShellExecuteA
+004D1A80	TerminatedCString	wininet.dll
+004D1A8E	TerminatedCString	InternetGetConnectedState
+004D1AAA	TerminatedCString	InternetSetOptionA
+004D1AC0	TerminatedCString	InternetReadFile
+004D1AD4	TerminatedCString	InternetOpenUrlA
+004D1AE8	TerminatedCString	InternetOpenA
+004D1AF8	TerminatedCString	InternetConnectA
+004D1B0C	TerminatedCString	InternetCloseHandle
+004D1B22	TerminatedCString	HttpQueryInfoA
+004D1B32	TerminatedCString	URLMON.DLL
+004D1B40	TerminatedCString	CoInternetCreateZoneManager
+004D1B5E	TerminatedCString	CoInternetCreateSecurityManager
+004D1B7E	TerminatedCString	winmm.dll
+004D1B8A	TerminatedCString	timeGetTime
+004F0138	PascalUnicode	Cannot change the size of a JPEG image
+004F0186	PascalUnicode	JPEG error #%d
+004F01A4	PascalUnicode	JPEG Image File
+004F01C4	PascalUnicode	
+004F01C6	PascalUnicode	
+004F01C8	PascalUnicode	
+004F01CA	PascalUnicode	
+004F01CC	PascalUnicode	
+004F01CE	PascalUnicode	
+004F01D0	PascalUnicode	
+004F01D2	PascalUnicode	
+004F01D4	PascalUnicode	
+004F01D6	PascalUnicode	
+004F01D8	PascalUnicode	
+004F01DA	PascalUnicode	
+004F01DC	PascalUnicode	
+004F01E4	PascalUnicode	Error connecting with SSL.
+004F021A	PascalUnicode	SetCipher failed.
+004F023E	PascalUnicode	Error creating SSL context.
+004F0276	PascalUnicode	Could not load root certificate.
+004F02B8	PascalUnicode	Could not load certificate.
+004F02F0	PascalUnicode	Could not load key, check password.
+004F0338	PascalUnicode	Error geting SSL method.
+004F036A	PascalUnicode	Error binding data to SSL socket.
+004F03AE	PascalUnicode	Mode has not been set.
+004F03DC	PascalUnicode	Could not load SSL library.
+004F0414	PascalUnicode	SSL status: "%s"
+004F0436	PascalUnicode	Uneven size in DecodeToStream.
+004F0474	PascalUnicode	Uneven size in Encode.
+004F04A2	PascalUnicode	Protocol field is empty
+004F04D2	PascalUnicode	Host field is empty
+004F04FA	PascalUnicode	2.07
+004F0524	PascalUnicode	Request rejected or failed.
+004F055C	PascalUnicode	Request rejected because SOCKS server cannot connect.
+004F05C8	PascalUnicode	Request rejected because the client program and identd report different user-ids.
+004F066C	PascalUnicode	Unknown socks error.
+004F0696	PascalUnicode	Socks server did not respond.
+004F06D2	PascalUnicode	Invalid socks authentication method.
+004F071C	PascalUnicode	Authentication error to socks server.
+004F0768	PascalUnicode	General SOCKS server failure.
+004F07A4	PascalUnicode	Connection not allowed by ruleset.
+004F07EA	PascalUnicode	Network unreachable.
+004F0814	PascalUnicode	Host unreachable.
+004F0838	PascalUnicode	Connection refused.
+004F0860	PascalUnicode	TTL expired.
+004F087A	PascalUnicode	Command not supported.
+004F08A8	PascalUnicode	Address type not supported.
+004F08E0	PascalUnicode	Error accepting connection with SSL.
+004F094C	PascalUnicode	Net dropped connection or reset.
+004F098E	PascalUnicode	Software caused connection abort.
+004F09D2	PascalUnicode	Connection reset by peer.
+004F0A06	PascalUnicode	No buffer space available.
+004F0A3C	PascalUnicode	Socket is already connected.
+004F0A76	PascalUnicode	Socket is not connected.
+004F0AA8	PascalUnicode	Cannot send or receive after socket is closed.
+004F0B06	PascalUnicode	Too many references, cannot splice.
+004F0B4E	PascalUnicode	Connection timed out.
+004F0B7A	PascalUnicode	Connection refused.
+004F0BA2	PascalUnicode	Too many levels of symbolic links.
+004F0BE8	PascalUnicode	File name too long.
+004F0C10	PascalUnicode	Host is down.
+004F0C2C	PascalUnicode	No route to host.
+004F0C50	PascalUnicode	Directory not empty
+004F0C78	PascalUnicode	Host not found.
+004F0CB8	PascalUnicode	Operation now in progress.
+004F0CEE	PascalUnicode	Operation already in progress.
+004F0D2C	PascalUnicode	Socket operation on non-socket.
+004F0D6C	PascalUnicode	Destination address required.
+004F0DA8	PascalUnicode	Message too long.
+004F0DCC	PascalUnicode	Protocol wrong type for socket.
+004F0E0C	PascalUnicode	Bad protocol option.
+004F0E36	PascalUnicode	Protocol not supported.
+004F0E66	PascalUnicode	Socket type not supported.
+004F0E9C	PascalUnicode	Operation not supported on socket.
+004F0EE2	PascalUnicode	Protocol family not supported.
+004F0F20	PascalUnicode	Address family not supported by protocol family.
+004F0F82	PascalUnicode	Address already in use.
+004F0FB2	PascalUnicode	Cannot assign requested address.
+004F0FF4	PascalUnicode	Network is down.
+004F1016	PascalUnicode	Network is unreachable.
+004F1068	PascalUnicode	Connected.
+004F107E	PascalUnicode	Disconnecting.
+004F109C	PascalUnicode	Disconnected.
+004F10B8	PascalUnicode	%s
+004F10BE	PascalUnicode	Connect timed out.
+004F10E4	PascalUnicode	Chunk Started
+004F1100	PascalUnicode	This authentication method is already registered with class name %s.
+004F118A	PascalUnicode	%s is not a valid service.
+004F11C0	PascalUnicode	Socket Error # %d  %s
+004F11EC	PascalUnicode	Interrupted system call.
+004F121E	PascalUnicode	Bad file number.
+004F1240	PascalUnicode	Access denied.
+004F125E	PascalUnicode	Bad address.
+004F1278	PascalUnicode	Invalid argument.
+004F129C	PascalUnicode	Too many open files.
+004F12C6	PascalUnicode	Operation would block. 
+004F1318	PascalUnicode	Not enough data in buffer.
+004F134E	PascalUnicode	Winsock Initialization Error.
+004F138A	PascalUnicode	Set Size Exceeded.
+004F13B0	PascalUnicode	File "%s" not found
+004F13D8	PascalUnicode	Only one TIdAntiFreeze can exist per application.
+004F143C	PascalUnicode	IOHandler value is not valid
+004F1476	PascalUnicode	Not Connected
+004F1492	PascalUnicode	No data to read.
+004F14B4	PascalUnicode	Can not bind in port range (%d - %d)
+004F14FE	PascalUnicode	Invalid Port Range (%d - %d)
+004F1538	PascalUnicode	Read Timeout
+004F1552	PascalUnicode	Max line length exceeded.
+004F1586	PascalUnicode	Error on call Winsock2 library function %s
+004F15DC	PascalUnicode	Error on loading Winsock2 library (%s)
+004F162A	PascalUnicode	Resolving hostname %s.
+004F1658	PascalUnicode	Connecting to %s.
+004F169C	PascalUnicode	Node "%s" not found
+004F16C4	PascalUnicode	IDOMNode required
+004F16E8	PascalUnicode	Attributes are not supported on this node type
+004F1746	PascalUnicode	Invalid node type
+004F176A	PascalUnicode	Mismatched paramaters to RegisterChildNodes
+004F17C2	PascalUnicode	Element does not contain a single text node
+004F181A	PascalUnicode	DOM Implementation does not support IDOMParseOptions
+004F1884	PascalUnicode	Node is readonly
+004F18A6	PascalUnicode	Refresh is only supported if the FileName or XML properties are set
+004F192E	PascalUnicode	FileName cannot be blank
+004F1960	PascalUnicode	Line
+004F196A	PascalUnicode	Already connected.
+004F1990	PascalUnicode	Cannot allocate socket.
+004F19C0	PascalUnicode	Connection Closed Gracefully.
+004F19FC	PascalUnicode	Could not bind socket. Address and port are already in use.
+004F1A74	PascalUnicode	Failed attempting to retrieve time zone information.
+004F1B00	PascalUnicode	Method '%s' not supported by automation object
+004F1B5E	PascalUnicode	Variant does not reference an automation object
+004F1BBE	PascalUnicode	Dispatch methods do not support more than 64 parameters
+004F1C2E	PascalUnicode	DCOM not installed
+004F1C54	PascalUnicode	OLE control activation failed
+004F1C90	PascalUnicode	Could not obtain OLE control window handle
+004F1CE6	PascalUnicode	License information for %s is invalid
+004F1D32	PascalUnicode	License information for %s not found. You cannot use this control in design mode
+004F1DD4	PascalUnicode	Unable to retrieve a pointer to a running object registered with OLE for %s/%s
+004F1E72	PascalUnicode	"%s" DOMImplementation already registered
+004F1EC6	PascalUnicode	No matching DOM Vendor: "%s"
+004F1F00	PascalUnicode	Selected DOM Vendor does not support this property or method
+004F1F7A	PascalUnicode	Property or Method "%s" is not supported by DOM Vendor "%s"
+004F1FF2	PascalUnicode	Node cannot be null
+004F201A	PascalUnicode	Microsoft MSXML is not installed
+004F205C	PascalUnicode	No active document
+004F20A4	PascalUnicode	Inactive Border
+004F20C4	PascalUnicode	Inactive Caption
+004F20E6	PascalUnicode	Inactive Caption Text
+004F2112	PascalUnicode	Info Background
+004F2132	PascalUnicode	Info Text
+004F2146	PascalUnicode	Menu Background
+004F2166	PascalUnicode	Menu Text
+004F217A	PascalUnicode	None
+004F2184	PascalUnicode	Scroll Bar
+004F219A	PascalUnicode	3D Dark Shadow
+004F21B8	PascalUnicode	3D Light
+004F21CA	PascalUnicode	Window Background
+004F21EE	PascalUnicode	Window Frame
+004F2208	PascalUnicode	Window Text
+004F2220	PascalUnicode	No help keyword specified.
+004F2256	PascalUnicode	OLE error %.8x
+004F2294	PascalUnicode	Sky Blue
+004F22A6	PascalUnicode	Cream
+004F22B2	PascalUnicode	Medium Gray
+004F22CA	PascalUnicode	Active Border
+004F22E6	PascalUnicode	Active Caption
+004F2304	PascalUnicode	Application Workspace
+004F2330	PascalUnicode	Background
+004F2346	PascalUnicode	Button Face
+004F235E	PascalUnicode	Button Highlight
+004F2380	PascalUnicode	Button Shadow
+004F239C	PascalUnicode	Button Text
+004F23B4	PascalUnicode	Caption Text
+004F23CE	PascalUnicode	Default
+004F23DE	PascalUnicode	Gray Text
+004F23F2	PascalUnicode	Highlight Background
+004F241C	PascalUnicode	Highlight Text
+004F245C	PascalUnicode	Maroon
+004F246A	PascalUnicode	Green
+004F2476	PascalUnicode	Olive
+004F2482	PascalUnicode	Navy
+004F248C	PascalUnicode	Purple
+004F249A	PascalUnicode	Teal
+004F24A4	PascalUnicode	Gray
+004F24AE	PascalUnicode	Silver
+004F24BC	PascalUnicode	Red
+004F24C4	PascalUnicode	Lime
+004F24CE	PascalUnicode	Yellow
+004F24DC	PascalUnicode	Blue
+004F24E6	PascalUnicode	Fuchsia
+004F24F6	PascalUnicode	Aqua
+004F2500	PascalUnicode	White
+004F250C	PascalUnicode	Money Green
+004F2544	PascalUnicode	Del
+004F254C	PascalUnicode	Shift+
+004F255A	PascalUnicode	Ctrl+
+004F2566	PascalUnicode	Alt+
+004F2570	PascalUnicode	Clipboard does not support Icons
+004F25B2	PascalUnicode	Cannot open clipboard
+004F25DE	PascalUnicode	Menu '%s' is already being used by another form
+004F263E	PascalUnicode	Docked control must have a name
+004F267E	PascalUnicode	Error removing control from dock tree
+004F26CA	PascalUnicode	 - Dock zone not found
+004F26F8	PascalUnicode	 - Dock zone has no control
+004F2730	PascalUnicode	Unable to find a Table of Contents
+004F2776	PascalUnicode	No help found for %s
+004F27A0	PascalUnicode	No context-sensitive help installed
+004F27E8	PascalUnicode	No topic-based help system installed
+004F2832	PascalUnicode	Black
+004F2860	PascalUnicode	N&o to All
+004F2876	PascalUnicode	Yes to &All
+004F288E	PascalUnicode	BkSp
+004F2898	PascalUnicode	Tab
+004F28A0	PascalUnicode	Esc
+004F28A8	PascalUnicode	Enter
+004F28B4	PascalUnicode	Space
+004F28C0	PascalUnicode	PgUp
+004F28CA	PascalUnicode	PgDn
+004F28D4	PascalUnicode	End
+004F28DC	PascalUnicode	Home
+004F28E6	PascalUnicode	Left
+004F28F0	PascalUnicode	Up
+004F28F6	PascalUnicode	Right
+004F2902	PascalUnicode	Down
+004F290C	PascalUnicode	Ins
+004F2934	PascalUnicode	Enhanced Metafiles
+004F295A	PascalUnicode	Icons
+004F2966	PascalUnicode	Bitmaps
+004F2976	PascalUnicode	Warning
+004F2986	PascalUnicode	Error
+004F2992	PascalUnicode	Information
+004F29AA	PascalUnicode	Confirm
+004F29BA	PascalUnicode	&Yes
+004F29C4	PascalUnicode	&No
+004F29CC	PascalUnicode	OK
+004F29D2	PascalUnicode	Cancel
+004F29E0	PascalUnicode	&Help
+004F29EC	PascalUnicode	&Abort
+004F29FA	PascalUnicode	&Retry
+004F2A08	PascalUnicode	&Ignore
+004F2A18	PascalUnicode	&All
+004F2A44	PascalUnicode	Not enough timers available
+004F2A7C	PascalUnicode	GroupIndex cannot be less than a previous menu item's GroupIndex
+004F2AFE	PascalUnicode	Cannot create form. No MDI forms are currently active
+004F2B6A	PascalUnicode	A control cannot have itself as its parent
+004F2BC0	PascalUnicode	OK
+004F2BC6	PascalUnicode	Cancel
+004F2BD4	PascalUnicode	&Yes
+004F2BDE	PascalUnicode	&No
+004F2BE6	PascalUnicode	&Help
+004F2BF2	PascalUnicode	&Close
+004F2C00	PascalUnicode	&Ignore
+004F2C10	PascalUnicode	&Retry
+004F2C1E	PascalUnicode	Abort
+004F2C2A	PascalUnicode	&All
+004F2C34	PascalUnicode	Cannot drag a form
+004F2C5A	PascalUnicode	Metafiles
+004F2C90	PascalUnicode	Canvas does not allow drawing
+004F2CCC	PascalUnicode	Invalid image size
+004F2CF2	PascalUnicode	Invalid ImageList
+004F2D16	PascalUnicode	Invalid ImageList Index
+004F2D46	PascalUnicode	Failed to read ImageList data from stream
+004F2D9A	PascalUnicode	Failed to write ImageList data to stream
+004F2DEC	PascalUnicode	Error creating window device context
+004F2E36	PascalUnicode	Error creating window class
+004F2E6E	PascalUnicode	Cannot focus a disabled or invisible window
+004F2EC6	PascalUnicode	Control '%s' has no parent window
+004F2F0A	PascalUnicode	Cannot hide an MDI Child Form
+004F2F46	PascalUnicode	Cannot change Visible in OnShow or OnHide
+004F2F9A	PascalUnicode	Cannot make a visible window modal
+004F2FE0	PascalUnicode	Menu index out of range
+004F3010	PascalUnicode	Menu inserted twice
+004F3038	PascalUnicode	Sub-menu is not in menu
+004F3088	PascalUnicode	%s.Seek not implemented
+004F30B8	PascalUnicode	Operation not allowed on sorted list
+004F3102	PascalUnicode	%s not in a class registration group
+004F314C	PascalUnicode	Property %s does not exist
+004F3182	PascalUnicode	Stream write error
+004F31A8	PascalUnicode	Thread creation error: %s
+004F31DC	PascalUnicode	Thread Error: %s (%d)
+004F3208	PascalUnicode	Bitmap image is not valid
+004F323C	PascalUnicode	Icon image is not valid
+004F326C	PascalUnicode	Metafile is not valid
+004F3298	PascalUnicode	Invalid pixel format
+004F32C2	PascalUnicode	Scan line index out of range
+004F32FC	PascalUnicode	Cannot change the size of an icon
+004F3340	PascalUnicode	Invalid operation on TOleGraphic
+004F3382	PascalUnicode	Unsupported clipboard format
+004F33BC	PascalUnicode	Out of system resources
+004F340C	PascalUnicode	''%s'' is not a valid component name
+004F3456	PascalUnicode	Invalid property value
+004F3484	PascalUnicode	Invalid property path
+004F34B0	PascalUnicode	Invalid property value
+004F34DE	PascalUnicode	Invalid data type for '%s'
+004F3514	PascalUnicode	List capacity out of bounds (%d)
+004F3556	PascalUnicode	List count out of bounds (%d)
+004F3592	PascalUnicode	List index out of bounds (%d)
+004F35CE	PascalUnicode	Out of memory while expanding memory stream
+004F3626	PascalUnicode	Error reading %s%s%s: %s
+004F3658	PascalUnicode	Stream read error
+004F367C	PascalUnicode	Property is read-only
+004F36A8	PascalUnicode	Failed to create key %s
+004F36D8	PascalUnicode	Failed to get data for '%s'
+004F3710	PascalUnicode	Failed to set data for '%s'
+004F3748	PascalUnicode	Resource %s not found
+004F3794	PascalUnicode	Friday
+004F37A2	PascalUnicode	Saturday
+004F37B4	PascalUnicode	Ancestor for '%s' not found
+004F37EC	PascalUnicode	Cannot assign a %s to a %s
+004F3822	PascalUnicode	Bits index out of range
+004F3852	PascalUnicode	Can't write to a read-only resource stream
+004F38A8	PascalUnicode	CheckSynchronize called from thread $%x, which is NOT the main thread
+004F3934	PascalUnicode	Class %s not found
+004F395A	PascalUnicode	A class named %s already exists
+004F399A	PascalUnicode	List does not allow duplicates ($0%x)
+004F39E6	PascalUnicode	A component named %s already exists
+004F3A2E	PascalUnicode	String list does not allow duplicates
+004F3A7A	PascalUnicode	Cannot create file "%s". %s
+004F3AB2	PascalUnicode	Cannot open file "%s". %s
+004F3AE6	PascalUnicode	Unable to write to %s
+004F3B12	PascalUnicode	Invalid stream format
+004F3B60	PascalUnicode	September
+004F3B74	PascalUnicode	October
+004F3B84	PascalUnicode	November
+004F3B96	PascalUnicode	December
+004F3BA8	PascalUnicode	Sun
+004F3BB0	PascalUnicode	Mon
+004F3BB8	PascalUnicode	Tue
+004F3BC0	PascalUnicode	Wed
+004F3BC8	PascalUnicode	Thu
+004F3BD0	PascalUnicode	Fri
+004F3BD8	PascalUnicode	Sat
+004F3BE0	PascalUnicode	Sunday
+004F3BEE	PascalUnicode	Monday
+004F3BFC	PascalUnicode	Tuesday
+004F3C0C	PascalUnicode	Wednesday
+004F3C20	PascalUnicode	Thursday
+004F3C54	PascalUnicode	May
+004F3C5C	PascalUnicode	Jun
+004F3C64	PascalUnicode	Jul
+004F3C6C	PascalUnicode	Aug
+004F3C74	PascalUnicode	Sep
+004F3C7C	PascalUnicode	Oct
+004F3C84	PascalUnicode	Nov
+004F3C8C	PascalUnicode	Dec
+004F3C94	PascalUnicode	January
+004F3CA4	PascalUnicode	February
+004F3CB6	PascalUnicode	March
+004F3CC2	PascalUnicode	April
+004F3CCE	PascalUnicode	May
+004F3CD6	PascalUnicode	June
+004F3CE0	PascalUnicode	July
+004F3CEA	PascalUnicode	August
+004F3D18	PascalUnicode	Invalid variant type
+004F3D42	PascalUnicode	Operation not supported
+004F3D72	PascalUnicode	Unexpected variant error
+004F3DA4	PascalUnicode	External exception %x
+004F3DD0	PascalUnicode	Assertion failed
+004F3DF2	PascalUnicode	Interface not supported
+004F3E22	PascalUnicode	Exception in safecall method
+004F3E5C	PascalUnicode	%s (%s, line %d)
+004F3E7E	PascalUnicode	Abstract Error
+004F3E9C	PascalUnicode	Access violation at address %p in module '%s'. %s of address %p
+004F3F1C	PascalUnicode	System Error.  Code: %d.  %s
+004F3F56	PascalUnicode	A call to an OS function failed
+004F3F96	PascalUnicode	Jan
+004F3F9E	PascalUnicode	Feb
+004F3FA6	PascalUnicode	Mar
+004F3FAE	PascalUnicode	Apr
+004F3FD8	PascalUnicode	Format '%s' invalid or incompatible with argument
+004F403C	PascalUnicode	No argument for format '%s'
+004F4074	PascalUnicode	Variant method calls not supported
+004F40BA	PascalUnicode	Read
+004F40C4	PascalUnicode	Write
+004F40D0	PascalUnicode	Error creating variant or safe array
+004F411A	PascalUnicode	Variant or safe array index out of bounds
+004F416E	PascalUnicode	Variant or safe array is locked
+004F41AE	PascalUnicode	Invalid variant type conversion
+004F41EE	PascalUnicode	Invalid variant operation
+004F4222	PascalUnicode	Invalid NULL variant operation
+004F4260	PascalUnicode	Invalid variant operation (%s%.8x) %s
+004F42AC	PascalUnicode	Could not convert variant of type (%s) into type (%s)
+004F4318	PascalUnicode	Overflow while converting variant of type (%s) into type (%s)
+004F4394	PascalUnicode	Variant overflow
+004F43B6	PascalUnicode	Invalid argument
+004F43F8	PascalUnicode	Division by zero
+004F441A	PascalUnicode	Range check error
+004F443E	PascalUnicode	Integer overflow
+004F4460	PascalUnicode	Invalid floating point operation
+004F44A2	PascalUnicode	Floating point division by zero
+004F44E2	PascalUnicode	Floating point overflow
+004F4512	PascalUnicode	Floating point underflow
+004F4544	PascalUnicode	Invalid pointer operation
+004F4578	PascalUnicode	Invalid class typecast
+004F45A6	PascalUnicode	Access violation at address %p. %s of address %p
+004F4608	PascalUnicode	Access violation
+004F462A	PascalUnicode	Stack overflow
+004F4648	PascalUnicode	Control-C hit
+004F4664	PascalUnicode	Privileged instruction
+004F4692	PascalUnicode	Exception %s in module %s at %p.  %s%s  
+004F46E4	PascalUnicode	Application Error
+004F4728	PascalUnicode	'%s' is not a valid integer value
+004F476C	PascalUnicode	'%s' is not a valid floating point value
+004F47BE	PascalUnicode	'%s' is not a valid date
+004F47F0	PascalUnicode	'%s' is not a valid time
+004F4822	PascalUnicode	'%s' is not a valid date and time
+004F4866	PascalUnicode	Invalid argument to time encode
+004F48A6	PascalUnicode	Invalid argument to date encode
+004F48E6	PascalUnicode	Out of memory
+004F4902	PascalUnicode	I/O error %d
+004F491C	PascalUnicode	File not found
+004F493A	PascalUnicode	Invalid filename
+004F495C	PascalUnicode	Too many open files
+004F4984	PascalUnicode	File access denied
+004F49AA	PascalUnicode	Read beyond end of file
+004F49DA	PascalUnicode	Disk full
+004F49EE	PascalUnicode	Invalid numeric input
+004F567A	TerminatedUnicode	StringFileInfo
+004F569E	TerminatedUnicode	040904E4
+004F56B6	TerminatedUnicode	CompanyName
+004F56D0	TerminatedUnicode	Arkadium, inc.
+004F56F6	TerminatedUnicode	FileDescription
+004F5718	TerminatedUnicode	
+004F5722	TerminatedUnicode	FileVersion
+004F573C	TerminatedUnicode	3.0.0.219
+004F5756	TerminatedUnicode	InternalName
+004F5770	TerminatedUnicode	
+004F577A	TerminatedUnicode	LegalCopyright
+004F5798	TerminatedUnicode	
+004F57A2	TerminatedUnicode	LegalTrademarks
+004F57C4	TerminatedUnicode	
+004F57CE	TerminatedUnicode	OriginalFilename
+004F57F0	TerminatedUnicode	
+004F57FA	TerminatedUnicode	ProductName
+004F5814	TerminatedUnicode	
+004F581E	TerminatedUnicode	ProductVersion
+004F583C	TerminatedUnicode	1.0.0.0
+004F5852	TerminatedUnicode	Comments
+004F5864	TerminatedUnicode	
+004F586E	TerminatedUnicode	VarFileInfo
+004F588E	TerminatedUnicode	Translation

@@ -1,0 +1,2 @@
+play();
+henry.gotoAndStop("start");

@@ -1,0 +1,159 @@
+package org.papervision3d.core.math
+{
+   import org.papervision3d.Papervision3D;
+   
+   public class Number2D
+   {
+      
+      public static const RADTODEG:Number = 180 / Math.PI;
+      
+      public static const DEGTORAD:Number = Math.PI / 180;
+      
+      public var x:Number;
+      
+      public var y:Number;
+      
+      public function Number2D(x:Number = 0, y:Number = 0)
+      {
+         super();
+         this.x = x;
+         this.y = y;
+      }
+      
+      public static function multiplyScalar(v:Number2D, n:Number) : Number2D
+      {
+         return new Number2D(v.x * n,v.y * n);
+      }
+      
+      public static function add(v:Number2D, w:Number2D) : Number2D
+      {
+         return new Number2D(v.x = v.x + w.x,v.y + w.y);
+      }
+      
+      public static function dot(v:Number2D, w:Number2D) : Number
+      {
+         return v.x * w.x + v.y * w.y;
+      }
+      
+      public static function subtract(v:Number2D, w:Number2D) : Number2D
+      {
+         return new Number2D(v.x - w.x,v.y - w.y);
+      }
+      
+      public function isModuloLessThan(v:Number) : Boolean
+      {
+         return moduloSquared < v * v;
+      }
+      
+      public function reverse() : void
+      {
+         this.x = -this.x;
+         this.y = -this.y;
+      }
+      
+      public function divideEq(d:Number) : void
+      {
+         x /= d;
+         y /= d;
+      }
+      
+      public function plusEq(v:Number2D) : void
+      {
+         x += v.x;
+         y += v.y;
+      }
+      
+      public function multiplyEq(d:Number) : void
+      {
+         x *= d;
+         y *= d;
+      }
+      
+      public function isModuloGreaterThan(v:Number) : Boolean
+      {
+         return moduloSquared > v * v;
+      }
+      
+      public function toString() : String
+      {
+         var x:Number = Math.round(this.x * 1000) / 1000;
+         var y:Number = Math.round(this.y * 1000) / 1000;
+         return "[" + x + ", " + y + "]";
+      }
+      
+      public function reset(x:Number = 0, y:Number = 0) : void
+      {
+         this.x = x;
+         this.y = y;
+      }
+      
+      public function get moduloSquared() : Number
+      {
+         return this.x * this.x + this.y * this.y;
+      }
+      
+      public function normalise() : void
+      {
+         var m:Number = this.modulo;
+         this.x /= m;
+         this.y /= m;
+      }
+      
+      public function get modulo() : Number
+      {
+         return Math.sqrt(x * x + y * y);
+      }
+      
+      public function copyTo(v:Number2D) : void
+      {
+         v.x = this.x;
+         v.y = this.y;
+      }
+      
+      public function angle() : Number
+      {
+         if(Papervision3D.useDEGREES)
+         {
+            return RADTODEG * Math.atan2(y,x);
+         }
+         return Math.atan2(y,x);
+      }
+      
+      public function rotate(angle:Number) : void
+      {
+         var temp:Number2D = null;
+         if(Papervision3D.useDEGREES)
+         {
+            angle *= DEGTORAD;
+         }
+         var cosRY:Number = Math.cos(angle);
+         var sinRY:Number = Math.sin(angle);
+         temp = clone();
+         this.x = temp.x * cosRY - temp.y * sinRY;
+         this.y = temp.x * sinRY + temp.y * cosRY;
+      }
+      
+      public function minusEq(v:Number2D) : void
+      {
+         x -= v.x;
+         y -= v.y;
+      }
+      
+      public function clone() : Number2D
+      {
+         return new Number2D(this.x,this.y);
+      }
+      
+      public function isModuloEqualTo(v:Number) : Boolean
+      {
+         return moduloSquared == v * v;
+      }
+      
+      public function copyFrom(v:Number2D) : void
+      {
+         this.x = v.x;
+         this.y = v.y;
+      }
+   }
+}
+

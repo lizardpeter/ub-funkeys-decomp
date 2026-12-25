@@ -1,0 +1,11 @@
+btnHelp._yscale = btnHelp._xscale = 118;
+btnHelp._x = btnHelp._y = -120;
+mcBg.tfScore._xscale = mcBg.tfScore._yscale = 118;
+mcBg.tfScore._x -= 120;
+mcBg.tfScore._y += 7;
+mcBg.timer._xscale = mcBg.timer._yscale = 118;
+mcBg.timer._x -= 20;
+mcBg.timer._y -= 80;
+_parent.gameStart(true);
+this._lockroot = true;
+var globalSound = new Sound(this);

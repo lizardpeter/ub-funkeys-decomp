@@ -1,0 +1,1 @@
+btnBack.useHandCursor = false;

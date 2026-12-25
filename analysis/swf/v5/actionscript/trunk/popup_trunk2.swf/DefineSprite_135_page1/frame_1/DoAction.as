@@ -1,0 +1,11 @@
+var scr = this._parent._parent;
+trans_lb.setStyle("borderStyle","solid");
+trans_lb.setStyle("borderColor",0);
+trans_lb.cellRenderer = "transactionCell_mc";
+trans_lb.hScrollPolicy = "off";
+trans_lb.vScrollPolicy = "off";
+trans_lb.rowHeight = 19;
+trans_lb.multipleSelection = false;
+trans_lb.border_mc._visible = false;
+trans_lb.dataProvider = scr.aDP;
+trans_lb.vPosition = 0;

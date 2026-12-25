@@ -1,0 +1,2 @@
+stop();
+musicSound.stop();

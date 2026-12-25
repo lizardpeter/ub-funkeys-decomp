@@ -1,0 +1,404 @@
+class user.CUserTrunk
+{
+   var _oFamiliar;
+   var _oMood;
+   var dpFamiliars;
+   var dpJammers;
+   var dpMoods;
+   var root;
+   var user_cls;
+   var xTrunk;
+   function CUserTrunk(__xml, __owner)
+   {
+      this.root = MovieClip(utils.storages.CStaticStorage.getData("APP_ROOT"));
+      this.user_cls = __owner;
+      this.dpFamiliars = new Array();
+      this.dpMoods = new Array();
+      this.dpJammers = new Array();
+      this.xTrunk = utils.xml.CXMLUtils.findChildByName(__xml,"trunk",true);
+      if(this.xTrunk == null)
+      {
+         this.xTrunk = this.addNewNode(__xml,"trunk");
+         this.addNewNode(this.xTrunk,"items");
+         this.addNewNode(this.xTrunk,"familiars");
+         this.addNewNode(this.xTrunk,"moods");
+         this.addNewNode(this.xTrunk,"jammers");
+      }
+      this.setData(this.xTrunk);
+   }
+   function setData(xData)
+   {
+      this.dpFamiliars.removeAll();
+      this.dpMoods.removeAll();
+      this.dpJammers.removeAll();
+      if(xData == null)
+      {
+         return undefined;
+      }
+      var _loc5_ = xData.childNodes.length;
+      var _loc3_ = 0;
+      var _loc2_;
+      var _loc4_;
+      while(_loc3_ < _loc5_)
+      {
+         _loc2_ = xData.childNodes[_loc3_];
+         _loc4_ = _loc2_.nodeName.toLowerCase();
+         switch(_loc4_)
+         {
+            case "items":
+               this.parseItems(_loc2_);
+               break;
+            case "familiars":
+               this.parseFamiliars(_loc2_);
+               break;
+            case "jammers":
+               this.parseJammers(_loc2_);
+               break;
+            case "moods":
+               this.parseMoods(_loc2_);
+         }
+         _loc3_ = _loc3_ + 1;
+      }
+   }
+   function parseItems(xData)
+   {
+      CLogger.trace("CUserTrunk::parseItems: " + xData);
+      var _loc3_ = utils.xml.CXMLUtils.findChildrenByName(xData,"item",true);
+      var _loc4_ = _loc3_.length;
+      var _loc2_ = 0;
+      while(_loc2_ < _loc4_)
+      {
+         this.user_cls.itemsDP_cls.addItemDp(_loc3_[_loc2_]);
+         _loc2_ = _loc2_ + 1;
+      }
+   }
+   function findItem(id)
+   {
+      return this.user_cls.itemsDP_cls.findItem(id);
+   }
+   function addItem(oItem)
+   {
+      CLogger.trace("CUserTrunk::addItem: " + oItem.id);
+      if(oItem == null)
+      {
+         return undefined;
+      }
+      var _loc2_ = this.findItem(oItem.id);
+      var _loc4_;
+      if(_loc2_ == null)
+      {
+         _loc4_ = utils.xml.CXMLUtils.findChildByName(this.xTrunk,"items",true);
+         _loc2_ = this.addNewNode(_loc4_,"item");
+         _loc2_.attributes.id = oItem.id;
+         _loc2_.attributes.total = oItem.cnt;
+         _loc2_.attributes.used = 0;
+         this.user_cls.itemsDP_cls.addItemDp(_loc2_);
+      }
+      else
+      {
+         _loc2_.attributes.total = parseInt(_loc2_.attributes.total) + oItem.cnt;
+      }
+      this.user_cls.forceSaveProfile();
+   }
+   function parseFamiliars(xData)
+   {
+      CLogger.trace("CUserTrunk::parseFamiliars: " + xData);
+      var _loc3_ = utils.xml.CXMLUtils.findChildrenByName(xData,"familiar",true);
+      var _loc11_ = _loc3_.length;
+      var _loc2_ = 0;
+      var _loc4_;
+      var _loc6_;
+      var _loc10_;
+      var _loc5_;
+      while(_loc2_ < _loc11_)
+      {
+         _loc4_ = _loc3_[_loc2_].attributes.id;
+         _loc6_ = parseInt(_loc3_[_loc2_].attributes.time);
+         _loc10_ = parseInt(_loc3_[_loc2_].attributes.start);
+         _loc5_ = this.user_cls._DataMng.getFamiliarData(_loc4_);
+         this.dpFamiliars.addItem({id:_loc4_,time:_loc6_,start:_loc10_,xml:_loc3_[_loc2_],data:_loc5_});
+         _loc2_ = _loc2_ + 1;
+      }
+   }
+   function findFamiliar(id)
+   {
+      var _loc3_ = this.dpFamiliars.length;
+      var _loc2_ = 0;
+      while(_loc2_ < _loc3_)
+      {
+         if(this.dpFamiliars[_loc2_].id == id)
+         {
+            return this.dpFamiliars[_loc2_];
+         }
+         _loc2_ = _loc2_ + 1;
+      }
+   }
+   function addFamiliar(oFamiliar)
+   {
+      if(oFamiliar == null)
+      {
+         return undefined;
+      }
+      var _loc3_ = this.findFamiliar(oFamiliar.id);
+      var _loc5_;
+      var _loc4_;
+      if(_loc3_ == null)
+      {
+         _loc5_ = utils.xml.CXMLUtils.findChildByName(this.xTrunk,"familiars",true);
+         _loc4_ = this.addNewNode(_loc5_,"familiar");
+         _loc4_.attributes.id = oFamiliar.id;
+         _loc4_.attributes.start = 0;
+         _loc4_.attributes.time = oFamiliar.time;
+         this.dpFamiliars.addItem({id:oFamiliar.id,time:oFamiliar.time,start:0,xml:_loc4_,data:oFamiliar.data});
+      }
+      else
+      {
+         _loc3_.time += oFamiliar.time;
+         _loc3_.xml.attributes.time = _loc3_.time;
+      }
+      this.root.toolBar_mc.hlTrunk();
+      this.user_cls.forceSaveProfile();
+   }
+   function checkExpiredFamiliars(Void)
+   {
+      var _loc5_ = this.user_cls.getTimeAsMinutes(new Date());
+      var _loc3_ = false;
+      var _loc4_ = this.dpFamiliars.length;
+      var _loc2_ = 0;
+      while(_loc2_ < _loc4_)
+      {
+         if(this.dpFamiliars[_loc2_].time > 0 && this.dpFamiliars[_loc2_].start > 0 && this.dpFamiliars[_loc2_].start + this.dpFamiliars[_loc2_].time < _loc5_)
+         {
+            if(this.user_cls.hasArtefact("keystone",this.dpFamiliars[_loc2_].id))
+            {
+               this.user_cls.removeArtefact("keystone",this.dpFamiliars[_loc2_].id);
+               _loc3_ = true;
+            }
+            if(this._oFamiliar != null && this._oFamiliar.id == this.dpFamiliars[_loc2_].id)
+            {
+               this.setFamiliar(null);
+            }
+            else
+            {
+               this.root.screenMng_mc.setFamiliar(this._oFamiliar);
+            }
+            this.dpFamiliars[_loc2_].xml.removeNode();
+            this.dpFamiliars.removeItemAt(_loc2_);
+            _loc2_ = _loc2_ - 1;
+         }
+         _loc2_ = _loc2_ + 1;
+      }
+      if(_loc3_)
+      {
+         this.root.popupMng_mc.getPopupByType("magic_box").content_mc.code_mc.setItems();
+         this.root.toolBar_mc.hlMagicBox();
+         this.root.toolBar_mc.hlTrunk();
+      }
+   }
+   function setFamiliar(oFamiliar)
+   {
+      CLogger.trace("CUserTrunk::setFamiliar: " + oFamiliar.id);
+      if(this._oFamiliar != null && this._oFamiliar.id == oFamiliar.id)
+      {
+         return undefined;
+      }
+      this._oFamiliar = oFamiliar.data;
+      var _loc3_;
+      if(this._oFamiliar != null)
+      {
+         if(oFamiliar.start == 0)
+         {
+            _loc3_ = this.user_cls.getTimeAsMinutes(new Date());
+            oFamiliar.start = _loc3_;
+            oFamiliar.xml.attributes.start = _loc3_;
+         }
+         this.checkSuperDuper();
+      }
+      this.root.toolBar_mc.setFamiliar(this._oFamiliar);
+      this.root.screenMng_mc.setFamiliar(this._oFamiliar);
+   }
+   function checkSuperDuper(Void)
+   {
+      if(this.isSuperDuper())
+      {
+         if(!this.user_cls.hasArtefact("keystone",this._oFamiliar.id))
+         {
+            this.user_cls.setArtefact("keystone",this._oFamiliar.id,{rid:"",a:"1"});
+            this.root.popupMng_mc.getPopupByType("magic_box").content_mc.code_mc.setItems();
+            this.root.toolBar_mc.hlMagicBox();
+            if(this.user_cls.findMilestone("55") == null)
+            {
+               this.root.popupMng_mc.openMilestonePopup("55");
+            }
+            else
+            {
+               this.root.popupMng_mc.openPopup("keystone",this.root.MsgMng.getMsgById("keystone_in"),5);
+            }
+         }
+      }
+   }
+   function isSuperDuper(Void)
+   {
+      return this._oFamiliar != null && this._oFamiliar.funkID == this.user_cls._DataMng.getNormalFunkeyByName(this.user_cls.getBittyByte().name).id;
+   }
+   function parseJammers(xData)
+   {
+      var _loc3_ = utils.xml.CXMLUtils.findChildrenByName(xData,"jammer",true);
+      var _loc13_ = _loc3_.length;
+      var _loc2_ = 0;
+      var _loc4_;
+      var _loc5_;
+      var _loc6_;
+      var _loc7_;
+      while(_loc2_ < _loc13_)
+      {
+         _loc4_ = _loc3_[_loc2_].attributes.id;
+         _loc5_ = parseInt(_loc3_[_loc2_].attributes.total);
+         _loc6_ = parseInt(_loc3_[_loc2_].attributes.used);
+         _loc7_ = this.user_cls._DataMng.getJammerData(_loc4_);
+         this.dpJammers.addItem({id:_loc4_,total:_loc5_,used:_loc6_,xml:_loc3_[_loc2_],data:_loc7_});
+         _loc2_ = _loc2_ + 1;
+      }
+   }
+   function findJammer(id)
+   {
+      var _loc3_ = this.dpJammers.length;
+      var _loc2_ = 0;
+      while(_loc2_ < _loc3_)
+      {
+         if(this.dpJammers[_loc2_].id == id)
+         {
+            return this.dpJammers[_loc2_];
+         }
+         _loc2_ = _loc2_ + 1;
+      }
+   }
+   function addJammer(oJammer)
+   {
+      CLogger.trace("CUserTrunk::oJammer: " + oJammer.id);
+      if(oJammer == null)
+      {
+         return undefined;
+      }
+      var _loc3_ = this.findJammer(oJammer.id);
+      CLogger.trace("CUserTrunk::oJammerExists: " + _loc3_);
+      var _loc5_;
+      var _loc4_;
+      if(_loc3_ == null)
+      {
+         _loc5_ = utils.xml.CXMLUtils.findChildByName(this.xTrunk,"jammers",true);
+         _loc4_ = this.addNewNode(_loc5_,"jammer");
+         _loc4_.attributes.id = oJammer.id;
+         _loc4_.attributes.total = oJammer.cnt;
+         _loc4_.attributes.used = 0;
+         this.dpJammers.addItem({id:oJammer.id,total:oJammer.cnt,used:0,xml:_loc4_,data:oJammer.data});
+      }
+      else
+      {
+         _loc3_.total += oJammer.cnt;
+         _loc3_.xml.total = _loc3_.total;
+      }
+      this.root.toolBar_mc.hlTrunk();
+      this.user_cls.forceSaveProfile();
+   }
+   function hasJammer(Void)
+   {
+      CLogger.trace("CUserTrunk::hasJammer: ");
+      var _loc3_ = this.dpJammers.length;
+      var _loc2_ = 0;
+      while(_loc2_ < _loc3_)
+      {
+         if(this.dpJammers[_loc2_].total > this.dpJammers[_loc2_].used)
+         {
+            return true;
+         }
+         _loc2_ = _loc2_ + 1;
+      }
+      return false;
+   }
+   function activateJammer(Void)
+   {
+      CLogger.trace("CUserTrunk::activateJammer: " + oJammer.id);
+      var oJammer;
+      var _loc3_ = this.dpJammers.length;
+      var _loc2_ = 0;
+      while(_loc2_ < _loc3_)
+      {
+         if(this.dpJammers[_loc2_].total > this.dpJammers[_loc2_].used)
+         {
+            oJammer = this.dpJammers[_loc2_];
+            break;
+         }
+         _loc2_ = _loc2_ + 1;
+      }
+      if(oJammer != null)
+      {
+         this.dpJammers[_loc2_].used++;
+         this.dpJammers[_loc2_].xml.attributes.used = this.dpJammers[_loc2_].used;
+      }
+      return oJammer;
+   }
+   function parseMoods(xData)
+   {
+      var _loc5_ = utils.xml.CXMLUtils.findChildrenByName(xData,"mood",true);
+      var _loc9_ = _loc5_.length;
+      var _loc2_ = 0;
+      var _loc3_;
+      var _loc4_;
+      while(_loc2_ < _loc9_)
+      {
+         _loc3_ = _loc5_[_loc2_].attributes.id;
+         _loc4_ = this.user_cls._DataMng.getMoodData(_loc3_);
+         this.dpMoods.addItem({id:_loc3_,xml:_loc5_[_loc2_],data:_loc4_});
+         _loc2_ = _loc2_ + 1;
+      }
+   }
+   function findMood(id)
+   {
+      var _loc3_ = this.dpMoods.length;
+      var _loc2_ = 0;
+      while(_loc2_ < _loc3_)
+      {
+         if(this.dpMoods[_loc2_].id == id)
+         {
+            return this.dpMoods[_loc2_];
+         }
+         _loc2_ = _loc2_ + 1;
+      }
+   }
+   function addMood(oMood)
+   {
+      if(oMood == null)
+      {
+         return undefined;
+      }
+      var _loc5_ = this.findMood(oMood.id);
+      var _loc4_;
+      var _loc3_;
+      if(_loc5_ == null)
+      {
+         _loc4_ = utils.xml.CXMLUtils.findChildByName(this.xTrunk,"moods",true);
+         _loc3_ = this.addNewNode(_loc4_,"mood");
+         _loc3_.attributes.id = oMood.id;
+         this.dpMoods.addItem({id:oMood.id,xml:_loc3_,data:oMood.data});
+      }
+      this.root.toolBar_mc.hlTrunk();
+      this.user_cls.forceSaveProfile();
+   }
+   function setMood(oMood)
+   {
+      CLogger.trace("CUserTrunk::setMood: " + oMood.id);
+      if(this._oMood != null && this._oMood.id == oMood.id)
+      {
+         return undefined;
+      }
+      this._oMood = oMood.data;
+      this.root.screenMng_mc.setMood(this._oMood);
+   }
+   function addNewNode(__xml, __name)
+   {
+      var _loc1_ = new XML("<" + __name + "/>").firstChild;
+      __xml.appendChild(_loc1_);
+      return _loc1_;
+   }
+}

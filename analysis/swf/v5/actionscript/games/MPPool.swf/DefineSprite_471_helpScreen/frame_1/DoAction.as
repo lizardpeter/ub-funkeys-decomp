@@ -1,0 +1,1 @@
+transparentBtn.useHandCursor = false;
