@@ -37,8 +37,12 @@ class DelphiError(Exception):
 
 
 def path(name):
-    """Windows takes slashes for backslashes, several for one, and a folder with or without one at the end."""
-    return re.sub(r"[\\/]+", r"\\", name).rstrip("\\")
+    """The full name of a file. Windows takes slashes for backslashes, several for one, and a folder with or without one
+    at the end. The current folder is C:\\Game."""
+    name = re.sub(r"[\\/]+", r"\\", name).rstrip("\\")
+    if name[1:2] != ":":
+        name = "C:\\Game\\" + name
+    return re.sub(r"\\[^\\]+\\\.\.(?=\\)", "", name)
 
 
 class Original:
@@ -65,8 +69,9 @@ class Original:
             uc.mem_write(TLS_INDEX[build], bytes(4))
         uc.reg_write(UC_X86_REG_FPCW, 0x1332)  # Delphi's setting for floating point: 64-bit mantissa
         self.sizes = {}
-        self.files, self.folders, self.handles, self.error, self.failure = {}, set(), {}, 0, None
-        self.hooks, self.frames, self.next_stub = {}, [], STUBS + 0x8000
+        self.files, self.folders, self.handles, self.searches, self.error, self.failure = {}, set(), {}, {}, 0, None
+        self.hooks, self.frames, self.next_stub, self.interrupt = {}, [], STUBS + 0x8000, None
+        self.windows = {}  # a test's own answers for Windows functions, by name
         self.handler_done = self.stub(self._handler_done, 0)
         self.top = HEAP + 0x1000
         uc.hook_add(UC_HOOK_CODE, self._stub, begin=STUBS, end=STUBS + 0xFFFF)
@@ -135,7 +140,8 @@ class Original:
         self.top, image, heap, tib = saved
         for va, data in ((self.base, image), (HEAP, heap), (TIB, tib)):
             self.uc.mem_write(va, data)
-        self.sizes, self.files, self.folders, self.handles, self.error, self.frames = {}, {}, set(), {}, 0, []
+        self.sizes, self.files, self.folders, self.handles, self.searches = {}, {}, set(), {}, {}
+        self.error, self.frames, self.interrupt = 0, [], None
 
     # calls
     def call(self, va, *args):
@@ -297,13 +303,13 @@ class Original:
             self.failure = e
             uc.emu_stop()
             return
-        handler = getattr(self, "w_" + name, None) if name else None
+        handler = self.windows.get(name) or getattr(self, "w_" + name, None) if name else None
         if handler is None:
             self.failure = RuntimeError(f"no answer for Windows function {name}")
             uc.emu_stop()
             return
         sp = uc.reg_read(UC_X86_REG_ESP)
-        n = handler.__code__.co_argcount - 1
+        n = handler.__code__.co_argcount - (handler.__name__[:2] == "w_")
         back, *args = struct.unpack(f"<{n + 1}I", uc.mem_read(sp, 4 * n + 4))
         try:
             result = handler(*args)
@@ -313,7 +319,15 @@ class Original:
             return
         uc.reg_write(UC_X86_REG_EAX, (result or 0) & 0xFFFFFFFF)
         uc.reg_write(UC_X86_REG_ESP, sp + 4 + 4 * n - 4)  # the stub's own RET pops the last 4
-        uc.mem_write(sp + 4 * n, struct.pack("<I", back))
+        uc.mem_write(sp + 4 * n, struct.pack("<I", self._by_way_of(back)))
+
+    def _by_way_of(self, back):
+        """Where to go on after a Windows function: first to self.interrupt (code, EAX, EDX), if a test has set that."""
+        if not self.interrupt:
+            return back
+        (code, eax, edx), self.interrupt = self.interrupt, None
+        return self.alloc(b"\x68" + struct.pack("<I", back) + b"\x60\xB8" + struct.pack("<I", eax) + b"\xBA" +
+                          struct.pack("<I", edx) + b"\xB9" + struct.pack("<I", code) + b"\xFF\xD1\x61\xC3")
 
     def w_LocalAlloc(self, flags, size):
         return self.alloc(bytes(size))
@@ -411,8 +425,8 @@ class Original:
             return 0xFFFFFFFF
         if new:
             self.files[name] = bytearray()
-        if name not in self.files:
-            self.error = 2
+        if name not in self.files or "locked" in name:
+            self.error = 2 if name not in self.files else 32
             return 0xFFFFFFFF
         handle = 0x100 + 4 * len(self.handles)
         self.handles[handle] = [name, 0]
@@ -448,14 +462,29 @@ class Original:
         return at
 
     def w_FindFirstFileA(self, name, data):
-        name = path(self.text(name))
-        if name not in self.files and name not in self.folders:
-            self.error = 2
-            return 0xFFFFFFFF
-        size = len(self.files.get(name, b""))
-        self.uc.mem_write(data, struct.pack("<I24xII8x", 0x20 if name in self.files else 0x10, 0, size) +
-                          name.rpartition("\\")[2].encode("cp1252", "replace") + b"\0")
-        return 0x90
+        folder, _, last = path(self.text(name)).rpartition("\\")
+        if "*" in last:
+            inside = [n[len(folder) + 1:] for n in (*self.files, *self.folders) if n.startswith(folder + "\\")]
+            names = [".", "..", *sorted((n for n in inside if "\\" not in n), key=str.upper)]
+        else:
+            names = [last] * (f"{folder}\\{last}" in self.files or f"{folder}\\{last}" in self.folders)
+        handle = 0x9000 + 4 * len(self.searches)
+        self.searches[handle] = folder, names
+        if self.w_FindNextFileA(handle, data):
+            return handle
+        self.error = 2
+        return 0xFFFFFFFF
+
+    def w_FindNextFileA(self, handle, data):
+        folder, names = self.searches[handle]
+        if not names:
+            self.error = 18
+            return 0
+        name = names.pop(0)
+        file = self.files.get(f"{folder}\\{name}")
+        self.uc.mem_write(data, struct.pack("<I24xII8x", 0x10 if file is None else 0x20, 0, len(file or b"")) +
+                          name.encode("cp1252", "replace") + b"\0")
+        return 1
 
     def w_FindClose(self, handle):
         return 1
@@ -485,6 +514,13 @@ class Original:
 
     def w_DeleteFileA(self, name):
         return self.files.pop(path(self.text(name)), None) is not None
+
+    def w_RemoveDirectoryA(self, name):
+        name = path(self.text(name))
+        if name not in self.folders or any(n.startswith(name + "\\") for n in (*self.files, *self.folders)):
+            return 0
+        self.folders.remove(name)
+        return 1
 
     def w_MoveFileA(self, old, new):
         old, new = path(self.text(old)), path(self.text(new))
@@ -528,3 +564,45 @@ class Original:
     def w_CompareStringA(self, locale, flags, a, m, b, n):
         a, b = (self.read(p, k).decode("cp1252", "replace").lower() for p, k in ((a, m), (b, n)))
         return 2 + (a > b) - (a < b)
+
+    def w_GetModuleHandleA(self, name):
+        return 0x500
+
+    def w_GetProcAddress(self, module, name):
+        """The address of an answer below or in self.windows; 0 for others, and Delphi then takes its own function."""
+        name = self.text(name)
+        if name not in self.windows and not hasattr(self, "w_" + name):
+            return 0
+        va = self.next_stub
+        self.next_stub += 4
+        self.uc.mem_write(va, b"\xC3")
+        self.names[va] = name
+        return va
+
+    def w_StringFromCLSID(self, guid, target):
+        a, b, c, *rest = struct.unpack("<IHH8B", self.read(guid, 16))
+        text = f"{{{a:08X}-{b:04X}-{c:04X}-{bytes(rest[:2]).hex()}-{bytes(rest[2:]).hex()}}}".upper()
+        self.uc.mem_write(target, struct.pack("<I", self.alloc(text.encode("utf-16-le") + b"\0\0")))
+        return 0
+
+    def w_CoTaskMemFree(self, va):
+        return 0
+
+    def w_VarI4FromStr(self, text, locale, flags, target):
+        try:
+            self.uc.mem_write(target, struct.pack("<i", int(self.read_widestring(text))))
+        except (ValueError, struct.error):
+            return 0x80020005  # DISP_E_TYPEMISMATCH
+        return 0
+
+    def w_GetPrivateProfileStringA(self, section, key, default, target, size, name):
+        value, here = self.text(default), False
+        for line in bytes(self.files.get(path(self.text(name)), b"")).decode("cp1252").splitlines():
+            if line.startswith("["):
+                here = line[1:].partition("]")[0].lower() == self.text(section).lower()
+            elif here and line.partition("=")[0].strip().lower() == self.text(key).lower():
+                value = line.partition("=")[2].strip()
+                break
+        raw = value.encode("cp1252")[:size - 1]
+        self.uc.mem_write(target, raw + b"\0")
+        return len(raw)

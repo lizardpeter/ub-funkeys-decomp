@@ -9,6 +9,15 @@ interface
 uses
   SysUtils, Classes;
 
+type
+  { FindFirst finds everything in a folder, sorted by name as on an NTFS disk, with '.' and '..' }
+  TSearchRec = record
+    Attr: Integer;
+    Name: AnsiString;
+    Names: TStringList;
+    At: Integer;
+  end;
+
 function LocalPath(const Name: AnsiString): AnsiString;
 function FileExists(const Name: AnsiString): Boolean;
 function DirectoryExists(const Name: AnsiString): Boolean;
@@ -19,6 +28,11 @@ function CopyFile(const Source, Target: AnsiString; FailIfExists: Boolean): Bool
 procedure FileSetReadOnly(const Name: AnsiString; ReadOnly: Boolean);
 function FileSizeOf(const Name: AnsiString): Integer;
 function ExtractFilePath(const Name: AnsiString): AnsiString;
+function ExtractFileName(const Name: AnsiString): AnsiString;
+function RemoveDir(const Name: AnsiString): Boolean;
+function FindFirst(const Pattern: AnsiString; Attr: Integer; var F: TSearchRec): Integer;
+function FindNext(var F: TSearchRec): Integer;
+procedure FindClose(var F: TSearchRec);
 
 implementation
 
@@ -86,12 +100,12 @@ end;
 
 function FileSizeOf(const Name: AnsiString): Integer;
 var
-  Found: TSearchRec;
+  Found: SysUtils.TSearchRec;
 begin
   Result := -1;
-  if FindFirst(LocalPath(Name), faAnyFile, Found) = 0 then
+  if SysUtils.FindFirst(LocalPath(Name), faAnyFile, Found) = 0 then
     Result := Found.Size;
-  FindClose(Found);
+  SysUtils.FindClose(Found);
 end;
 
 function ExtractFilePath(const Name: AnsiString): AnsiString;
@@ -102,6 +116,48 @@ begin
   while (I > 0) and not (Name[I] in ['\', ':']) do
     Dec(I);
   Result := Copy(Name, 1, I);
+end;
+
+function ExtractFileName(const Name: AnsiString): AnsiString;
+begin
+  Result := Copy(Name, Length(ExtractFilePath(Name)) + 1, MaxInt);
+end;
+
+function RemoveDir(const Name: AnsiString): Boolean;
+begin
+  Result := SysUtils.RemoveDir(LocalPath(Name));
+end;
+
+function FindFirst(const Pattern: AnsiString; Attr: Integer; var F: TSearchRec): Integer;
+var
+  Found: SysUtils.TSearchRec;
+begin
+  F.Names := TStringList.Create;
+  F.Names.UseLocale := False;
+  if SysUtils.FindFirst(LocalPath(ExtractFilePath(Pattern)) + '*', faAnyFile, Found) = 0 then
+    repeat
+      F.Names.AddObject(Found.Name, TObject(PtrInt(Found.Attr)));
+    until SysUtils.FindNext(Found) <> 0;
+  SysUtils.FindClose(Found);
+  F.Names.Sort;
+  F.At := -1;
+  Result := FindNext(F);
+end;
+
+function FindNext(var F: TSearchRec): Integer;
+begin
+  Inc(F.At);
+  Result := 18;  // no more files
+  if F.At >= F.Names.Count then
+    Exit;
+  F.Name := F.Names[F.At];
+  F.Attr := PtrInt(F.Names.Objects[F.At]);
+  Result := 0;
+end;
+
+procedure FindClose(var F: TSearchRec);
+begin
+  FreeAndNil(F.Names);
 end;
 
 end.

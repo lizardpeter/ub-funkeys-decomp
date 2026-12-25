@@ -7,7 +7,7 @@ unit uFlashManager;
 interface
 
 uses
-  SysUtils, Classes, Timers, XmlNodes, uConstances, uDataProcessing, uLogger;
+  SysUtils, Classes, Timers, Desktop, XmlNodes, uConstances, uDataProcessing, uDebugWindow, uLogger;
 
 type
   TFlashManager = class(TObject)
@@ -18,7 +18,6 @@ type
     FEarlyCount: Integer;                    // 00DC
     FWaiting: Boolean;                       // 00E0: the movie has not asked for the next message yet
     FQueue: array of WideString;             // 00E4: a TWideStringList
-    FCommands: TDataProcessing;              // 00F0
     procedure SendTimer(Sender: TObject);
     procedure AnswerTimer(Sender: TObject);
     procedure SendEarly;
@@ -26,6 +25,7 @@ type
     procedure LoadMain;
   public
     SendDelay, AnswerDelay: TTimer;          // 0004, 0008
+    Commands: TDataProcessing;               // 00F0
     NetThread: TObject;                      // 00F4
     constructor Create(Flash: TFlashPlayer);
     destructor Destroy; override;
@@ -55,7 +55,7 @@ begin
   AnswerDelay.Interval := 10001;
   AnswerDelay.OnTimer := AnswerTimer;
   FLoaded := False;
-  FCommands := TDataProcessing.Create;
+  Commands := TDataProcessing.Create;
   FFlash := Flash;
   LoadMain;
 end;
@@ -63,7 +63,7 @@ end;
 // 004C57FC
 destructor TFlashManager.Destroy;
 begin
-  FreeAndNil(FCommands);
+  FreeAndNil(Commands);
   SendDelay.Free;
   AnswerDelay.Free;
   inherited Destroy;
@@ -73,6 +73,7 @@ end;
 procedure TFlashManager.LoadMain;
 begin
   FFlash.LoadMovie(AppPath + 'Main.swf');
+  FFlash.Play;
   FWaiting := False;
 end;
 
@@ -131,11 +132,12 @@ begin
             Text := Text + Document.ChildNodes[1].ChildNodes[I].XML;
         Text := Prolog + '<netcommands>' + Text + '</error></netcommands>';
         FlashLog.Write('NetMgr: previous netcommand is not completed');
+        DebugLog('NetMgr: previous netcommand is not completed', dkError, dsServer);
         Send(Text);
       end;
     if Document.ChildNodes[1].NodeName = 'commands' then
     begin
-      FCommands.Execute(Document.ChildNodes[1], Answer.ChildNodes[1]);
+      Commands.Execute(Document.ChildNodes[1], Answer.ChildNodes[1]);
       if (Answer.ChildNodes[1].NodeName = 'commands') and (Answer.ChildNodes[1].ChildNodes.Count <> 0) then
         Send(Answer.XML);
     end;

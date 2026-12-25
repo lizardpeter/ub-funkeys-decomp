@@ -30,22 +30,66 @@ UBFunkeys_v5	00487444	matches	src/native/uCrypt.pas	Tested by test_program
 UBFunkeys_v5	004875A8	matches	src/native/uCommandParser.pas	Tested by test_program
 UBFunkeys_v5	0048772C	matches	src/native/uCommandParser.pas	Tested by test_program
 UBFunkeys_v5	004877D0	matches	src/native/uCommandParser.pas	Tested by test_program
+UBFunkeys_v5	004879A0	matches	src/native/uDebugWindow.pas	Tested by test_program
 UBFunkeys_v5	0049944C	matches	src/native/uSettings.pas	Tested by test_program
 UBFunkeys_v5	004994B8	matches	src/native/uSettings.pas	Tested by test_program
 UBFunkeys_v5	004994E8	matches	src/native/uSettings.pas	Tested by test_program
 UBFunkeys_v5	0049959C	matches	src/native/uSettings.pas	Tested by test_program
+UBFunkeys_v5	004B6528	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B6598	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B6608	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B66CC	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B6AB8	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B6CA0	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B6DB8	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B6E50	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B6E88	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B6FD0	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B72A8	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B74AC	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B7A94	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B7FD8	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B80E4	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B8218	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004B8290	matches	src/native/uFlashManagerAS3.pas	Tested by test_program
+UBFunkeys_v5	004BB150	matches	src/native/uLoadUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BB250	matches	src/native/uLoadUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BB390	matches	src/native/uLoadUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BB850	matches	src/native/uLoadUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BBB18	matches	src/native/uLoadUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BBF84	matches	src/native/uLoadUpdate.pas	Tested by test_program; its handler for errors is not reached
+UBFunkeys_v5	004BC4EC	matches	src/native/uLoadUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BC6FC	matches	src/native/uLoadUpdate.pas	Tested by test_program
 UBFunkeys_v5	004BC90C	matches	src/native/uLists.pas	Tested by test_program
-UBFunkeys_v5	004BCA68	compiles	src/native/uLists.pas	
-UBFunkeys_v5	004BCA9C	compiles	src/native/uLists.pas	
-UBFunkeys_v5	004BCAA4	compiles	src/native/uLists.pas	
-UBFunkeys_v5	004BCAAC	compiles	src/native/uLists.pas	
-UBFunkeys_v5	004BCAB8	compiles	src/native/uLists.pas	
-UBFunkeys_v5	004BCACC	compiles	src/native/uLists.pas	
-UBFunkeys_v5	004BCAFC	compiles	src/native/uLists.pas	
-UBFunkeys_v5	004BF928	compiles	src/native/uUtils.pas	Builds the text; the original also sends it
+UBFunkeys_v5	004BCA68	matches	src/native/uLists.pas	Tested by test_program
+UBFunkeys_v5	004BCA9C	matches	src/native/uLists.pas	Tested by test_program
+UBFunkeys_v5	004BCAA4	matches	src/native/uLists.pas	Tested by test_program
+UBFunkeys_v5	004BCAAC	matches	src/native/uLists.pas	Tested by test_program
+UBFunkeys_v5	004BCAB8	matches	src/native/uLists.pas	Tested by test_program
+UBFunkeys_v5	004BCACC	matches	src/native/uLists.pas	Tested by test_program
+UBFunkeys_v5	004BCAFC	matches	src/native/uLists.pas	Tested by test_program
+UBFunkeys_v5	004BCBE8	matches	src/native/uCheckUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BCD54	matches	src/native/uCheckUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BCDEC	matches	src/native/uCheckUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BD29C	matches	src/native/uCheckUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BD710	matches	src/native/uCheckUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BE008	matches	src/native/uCheckUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BE2F8	matches	src/native/uCheckUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BE960	matches	src/native/uCheckUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BEB8C	matches	src/native/uCheckUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BF0E8	matches	src/native/uCheckUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BF284	matches	src/native/uCheckUpdate.pas	Tested by test_program
+UBFunkeys_v5	004BF300	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004BF308	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004BF310	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004BF3A8	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004BF928	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004BFB04	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004BFB1C	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004BFB44	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004BFCB0	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004BFE64	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004BFEFC	matches	src/native/lib/WinFiles.pas	Tested by test_program
 UBFunkeys_v5	004BFF78	matches	src/native/lib/WinFiles.pas	Tested by test_program
 UBFunkeys_v5	004C00B8	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004C0300	matches	src/native/uUtils.pas	Tested by test_program
@@ -56,19 +100,47 @@ UBFunkeys_v5	004C0960	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004C09DC	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004C0C5C	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004C0CFC	matches	src/native/uUtils.pas	Tested by test_program
-UBFunkeys_v5	004C1C30	matches	src/native/uDataProcessing.pas	Tested by test_program
-UBFunkeys_v5	004C2794	compiles	src/native/uDataProcessing.pas	Without the timer for the queue of updates
-UBFunkeys_v5	004C2818	compiles	src/native/uDataProcessing.pas	Without ending updates
+UBFunkeys_v5	004C0F40	matches	src/native/uPlacesWindow.pas	Tested by test_program; without border style and color
+UBFunkeys_v5	004C10E8	matches	src/native/uPlacesWindow.pas	Tested by test_program
+UBFunkeys_v5	004C1128	matches	src/native/uPlacesWindow.pas	Tested by test_program
+UBFunkeys_v5	004C11CC	matches	src/native/uRadicaManager.pas	Tested by test_program
+UBFunkeys_v5	004C123C	matches	src/native/uRadicaManager.pas	Tested by test_program
+UBFunkeys_v5	004C1524	matches	src/native/uRadicaManager.pas	Tested by test_program
+UBFunkeys_v5	004C1A28	matches	src/native/uRadicaManager.pas	Tested by test_program
+UBFunkeys_v5	004C1C30	matches	src/native/uRadicaManager.pas	Tested by test_program
+UBFunkeys_v5	004C1E4C	matches	src/native/uRadicaManager.pas	Tested by test_program
+UBFunkeys_v5	004C2240	matches	src/native/uRadicaManager.pas	Tested by test_program
+UBFunkeys_v5	004C2438	matches	src/native/uRadicaManager.pas	Tested by test_program; reading the version is a stand-in
+UBFunkeys_v5	004C256C	matches	src/native/uRadicaManager.pas	Tested by test_program
+UBFunkeys_v5	004C2794	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C2818	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C2850	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C288C	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C2C58	matches	src/native/uDataProcessing.pas	Tested by test_program
 UBFunkeys_v5	004C2E7C	matches	src/native/uDataProcessing.pas	Tested by test_program
 UBFunkeys_v5	004C3280	matches	src/native/uDataProcessing.pas	Tested by test_program
 UBFunkeys_v5	004C372C	matches	src/native/uDataProcessing.pas	Tested by test_program
 UBFunkeys_v5	004C394C	matches	src/native/uDataProcessing.pas	Tested by test_program
 UBFunkeys_v5	004C3C50	matches	src/native/uDataProcessing.pas	Tested by test_program
 UBFunkeys_v5	004C3FC4	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C40A8	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C40DC	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C4110	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C41AC	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C4214	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C4250	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C428C	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C4300	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C4398	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C44C8	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C4504	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C4658	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C47C0	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C4918	matches	src/native/uDataProcessing.pas	Tested by test_program
 UBFunkeys_v5	004C4B20	matches	src/native/uFlashManager.pas	Tested by test_program
 UBFunkeys_v5	004C4D10	matches	src/native/uFlashManager.pas	Tested by test_program
 UBFunkeys_v5	004C4D98	compiles	src/native/uFlashManager.pas	Tested by test_program, but starting a request to the game server is missing
-UBFunkeys_v5	004C57FC	compiles	src/native/uFlashManager.pas	
+UBFunkeys_v5	004C57FC	matches	src/native/uFlashManager.pas	Tested by test_program
 UBFunkeys_v5	004C5860	matches	src/native/uFlashManager.pas	Tested by test_program
 UBFunkeys_v5	004C58C4	matches	src/native/uFlashManager.pas	Tested by test_program
 UBFunkeys_v5	004C58EC	matches	src/native/uFlashManager.pas	Tested by test_program
@@ -76,3 +148,19 @@ UBFunkeys_v5	004C58F4	matches	src/native/uFlashManager.pas	Tested by test_progra
 UBFunkeys_v5	004C5914	matches	src/native/uFlashManager.pas	Tested by test_program
 UBFunkeys_v5	004C592C	matches	src/native/uFlashManager.pas	Tested by test_program
 UBFunkeys_v5	004C5988	matches	src/native/uFlashManager.pas	Tested by test_program
+UBFunkeys_v5	004C5E04	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C61B0	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C62B0	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C631C	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C6460	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C6494	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C6544	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C6680	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C69F8	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C6BF4	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C6DDC	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C6EC8	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C6F88	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C7058	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C70CC	matches	src/native/uMainForm.pas	Tested by test_program
+UBFunkeys_v5	004C70D4	matches	src/native/uMainForm.pas	Tested by test_program

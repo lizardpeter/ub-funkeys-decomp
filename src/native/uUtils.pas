@@ -6,9 +6,15 @@ unit uUtils;
 interface
 
 uses
-  SysUtils, Classes, Variants, WinFiles, XmlNodes, uLogger;
+  SysUtils, Classes, Variants, WinFiles, XmlNodes, Desktop, Web, uConstances, uLogger, uDebugWindow;
 
-function UpdateAnswer(const Name: WideString; Result_: Integer; const Reason, More: WideString): WideString;
+function DownloadedBytes: LongWord;
+procedure ResetDownloadedBytes;
+function DownloadFile(const Url: AnsiString; const FileName: WideString; Timeout: Integer; const Log: TLogger;
+  Count: Boolean): Boolean;
+procedure SendUpdateAnswer(const Name: WideString; Result_: Integer; const Reason, More: WideString);
+function IsOnline: Boolean;
+function NewGuid: AnsiString;
 function ReplaceFirst(var Text: WideString; const Old, New: WideString): Boolean;
 procedure FormatPercent(Value, Total: LongWord; Digits: Byte; Separator: AnsiChar; var Text: AnsiString);
 function DeleteFileForSure(const FileName: AnsiString): Boolean;
@@ -25,11 +31,115 @@ function CDataElement(const Node: IXMLNode): WideString;
 
 implementation
 
-// 004BF928 builds this and hands it to TFlashManager.Send
-function UpdateAnswer(const Name: WideString; Result_: Integer; const Reason, More: WideString): WideString;
+uses
+  uMainForm;
+
+var
+  Downloaded: LongWord;  // 004CE1FC
+
+// 004BF300
+function DownloadedBytes: LongWord;
 begin
-  Result := '<?xml version="1.0" encoding="UTF-8"?><commands><' + Name + ' result="' + IntToStr(Result_) + '" reason="' +
-    Reason + '" ' + More + ' /></commands>';
+  Result := Downloaded;
+end;
+
+// 004BF308
+procedure ResetDownloadedBytes;
+begin
+  Downloaded := 0;
+end;
+
+// 004BF310; 0 when the server's answer has no status
+function HttpStatus: Integer;
+var
+  S: AnsiString;
+begin
+  Result := 0;
+  S := TheWeb.Status;
+  if S <> '' then
+    Result := StrToInt(S);
+end;
+
+// 004BF3A8
+function DownloadFile(const Url: AnsiString; const FileName: WideString; Timeout: Integer; const Log: TLogger;
+  Count: Boolean): Boolean;
+var
+  Target: file;
+  Buffer: array[0..1023] of Byte;
+  Done, Total, Status: Integer;
+begin
+  Result := False;
+  Total := 0;
+  try
+    if not TheWeb.Start(ExeName, Timeout) then
+    begin
+      Log.Write('ERROR InternetOpen() uUtils function: DownloadFile()');
+      Exit;
+    end;
+    if not TheWeb.Open(Url) then
+    begin
+      Log.Write('ERROR InternetOpenURL() uUtils function: DownloadFile()');
+      TheWeb.Close;
+      Exit;
+    end;
+    Status := HttpStatus;
+    if Status <> 200 then
+    begin
+      Log.Write(Format('ERROR: HTTP status code = %d', [Status]));
+      TheWeb.Close;
+      Exit;
+    end;
+    AssignFile(Target, LocalPath(FileName));
+    Rewrite(Target, 1);
+    repeat
+      if not TheWeb.Read(Buffer, SizeOf(Buffer), Done) then
+      begin
+        Log.Write('ERROR InternetReadFile() uUtils function: DownLoadFile()');
+        CloseFile(Target);
+        TheWeb.Close;
+        if Count then
+          Dec(Downloaded, Total);
+        Exit;
+      end;
+      BlockWrite(Target, Buffer, Done);
+      if Count then
+        Inc(Downloaded, Done);
+      Inc(Total, Done);
+    until Done = 0;
+    CloseFile(Target);  // B0022: both handles stay open
+    Result := True;
+  except
+    on E: Exception do
+    begin
+      Log.Write('EXCEPTION: ' + E.Message + ' uUtils function: DownloadFile()');
+      if Count then
+        Dec(Downloaded, Total);
+      TheWeb.Close;
+      try
+        CloseFile(Target);
+      except
+      end;
+    end;
+  end;
+end;
+
+// 004BF928
+procedure SendUpdateAnswer(const Name: WideString; Result_: Integer; const Reason, More: WideString);
+begin
+  MainForm.FlashManager.Send('<?xml version="1.0" encoding="UTF-8"?><commands><' + Name + ' result="' +
+    WideString(IntToStr(Result_)) + '" reason="' + Reason + '" ' + More + ' /></commands>');
+end;
+
+// 004BFB04
+function IsOnline: Boolean;
+begin
+  Result := TheWeb.Online;
+end;
+
+// 004BFB1C
+function NewGuid: AnsiString;
+begin
+  Result := TheDesktop.NewGuid;
 end;
 
 // 004BFB44. Goes through ANSI text, so characters outside the Windows code page are lost
@@ -217,7 +327,10 @@ begin
     end;
   except
     on E: Exception do
+    begin
       FlashLog.Write('Base64ToJpeg EXCEPTION: ' + E.Message);
+      DebugLog('Base64ToJpeg EXCEPTION: ' + E.Message, dkError, dsImages);
+    end;
   end;
 end;
 
@@ -241,7 +354,10 @@ begin
     end;
   except
     on E: Exception do
+    begin
       FlashLog.Write('JpegToBase64 EXCEPTION: ' + E.Message);
+      DebugLog('JpegToBase64 EXCEPTION: ' + E.Message, dkError, dsImages);
+    end;
   end;
 end;
 

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from original import ROOT, Original, Raised  # noqa: E402
+from original import ROOT, Original, Raised, path  # noqa: E402
 from model import read_tsv  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tools" / "formats"))
@@ -63,6 +63,7 @@ def original_results(tests):
     ready = o.snapshot()
     for _, op, data in tests:
         o.restore(ready)
+        o.folders = {path(".").rpartition("\\")[0]}
         try:
             if op in (ENCRYPT, DECRYPT):
                 context, block = o.alloc(bytes(0x1048)), o.alloc(data[16:])
@@ -70,21 +71,21 @@ def original_results(tests):
                 o.call(0x00483EE4, context, block, 1 - op)
                 yield 1, o.read(context, 0x1048) + o.read(block, 8)
             elif op == LOAD:
-                o.files["f"] = bytearray(data)
+                o.files[path("f")] = bytearray(data)
                 slot = o.alloc(bytes(4))
                 ok = o.call(0x00486670, crypt, o.widestring("f"), slot) & 0xFF
                 yield ok, o.read_widestring(o.u32(slot)).encode("utf-16-le", "surrogatepass")
             else:
                 text = o.alloc(struct.pack("<I", len(data)) + data + b"\0\0") + 4 if data else 0
                 ok = o.call(0x0048685C, crypt, o.widestring("f"), text) & 0xFF
-                yield ok, bytes(o.files["f"])
+                yield ok, bytes(o.files[path("f")])
         except Raised:  # both methods catch every exception and return False
             yield 0, b""
 
 
 def recon_results(tests):
     BUILD.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["fpc", "-v0", "-l-", "-O2", f"-FU{BUILD}", f"-Fu{ROOT / 'src/native'}", f"-Fu{ROOT / 'src/native/lib'}",
+    subprocess.run(["fpc", "-B", "-v0", "-l-", "-O2", f"-FU{BUILD}", f"-Fu{ROOT / 'src/native'}", f"-Fu{ROOT / 'src/native/lib'}",
                     f"-Fi{ROOT / 'src/native/lib'}", f"-o{BUILD / 'recon'}", str(ROOT / "tests/native/recon.pas")], check=True)
     (BUILD / "cases").write_bytes(b"".join(struct.pack("<BI", op, len(d)) + d for _, op, d in tests))
     subprocess.run([str(BUILD / "recon"), str(BUILD / "cases"), str(BUILD / "results")], check=True)

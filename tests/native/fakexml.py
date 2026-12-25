@@ -5,7 +5,7 @@ tables are positions in the original's interface tables.
 """
 import struct
 
-from original import DelphiError
+from original import DelphiError, path
 
 LOAD, LOAD_ANSI, NEW = 0x004729E4, 0x00472A1C, 0x00472A54
 
@@ -194,12 +194,15 @@ class FakeXml:
         o.replace(LOAD_ANSI, lambda text, result, _: self.give(result, parse(o.read_ansistring(text))))
         o.replace(NEW, self.new)
         node = {0x0C: self.get_attribute, 0x10: lambda n, r, _: self.give(r, (n, "attributes")),
-                0x14: lambda n, r, _: self.give(r, (n, "children")), 0x24: lambda n, *_: bool(n.children),
+                0x14: lambda n, r, _: self.give(r, (n, "children")),
+                0x18: lambda n, r, _: self.give(r, next((c for c in n.children if c.kind == "element"), None)),
+                0x24: lambda n, *_: bool(n.children),
                 0x28: lambda n, *_: n.is_text, 0x34: lambda n, r, _: self.wide(r, n.name),
                 0x3C: lambda n, r, _: self.variant(r, n.node_value), 0x50: lambda n, r, _: self.wide(r, n.text),
                 0x54: lambda n, r, _: self.wide(r, n.xml),
                 0x58: lambda n, name, value: n.set(o.read_widestring(name), self.read_variant(value)),
                 0x6C: (self.add_child, 1), 0x88: lambda n, name, _: bool(n.attribute(o.read_widestring(name))),
+                0x94: self.load_file,
                 0xB8: lambda n, r, _: self.wide(r, n.xml)}
         nodes = {0x0C: lambda l, *_: len(self.items(l)), 0x10: self.get_node, 0x18: self.add,
                  0x34: lambda l, r, _: self.give(r, self.items(l)[0] if self.items(l) else None),
@@ -256,6 +259,15 @@ class FakeXml:
         if version:
             d.append(Node("other", "xml", f'<?xml version="{self.o.read_widestring(version)}"?>'))
         self.give(result, d)
+
+    def load_file(self, n, name, _):
+        raw = self.o.files.get(path(self.o.read_widestring(name)))
+        if raw is None:
+            raise DelphiError("no such file")
+        n.children = []
+        for child in parse(raw.decode("utf-8-sig", "replace")).children[:]:
+            child.parent = None
+            n.append(child)
 
     def get_attribute(self, n, name, result):
         a = n.attribute(self.o.read_widestring(name))

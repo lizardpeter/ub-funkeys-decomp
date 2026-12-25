@@ -204,6 +204,7 @@ UBFunkeys_v5	004B83A8	TNetManagerThread_Create		ours
 UBFunkeys_v5	004B84EC	TNetManagerThread_TimeOut	void(void *self)	ours
 UBFunkeys_v5	004B8E9C	TNetManagerThread_Request		ours
 UBFunkeys_v5	004BB150	TLoadUpdate_Create		ours
+UBFunkeys_v5	004BB250	TLoadUpdate_InstallTrunk	char(void *self)	ours
 UBFunkeys_v5	004BB390	TLoadUpdate_CheckLoaded	void(void *self)	ours
 UBFunkeys_v5	004BB850	TLoadUpdate_SaveLoaded	void(void *self)	ours
 UBFunkeys_v5	004BBB18	TLoadUpdate_Download	char(void *self)	ours
@@ -217,13 +218,18 @@ UBFunkeys_v5	004BCAB8	TUpdateList_GetItem	void *(void *self,int index)	ours
 UBFunkeys_v5	004BCACC	TUpdateList_Clear	void(void *self)	ours
 UBFunkeys_v5	004BCAFC	TUpdateList_DisposeItem	void(void *self,int index)	ours
 UBFunkeys_v5	004BCBE8	TCheckUpdate_Create		ours
-UBFunkeys_v5	004BD29C	TCheckUpdate_CompareFile		ours
+UBFunkeys_v5	004BCD54	TCheckUpdate_DownloadList	char(void *self)	ours
+UBFunkeys_v5	004BCDEC	TCheckUpdate_Prepare	char(void *self)	ours
+UBFunkeys_v5	004BD29C	TCheckUpdate_CompareFile	int(void *self,char *path,char *hash,char *crc)	ours
 UBFunkeys_v5	004BD710	TCheckUpdate_CompareFiles	char(void *self)	ours
 UBFunkeys_v5	004BE008	TCheckUpdate_FullCheck	void(void *self)	ours
 UBFunkeys_v5	004BE2F8	TCheckUpdate_CompareVersions	char(void *self)	ours
 UBFunkeys_v5	004BE960	TCheckUpdate_FastCheck	void(void *self)	ours
 UBFunkeys_v5	004BF0E8	TCheckUpdate_ReportProgress	void(void *self)	ours
 UBFunkeys_v5	004BF284	TCheckUpdate_Finish	void(void *self)	ours
+UBFunkeys_v5	004BF300	DownloadedBytes	uint(void)	ours
+UBFunkeys_v5	004BF308	ResetDownloadedBytes	void(void)	ours
+UBFunkeys_v5	004BF310	HttpStatus	int(void *request)	ours
 UBFunkeys_v5	004BF3A8	DownloadFile		ours
 UBFunkeys_v5	004BF928	SendUpdateAnswer	void(wchar16 *name,int result,wchar16 *reason,wchar16 *more)	ours
 UBFunkeys_v5	004BFB04	IsOnline	char(void)	ours
@@ -243,10 +249,12 @@ UBFunkeys_v5	004C0960	Base64ForUrl	void(char *s,char **result)	ours
 UBFunkeys_v5	004C09DC	OpenTag	void(void *node,char open,char *attribute,wchar16 **result,wchar16 *value)	ours
 UBFunkeys_v5	004C0C5C	CloseTag	void(void *node,char always,wchar16 **result)	ours
 UBFunkeys_v5	004C0CFC	CDataElement	void(void *node,wchar16 **result)	ours
+UBFunkeys_v5	004C0F40	TPlacesWND_Create	void *(void *cls,char alloc)	ours
+UBFunkeys_v5	004C1128	TPlacesWND_KeepOnTop	void(void *self)	ours
 UBFunkeys_v5	004C11CC	HasNeededFiles	char(void)	ours
 UBFunkeys_v5	004C123C	InstallFolder	void(char *folder)	ours
 UBFunkeys_v5	004C1524	InstallUpdate	void(void)	ours
-UBFunkeys_v5	004C1A28	DeleteFolder	char(char *folder,char files,char raise)	ours
+UBFunkeys_v5	004C1A28	DeleteFolder	char(char *folder,char unused,char stop_on_error,char itself)	ours
 UBFunkeys_v5	004C1C30	MakeFolders	void(char *base,char *path)	ours
 UBFunkeys_v5	004C1D50	IsOnlyInstance	char(void)	ours
 UBFunkeys_v5	004C1D90	HasFlashPlayer	char(void)	ours

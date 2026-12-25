@@ -66,13 +66,14 @@ void TCheckUpdate_Create(void *param_1,char param_2,wchar16 *param_3,char param_
 }
 
 
-// 004BCD54  FUN_004bcd54
+// 004BCD54  TCheckUpdate_DownloadList
 
-void FUN_004bcd54(int param_1)
+char TCheckUpdate_DownloadList(void *self)
 
 {
   int iVar1;
   wchar16 *pwVar2;
+  wchar16 **s;
   undefined4 *in_FS_OFFSET;
   undefined4 *puVar3;
   char cVar4;
@@ -91,9 +92,9 @@ void FUN_004bcd54(int param_1)
   puStack_24 = (undefined1 *)*in_FS_OFFSET;
   *in_FS_OFFSET = &puStack_24;
   cVar4 = '\x01';
-  iVar1 = *(int *)(param_1 + 0x40);
+  iVar1 = *(int *)((int)self + 0x40);
   puVar3 = (undefined4 *)PTR_DAT_004cbde4;
-  LStrCat3(&local_c,*(char **)(iVar1 + 0x10),*(char **)(*(int *)(param_1 + 0x40) + 0x18));
+  LStrCat3(&local_c,*(char **)(iVar1 + 0x10),*(char **)(*(int *)((int)self + 0x40) + 0x18));
   WStrFromLStr((wchar16 **)&local_8,local_c);
   pwVar2 = local_8;
   LStrCat3(&local_10,*(char **)(iVar1 + 0x14),*(char **)(iVar1 + 0x18));
@@ -101,17 +102,19 @@ void FUN_004bcd54(int param_1)
   *in_FS_OFFSET = puVar3;
   puStack_24 = &LAB_004bcde2;
   LStrArrayClr(&local_10,2);
-  WStrClr((wchar16 **)&local_8);
-  return;
+  s = (wchar16 **)&local_8;
+  WStrClr(s);
+  return (char)s;
 }
 
 
-// 004BCDEC  FUN_004bcdec
+// 004BCDEC  TCheckUpdate_Prepare
 
-void FUN_004bcdec(int param_1)
+char TCheckUpdate_Prepare(void *self)
 
 {
   char cVar1;
+  wchar16 **s;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_60;
   undefined1 *puStack_5c;
@@ -141,8 +144,8 @@ void FUN_004bcdec(int param_1)
   puStack_5c = &LAB_004bcfc2;
   uStack_60 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_60;
-  local_8 = (wchar16 *)param_1;
-  WStrCat3(&local_10,*(wchar16 **)(param_1 + 0x48),L": preparation for check start");
+  local_8 = self;
+  WStrCat3(&local_10,*(wchar16 **)((int)self + 0x48),L": preparation for check start");
   TLogger_Write(*(void **)PTR_DAT_004cbde4,local_10);
   cVar1 = DirectoryExists(*(char **)(*(int *)((int)local_8 + 0x40) + 0x10));
   if (cVar1 == '\0') {
@@ -163,7 +166,7 @@ void FUN_004bcdec(int param_1)
   TLogger_Write(*(void **)PTR_DAT_004cbde4,local_20);
   WStrCat3(&local_24,*(wchar16 **)((int)local_8 + 0x48),L": get store XML start");
   TLogger_Write(*(void **)PTR_DAT_004cbde4,local_24);
-  cVar1 = FUN_004bcd54((int)local_8);
+  cVar1 = TCheckUpdate_DownloadList(local_8);
   if (cVar1 == '\0') {
     WStrAsg((wchar16 **)((int)local_8 + 0x50),
             L"Error occured when downloading the file list from the server.");
@@ -182,19 +185,21 @@ void FUN_004bcdec(int param_1)
 LAB_004bd03c:
   *in_FS_OFFSET = local_54;
   puStack_4c = &LAB_004bd05e;
+  s = local_3c;
   puStack_50 = (undefined1 *)0x4bd056;
-  WStrArrayClr(local_3c,0xc);
-  return;
+  WStrArrayClr(s,0xc);
+  return (char)s;
 }
 
 
 // 004BD29C  TCheckUpdate_CompareFile
 
-void TCheckUpdate_CompareFile(int param_1,char *param_2,char *param_3,char *param_4)
+int TCheckUpdate_CompareFile(void *self,char *path,char *hash,char *crc)
 
 {
   char cVar1;
   int iVar2;
+  char **s;
   undefined4 extraout_ECX;
   byte *pbVar3;
   undefined4 *in_FS_OFFSET;
@@ -234,18 +239,18 @@ void TCheckUpdate_CompareFile(int param_1,char *param_2,char *param_3,char *para
   LOCK();
   UNLOCK();
   puStack_80 = (undefined1 *)0x4bd2c3;
-  local_10 = param_3;
-  local_c = param_2;
-  local_8 = param_1;
-  LStrAddRef(param_2);
+  local_10 = hash;
+  local_c = path;
+  local_8 = self;
+  LStrAddRef(path);
   puStack_80 = (undefined1 *)0x4bd2cb;
   LStrAddRef(local_10);
   puStack_80 = (undefined1 *)0x4bd2d3;
-  LStrAddRef(param_4);
+  LStrAddRef(crc);
   puStack_84 = &LAB_004bd630;
   uStack_88 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_88;
-  puStack_8c = *(undefined1 **)(local_8 + 0x48);
+  puStack_8c = *(undefined1 **)((int)local_8 + 0x48);
   pwStack_90 = L": CheckChangesFile start: ";
   pwStack_94 = L"痿跐푅κ";
   puStack_80 = local_2c + 0x28;
@@ -264,14 +269,14 @@ void TCheckUpdate_CompareFile(int param_1,char *param_2,char *param_3,char *para
   LStrFromWStr(&local_3c,local_18);
   cVar1 = FileExists(local_3c);
   if (cVar1 == '\0') {
-    WStrCat3(&local_40,*(wchar16 **)(local_8 + 0x48),L": CheckChangesFile end");
+    WStrCat3(&local_40,*(wchar16 **)((int)local_8 + 0x48),L": CheckChangesFile end");
     TLogger_Write(*(void **)PTR_DAT_004cbde4,local_40);
-    WStrCat3(&local_44,*(wchar16 **)(local_8 + 0x48),L": file not exist");
+    WStrCat3(&local_44,*(wchar16 **)((int)local_8 + 0x48),L": file not exist");
     TLogger_Write(*(void **)PTR_DAT_004cbde4,local_44);
     *in_FS_OFFSET = uStack_a0;
   }
   else {
-    if (param_4 == (char *)0x0) {
+    if (crc == (char *)0x0) {
       iVar2 = LStrPos(*(char **)PTR_DAT_004cc3bc,local_c);
       uVar4 = 0;
       if (0 < iVar2) {
@@ -286,8 +291,9 @@ void TCheckUpdate_CompareFile(int param_1,char *param_2,char *param_3,char *para
         goto LAB_004bd59f;
       }
       LStrFromWStr(&local_60,local_18);
-      (**(code **)(**(int **)(local_8 + 0x58) + 0x34))(*(int **)(local_8 + 0x58),local_60);
-      TLbMD5_GetDigest(*(void **)(local_8 + 0x58),local_2c);
+      (**(code **)(**(int **)((int)local_8 + 0x58) + 0x34))(*(int **)((int)local_8 + 0x58),local_60)
+      ;
+      TLbMD5_GetDigest(*(void **)((int)local_8 + 0x58),local_2c);
       LStrClr(&local_14);
       iVar2 = 0x10;
       pbVar3 = local_2c;
@@ -303,19 +309,19 @@ void TCheckUpdate_CompareFile(int param_1,char *param_2,char *param_3,char *para
       LStrFromWStr(&local_48,local_18);
       cVar1 = FileCrc32(local_48,&local_1c);
       if (cVar1 == '\0') {
-        WStrCat3(&local_4c,*(wchar16 **)(local_8 + 0x48),L": CheckChangesFile end");
+        WStrCat3(&local_4c,*(wchar16 **)((int)local_8 + 0x48),L": CheckChangesFile end");
         TLogger_Write(*(void **)PTR_DAT_004cbde4,local_4c);
         *in_FS_OFFSET = uStack_a0;
         goto LAB_004bd59f;
       }
       uVar4 = 1;
       FUN_00409804(&local_50,0,extraout_ECX,(ulonglong)local_1c);
-      LStrCmp(param_4,local_50);
+      LStrCmp(crc,local_50);
       if (!(bool)uVar4) {
-        WStrCat3(&local_54,*(wchar16 **)(local_8 + 0x48),L": incorrect CRC");
+        WStrCat3(&local_54,*(wchar16 **)((int)local_8 + 0x48),L": incorrect CRC");
         TLogger_Write(*(void **)PTR_DAT_004cbde4,local_54);
       }
-      WStrCat3(&local_58,*(wchar16 **)(local_8 + 0x48),L": CheckChangesFile end");
+      WStrCat3(&local_58,*(wchar16 **)((int)local_8 + 0x48),L": CheckChangesFile end");
       TLogger_Write(*(void **)PTR_DAT_004cbde4,local_58);
     }
     *in_FS_OFFSET = uStack_a0;
@@ -345,9 +351,10 @@ LAB_004bd59f:
   WStrClr(&local_18);
   pwStack_90 = L"䖍\xe808爉\xfff4\xe9c3檃\xfff4狩\xffff诿忇孞\xe58b쉝\x04";
   LStrArrayClr(&local_14,3);
+  s = &crc;
   pwStack_90 = L"\xe9c3檃\xfff4狩\xffff诿忇孞\xe58b쉝\x04";
-  LStrClr(&param_4);
-  return;
+  LStrClr(s);
+  return (int)s;
 }
 
 
@@ -367,8 +374,9 @@ char TCheckUpdate_CompareFiles(void *self)
   undefined1 uVar8;
   undefined1 *puVar9;
   int *piVar10;
-  char *pcVar11;
-  undefined1 auStack_17a [2];
+  char *crc;
+  undefined4 uStack_180;
+  undefined1 *puStack_17c;
   undefined4 uStack_174;
   undefined1 *puStack_170;
   undefined1 *puStack_16c;
@@ -433,6 +441,7 @@ char TCheckUpdate_CompareFiles(void *self)
   local_8 = self;
   WStrCat3(&local_44,*(wchar16 **)((int)self + 0x48),L": CheckUpdate start");
   TLogger_Write(*(void **)PTR_DAT_004cbde4,local_44);
+  puStack_17c = (undefined1 *)0x4bd75c;
   CoInitialize((LPVOID)0x0);
   TUpdateList_Reset(*(void **)((int)local_8 + 0x40));
   LStrCat3(&local_48,*(char **)PTR_DAT_004cbf50,"Store.xml");
@@ -443,19 +452,22 @@ char TCheckUpdate_CompareFiles(void *self)
     WStrFromLStr(&local_4c,local_50);
     (**(code **)(*local_14 + 0x94))(local_14,local_4c);
     (**(code **)(*local_14 + 0x14))(local_14,&local_58);
+    puStack_17c = (undefined1 *)0x4bd7e4;
     VarFromInt(local_68,0,'\x01');
     (**(code **)(*local_58 + 0x10))(local_58,local_68,&local_54);
     cVar2 = (**(code **)(*local_54 + 0x88))(local_54,L"extversion");
     if (cVar2 != '\0') {
       (**(code **)(*local_14 + 0x14))(local_14,&local_80);
+      puStack_17c = (undefined1 *)0x4bd822;
       VarFromInt(local_90,0,'\x01');
       (**(code **)(*local_80 + 0x10))(local_80,local_90,&local_7c);
       (**(code **)(*local_7c + 0xc))(local_7c,L"extversion",local_78);
       VarToWStr((wchar16 **)(*(int *)((int)local_8 + 0x40) + 0x20),local_78);
     }
   }
-  pcVar11 = (char *)*in_FS_OFFSET;
-  *in_FS_OFFSET = auStack_17a + -6;
+  puStack_17c = &LAB_004bdd2e;
+  uStack_180 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_180;
   NewXMLDocument(L"1.0",&local_10);
   LStrCat3(&local_98,*(char **)(*(int *)((int)local_8 + 0x40) + 0x10),
            *(char **)(*(int *)((int)local_8 + 0x40) + 0x18));
@@ -551,9 +563,9 @@ char TCheckUpdate_CompareFiles(void *self)
       LStrFromWStr(&local_154,local_20);
       StringReplace(local_154,"/","\\",ppcVar6,iVar5);
       WStrFromLStr(&local_2c,local_150);
-      pcVar11 = local_28;
+      crc = local_28;
       LStrFromWStr(&local_158,local_2c);
-      iVar5 = TCheckUpdate_CompareFile((int)local_8,local_158,local_24,pcVar11);
+      iVar5 = TCheckUpdate_CompareFile(local_8,local_158,local_24,crc);
       if (iVar5 == 2) break;
       if (iVar5 == 0) {
         ppcVar6 = New(0x20,&DAT_004bc814);
@@ -577,12 +589,17 @@ char TCheckUpdate_CompareFiles(void *self)
     } while (local_40 != 0);
   }
   local_9 = 1;
-  *in_FS_OFFSET = pcVar11;
+  *in_FS_OFFSET = uStack_180;
+  puStack_17c = (undefined1 *)0x4bdcf5;
   TTimer_SetEnabled(*(void **)((int)local_8 + 0x5c),'\0');
+  puStack_17c = (undefined1 *)0x4bdd00;
   TObject_Free(*(void **)((int)local_8 + 0x58));
+  puStack_17c = (undefined1 *)0x4bdd05;
   CoUninitialize();
+  puStack_17c = (undefined1 *)0x4bdd1b;
   WStrCat3(&local_15c,*(wchar16 **)((int)local_8 + 0x48),L": CheckUpdate end");
   pvVar4 = *(void **)PTR_DAT_004cbde4;
+  puStack_17c = (undefined1 *)0x4bdd2d;
   TLogger_Write(pvVar4,local_15c);
   return (char)pvVar4;
 }
@@ -623,7 +640,7 @@ void TCheckUpdate_FullCheck(void *self)
   puStack_28 = (undefined1 *)0x4be06c;
   DeleteFileForSure(local_c);
   puStack_28 = (undefined1 *)0x4be073;
-  cVar1 = FUN_004bcdec((int)self);
+  cVar1 = TCheckUpdate_Prepare(self);
   if (cVar1 != '\0') {
     puStack_2c = &LAB_004be0eb;
     uStack_30 = *in_FS_OFFSET;
@@ -887,7 +904,7 @@ void TCheckUpdate_FastCheck(void *self)
   TLogger_Write(*(void **)PTR_DAT_004cbde4,local_8);
   *(undefined4 *)((int)self + 0x4c) = 1;
   WStrAsg((wchar16 **)((int)self + 0x50),L"Error occured on checking new version.");
-  cVar1 = FUN_004bcdec((int)self);
+  cVar1 = TCheckUpdate_Prepare(self);
   if (((cVar1 != '\0') && (cVar1 = TCheckUpdate_CompareVersions(self), cVar1 != '\0')) &&
      (*(char *)((int)self + 0xd) == '\0')) {
     if (*(int *)((int)self + 0x4c) == 0) {
@@ -1058,7 +1075,7 @@ void TCheckUpdate_virtual_04(undefined4 *param_1)
       uVar3 = extraout_ECX_00;
       uVar4 = extraout_EDX_00;
       if (param_1[0x13] == 0) {
-        DeleteFolder(*(char **)(param_1[0x10] + 0x10),'\x01','\x01');
+        DeleteFolder(*(char **)(param_1[0x10] + 0x10),'\x01','\x01','\x01');
         uVar3 = extraout_ECX_01;
         uVar4 = extraout_EDX_01;
       }

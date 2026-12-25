@@ -1,5 +1,5 @@
 { Commands from the movie. The class, unit and published method names are original: the name of a method is the name of the
-  command. Not reconstructed yet: the commands for updates, windows and ActionScript 3 games. }
+  command. }
 unit uDataProcessing;
 
 {$IFDEF FPC}{$MODE DELPHI}{$ENDIF}
@@ -7,14 +7,23 @@ unit uDataProcessing;
 interface
 
 uses
-  SysUtils, XmlNodes, WinFiles, uCommandParser, uConstances, uCrypt, uLogger, uUtils;
+  SysUtils, Classes, Variants, XmlNodes, WinFiles, Timers, Threads, uCommandParser, uConstances, uCrypt, uLogger, uDebugWindow,
+  uUtils;
 
 type
   TDataProcessing = class(TCommandParser)
   private
-    FCrypt: TCrypt;  // 0008
+    FCrypt: TCrypt;                    // 0008
+    FCheck, FCheckTrunk: TThread;      // 000C, 0010: TCheckUpdate
+    FLoad, FLoadTrunk: TThread;        // 0014, 0018: TLoadUpdate
+    FClosing: Boolean;                 // 001C
+    procedure TerminateUpdate;
+    procedure RequestUpdate(Which: Integer; const Kind: WideString);
+    procedure UpdateTimer(Sender: TObject);
+    procedure LogCommand(const Command: IXMLNode; Kind, Source: Byte);
     function DataFile(const Name, Section: WideString): WideString;
   public
+    UpdateDelay: TTimer;               // 0004
     constructor Create;
     destructor Destroy; override;
   published
@@ -23,41 +32,181 @@ type
     procedure del_file(const Command, Answer: IXMLNode);
     procedure rename_file(const Command, Answer: IXMLNode);
     procedure createuser(const Command, Answer: IXMLNode);
+    procedure radicaclose(const Command, Answer: IXMLNode);
+    procedure radicarestart(const Command, Answer: IXMLNode);
+    procedure checkupdate(const Command, Answer: IXMLNode);
+    procedure terminatecheck(const Command, Answer: IXMLNode);
+    procedure loadupdate(const Command, Answer: IXMLNode);
+    procedure checktrunkupdate(const Command, Answer: IXMLNode);
+    procedure terminateload(const Command, Answer: IXMLNode);
+    procedure fullscreen(const Command, Answer: IXMLNode);
+    procedure openurl(const Command, Answer: IXMLNode);
+    procedure readytoreceive(const Command, Answer: IXMLNode);
+    procedure as3_load(const Command, Answer: IXMLNode);
+    procedure as3_close(const Command, Answer: IXMLNode);
+    procedure as3_transit(const Command, Answer: IXMLNode);
+    procedure as3_setcurrentid(const Command, Answer: IXMLNode);
   end;
-
-procedure MakeFolders(Base: AnsiString; const Path: AnsiString);
 
 implementation
 
-// 004C1C30, in uRadicaManager. Creates every folder of Path that ends with a backslash
-procedure MakeFolders(Base: AnsiString; const Path: AnsiString);
-var
-  I: Integer;
-  Folder: WideString;
-begin
-  if Base[Length(Base)] <> '\' then
-    Base := Base + '\';
-  for I := 1 to Length(Path) do
-    if Path[I] = '\' then
-    begin
-      Folder := Base + Copy(Path, 1, I - 1);
-      if not DirectoryExists(Folder) then
-        CreateDir(Folder);
-    end;
-end;
+uses
+  uMainForm, uRadicaManager, uCheckUpdate, uLoadUpdate;
 
-// 004C2794, without the timer for the queue of updates
+// 004C2794
 constructor TDataProcessing.Create;
 begin
   inherited Create;
   FCrypt := TCrypt.Create;
+  UpdateDelay := TTimer.Create;
+  UpdateDelay.Interval := 980;
+  UpdateDelay.OnTimer := UpdateTimer;
+  UpdateDelay.Enabled := True;
+  FClosing := False;
 end;
 
 // 004C2818
 destructor TDataProcessing.Destroy;
 begin
+  FClosing := True;
   FCrypt.Free;
+  TerminateUpdate;
   inherited Destroy;
+end;
+
+// 004C2850
+procedure TDataProcessing.TerminateUpdate;
+begin
+  FClosing := True;
+  if FCheck <> nil then
+    FCheck.Terminate;
+  if FLoad <> nil then
+    FLoad.Terminate;
+  if FCheckTrunk <> nil then
+    FCheckTrunk.Terminate;
+  if FLoadTrunk <> nil then
+    FLoadTrunk.Terminate;
+end;
+
+// 004C288C. One update runs at a time; a request for the game stops one for the trunk. What has to wait is started by
+// UpdateTimer
+procedure TDataProcessing.RequestUpdate(Which: Integer; const Kind: WideString);
+var
+  Free, Refused: Boolean;
+  Reason: AnsiString;
+begin
+  if FClosing then
+    Exit;
+  Free := False;
+  Refused := False;
+  if CurrentUpdate = 0 then
+    Free := True
+  else if Updates[CurrentUpdate].State = ussRunning then
+  begin
+    if (CurrentUpdate in [urCheckTrunk, urLoadTrunk]) and (Which in [urCheck, urLoad]) then
+    begin
+      if CurrentUpdate = urCheckTrunk then
+      begin
+        Updates[urCheckTrunk].State := ussStopping;
+        if FCheckTrunk <> nil then
+          FCheckTrunk.Terminate;
+      end;
+      if CurrentUpdate = urLoadTrunk then
+      begin
+        Updates[urLoadTrunk].State := ussStopping;
+        if FLoadTrunk <> nil then
+          FLoadTrunk.Terminate;
+      end;
+      Updates[Which].State := ussWaiting;
+      Updates[Which].Kind := Kind;
+    end
+    else if Which = CurrentUpdate then
+    begin
+      Refused := True;
+      Reason := 'Sorry, this update process is allready running.';
+    end
+    else
+    begin
+      Updates[Which].State := ussWaiting;
+      Updates[Which].Kind := Kind;
+    end;
+  end
+  else if Updates[CurrentUpdate].State = ussStopping then
+    if Which = CurrentUpdate then
+    begin
+      Refused := True;
+      Reason := 'Sorry, update request is overfeed.';
+    end
+    else
+    begin
+      Updates[Which].State := ussWaiting;
+      Updates[Which].Kind := Kind;
+    end;
+  if Free then
+  begin
+    CurrentUpdate := Which;
+    Updates[Which].State := ussRunning;
+    Updates[Which].Kind := Kind;
+    case Which of
+      urCheck:
+        begin
+          FCheck := TCheckUpdate.Create(Kind, False);
+          FCheck.Resume;
+        end;
+      urLoad:
+        begin
+          FLoad := TLoadUpdate.Create(False);
+          FLoad.Resume;
+        end;
+      urCheckTrunk:
+        begin
+          FCheckTrunk := TCheckUpdate.Create('', True);
+          FCheckTrunk.Resume;
+        end;
+    end;
+  end;
+  if Refused then
+    SendUpdateAnswer(Updates[Which].Name, 1, Reason, '');
+end;
+
+// 004C2C58. Nothing starts for the trunk while a downloaded update of the game waits for the next start
+procedure TDataProcessing.UpdateTimer(Sender: TObject);
+begin
+  UpdateDelay.Enabled := False;
+  if FClosing then
+    Exit;
+  if CurrentUpdate = 0 then
+    if Updates[urCheck].State = ussWaiting then
+    begin
+      CurrentUpdate := urCheck;
+      Updates[urCheck].State := ussRunning;
+      FCheck := TCheckUpdate.Create(Updates[urCheck].Kind, False);
+      FCheck.Resume;
+    end
+    else if Updates[urLoad].State = ussWaiting then
+    begin
+      CurrentUpdate := urLoad;
+      Updates[urLoad].State := ussRunning;
+      FLoad := TLoadUpdate.Create(False);
+      FLoad.Resume;
+    end
+    else if Updates[urLoad].State <> ussDone then
+      if Updates[urCheckTrunk].State in [ussWaiting, ussStopped] then
+      begin
+        CurrentUpdate := urCheckTrunk;
+        Updates[urCheckTrunk].State := ussRunning;
+        FCheckTrunk := TCheckUpdate.Create('', True);
+        FCheckTrunk.Resume;
+      end
+      else if (Updates[urCheckTrunk].State = ussDone) or (Updates[urLoadTrunk].State = ussStopped) then
+      begin
+        CurrentUpdate := urLoadTrunk;
+        Updates[urLoadTrunk].State := ussRunning;
+        Updates[urCheckTrunk].State := ussNone;
+        FLoadTrunk := TLoadUpdate.Create(True);
+        FLoadTrunk.Resume;
+      end;
+  UpdateDelay.Enabled := not FClosing;
 end;
 
 // 004C3FC4
@@ -193,6 +342,144 @@ begin
     SetResult('1', 'Error occured creating user', Reply, Command);
     FlashLog.Write('Error occured creating user(createuser)');
   end;
+end;
+
+// 004C40A8
+procedure TDataProcessing.radicaclose(const Command, Answer: IXMLNode);
+begin
+  MainForm.Quit;
+end;
+
+// 004C40DC
+procedure TDataProcessing.radicarestart(const Command, Answer: IXMLNode);
+begin
+  MainForm.Restart;
+end;
+
+// 004C4110. type is 'fast' or something else
+procedure TDataProcessing.checkupdate(const Command, Answer: IXMLNode);
+var
+  Kind: WideString;
+begin
+  Kind := Command.Attributes['type'];
+  RequestUpdate(urCheck, Kind);
+end;
+
+// 004C41AC
+procedure TDataProcessing.terminatecheck(const Command, Answer: IXMLNode);
+begin
+  if Updates[urCheck].State = ussRunning then
+    Updates[urCheck].State := ussStopping;
+  if Updates[urCheck].State = ussWaiting then
+    Updates[urCheck].State := ussStopped;
+  if FCheck <> nil then
+    FCheck.Terminate;
+end;
+
+// 004C4214
+procedure TDataProcessing.loadupdate(const Command, Answer: IXMLNode);
+begin
+  RequestUpdate(urLoad, '');
+end;
+
+// 004C4250
+procedure TDataProcessing.checktrunkupdate(const Command, Answer: IXMLNode);
+begin
+  RequestUpdate(urCheckTrunk, '');
+end;
+
+// 004C428C
+procedure TDataProcessing.terminateload(const Command, Answer: IXMLNode);
+begin
+  if Updates[urLoad].State = ussRunning then
+    Updates[urLoad].State := ussStopping;
+  if Updates[urLoad].State = ussWaiting then
+    Updates[urLoad].State := ussStopped;
+  if FLoad <> nil then
+    FLoad.Terminate;
+end;
+
+// 004C4300
+procedure TDataProcessing.fullscreen(const Command, Answer: IXMLNode);
+var
+  State: Integer;
+begin
+  State := Command.Attributes['state'];
+  if State <> 0 then
+    MainForm.FullScreen
+  else
+    MainForm.Windowed;
+end;
+
+// 004C4398
+procedure TDataProcessing.openurl(const Command, Answer: IXMLNode);
+var
+  Url, Id: WideString;
+  Width, Height: Integer;
+begin
+  Url := Command.Attributes['url'];
+  Id := Command.Attributes['id'];
+  Width := Command.Attributes['w'];
+  Height := Command.Attributes['h'];
+  MainForm.OpenUrl(Id, Width, Height, Url);
+end;
+
+// 004C44C8
+procedure TDataProcessing.readytoreceive(const Command, Answer: IXMLNode);
+begin
+  MainForm.FlashManager.Ready;
+end;
+
+{ In each of the next four }
+procedure TDataProcessing.LogCommand(const Command: IXMLNode; Kind, Source: Byte);
+begin
+  if DebugWindow <> nil then
+    DebugWindow.Add('Main Flash recv: ' + Command.XML, Kind, Source);
+end;
+
+// 004C4504
+procedure TDataProcessing.as3_load(const Command, Answer: IXMLNode);
+var
+  Id: Integer;
+  Path: AnsiString;
+begin
+  Id := StrToInt(VarToStr(Command.Attributes['id']));
+  Path := Command.Attributes['path'];
+  LogCommand(Command, dkNormal, dsMain);
+  MainForm.FlashAS3.Load(Id, Path);
+end;
+
+// 004C4658
+procedure TDataProcessing.as3_close(const Command, Answer: IXMLNode);
+var
+  Id, ShowId: Integer;
+begin
+  Id := StrToInt(VarToStr(Command.Attributes['closeid']));
+  ShowId := StrToInt(VarToStr(Command.Attributes['showid']));
+  LogCommand(Command, dkNormal, dsMain);
+  MainForm.FlashAS3.Close(Id, ShowId);
+end;
+
+// 004C47C0
+procedure TDataProcessing.as3_transit(const Command, Answer: IXMLNode);
+var
+  Id: Integer;
+  Xml: WideString;
+begin
+  Id := StrToInt(VarToStr(Command.Attributes['idto']));
+  Xml := Command.Attributes['xml'];
+  LogCommand(Command, dkNormal, dsToGame);
+  MainForm.FlashAS3.Transit(0, Id, Xml);
+end;
+
+// 004C4918
+procedure TDataProcessing.as3_setcurrentid(const Command, Answer: IXMLNode);
+var
+  Id: Integer;
+begin
+  Id := StrToInt(VarToStr(Command.Attributes['id']));
+  LogCommand(Command, dkNormal, dsMain);
+  MainForm.FlashAS3.SetCurrentId(Id);
 end;
 
 end.

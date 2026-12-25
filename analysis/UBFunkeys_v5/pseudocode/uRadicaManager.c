@@ -126,8 +126,8 @@ void InstallFolder(char *folder)
         lpNewFileName = LStrToPChar(local_14);
         lpExistingFileName = LStrToPChar(local_10);
         CopyFileA(lpExistingFileName,lpNewFileName,bFailIfExists);
-        if (DAT_004ce208 != 0) {
-          FUN_004c1128(DAT_004ce208);
+        if (DAT_004ce208 != (void *)0x0) {
+          TPlacesWND_KeepOnTop(DAT_004ce208);
           FUN_0045df0c(*(int *)PTR_DAT_004cc1e4,extraout_EDX,extraout_ECX);
         }
       }
@@ -279,8 +279,8 @@ void InstallUpdate(void)
               LStrCat3(&local_34,*(char **)PTR_DAT_004cbf50,local_34);
               DeleteFileForSure(local_34);
               CopyFile(local_30,local_34,'\x01');
-              if (DAT_004ce208 != 0) {
-                FUN_004c1128(DAT_004ce208);
+              if (DAT_004ce208 != (void *)0x0) {
+                TPlacesWND_KeepOnTop(DAT_004ce208);
                 FUN_0045df0c(*(int *)PTR_DAT_004cc1e4,extraout_EDX,extraout_ECX);
               }
             }
@@ -320,7 +320,7 @@ void InstallUpdate(void)
 
 // 004C1A28  DeleteFolder
 
-char DeleteFolder(char *folder,char files,char raise)
+char DeleteFolder(char *folder,char unused,char stop_on_error,char itself)
 
 {
   char cVar1;
@@ -347,7 +347,7 @@ char DeleteFolder(char *folder,char files,char raise)
   local_16c = (char *)0x0;
   local_10 = (char *)0x0;
   puStack_174 = (undefined1 *)0x4c1a4d;
-  local_9 = files;
+  local_9 = unused;
   local_8 = folder;
   LStrAddRef(folder);
   puStack_174 = (undefined1 *)0x4c1a5e;
@@ -401,7 +401,7 @@ LAB_004c1bb5:
     LStrCat3(&local_10,local_8,local_15c);
     if ((local_160 & 0x10) == 0) {
       local_a = DeleteFileForSure(local_10);
-      if ((byte)((local_a ^ 1) & raise) != 0) {
+      if ((byte)((local_a ^ 1) & stop_on_error) != 0) {
         FUN_00404260();
         goto LAB_004c1bb5;
       }
@@ -409,7 +409,8 @@ LAB_004c1bb5:
     else {
       bVar3 = local_15c == (char *)0x0;
       if ((((!bVar3) && (LStrCmp(local_15c,"."), !bVar3)) && (LStrCmp(local_15c,".."), !bVar3)) &&
-         (local_a = DeleteFolder(local_10,local_9,raise), (byte)((local_a ^ 1) & raise) != 0)) {
+         (local_a = DeleteFolder(local_10,local_9,stop_on_error,'\x01'),
+         (byte)((local_a ^ 1) & stop_on_error) != 0)) {
         FUN_00404260();
         goto LAB_004c1bb5;
       }
@@ -550,11 +551,12 @@ char PrepareStart(void)
   char **s;
   undefined4 *in_FS_OFFSET;
   undefined1 uVar4;
-  undefined1 auStackY_f4 [128];
+  undefined1 auStackY_f0 [128];
+  undefined4 uVar5;
   LPCSTR lpParameters;
   BOOL bFailIfExists;
-  undefined4 uVar5;
-  INT IVar6;
+  undefined4 uVar6;
+  INT IVar7;
   undefined4 local_4c;
   undefined1 *puStack_48;
   undefined1 *puStack_44;
@@ -571,7 +573,7 @@ char PrepareStart(void)
   char *local_c;
   undefined1 local_5;
   
-  puStack_44 = auStackY_f4 + 0xf0;
+  puStack_44 = auStackY_f0 + 0xec;
   puStack_48 = &LAB_004c213b;
   local_4c = *in_FS_OFFSET;
   *in_FS_OFFSET = &local_4c;
@@ -581,9 +583,9 @@ char PrepareStart(void)
   if ((bool)uVar4) {
     FUN_00432510("Please install Adobe Flash Player 10 or higher (http://get.adobe.com/flashplayer/)."
                  ,0,4,0);
-    IVar6 = 0;
+    IVar7 = 0;
     pcVar2 = LStrToPChar(*(char **)PTR_DAT_004cbf50);
-    ShellExecuteA((HWND)0x0,"open","http://get.adobe.com/flashplayer/",(LPCSTR)0x0,pcVar2,IVar6);
+    ShellExecuteA((HWND)0x0,"open","http://get.adobe.com/flashplayer/",(LPCSTR)0x0,pcVar2,IVar7);
     local_5 = 0;
   }
   else {
@@ -591,15 +593,16 @@ char PrepareStart(void)
     LowerCase("UBFunkeys_Update.exe",&local_10);
     LStrCmp(local_c,local_10);
     if ((bool)uVar4) {
-      *in_FS_OFFSET = auStackY_f4 + 0x9c;
+      uVar6 = *in_FS_OFFSET;
+      *in_FS_OFFSET = auStackY_f0 + 0x98;
       local_5 = 0;
       DAT_004ce208 = (void *)0x0;
       uVar5 = *in_FS_OFFSET;
-      *in_FS_OFFSET = auStackY_f4 + 0x90;
+      *in_FS_OFFSET = auStackY_f0 + 0x8c;
       LStrCat3(&local_14,*(char **)PTR_DAT_004cbf50,"misc\\update_screen.swf");
       cVar1 = FileExists(local_14);
       if (cVar1 != '\0') {
-        DAT_004ce208 = (void *)FUN_004c0f40(&VMT_TPlacesWND,'\x01');
+        DAT_004ce208 = TPlacesWND_Create(&VMT_TPlacesWND,'\x01');
       }
       *in_FS_OFFSET = uVar5;
       while( true ) {
@@ -610,7 +613,7 @@ char PrepareStart(void)
         LStrCat3(&local_18,*(char **)PTR_DAT_004cbf50,"UBFunkeys.exe");
         DeleteFile(local_18);
         if (DAT_004ce208 != (void *)0x0) {
-          FUN_004c1128((int)DAT_004ce208);
+          TPlacesWND_KeepOnTop(DAT_004ce208);
         }
       }
       bFailIfExists = 0;
@@ -620,25 +623,25 @@ char PrepareStart(void)
       pcVar3 = LStrToPChar(local_24);
       CopyFileA(pcVar3,pcVar2,bFailIfExists);
       InstallUpdate();
-      uVar5 = 1;
+      cVar1 = '\x01';
       LStrCat3(&local_28,*(char **)PTR_DAT_004cbf50,"update");
-      DeleteFolder(local_28,'\x01','\x01');
+      DeleteFolder(local_28,'\x01','\x01',cVar1);
       if (DAT_004ce208 != (void *)0x0) {
         TObject_Free(DAT_004ce208);
       }
-      IVar6 = 0;
+      IVar7 = 0;
       pcVar2 = LStrToPChar(*(char **)PTR_DAT_004cbf50);
       lpParameters = (LPCSTR)0x0;
       LStrCat3(&local_2c,*(char **)PTR_DAT_004cbf50,"UBFunkeys.exe");
       pcVar3 = LStrToPChar(local_2c);
-      ShellExecuteA((HWND)0x0,"open",pcVar3,lpParameters,pcVar2,IVar6);
+      ShellExecuteA((HWND)0x0,"open",pcVar3,lpParameters,pcVar2,IVar7);
       Sleep(0);
       TApplication_Terminate(*(void **)PTR_DAT_004cc1e4);
-      *in_FS_OFFSET = uVar5;
+      *in_FS_OFFSET = uVar6;
     }
     else {
-      uVar5 = *in_FS_OFFSET;
-      *in_FS_OFFSET = auStackY_f4 + 0x9c;
+      uVar6 = *in_FS_OFFSET;
+      *in_FS_OFFSET = auStackY_f0 + 0x98;
       while( true ) {
         LStrCat3(&local_34,*(char **)PTR_DAT_004cbf50,"UBFunkeys_Update.exe");
         cVar1 = FileExists(local_34);
@@ -647,7 +650,7 @@ char PrepareStart(void)
         LStrCat3(&local_30,*(char **)PTR_DAT_004cbf50,"UBFunkeys_Update.exe");
         DeleteFile(local_30);
       }
-      *in_FS_OFFSET = uVar5;
+      *in_FS_OFFSET = uVar6;
     }
   }
   *in_FS_OFFSET = local_4c;

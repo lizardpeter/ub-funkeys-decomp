@@ -53,7 +53,7 @@ Commands added in version 5.0 (addresses for `UBFunkeys_v5`):
 | `rename_file url name` | `004C394C` | rename one |
 | `radicarestart` | `004C40DC` | the same as `radicaclose` |
 | `terminatecheck`, `terminateload` | `004C41AC`, `004C428C` | stop looking for or loading an update |
-| `checktrunkupdate` | `004C4250` | look for new parts of the Funkey Trunk |
+| `checktrunkupdate` | `004C4250` | look for new parts of the Funkey Trunk ([updates](updates.md)) |
 | `openurl url id w h` | `004C4398` | web page in a window of the game |
 | `as3_load id path` | `004C4504` | load an ActionScript 3 movie into its own Flash window |
 | `as3_close closeid showid` | `004C4658` | close it, show another one (0: the main movie) |

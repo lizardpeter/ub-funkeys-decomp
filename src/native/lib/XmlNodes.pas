@@ -11,7 +11,7 @@ unit XmlNodes;
 interface
 
 uses
-  SysUtils, Classes, Variants;
+  SysUtils, Classes, Variants, WinFiles;
 
 type
   EXmlError = class(Exception);
@@ -45,6 +45,9 @@ type
     function AddChild(const Name: WideString): IXMLNode;
     function HasAttribute(const Name: WideString): Boolean;
     function Implementor: TObject;
+    function GetDocumentElement: IXMLNode;
+    procedure LoadFromFile(const FileName: AnsiString);
+    property DocumentElement: IXMLNode read GetDocumentElement;
     property Attributes[const Name: WideString]: OleVariant read GetAttribute write SetAttribute;
     property AttributeNodes: IXMLNodeList read GetAttributeNodes;
     property ChildNodes: IXMLNodeList read GetChildNodes;
@@ -108,6 +111,8 @@ type
     function AddChild(const Name: WideString): IXMLNode;
     function HasAttribute(const Name: WideString): Boolean;
     function Implementor: TObject;
+    function GetDocumentElement: IXMLNode;
+    procedure LoadFromFile(const FileName: AnsiString);
   end;
 
 function NodeOf(const N: IXMLNode): TNode;
@@ -578,6 +583,42 @@ begin
     end;
   if (Node <> Document) or (Roots = 0) then
     Fail;
+end;
+
+function TNode.GetDocumentElement: IXMLNode;
+var
+  I: Integer;
+begin
+  for I := 0 to High(FChildren) do
+    if NodeOf(FChildren[I]).FKind = xkElement then
+      Exit(FChildren[I]);
+  Result := nil;
+end;
+
+{ Replaces what the document holds. Files without a byte order mark or with the one of UTF-8 are UTF-8; others do not occur }
+procedure TNode.LoadFromFile(const FileName: AnsiString);
+var
+  Data: TFileStream;
+  Raw: AnsiString;
+  New: IXMLDocument;
+  Nodes: TNodeArray;
+  I: Integer;
+begin
+  Data := TFileStream.Create(LocalPath(FileName), fmOpenRead);
+  try
+    SetLength(Raw, Data.Size);
+    if Raw <> '' then
+      Data.Read(Raw[1], Length(Raw));
+  finally
+    Data.Free;
+  end;
+  if Copy(Raw, 1, 3) = #$EF#$BB#$BF then
+    Delete(Raw, 1, 3);
+  New := LoadXMLData(UTF8Decode(Raw));
+  FChildren := nil;
+  Nodes := NodeOf(New).FChildren;
+  for I := 0 to High(Nodes) do
+    Append(NodeOf(Nodes[I]));
 end;
 
 end.

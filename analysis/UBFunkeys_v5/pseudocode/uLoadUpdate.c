@@ -50,14 +50,15 @@ void * TLoadUpdate_Create(void *param_1,char param_2,char param_3)
 }
 
 
-// 004BB250  FUN_004bb250
+// 004BB250  TLoadUpdate_InstallTrunk
 
-void FUN_004bb250(int param_1)
+char TLoadUpdate_InstallTrunk(void *self)
 
 {
   char cVar1;
   int iVar2;
   undefined4 *puVar3;
+  char **s;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_3c;
   undefined1 *puStack_38;
@@ -83,14 +84,14 @@ void FUN_004bb250(int param_1)
   puStack_38 = &LAB_004bb32f;
   uStack_3c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_3c;
-  iVar2 = TUpdateList_GetCount(*(void **)(param_1 + 0x40));
+  iVar2 = TUpdateList_GetCount(*(void **)((int)self + 0x40));
   if (0 < iVar2) {
     local_c = 1;
     do {
-      puVar3 = TUpdateList_GetItem(*(void **)(param_1 + 0x40),local_c + -1);
+      puVar3 = TUpdateList_GetItem(*(void **)((int)self + 0x40),local_c + -1);
       StringReplace((char *)*puVar3,"/","\\",&local_14,CONCAT31((int3)((uint)puVar3 >> 8),1));
       MakeFolders(*(char **)PTR_DAT_004cbf50,local_14);
-      LStrCat3(&local_10,*(char **)(*(int *)(param_1 + 0x40) + 0x10),(char *)puVar3[6]);
+      LStrCat3(&local_10,*(char **)(*(int *)((int)self + 0x40) + 0x10),(char *)puVar3[6]);
       LStrCat3(&local_14,*(char **)PTR_DAT_004cbf50,local_14);
       DeleteFileForSure(local_14);
       cVar1 = CopyFile(local_10,local_14,'\x01');
@@ -105,9 +106,10 @@ void FUN_004bb250(int param_1)
   *in_FS_OFFSET = uStack_3c;
   *in_FS_OFFSET = local_30;
   puStack_28 = &LAB_004bb367;
+  s = &local_14;
   puStack_2c = (undefined1 *)0x4bb35f;
-  LStrArrayClr(&local_14,2);
-  return;
+  LStrArrayClr(s,2);
+  return (char)s;
 }
 
 
@@ -623,9 +625,7 @@ void TLoadUpdate_virtual_04(undefined4 *param_1)
   undefined4 extraout_EDX_01;
   undefined4 extraout_EDX_02;
   undefined4 *in_FS_OFFSET;
-  undefined4 uVar2;
   undefined4 uStack_64;
-  undefined4 *puVar3;
   undefined4 local_58;
   undefined1 *puStack_54;
   undefined1 *puStack_50;
@@ -646,7 +646,6 @@ void TLoadUpdate_virtual_04(undefined4 *param_1)
   undefined4 local_8;
   
   puStack_50 = (undefined1 *)((int)register0x00000010 + -4);
-  puVar3 = (undefined4 *)((int)register0x00000010 + -4);
   local_40 = (char *)0x0;
   puStack_54 = &LAB_004bc369;
   local_58 = *in_FS_OFFSET;
@@ -671,14 +670,12 @@ void TLoadUpdate_virtual_04(undefined4 *param_1)
     *(undefined1 *)(local_8 + 0x16) = 1;
     local_8[0x1a] = 5;
     uStack_64 = 0x4bc09d;
-    puVar3 = local_8;
     FUN_004236a0(local_8,extraout_EDX,extraout_ECX,TLoadUpdate_Finish,local_8);
   }
   else {
-    FUN_004bf308();
+    ResetDownloadedBytes();
     uStack_64 = *in_FS_OFFSET;
     *in_FS_OFFSET = &uStack_64;
-    uVar2 = 0x4bc0bd;
     cVar1 = TLoadUpdate_Download(local_8);
     if (cVar1 == '\0') {
       local_8[0x17] = local_8[0x11];
@@ -702,9 +699,8 @@ void TLoadUpdate_virtual_04(undefined4 *param_1)
       local_8[0x11] = 0;
       if (*(char *)((int)local_8 + 0xd) == '\0') {
         if (*(char *)(local_8 + 0x13) != '\0') {
-          FUN_004bb250((int)local_8);
-          uVar2 = 1;
-          DeleteFolder(*(char **)(local_8[0x10] + 0x10),'\x01','\x01');
+          TLoadUpdate_InstallTrunk(local_8);
+          DeleteFolder(*(char **)(local_8[0x10] + 0x10),'\x01','\x01','\x01');
         }
         local_8[0x17] = local_8[0x11];
         WStrClr((wchar16 **)(local_8 + 0x18));
@@ -723,41 +719,40 @@ void TLoadUpdate_virtual_04(undefined4 *param_1)
         FUN_004236a0(local_8,extraout_EDX_01,extraout_ECX_01,TLoadUpdate_Finish,local_8);
         LStrCat3(&local_30,(char *)local_8[0x14],": end");
         WStrFromLStr(&local_2c,local_30);
-        uVar2 = 0x4bc1cb;
         TLogger_Write(*(void **)PTR_DAT_004cbde4,local_2c);
       }
-      *in_FS_OFFSET = uVar2;
+      *in_FS_OFFSET = uStack_64;
     }
   }
-  *in_FS_OFFSET = puVar3;
-  puStack_54 = &LAB_004bc370;
-  local_58 = 0x4bc300;
+  *in_FS_OFFSET = local_58;
+  puStack_50 = &LAB_004bc370;
+  puStack_54 = (undefined1 *)0x4bc300;
   LStrClr(&local_40);
-  local_58 = 0x4bc308;
+  puStack_54 = (undefined1 *)0x4bc308;
   WStrClr(&local_3c);
-  local_58 = 0x4bc310;
+  puStack_54 = (undefined1 *)0x4bc310;
   LStrClr(&local_38);
-  local_58 = 0x4bc318;
+  puStack_54 = (undefined1 *)0x4bc318;
   WStrClr(&local_34);
-  local_58 = 0x4bc320;
+  puStack_54 = (undefined1 *)0x4bc320;
   LStrClr(&local_30);
-  local_58 = 0x4bc328;
+  puStack_54 = (undefined1 *)0x4bc328;
   WStrClr(&local_2c);
-  local_58 = 0x4bc330;
+  puStack_54 = (undefined1 *)0x4bc330;
   LStrClr(&local_28);
-  local_58 = 0x4bc338;
+  puStack_54 = (undefined1 *)0x4bc338;
   WStrClr(&local_24);
-  local_58 = 0x4bc340;
+  puStack_54 = (undefined1 *)0x4bc340;
   LStrClr(&local_20);
-  local_58 = 0x4bc348;
+  puStack_54 = (undefined1 *)0x4bc348;
   WStrClr(&local_1c);
-  local_58 = 0x4bc350;
+  puStack_54 = (undefined1 *)0x4bc350;
   LStrClr(&local_18);
-  local_58 = 0x4bc358;
+  puStack_54 = (undefined1 *)0x4bc358;
   WStrClr(&local_14);
-  local_58 = 0x4bc360;
+  puStack_54 = (undefined1 *)0x4bc360;
   LStrClr(&local_10);
-  local_58 = 0x4bc368;
+  puStack_54 = (undefined1 *)0x4bc368;
   WStrClr(&local_c);
   return;
 }
@@ -800,7 +795,7 @@ void TLoadUpdate_ReportProgress(void *self)
   if (*(char *)((int)self + 0x4c) != '\0') {
     LStrLAsg(&local_c,"trunk");
   }
-  value = FUN_004bf300();
+  value = DownloadedBytes();
   iVar1 = *(int *)((int)self + 0x40);
   if (*(int *)(iVar1 + 0xc) == 0) {
     if (*(int *)(iVar1 + 8) != 0) goto LAB_004bc55e;

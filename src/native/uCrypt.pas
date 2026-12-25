@@ -128,7 +128,7 @@ begin
   until Count = 0;
 end;
 
-// 004869D4
+// 004869D4. A file that cannot be opened is another kind of error, which goes to the caller
 function FileCrc32(const FileName: AnsiString; var Crc: LongWord): Boolean;
 var
   Data: TMemoryStream;
@@ -146,7 +146,7 @@ begin
       if Data.Size > 0 then
         UpdateCrc32(Data.Memory, Data.Size, Crc);
     except
-      on E: Exception do
+      on E: EReadError do
         Failed := True;
     end;
     Crc := not Crc;

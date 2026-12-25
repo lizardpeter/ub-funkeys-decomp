@@ -85,7 +85,7 @@ LAB_004bcc8a:
   004BCCD1  E86E82F4FF           CALL 0x00404f44
   004BCCD6  C3                   RET
 
-; 004BCD54  FUN_004bcd54
+; 004BCD54  TCheckUpdate_DownloadList
   004BCD54  55                   PUSH EBP
   004BCD55  8BEC                 MOV EBP,ESP
   004BCD57  6A00                 PUSH 0x0
@@ -135,7 +135,7 @@ LAB_004bcc8a:
   004BCDD5  E86A81F4FF           CALL 0x00404f44
   004BCDDA  C3                   RET
 
-; 004BCDEC  FUN_004bcdec
+; 004BCDEC  TCheckUpdate_Prepare
   004BCDEC  55                   PUSH EBP
   004BCDED  8BEC                 MOV EBP,ESP
   004BCDEF  81EC38000000         SUB ESP,0x38

@@ -12,14 +12,18 @@ the Windows calls they make, and keeps files in memory. The same inputs go to ou
 files, files cut at every length, and random keys. Files whose last byte makes the original write out its own stack
 (B0006) have no fixed answer and are skipped.
 
-`tests/native/test_program.py` covers the units around the messages between movie and program: commands, settings, helpers,
-the queue to the movie, the list of downloaded files. Both sides get the same files and the same sequence of messages, some
-random, and must send the same answers, write the same log and leave the same files behind. Windows is answered as above,
-including exceptions, so the original's own error handling runs. Three things are stand-ins on both sides and not tested:
+`tests/native/test_program.py` covers the program from its start to its end: the main window, commands and messages, windows
+for ActionScript 3 games, looking for, downloading and installing updates. Both sides get the same files, web pages and
+sequence of events, some random, and must do the same in the same order: messages, changes to windows, downloads, programs
+started, log entries, files left behind. Windows is answered as above, including exceptions, so the original's own error
+handling runs. These are stand-ins on both sides and not tested:
 
 - XML: `src/native/lib/XmlNodes.pas` and `tests/native/fakexml.py` replace Delphi's XMLDoc unit and Microsoft's parser.
   The test compares them with each other. Details of how Microsoft writes XML are not checked against Windows.
-- Timers and Flash Player: `src/native/lib/Timers.pas`; the test decides when time is up.
+- Windows, Flash Player, the internet, timers and threads: `Desktop.pas`, `Web.pas`, `Timers.pas` and `Threads.pas` in
+  `src/native/lib/`. The test decides when time is up and when a thread runs, one at a time and from start to end, so
+  mistakes in the original that need two threads at once do not show. A running download can be stopped or asked for its
+  progress in between.
 - The texts of Delphi's own error messages, which are only compared up to the colon.
 
 `tests/native/test_hub.py` gives `MegaByte.exe` and our C++ code the same reports from the hub: one for each of the 1,000

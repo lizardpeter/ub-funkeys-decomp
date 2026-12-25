@@ -76,7 +76,7 @@ LAB_004bb21c:
   004BB221  5D                   POP EBP
   004BB222  C3                   RET
 
-; 004BB250  FUN_004bb250
+; 004BB250  TLoadUpdate_InstallTrunk
   004BB250  55                   PUSH EBP
   004BB251  8BEC                 MOV EBP,ESP
   004BB253  83C4EC               ADD ESP,-0x14

@@ -4608,7 +4608,7 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 004BAFD0	25	TNetManagerThread.virtual_04	Global	undefined TNetManagerThread.virtual_04(undefined4 * param_1)	__register		IMPORTED	10	0f77c88b456578e7a9898ee0541c78fd61279022da192316971ed300e0097e18
 004BAFEC	98	FUN_004bafec	Global	undefined FUN_004bafec(undefined4 * param_1, wchar16 * param_2, undefined4 param_3, undefined4 param_4)	__register		DEFAULT	36	df40e77cb68817941795d4cf2e13908c1ccf107a84c9ddd96d0a07425063417b
 004BB150	211	TLoadUpdate_Create	Global	void * TLoadUpdate_Create(void * param_1, char param_2, char param_3)	__register		USER_DEFINED	68	7abd745a8119f0432ce1d880c2af7cf2dcf87b85f40700c5de91f7160be35a09
-004BB250	250	FUN_004bb250	Global	undefined FUN_004bb250(int param_1)	__register		DEFAULT	85	9263f2f0baa308c41a07c351e8e87029740d0fb5f4a7c4baa13a9bccd3ef3b34
+004BB250	250	TLoadUpdate_InstallTrunk	Global	char TLoadUpdate_InstallTrunk(void * self)	__register		USER_DEFINED	85	9263f2f0baa308c41a07c351e8e87029740d0fb5f4a7c4baa13a9bccd3ef3b34
 004BB390	1049	TLoadUpdate_CheckLoaded	Global	void TLoadUpdate_CheckLoaded(void * self)	__register		USER_DEFINED	314	efefff54ec9d11c2a853dc41bc549c45878e52e33d7d4b4c45b055bbc7f849e5
 004BB850	450	TLoadUpdate_SaveLoaded	Global	void TLoadUpdate_SaveLoaded(void * self)	__register		USER_DEFINED	134	72b298d30175b1e4188bbffe64632d419635a0867c08ea5898ec405641e32732
 004BBB18	904	TLoadUpdate_Download	Global	char TLoadUpdate_Download(void * self)	__register		USER_DEFINED	259	07b4588f09d76a3f8d3f215a39d82282b96961ab784dd8e5ec0bbe08dfc11762
@@ -4624,9 +4624,9 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 004BCACC	47	TUpdateList_Clear	Global	void TUpdateList_Clear(void * self)	__register		USER_DEFINED	25	e53f12c85973ac5ba99070e9807aa384372ee3a6ed770e85b5bc416c167de20d
 004BCAFC	30	TUpdateList_DisposeItem	Global	void TUpdateList_DisposeItem(void * self, int index)	__register		USER_DEFINED	12	8d4503659b46358d9983414694a854625a11844c6527c97a1c3a1f2205b12f1a
 004BCBE8	239	TCheckUpdate_Create	Global	undefined TCheckUpdate_Create(void * param_1, char param_2, wchar16 * param_3, char param_4)	__register		USER_DEFINED	77	11161bfbf115a2195beda01072675fb83e73e9ad19f40ee0c97622456379180d
-004BCD54	135	FUN_004bcd54	Global	undefined FUN_004bcd54(int param_1)	__register		DEFAULT	48	f97371d11a55640088e47a8d277c576a91fd6d2b1c3cb4850b20cf0414ab59b7
-004BCDEC	501	FUN_004bcdec	Global	undefined FUN_004bcdec(int param_1)	__register		DEFAULT	155	2c0fafcccb1d181e60b2b9aefb845f2b79c085b7e76d16fb3c71489bb42b0a02
-004BD29C	800	TCheckUpdate_CompareFile	Global	undefined TCheckUpdate_CompareFile(int param_1, char * param_2, char * param_3, char * param_4)	__register		USER_DEFINED	246	63c5c08bda11037e9dbbd7d71beb1d15910ca93ef7504457087a39d9fee8c829
+004BCD54	135	TCheckUpdate_DownloadList	Global	char TCheckUpdate_DownloadList(void * self)	__register		USER_DEFINED	48	f97371d11a55640088e47a8d277c576a91fd6d2b1c3cb4850b20cf0414ab59b7
+004BCDEC	501	TCheckUpdate_Prepare	Global	char TCheckUpdate_Prepare(void * self)	__register		USER_DEFINED	155	2c0fafcccb1d181e60b2b9aefb845f2b79c085b7e76d16fb3c71489bb42b0a02
+004BD29C	800	TCheckUpdate_CompareFile	Global	int TCheckUpdate_CompareFile(void * self, char * path, char * hash, char * crc)	__register		USER_DEFINED	246	63c5c08bda11037e9dbbd7d71beb1d15910ca93ef7504457087a39d9fee8c829
 004BD710	1566	TCheckUpdate_CompareFiles	Global	char TCheckUpdate_CompareFiles(void * self)	__register		USER_DEFINED	437	4ef145ce82baa141b4e5b133b4fae31cda51add88115af214e89f85aac2de972
 004BE008	254	TCheckUpdate_FullCheck	Global	void TCheckUpdate_FullCheck(void * self)	__register		USER_DEFINED	85	fdac9d420dfeb24aa543215e2e279d4225136c0f239126aeb783096c23db81e1
 004BE2F8	1256	TCheckUpdate_CompareVersions	Global	char TCheckUpdate_CompareVersions(void * self)	__register		USER_DEFINED	337	a04d2ed8cb8df50717eabf9b3db0e18ffa3c17e70af913174447a7cc75340429
@@ -4634,9 +4634,9 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 004BEB8C	947	TCheckUpdate.virtual_04	Global	undefined TCheckUpdate.virtual_04(undefined4 * param_1)	__register		IMPORTED	262	959761550549609c6f1d38d1d700144998d4a5ea93099afb27e2452f506af97c
 004BF0E8	182	TCheckUpdate_ReportProgress	Global	void TCheckUpdate_ReportProgress(void * self)	__register		USER_DEFINED	62	9990d3b7357724f8894087b4b592f65ea0ee13a7cc6e3bcbdb96e45ed900fd74
 004BF284	65	TCheckUpdate_Finish	Global	void TCheckUpdate_Finish(void * self)	__register		USER_DEFINED	23	79c1d9c7f6e3078c468ebe3fb6cbe97f2b012e194b2a2f0e68d2e8ed19cd8ba1
-004BF300	6	FUN_004bf300	Global	undefined4 FUN_004bf300(void)	__register		DEFAULT	2	654dd92c772105120e12f1d0aa206349caa2e963b9351d3fb040f6182e3adcfe
-004BF308	8	FUN_004bf308	Global	undefined FUN_004bf308(void)	__register		DEFAULT	3	9c75decb5a850fdc4322cf0cd5c65ed8f7b055bd5e6650c2d913ca553558c135
-004BF310	134	FUN_004bf310	Global	undefined FUN_004bf310(int param_1)	__register		DEFAULT	50	63b523055fa52d86f8397365615a875439cfecd431f6409f8a92bde796126e37
+004BF300	6	DownloadedBytes	Global	uint DownloadedBytes(void)	__register		USER_DEFINED	2	654dd92c772105120e12f1d0aa206349caa2e963b9351d3fb040f6182e3adcfe
+004BF308	8	ResetDownloadedBytes	Global	void ResetDownloadedBytes(void)	__register		USER_DEFINED	3	9c75decb5a850fdc4322cf0cd5c65ed8f7b055bd5e6650c2d913ca553558c135
+004BF310	134	HttpStatus	Global	int HttpStatus(void * request)	__register		USER_DEFINED	50	63b523055fa52d86f8397365615a875439cfecd431f6409f8a92bde796126e37
 004BF3A8	755	DownloadFile	Global	undefined DownloadFile(char * param_1, wchar16 * param_2, undefined4 param_3, undefined4 * param_4, char param_5)	__register		USER_DEFINED	225	09b63dc08f921023c5a3ff84e1d02c73092ed1c54b0c8ebf47c2e3c1c3388f3c
 004BF928	230	SendUpdateAnswer	Global	void SendUpdateAnswer(wchar16 * name, int result, wchar16 * reason, wchar16 * more)	__register		USER_DEFINED	66	9e090f5e12046fb70d522273c2caaef92a9b6f272ca485faec9cbd0753cc5981
 004BFB04	22	IsOnline	Global	char IsOnline(void)	__register		USER_DEFINED	8	8fc921cd5085fccd6f197bbb96f507ec8f9b7bfaff48239e542dafb44e5e5b4e
@@ -4657,13 +4657,13 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 004C09DC	558	OpenTag	Global	void OpenTag(void * node, char open, char * attribute, wchar16 * * result, wchar16 * value)	__register		USER_DEFINED	178	d4785b2e89c6b7370612b3df1c588861e4bb6770b5ce412c502420a233dbff06
 004C0C5C	127	CloseTag	Global	void CloseTag(void * node, char always, wchar16 * * result)	__register		USER_DEFINED	45	c324311a9b6ae921e9a92647dc84d24355926ce6310e6a99410a2f2911914108
 004C0CFC	384	CDataElement	Global	void CDataElement(void * node, wchar16 * * result)	__register		USER_DEFINED	132	1d6e9a39c97fae51849fd194843038f301e57ace88fa4b1eb794d9afdc2db775
-004C0F40	352	FUN_004c0f40	Global	undefined FUN_004c0f40(void * param_1, char param_2)	__register		DEFAULT	107	dbb422ccb17ead5cfff702cad2c09c32bc0fb8726e1069098434353072c231b8
+004C0F40	352	TPlacesWND_Create	Global	void * TPlacesWND_Create(void * cls, char alloc)	__register		USER_DEFINED	107	dbb422ccb17ead5cfff702cad2c09c32bc0fb8726e1069098434353072c231b8
 004C10E8	61	TPlacesWND.Destroy	Global	undefined TPlacesWND.Destroy(void * param_1, char param_2)	__register		IMPORTED	24	2507c9becf52d66ad1f046a66dbb9b9783f1da5c7f66f540d69fb95ae386c348
-004C1128	101	FUN_004c1128	Global	undefined FUN_004c1128(int param_1)	__register		DEFAULT	40	c908b0592da86024d82577694a165f645b790cc40838b7399699b5e8e1cc2721
+004C1128	101	TPlacesWND_KeepOnTop	Global	void TPlacesWND_KeepOnTop(void * self)	__register		USER_DEFINED	40	c908b0592da86024d82577694a165f645b790cc40838b7399699b5e8e1cc2721
 004C11CC	95	HasNeededFiles	Global	char HasNeededFiles(void)	__register		USER_DEFINED	36	5482bbdfe26b26f030f6043e9ec97b35ad9d92056f4b8a8844809ec9007b01f1
 004C123C	577	InstallFolder	Global	void InstallFolder(char * folder)	__register		USER_DEFINED	143	14495f487cad81b18c8b5fc02794470151b7e1a49bc622b4b0ec5d05796dd4bd
 004C1524	1050	InstallUpdate	Global	void InstallUpdate(void)	__register		USER_DEFINED	299	df35f14a10b6af69b787024ed7ce45f5be92a8bb99e03e0a7dc34701d332b43c
-004C1A28	420	DeleteFolder	Global	char DeleteFolder(char * folder, char files, char raise)	__register		USER_DEFINED	115	6c39c6689bcc828c52f440222cd31b79d1ab36254126e8e0062ab77101d596e3
+004C1A28	420	DeleteFolder	Global	char DeleteFolder(char * folder, char unused, char stop_on_error, char itself)	__register		USER_DEFINED	115	6c39c6689bcc828c52f440222cd31b79d1ab36254126e8e0062ab77101d596e3
 004C1C30	262	MakeFolders	Global	void MakeFolders(char * base, char * path)	__register		USER_DEFINED	88	4c6d4970464412768546d5ac8317d639c69cf0ca2e2348b9624e2a77800009c0
 004C1D50	34	IsOnlyInstance	Global	char IsOnlyInstance(void)	__register		USER_DEFINED	13	fc9fa239e12d28607fbb3af066a6a587bdb7678c9ccc6b2f466c43484aee8562
 004C1D90	103	HasFlashPlayer	Global	char HasFlashPlayer(void)	__register		USER_DEFINED	36	caa33600f6b8f2466d3cfba57585d0a3207ea1bfe6a8e068ffbae08b15aca1ee
