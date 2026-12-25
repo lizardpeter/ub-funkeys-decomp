@@ -18,6 +18,7 @@ function NewGuid: AnsiString;
 function ReplaceFirst(var Text: WideString; const Old, New: WideString): Boolean;
 procedure FormatPercent(Value, Total: LongWord; Digits: Byte; Separator: AnsiChar; var Text: AnsiString);
 function DeleteFileForSure(const FileName: AnsiString): Boolean;
+function GetOs: Byte;
 function OsName(Os: Byte): AnsiString;
 procedure UrlEncode(const S: AnsiString; var Result_: AnsiString);
 function Base64Encode(const S: AnsiString): AnsiString;
@@ -211,7 +212,41 @@ begin
   Result := not FileExists(FileName);
 end;
 
-// 004C00B8. The number comes from 004C0020
+// 004C0020. Knows nothing after Windows Vista and 7; Windows XP for 64 bits and Server 2003 are unknown too
+function GetOs: Byte;
+var
+  Family, Major, Minor: Integer;
+  Service: AnsiString;
+begin
+  Result := 0;
+  if not TheDesktop.OsVersion(Family, Major, Minor, Service) then
+    Exit;
+  if Family = 1 then
+  begin
+    if (Major = 4) and (Minor = 0) then
+      Result := 1
+    else if (Major = 4) and (Minor = 10) then
+    begin
+      if Copy(Service, 2, 1) = 'A' then
+        Result := 3
+      else
+        Result := 2;
+    end
+    else if (Major = 4) and (Minor = 90) then
+      Result := 5;
+  end
+  else if Family = 2 then
+    if Major <= 4 then
+      Result := 4
+    else if (Major = 5) and (Minor = 0) then
+      Result := 6
+    else if (Major = 5) and (Minor = 1) then
+      Result := 7
+    else if Major = 6 then
+      Result := 8;
+end;
+
+// 004C00B8
 function OsName(Os: Byte): AnsiString;
 begin
   case Os of

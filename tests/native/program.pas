@@ -54,17 +54,29 @@ type
     destructor Destroy; override;
   end;
 
+  { For everything but the tests of TLogger itself: only collects the texts }
+  TPlainLog = class(TLogger)
+    Text: WideString;
+    constructor Create;
+    destructor Destroy; override;
+    procedure Write(const S: WideString); override;
+  end;
+
   TFakeDesktop = class(TDesktop)
     Width, Height, Bits, Guids: Integer;
     procedure ShowMessage(const Text: AnsiString); override;
     procedure Terminate; override;
     procedure Update; override;
     function ExeName: AnsiString; override;
+    function Parameter: AnsiString; override;
+    function Now: TDateTime; override;
+    function OsVersion(out Family, Major, Minor: Integer; out Service: AnsiString): Boolean; override;
     function ExeVersion(out A, B, C, D: Integer): Boolean; override;
     function HasFlashPlayer: Boolean; override;
     function NewGuid: AnsiString; override;
     function StartProgram(const CommandLine: AnsiString): Boolean; override;
     procedure Open(const Name, Folder: AnsiString); override;
+    function ShowWindow(const ClassName, WindowName: AnsiString): Boolean; override;
     function QuitWindow(const ClassName, WindowName: AnsiString): Boolean; override;
     function ScreenWidth: Integer; override;
     function ScreenHeight: Integer; override;
@@ -329,6 +341,47 @@ end;
 function TFakeDesktop.ExeName: AnsiString;
 begin
   Result := AppPath + uConstances.ExeName;
+end;
+
+function TFakeDesktop.Parameter: AnsiString;
+begin
+  Result := '';
+  if Flag('log') then
+    Result := Input[0];
+end;
+
+function TFakeDesktop.Now: TDateTime;
+begin
+  Result := EncodeDate(2009, 8, 20) + EncodeTime(9, 5, 7, 42);
+end;
+
+function TFakeDesktop.OsVersion(out Family, Major, Minor: Integer; out Service: AnsiString): Boolean;
+begin
+  Family := StrToInt(Input[0]);
+  Major := StrToInt(Input[1]);
+  Minor := StrToInt(Input[2]);
+  Service := Input[3];
+  Result := Family <> 9;
+end;
+
+function TFakeDesktop.ShowWindow(const ClassName, WindowName: AnsiString): Boolean;
+begin
+  Result := not Flag('nohub');
+  if Result then
+    PutText('show ' + ClassName + ' ' + WindowName);
+end;
+
+constructor TPlainLog.Create;
+begin
+end;
+
+destructor TPlainLog.Destroy;
+begin
+end;
+
+procedure TPlainLog.Write(const S: WideString);
+begin
+  Text := Text + S + #13#10;
 end;
 
 function TFakeDesktop.ExeVersion(out A, B, C, D: Integer): Boolean;
@@ -819,9 +872,9 @@ begin
     PutTimer(TNetManagerThread(Running).TimeLimit);
   Form.FormDestroy;
   Busy.Free;
-  PutWide(FlashLog.Text);
-  PutWide(UpdateLog.Text);
-  PutWide(NetLog.Text);
+  PutWide(TPlainLog(FlashLog).Text);
+  PutWide(TPlainLog(UpdateLog).Text);
+  PutWide(TPlainLog(NetLog).Text);
   PutFiles('');
 end;
 
@@ -834,6 +887,8 @@ var
   Settings: TSettings;
   List: TUpdateList;
   Data: TMemoryStream;
+  Log: TLogger;
+  I: Integer;
 begin
   case Op of
     0:
@@ -877,7 +932,7 @@ begin
     7:
       begin
         Put(BoolToStr(SaveBase64File(Input[0], AppPath + Input[1]), '1', '0'));
-        PutWide(FlashLog.Text);
+        PutWide(TPlainLog(FlashLog).Text);
         PutFiles('');
       end;
     8:
@@ -886,7 +941,7 @@ begin
         S := '';
         Put(BoolToStr(LoadBase64File(AppPath + Input[1], S), '1', '0'));
         Put(S);
-        PutWide(FlashLog.Text);
+        PutWide(TPlainLog(FlashLog).Text);
       end;
     9:
       begin
@@ -904,7 +959,7 @@ begin
         Put(Settings.Store);
         Put(Settings.TrunkStore);
         Settings.Free;
-        PutWide(FlashLog.Text);
+        PutWide(TPlainLog(FlashLog).Text);
       end;
     11: Session;
     12:
@@ -914,6 +969,28 @@ begin
         Put(List.IndexFile);
         Put(List.Url);
         List.Free;
+      end;
+    17:  // the parameter of the program, then texts; an empty one is a tick of the timer
+      begin
+        Flags := ' log ';
+        for I := 1 to 2 do
+        begin
+          Log := TLogger.Create('test.log');
+          PutText('timer ' + BoolToStr(Log.SaveDelay.Enabled, '1', '0') + ' ' + Number(Log.SaveDelay.Interval));
+          for S in Copy(Input, 1, MaxInt) do
+            if S = '' then
+              Log.SaveDelay.OnTimer(nil)
+            else
+              Log.Write(Wide(S));
+          Log.Free;
+        end;
+        PutFiles('');
+      end;
+    18: Put(Number(GetOs));
+    19:
+      begin
+        Files;
+        Put(BoolToStr(IsOnlyInstance, '1', '0'));
       end;
     16:
       begin
@@ -968,9 +1045,9 @@ begin
     Output := nil;
     Clear(Root);
     SysUtils.DeleteFile(Root + '/../Config.ini');
-    FlashLog := TLogger.Create;
-    UpdateLog := TLogger.Create;
-    NetLog := TLogger.Create;
+    FlashLog := TPlainLog.Create;
+    UpdateLog := TPlainLog.Create;
+    NetLog := TPlainLog.Create;
     TheDesktop := TFakeDesktop.Create;
     TFakeDesktop(TheDesktop).Width := 1280;
     TFakeDesktop(TheDesktop).Height := 1024;

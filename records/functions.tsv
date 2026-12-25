@@ -6,7 +6,11 @@ UBFunkeys_v5	004069DC	matches	src/native/lib/DelphiText.pas	Tested through TCryp
 UBFunkeys_v5	00406A88	matches	src/native/lib/DelphiText.pas	Tested through TCrypt.LoadFromFile and SaveToFile
 UBFunkeys_v5	0047C104	compiles	src/native/lib/DelphiText.pas	Only the UTF-8 case with a byte order mark, which is all TCrypt uses; that case is tested
 UBFunkeys_v5	0047C4C4	compiles	src/native/lib/DelphiText.pas	Only the UTF-8 case, together with splitting and joining lines; that case is tested
-UBFunkeys_v5	004835E0	compiles	src/native/uLogger.pas	Without date and time
+UBFunkeys_v5	00483418	matches	src/native/uLogger.pas	Tested by test_program
+UBFunkeys_v5	004835A0	matches	src/native/uLogger.pas	Tested by test_program
+UBFunkeys_v5	004835E0	matches	src/native/uLogger.pas	Tested by test_program
+UBFunkeys_v5	004837D4	matches	src/native/uLogger.pas	Tested by test_program
+UBFunkeys_v5	004838D8	matches	src/native/uLogger.pas	Tested by test_program
 UBFunkeys_v5	00483E08	matches	src/native/lib/LbCipher.pas	
 UBFunkeys_v5	00483EE4	matches	src/native/lib/LbCipher.pas	
 UBFunkeys_v5	0048508C	matches	src/native/lib/LbProc.pas	Tested through TCrypt.LoadFromFile and SaveToFile. Without the progress callback, which the game never sets
@@ -102,6 +106,7 @@ UBFunkeys_v5	004BFCB0	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004BFE64	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004BFEFC	matches	src/native/lib/WinFiles.pas	Tested by test_program
 UBFunkeys_v5	004BFF78	matches	src/native/lib/WinFiles.pas	Tested by test_program
+UBFunkeys_v5	004C0020	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004C00B8	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004C0300	matches	src/native/uUtils.pas	Tested by test_program
 UBFunkeys_v5	004C04FC	matches	src/native/uUtils.pas	Tested by test_program
@@ -119,6 +124,7 @@ UBFunkeys_v5	004C123C	matches	src/native/uRadicaManager.pas	Tested by test_progr
 UBFunkeys_v5	004C1524	matches	src/native/uRadicaManager.pas	Tested by test_program
 UBFunkeys_v5	004C1A28	matches	src/native/uRadicaManager.pas	Tested by test_program
 UBFunkeys_v5	004C1C30	matches	src/native/uRadicaManager.pas	Tested by test_program
+UBFunkeys_v5	004C1D50	matches	src/native/uRadicaManager.pas	Tested by test_program
 UBFunkeys_v5	004C1E4C	matches	src/native/uRadicaManager.pas	Tested by test_program
 UBFunkeys_v5	004C2240	matches	src/native/uRadicaManager.pas	Tested by test_program
 UBFunkeys_v5	004C2438	matches	src/native/uRadicaManager.pas	Tested by test_program; reading the version is a stand-in

@@ -8,9 +8,10 @@
 3. **Trace what 5.0 added:** the commands are done ([native-interface](native-interface.md)); multiplayer (`Arkone` server) is left.
 4. **Native side:** every function of the game program now has its unit and a name of ours (`records/units.tsv`,
    `records/names.tsv`). Done: files, settings, commands, messages to and from the movie, windows for ActionScript 3 games
-   (`uFlashManagerAS3`), the main window, [updates](updates.md), [requests to the servers](server.md). To do: the window for
-   web pages (`uIEWindow`), the debug window, writing the log files. Of `MegaByte.exe`, reading the figures is done ([hub](hub.md)); finding
-   the device is described there but not reconstructed.
+   (`uFlashManagerAS3`), the main window, [updates](updates.md), [requests to the servers](server.md),
+   the log files. Left out on purpose: the window for web pages (`uIEWindow`, a frame around Internet Explorer for pages that
+   are gone) and the debug window (`uDebugWindow`). Of `MegaByte.exe`, reading the figures is done ([hub](hub.md)); finding the
+   device is described there but not reconstructed.
 5. **ActionScript 3:** the Paradox Green games. Needs its own compiler and comparison.
 6. **Enhanced build in Rust.** Native, without Flash, reading the original game files. Scope and targets to be decided
    when the faithful side is far enough along.

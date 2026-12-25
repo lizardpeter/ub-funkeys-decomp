@@ -22,27 +22,28 @@ from model import read_tsv  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools" / "formats"))
 import rdf  # noqa: E402
 
-COVERED = {"004869A0", "004869D4", "00486AF0", "00486B50", "00486C54", "00486CB4", "00486DB0", "00486EC4", "00486F80",
-           "0048716C", "0048734C", "00487444", "004875A8", "0048772C", "004877D0", "004879A0", "0049944C", "004994B8",
-           "004994E8", "0049959C", "004B6528", "004B6598", "004B6608", "004B66CC", "004B6AB8", "004B6CA0", "004B6DB8",
-           "004B6E50", "004B6E88", "004B6FD0", "004B72A8", "004B74AC", "004B7A94", "004B7FD8", "004B80E4", "004B8218",
-           "004B8290", "004B83A8", "004B84EC", "004B8510", "004B8594", "004B85B8", "004B863C", "004B89CC", "004B8B64",
-           "004B8E9C", "004BAFD0", "004BAFEC", "004BB150", "004BB250", "004BB390", "004BB850", "004BBB18", "004BBF84",
-           "004BC4EC", "004BC6FC", "004BC90C", "004BCA68", "004BCA9C", "004BCAA4", "004BCAAC", "004BCAB8", "004BCACC",
-           "004BCAFC", "004BCBE8", "004BCD54", "004BCDEC", "004BD29C", "004BD710", "004BE008", "004BE2F8", "004BE960",
-           "004BEB8C", "004BF0E8", "004BF284", "004BF300", "004BF308", "004BF310", "004BF3A8", "004BF928", "004BFB04",
-           "004BFB1C", "004BFB44", "004BFCB0", "004BFE64", "004BFEFC", "004BFF78", "004C00B8", "004C0300", "004C04FC",
-           "004C0688", "004C081C", "004C0960", "004C09DC", "004C0C5C", "004C0CFC", "004C0F40", "004C10E8", "004C1128",
-           "004C11CC", "004C123C", "004C1524", "004C1A28", "004C1C30", "004C1E4C", "004C2240", "004C2438", "004C256C",
-           "004C2794", "004C2818", "004C2850", "004C288C", "004C2C58", "004C2E7C", "004C3280", "004C372C", "004C394C",
-           "004C3C50", "004C3FC4", "004C40A8", "004C40DC", "004C4110", "004C41AC", "004C4214", "004C4250", "004C428C",
-           "004C4300", "004C4398", "004C44C8", "004C4504", "004C4658", "004C47C0", "004C4918", "004C4B20", "004C4D10",
-           "004C4D98", "004C57FC", "004C5860", "004C58C4", "004C58EC", "004C58F4", "004C5914", "004C592C", "004C5988",
-           "004C5E04", "004C61B0", "004C62B0", "004C631C", "004C6460", "004C6494", "004C6544", "004C6680", "004C69F8",
-           "004C6BF4", "004C6DDC", "004C6EC8", "004C6F88", "004C7058", "004C70CC", "004C70D4"}
+COVERED = {"00483418", "004835A0", "004835E0", "004837D4", "004838D8", "004869A0", "004869D4", "00486AF0", "00486B50",
+           "00486C54", "00486CB4", "00486DB0", "00486EC4", "00486F80", "0048716C", "0048734C", "00487444", "004875A8",
+           "0048772C", "004877D0", "004879A0", "0049944C", "004994B8", "004994E8", "0049959C", "004B6528", "004B6598",
+           "004B6608", "004B66CC", "004B6AB8", "004B6CA0", "004B6DB8", "004B6E50", "004B6E88", "004B6FD0", "004B72A8",
+           "004B74AC", "004B7A94", "004B7FD8", "004B80E4", "004B8218", "004B8290", "004B83A8", "004B84EC", "004B8510",
+           "004B8594", "004B85B8", "004B863C", "004B89CC", "004B8B64", "004B8E9C", "004BAFD0", "004BAFEC", "004BB150",
+           "004BB250", "004BB390", "004BB850", "004BBB18", "004BBF84", "004BC4EC", "004BC6FC", "004BC90C", "004BCA68",
+           "004BCA9C", "004BCAA4", "004BCAAC", "004BCAB8", "004BCACC", "004BCAFC", "004BCBE8", "004BCD54", "004BCDEC",
+           "004BD29C", "004BD710", "004BE008", "004BE2F8", "004BE960", "004BEB8C", "004BF0E8", "004BF284", "004BF300",
+           "004BF308", "004BF310", "004BF3A8", "004BF928", "004BFB04", "004BFB1C", "004BFB44", "004BFCB0", "004BFE64",
+           "004BFEFC", "004BFF78", "004C0020", "004C00B8", "004C0300", "004C04FC", "004C0688", "004C081C", "004C0960",
+           "004C09DC", "004C0C5C", "004C0CFC", "004C0F40", "004C10E8", "004C1128", "004C11CC", "004C123C", "004C1524",
+           "004C1A28", "004C1C30", "004C1D50", "004C1E4C", "004C2240", "004C2438", "004C256C", "004C2794", "004C2818",
+           "004C2850", "004C288C", "004C2C58", "004C2E7C", "004C3280", "004C372C", "004C394C", "004C3C50", "004C3FC4",
+           "004C40A8", "004C40DC", "004C4110", "004C41AC", "004C4214", "004C4250", "004C428C", "004C4300", "004C4398",
+           "004C44C8", "004C4504", "004C4658", "004C47C0", "004C4918", "004C4B20", "004C4D10", "004C4D98", "004C57FC",
+           "004C5860", "004C58C4", "004C58EC", "004C58F4", "004C5914", "004C592C", "004C5988", "004C5E04", "004C61B0",
+           "004C62B0", "004C631C", "004C6460", "004C6494", "004C6544", "004C6680", "004C69F8", "004C6BF4", "004C6DDC",
+           "004C6EC8", "004C6F88", "004C7058", "004C70CC", "004C70D4"}
 BUILD = ROOT / "build" / "native"
 (CRC, SAVE_LIST, LOAD_LIST, REPLACE, PERCENT, URL, BASE64_URL, SAVE_BASE64, LOAD_BASE64, TAGS, SETTINGS, SESSION, LIST, OS,
- XML, START, UTF8) = range(17)
+ XML, START, UTF8, LOG, GET_OS, ONLY) = range(20)
 NO_FILE = "Unable to open file"  # Free Pascal; in the original the text is empty here, as Windows has no texts for it
 PROLOG = '<?xml version="1.0" encoding="UTF-8"?>'
 HOME = "C:\\Game"
@@ -110,6 +111,12 @@ def cases():
         out.append((f"settings {i}", SETTINGS, [*folders("data\\", "data\\system\\"), b"data\\system\\config.rdf", c, b""]))
     out += [("settings none", SETTINGS, [b""])]
     out += sessions(r) + starts()
+    entries = [wide(t) for t in ("hello", "<a><b/>x</a>", "<a", "caf\u00e9 \u4e2d\nline", " <a/>", "[x]")]
+    out += [(f"log {p}", LOG, [p.encode(), *entries, b"", b"", *entries[:2]]) for p in ("-debug", "-DEBUG", "debug", "")]
+    out += [("log nothing", LOG, [b"-debug", b""])]
+    out += [(f"os {v}", GET_OS, [str(x).encode() for x in v]) for v in [(f, a, b, s) for f in (0, 1, 2, 3, 9) for a in (3, 4, 5, 6, 10)
+                                                                       for b in (0, 1, 2, 10, 90) for s in ("", " A ", "A", " B")]]
+    out += [("only", ONLY, [b"!nohub", b""]), ("not the only", ONLY, [b""])]
     out += [(f"xml {t[:40]!r}", XML, [wide(t)]) for t in xml_texts(r)]
     first = [*range(0x7F, 0x100, 5), 0x80, 0xBF, 0xC0, 0xC1, 0xC2, 0xDF, 0xE0, 0xE1, 0xEC, 0xED, 0xEE, 0xEF, 0xF0, 0xF1, 0xF3, 0xF4, 0xF5]
     for n in range(600):
@@ -500,15 +507,20 @@ def xml_texts(r):
 class Runner:
     """The original program with stand-ins for its surroundings. program.pas has the same ones."""
 
-    def __init__(self):
+    def __init__(self, real_log=False):
         self.o = o = Original("UBFunkeys_v5")
         # what the program does first in SysUtils (its handlers for errors), VarUtils, Variants and IdCoderMIME
         for unit in (0x0040EA08, 0x00410940, 0x00418580, 0x00483348):
             o.call(unit)
+        o.uc.mem_write(0x004CD68D, b"/")  # separators for dates and times from the settings of Windows
+        o.uc.mem_write(0x004CD698, b":")
         self.xml = fakexml.FakeXml(o)
         self.clear()
         nothing = lambda *_: 0
-        o.replace(0x004835E0, self.write_log)
+        if not real_log:
+            o.replace(0x004835E0, self.write_log)
+            self.logging = Runner(True)
+        o.replace(0x00472864, lambda text, result, _: self.xml.wide(result, fakexml.parse(o.read_widestring(text)).xml))
         o.replace(0x00487A04, lambda window, text, kind, source: self.debug(text, kind, source), 1)
         # timers
         o.replace(0x00433488, self.new_timer)
@@ -908,6 +920,18 @@ class Runner:
             result = flag(o.call(0x004C1E4C))
             out.append(result)
             self.list_files()
+        elif op == LOG:
+            self.out = self.logging.run_log(texts)
+            return self.out
+        elif op == GET_OS:
+            family, major, minor = map(int, texts[:3])
+            o.windows["GetVersionExA"] = lambda info: o.uc.mem_write(info + 4, struct.pack("<4I", major, minor, 0, family) + texts[3] +
+                                                                     b"\0") or family != 9
+            out.append(str(o.call(0x004C0020) & 0xFF).encode())
+        elif op == ONLY:
+            self.put_files(texts)
+            o.windows["SetForegroundWindow"] = lambda window: self.say(f"show {o.text(self.hub[0])} {o.text(self.hub[1])}")
+            out.append(flag(o.call(0x004C1D50)))
         elif op == UTF8:
             stream = struct.pack("<5I", o.u32(0x0041A720), o.alloc(texts[0]), len(texts[0]), 0, len(texts[0]))
             out.append(flag(o.call(0x0047BDE0, o.alloc(stream))))
@@ -917,6 +941,27 @@ class Runner:
             except fakexml.DelphiError:
                 out.append(wide("error"))
         return out
+
+    def run_log(self, texts):
+        o = self.o
+        o.restore(self.ready)
+        o.folders = {HOME}
+        self.clear()
+        command = o.alloc(b"UBFunkeys.exe " + texts[0] + b"\0")
+        o.windows["GetCommandLineA"] = lambda: command
+        o.windows["GetLocalTime"] = lambda target: o.uc.mem_write(target, struct.pack("<8H", 2009, 8, 4, 20, 9, 5, 7, 42))
+        for _ in range(2):
+            log = o.call(0x00483418, 0x004833EC, 1, o.ansistring("test.log"))
+            timer = o.u32(log + 8)
+            self.say(f"timer {self.timers[timer]['on'] & 1} {self.timers[timer]['interval']}")
+            for t in texts[1:]:
+                if t:
+                    o.call(0x004835E0, log, self.wide(t))
+                else:
+                    self.tick(timer)
+            o.call(0x004835A0, log, 1)
+        self.list_files()
+        return self.out
 
     def session(self, texts):
         o = self.o

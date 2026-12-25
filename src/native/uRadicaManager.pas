@@ -17,6 +17,7 @@ procedure InstallFolder(const Folder: AnsiString);
 procedure InstallUpdate;
 function DeleteFolder(Folder: AnsiString; Unused, StopOnError, Itself: Boolean): Boolean;
 procedure MakeFolders(Base: AnsiString; const Path: AnsiString);
+function IsOnlyInstance: Boolean;
 function PrepareStart: Boolean;
 function GetFilesBuild: AnsiString;
 function GetExeBuild: Integer;
@@ -194,6 +195,12 @@ begin
       if not DirectoryExists(Folder) then
         CreateDir(Folder);
     end;
+end;
+
+// 004C1D50. Shows the window of a game that already runs
+function IsOnlyInstance: Boolean;
+begin
+  Result := not TheDesktop.ShowWindow('TMainForm', 'U.B. Funkeys');
 end;
 
 // 004C1E4C. False when the program must end instead of showing the game

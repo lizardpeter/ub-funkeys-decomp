@@ -56,12 +56,17 @@ type
     procedure Terminate; virtual; abstract;
     procedure Update; virtual; abstract;  // Application.ProcessMessages
     function ExeName: AnsiString; virtual; abstract;
+    function Parameter: AnsiString; virtual; abstract;  // ParamStr(1)
+    function Now: TDateTime; virtual; abstract;
+    { As GetVersionEx gives them; Service is the text for the service pack }
+    function OsVersion(out Family, Major, Minor: Integer; out Service: AnsiString): Boolean; virtual; abstract;
     function ExeVersion(out A, B, C, D: Integer): Boolean; virtual; abstract;
     function HasFlashPlayer: Boolean; virtual; abstract;
     function NewGuid: AnsiString; virtual; abstract;
     { Other programs and their windows }
     function StartProgram(const CommandLine: AnsiString): Boolean; virtual; abstract;
     procedure Open(const Name, Folder: AnsiString); virtual; abstract;
+    function ShowWindow(const ClassName, WindowName: AnsiString): Boolean; virtual; abstract;  // to the front; False: none
     function QuitWindow(const ClassName, WindowName: AnsiString): Boolean; virtual; abstract;
     { The screen }
     function ScreenWidth: Integer; virtual; abstract;

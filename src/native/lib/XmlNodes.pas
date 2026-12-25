@@ -64,6 +64,7 @@ type
 
 function LoadXMLData(const Text: WideString): IXMLDocument;
 function NewXMLDocument(const Version: WideString): IXMLDocument;
+function FormatXMLData(const Text: WideString): WideString;
 
 implementation
 
@@ -619,6 +620,12 @@ begin
   Nodes := NodeOf(New).FChildren;
   for I := 0 to High(Nodes) do
     Append(NodeOf(Nodes[I]));
+end;
+
+{ The original also puts every element on a line of its own }
+function FormatXMLData(const Text: WideString): WideString;
+begin
+  Result := LoadXMLData(Text).XML;
 end;
 
 end.

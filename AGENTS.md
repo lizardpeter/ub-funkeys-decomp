@@ -11,7 +11,7 @@ The target is version 5.0 (`v5`, builds `*_v5`). Version 1 is analysed too, for 
 | Kind | Where | Who writes it |
 |---|---|---|
 | **Generated** | `analysis/`, `STATUS.md` | Only the scripts in `tools/`. Never hand-edit. |
-| **Authored** | `src/`, `include/`, `enhanced/`, `tests/`, `docs/`, `records/` | People and agents. |
+| **Authored** | `src/`, `include/`, `enhanced-rust/`, `tests/`, `docs/`, `records/` | People and agents. |
 
 If a generated file is wrong, fix the script that wrote it and re-run.
 
@@ -36,7 +36,8 @@ src/native/                 faithful reconstruction of the native programs, in O
                             Windows they need; megabyte/ is the hub program, in C++
 src/actionscript/           faithful reconstruction of the Flash code, as <movie>/<script> (docs/as2c.md)
 tests/native/, tests/swf/   the tests behind every `matches` (docs/verification.md)
-enhanced/                   (once needed) the Rust build
+enhanced-rust/              AUTHORED enhanced build: Rust and wgpu, for computers and browsers (enhanced-rust/README.md).
+                            The name enhanced/ is reserved for an enhanced build in C++; never put Rust there
 docs/<topic>.md             method notes and findings: topic names, never dates
 tools/                      fetch_originals.py, inventory.py, delphi/, ghidra/, swf/ (with our ActionScript compiler), formats/, model.py, status.py
 ```
@@ -46,7 +47,7 @@ tools/                      fetch_originals.py, inventory.py, delphi/, ghidra/, 
 ## Faithful and enhanced
 
 `src/` reproduces the original, bugs included. Never fix a bug there: add it to `records/bugs.tsv` and fix it in
-`enhanced/`, with a row in `records/patches.tsv` (created with the first enhancement).
+`enhanced-rust/`, with a row in `records/patches.tsv` (created with the first enhancement).
 
 `records/bugs.tsv`: id (`B` + 4 digits), build, va (or script path), function, source, kind (`security`, `crash`, `hang`,
 `logic`, `ub`, `robustness`, `limit`, `precision`, `performance`, `quality`), priority (`high`, `medium`, `low`),

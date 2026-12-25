@@ -567,6 +567,15 @@ class Original:
         a, b = (self.read(p, k).decode("cp1252", "replace").lower() for p, k in ((a, m), (b, n)))
         return 2 + (a > b) - (a < b)
 
+    def w_CreateFileW(self, name, access, share, security, how, flags, template):
+        raw = b""
+        while (c := self.read(name + len(raw), 2)) != b"\0\0":
+            raw += c
+        return self._open(raw.decode("utf-16-le"), how == 2)
+
+    def w_CharNextA(self, va):
+        return va + (self.read(va, 1) != b"\0")
+
     def w_GetModuleHandleA(self, name):
         return 0x500
 
