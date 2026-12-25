@@ -1,0 +1,2 @@
+gotoAndStop("loop here");
+play();

@@ -29,16 +29,27 @@ def main():
         out += ["All functions, libraries included.", ""] + table(Counter(f.status for f in fns.values()), len(fns))
     index = read_tsv(ROOT / "analysis" / "swf" / "v5" / "index.tsv")
     records = {(r["swf"], r["script"]): r["status"] for r in read_tsv(ROOT / "records" / "scripts.tsv")}
-    unknown = set(records) - {(r["movie"], r["script"]) for r in index}
+    # A script is recorded under the first movie that has it, which is also where its text is stored
+    split = lambda r: (r["stored_as"].partition(".swf/")[0] + ".swf", r["stored_as"].partition(".swf/")[2])
+    unknown = set(records) - {split(r) for r in index if r["stored_as"]}
     if unknown:
         raise SystemExit(f"records/scripts.tsv names scripts that analysis/ does not have: {sorted(unknown)[:5]}")
     ours = {}  # one entry per distinct script; FFDec recovers original names, so each starts at `named`
     for r in index:
         if not r["library"]:
-            s = records.get((r["movie"], r["script"]), "named")
+            s = records.get(tuple(split(r)), "named")
             ours[r["sha256"]] = max(ours.get(r["sha256"], "named"), s, key=LADDER.index)
     out += ["## ActionScript (v5)", "", f"{len(index):,} scripts in {len({r['movie'] for r in index})} movies, "
             f"{len(ours):,} distinct ones outside libraries.", ""] + table(Counter(ours.values()), len(ours))
+    size = {}
+    for r in index:
+        if not r["library"]:
+            path = ROOT / "analysis" / "swf" / "v5" / "actionscript" / r["stored_as"]
+            size.setdefault(r["sha256"], path)
+    size = {sha: path.read_bytes().count(b"\n") for sha, path in size.items()}
+    done = sum(size[sha] for sha, s in ours.items() if LADDER.index(s) >= LADDER.index("matches"))
+    out += [f"In lines of code, {done:,} of {sum(size.values()):,} ({done / sum(size.values()):.1%}) match: the small scripts "
+            "come first.", ""]
     bugs = read_tsv(ROOT / "records" / "bugs.tsv")
     if bugs:
         by = Counter(b["priority"] for b in bugs)

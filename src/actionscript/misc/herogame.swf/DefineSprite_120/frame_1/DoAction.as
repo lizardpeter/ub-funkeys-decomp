@@ -1,0 +1,1 @@
+mouseBlocker.useHandCursor = false;

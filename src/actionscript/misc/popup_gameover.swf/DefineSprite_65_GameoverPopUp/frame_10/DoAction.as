@@ -1,0 +1,15 @@
+stop();
+this.mes_txt.text = this.sMessage;
+this.setNewTextFormatForField(this.mes_txt);
+this.name1_txt.text = this.game_cl.getUserName();
+this.setNewTextFormatForField(this.name1_txt);
+this.score1_txt.text = this.sPoints;
+this.setNewTextFormatForField(this.score1_txt);
+this.coins1_txt.text = this.sCoins;
+this.setNewTextFormatForField(this.coins1_txt);
+this.name2_txt.text = this.game_cl.getOpponentName();
+this.setNewTextFormatForField(this.name2_txt);
+this.score2_txt.text = this.sPoints2;
+this.setNewTextFormatForField(this.score2_txt);
+this.coins2_txt.text = this.sCoins2;
+this.setNewTextFormatForField(this.coins2_txt);

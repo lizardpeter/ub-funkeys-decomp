@@ -8,12 +8,12 @@ All functions, libraries included.
 
 | status | count | reached |
 |---|---:|---:|
-| located | 4,059 | 100.0% |
-| named | 654 | 13.9% |
-| typed | 0 | 0.0% |
-| decompiled | 0 | 0.0% |
-| compiles | 0 | 0.0% |
-| matches | 0 | 0.0% |
+| located | 4,047 | 100.0% |
+| named | 654 | 14.1% |
+| typed | 0 | 0.3% |
+| decompiled | 0 | 0.3% |
+| compiles | 4 | 0.3% |
+| matches | 8 | 0.2% |
 | integrated | 0 | 0.0% |
 
 ## MegaByte_v5 (native)
@@ -37,13 +37,15 @@ All functions, libraries included.
 | status | count | reached |
 |---|---:|---:|
 | located | 0 | 100.0% |
-| named | 5,217 | 100.0% |
-| typed | 0 | 0.0% |
-| decompiled | 0 | 0.0% |
-| compiles | 0 | 0.0% |
-| matches | 0 | 0.0% |
+| named | 2,351 | 100.0% |
+| typed | 0 | 54.9% |
+| decompiled | 0 | 54.9% |
+| compiles | 0 | 54.9% |
+| matches | 2,866 | 54.9% |
 | integrated | 0 | 0.0% |
+
+In lines of code, 15,941 of 438,063 (3.6%) match: the small scripts come first.
 
 ## Bug ledger
 
-0 high, 2 medium, 2 low.
+1 high, 3 medium, 4 low.

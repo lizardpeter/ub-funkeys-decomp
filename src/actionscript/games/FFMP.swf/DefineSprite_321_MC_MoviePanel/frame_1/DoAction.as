@@ -1,0 +1,1 @@
+debugMonitor._visible = false;

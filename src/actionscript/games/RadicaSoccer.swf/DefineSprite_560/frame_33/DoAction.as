@@ -1,0 +1,1 @@
+goalAnimate._visible = true;

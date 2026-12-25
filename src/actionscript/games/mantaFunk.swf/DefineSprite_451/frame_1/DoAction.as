@@ -1,0 +1,1 @@
+bonusinner2 = 0;

@@ -1,0 +1,2 @@
+_parent.knockedOutHero();
+stop();

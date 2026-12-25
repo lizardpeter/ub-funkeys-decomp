@@ -1,0 +1,14 @@
+this.counting1_mc.gotoAndStop(1);
+this.counting2_mc.gotoAndStop(1);
+this.counting3_mc.gotoAndStop(1);
+var coinsLeft = this._parent.coins;
+this.counting1_mc.num = coinsLeft;
+this.counting1_mc.gotoAndPlay(1);
+coinsLeft--;
+this.counting2_mc.num = coinsLeft;
+_global.setTimeout(this.counting2_mc,"gotoAndPlay",350,1);
+coinsLeft--;
+this.counting3_mc.num = coinsLeft;
+_global.setTimeout(this.counting3_mc,"gotoAndPlay",700,1);
+coinsLeft--;
+trace(coinsLeft);

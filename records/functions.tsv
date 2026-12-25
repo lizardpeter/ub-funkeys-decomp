@@ -1,1 +1,13 @@
 build	va	status	src	note
+UBFunkeys_v5	00406A88	matches	src/native/lib/DelphiText.pas	Tested through TCrypt.LoadFromFile and SaveToFile
+UBFunkeys_v5	004069DC	matches	src/native/lib/DelphiText.pas	Tested through TCrypt.LoadFromFile and SaveToFile
+UBFunkeys_v5	0047C104	compiles	src/native/lib/DelphiText.pas	Only the UTF-8 case with a byte order mark, which is all TCrypt uses; that case is tested
+UBFunkeys_v5	0047C4C4	compiles	src/native/lib/DelphiText.pas	Only the UTF-8 case, together with splitting and joining lines; that case is tested
+UBFunkeys_v5	00483E08	matches	src/native/lib/LbCipher.pas	
+UBFunkeys_v5	00483EE4	matches	src/native/lib/LbCipher.pas	
+UBFunkeys_v5	0048508C	matches	src/native/lib/LbProc.pas	Tested through TCrypt.LoadFromFile and SaveToFile. Without the progress callback, which the game never sets
+UBFunkeys_v5	00485544	matches	src/native/lib/LbProc.pas	Tested through TCrypt.LoadFromFile with version 1 files
+UBFunkeys_v5	00485874	compiles	src/native/lib/LbProc.pas	Decrypting half only; that half is tested
+UBFunkeys_v5	004864EC	compiles	src/native/uCrypt.pas	Without the TLbBlowfish component it creates
+UBFunkeys_v5	00486670	matches	src/native/uCrypt.pas	
+UBFunkeys_v5	0048685C	matches	src/native/uCrypt.pas	

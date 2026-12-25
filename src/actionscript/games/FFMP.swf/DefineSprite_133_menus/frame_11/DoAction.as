@@ -1,0 +1,1 @@
+winLose._visible = false;

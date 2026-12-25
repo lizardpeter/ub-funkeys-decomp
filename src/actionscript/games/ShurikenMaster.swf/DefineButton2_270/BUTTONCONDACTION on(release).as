@@ -1,0 +1,3 @@
+on(release){
+   pressed = false;
+}

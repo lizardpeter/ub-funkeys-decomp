@@ -1,0 +1,1 @@
+inDrop.gotoAndStop(thisColor);

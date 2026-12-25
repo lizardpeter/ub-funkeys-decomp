@@ -1,0 +1,13 @@
+trace("êàäð 281!");
+_root.blnGame = false;
+stop();
+_root.mcBall._visible = false;
+_root.createText(_root.numKick,_root.numDone);
+_root.mcPresent._visible = true;
+_root.setTable();
+_root.numSector = 16;
+_root.clearField();
+stop();
+_root.ind = 0;
+_root.Timer.SetInterval(_root.delay,100);
+_root.mcBackGround.btn.btn.useHandCursor = false;

@@ -9,7 +9,14 @@ re-encoding reproduces every file of all three copies exactly.
 3. **Version 1:** Base64, on one line. **Version 2:** no Base64, but `FF 00 FF AC EB` in front.
 
 In 5.0 all files are version 2 and their XML starts with a UTF-8 byte order mark, except `station.rdf`, a leftover
-from version 1. In the program this is `TCrypt` (unit `uCrypt`); how it produces the key is still to be traced.
+from version 1.
+
+## Where the key comes from
+
+`TCrypt` (unit `uCrypt`) meant to encrypt with Blowfish and the 128-bit key `2D 20 01 04 06 02 05 16 0F 33 70 2B 41 01 2D
+01`. Its copy of the LockBox library has a bug: each round uses a copy of the block taken before the first round, so the
+rounds cancel out and only `block xor constant` is left (B0005). For this key the constant is the one above. The
+reconstruction in `src/native/lib/LbCipher.pas` shows it, and computes the constant from the key.
 
 `index.rdf` lists the 5.0 data files. The version 1 `guide.rdf` was split into `items`, `funkeys`, `messages`, `sounds`,
 `gamerooms`, `games`, `marts`, `milestones`, `helps` and `guide`.

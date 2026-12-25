@@ -1,0 +1,10 @@
+var _fmt = percent_txt.getTextFormat();
+_fmt.font = "DefFont_b";
+percent_txt.setTextFormat(_fmt);
+percent_txt.setNewTextFormat(_fmt);
+percent_txt.embedFonts = true;
+var _fmt = name_txt.getTextFormat();
+_fmt.font = "DefFont_b";
+name_txt.setTextFormat(_fmt);
+name_txt.setNewTextFormat(_fmt);
+name_txt.embedFonts = true;

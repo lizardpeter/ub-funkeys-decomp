@@ -1,0 +1,13 @@
+stop();
+fish1.fish.stop();
+fish2.fish.stop();
+fish3.fish.stop();
+fish4.fish.stop();
+fish5.fish.stop();
+_parent.Game.addSchool(1,4,100,10,5);
+_parent.Game.addSchool(2,4,200,20,10);
+_parent.Game.addSchool(3,4,300,30,20);
+_parent.Game.addSchool(4,3,400,40,20);
+_parent.Game.addSchool(5,4,600,5,5);
+_parent.clock.pendulum.stop();
+_parent.timer.setTimer(60);

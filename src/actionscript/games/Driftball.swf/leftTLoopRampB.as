@@ -1,0 +1,1 @@
+Object.registerClass("leftTLoopRampB",CObstacle);

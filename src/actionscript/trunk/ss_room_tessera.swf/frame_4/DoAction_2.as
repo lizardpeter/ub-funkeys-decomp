@@ -1,0 +1,12 @@
+btnHelp._yscale = btnHelp._xscale = 118;
+btnHelp._x = btnHelp._y = -120;
+exit_mc._yscale = exit_mc._xscale = 118;
+exit_mc._x = -190;
+exit_mc._y = 15;
+mcBg.tfScore._xscale = mcBg.tfScore._yscale = 118;
+mcBg.tfScore._x -= 120;
+mcBg.tfScore._y += 7;
+mcBg.timer._xscale = mcBg.timer._yscale = 118;
+mcBg.timer._x -= 20;
+mcBg.timer._y -= 80;
+this._lockroot = true;

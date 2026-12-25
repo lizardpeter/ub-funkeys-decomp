@@ -1,0 +1,1 @@
+inVisBtn.useHandCursor = false;

@@ -1,0 +1,15 @@
+stop();
+Selection.setFocus(cribsName_txt);
+cribsName_txt.maxChars = 30;
+cribsName_txt.restrict = "A-Za-z0-9";
+var _fmt = this.label_txt.getTextFormat();
+_fmt.font = "DefFont_bi";
+this.label_txt.setTextFormat(_fmt);
+this.label_txt.setNewTextFormat(_fmt);
+this.label_txt.embedFonts = true;
+this.label_txt.text = MovieClip(utils.storages.CStaticStorage.getData("APP_ROOT")).MsgMng.getMsgById("label_name");
+var _fmt = this.cribsName_txt.getTextFormat();
+_fmt.font = "DefFont_bi";
+this.cribsName_txt.setTextFormat(_fmt);
+this.cribsName_txt.setNewTextFormat(_fmt);
+this.cribsName_txt.embedFonts = true;

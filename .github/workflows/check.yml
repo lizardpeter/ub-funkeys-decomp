@@ -24,3 +24,25 @@ jobs:
           for b in UBFunkeys_v5 MegaByte_v5 UBFunkeys_v1 MegaByte_v1; do python3 tools/delphi/extract.py $b; done
           python3 tools/status.py
           git diff --exit-code --stat
+  reconstruction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      FFDEC_URL: https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version26.6.0/ffdec_26.6.0.zip
+      FFDEC_SHA256: 91ca988d223ba111e0c73b70b2c4929e1d042083cae9c5be13bf605c5f5c2615
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q p7zip-full fpc >/dev/null && pip install -q --break-system-packages pycdlib==1.23.0 unicorn==2.1.4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "25" }
+      - uses: actions/cache@v4
+        with:
+          path: .work/originals/*.img
+          key: discs-${{ hashFiles('target.toml') }}
+      - run: python3 tools/fetch_originals.py
+      - run: python3 tests/native/test_crypt.py
+      - run: |
+          curl -sSfL -o /tmp/ffdec.zip "$FFDEC_URL"
+          echo "$FFDEC_SHA256  /tmp/ffdec.zip" | sha256sum -c
+          unzip -q /tmp/ffdec.zip -d /tmp/ffdec
+          FFDEC=/tmp/ffdec/ffdec.jar python3 tests/swf/match.py check

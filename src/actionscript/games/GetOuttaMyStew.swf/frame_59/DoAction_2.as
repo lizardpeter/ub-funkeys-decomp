@@ -1,0 +1,2 @@
+stop();
+u_fStartGame();

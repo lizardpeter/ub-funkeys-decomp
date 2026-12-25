@@ -1,0 +1,12 @@
+_global.myFlowerGame = this;
+fscommand("showmenu","false");
+stop();
+MovieClip.prototype.tabEnabled = false;
+Button.prototype.tabEnabled = false;
+TextField.prototype.tabEnabled = false;
+downloadUrl = "http://www.arkadium.com/install/arkdownloader.exe";
+System.security.allowDomain("http://web41.radiant.net/~arkadium/temp/");
+loadVariables("config.txt",_global.myFlowerGame);
+notLoadedYet = true;
+globalSound = new Sound(this);
+globalSound.attachSound();
