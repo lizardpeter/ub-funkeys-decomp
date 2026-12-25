@@ -10,7 +10,9 @@ rust-version = "1.100"
 publish = false
 
 [workspace.dependencies]
+funkeys-game = { path = "crates/game" }
 funkeys-movie = { path = "crates/movie" }
+funkeys-script = { path = "crates/script" }
 funkeys-render = { path = "crates/render" }
 
 [profile.dev]

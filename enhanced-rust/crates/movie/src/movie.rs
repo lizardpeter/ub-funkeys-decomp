@@ -4,6 +4,10 @@ use std::{collections::HashMap, sync::Arc};
 use swf::Tag;
 
 pub struct Movie {
+    /// No other movie in this run has it.
+    pub id: u64,
+    /// How large its file is.
+    pub size: usize,
     /// 7 to 10 in this game.
     pub version: u8,
     /// Whether it is written in ActionScript 3, as the Paradox Green games are.
@@ -53,17 +57,18 @@ pub struct Stream {
 #[derive(Default)]
 pub struct Frame {
     pub ops: Vec<Op>,
-    pub scripts: Vec<Arc<[u8]>>,
-    pub sounds: Vec<(u16, swf::SoundInfo)>,
 }
 
+/// What a frame does, in this order.
 pub enum Op {
     Place(Box<Place>),
     Remove(u16),
+    Script(Arc<[u8]>),
+    Sound(u16, Box<swf::SoundInfo>),
 }
 
 /// Puts a character on a depth, or changes the one there. None leaves a thing as it is.
-#[derive(Clone)]
+#[derive(Clone, Default)]
 pub struct Place {
     pub depth: u16,
     pub character: Option<u16>,
@@ -159,6 +164,8 @@ impl Movie {
         }
         reader.characters.extend(reader.buttons.drain().map(|(id, b)| (id, Character::Button(Arc::new(b)))));
         Ok(Movie {
+            id: crate::drawing::fresh_id(),
+            size: file.len(),
             version,
             script3: reader.script3,
             stage: Rect::from(movie.header.stage_size()),
@@ -171,8 +178,55 @@ impl Movie {
         })
     }
 
-    /// The font in this movie with a name and style, if its letters are there.
+    /// A movie that only shows a picture (JPEG, PNG or GIF).
+    pub fn picture(file: &[u8]) -> Result<Movie, String> {
+        let bitmap = Bitmap::file(&[], file, &[]);
+        let pixels = bitmap.decode().ok_or("not a picture")?;
+        let (w, h) = (pixels.width as f32, pixels.height as f32);
+        let bitmap = Arc::new(Bitmap::new(pixels));
+        let drawing = Drawing::new(vec![crate::canvas::picture(bitmap)]);
+        let place = Place { depth: 1, character: Some(1), ..Place::default() };
+        let frame = Frame { ops: vec![Op::Place(Box::new(place))] };
+        Ok(Movie {
+            id: crate::drawing::fresh_id(),
+            size: file.len(),
+            stage: Rect::new(0.0, 0.0, w, h),
+            characters: HashMap::from([(1, Character::Drawing(Arc::new(drawing)))]),
+            root: Arc::new(Timeline { frames: vec![frame], ..Timeline::default() }),
+            ..Movie::empty()
+        })
+    }
+
+    /// A movie with nothing in it.
+    pub fn empty() -> Movie {
+        Movie {
+            id: crate::drawing::fresh_id(),
+            size: 0,
+            version: 8,
+            script3: false,
+            stage: Rect::new(0.0, 0.0, 0.0, 0.0),
+            frame_rate: 12.0,
+            background: [255; 4],
+            characters: HashMap::new(),
+            root: Arc::new(Timeline { frames: vec![Frame::default()], ..Timeline::default() }),
+            exports: HashMap::new(),
+            init_scripts: Vec::new(),
+        }
+    }
+
+    /// A character by the name that it is exported under. Flash ignores upper and lower case here.
+    pub fn exported(&self, name: &str) -> Option<u16> {
+        let same = |(n, id): (&String, &u16)| n.eq_ignore_ascii_case(name).then_some(*id);
+        self.exports.get(name).copied().or_else(|| self.exports.iter().find_map(same))
+    }
+
+    /// The font in this movie with a name and style, if its letters are there. The name can also be an exported one.
     pub fn font(&self, face: &str, bold: bool, italic: bool) -> Option<&Arc<Font>> {
+        if let Some(Character::Font(f)) = self.exports.get(face).and_then(|id| self.characters.get(id))
+            && !f.glyphs.is_empty()
+        {
+            return Some(f);
+        }
         let fits = |f: &&Arc<Font>| f.name.eq_ignore_ascii_case(face) && !f.glyphs.is_empty();
         let mut found: Vec<_> = (self.characters.iter())
             .filter_map(|(id, c)| if let Character::Font(f) = c { Some((id, f)) } else { None })
@@ -216,9 +270,9 @@ impl Reader<'_> {
                 }
                 Tag::PlaceObject(p) => frame.ops.push(Op::Place(Box::new(place(p, self.encoding)))),
                 Tag::RemoveObject(r) => frame.ops.push(Op::Remove(r.depth)),
-                Tag::DoAction(data) => frame.scripts.push(Arc::from(*data)),
+                Tag::DoAction(data) => frame.ops.push(Op::Script(Arc::from(*data))),
                 Tag::DoInitAction { id, action_data } => self.init_scripts.push((*id, Arc::from(*action_data))),
-                Tag::StartSound(s) => frame.sounds.push((s.id, (*s.sound_info).clone())),
+                Tag::StartSound(s) => frame.ops.push(Op::Sound(s.id, Box::new((*s.sound_info).clone()))),
                 Tag::SoundStreamHead(h) | Tag::SoundStreamHead2(h) => {
                     let format = h.stream_format.clone();
                     stream = Some(Stream { format, first: 0, data: Vec::new(), parts: Vec::new() });
@@ -316,6 +370,8 @@ impl Reader<'_> {
                         _ => {}
                     }
                     self.characters.insert(i.id, character.clone());
+                    let name = self.string(i.name);
+                    self.exports.insert(name, i.id);
                 }
             }
             _ => {}

@@ -69,6 +69,10 @@ fn shipped(serif: bool, bold: bool) -> Option<Arc<Font>> {
 /// `library` is the original's own `misc/font_lib.swf`, which has all of Comic Sans.
 pub fn fallback(library: Option<Arc<Movie>>) -> Fallback {
     Arc::new(move |style: &Style| {
+        // scripts name its fonts by their exported names, such as `DefFont_b`
+        if let Some(font) = library.as_ref().and_then(|l| l.font(&style.face, style.bold, style.italic)) {
+            return Some(font.clone());
+        }
         let face = style.face.to_lowercase();
         if (face.contains("comic") || face.starts_with("def"))
             && let Some(font) = library.as_ref().and_then(|l| l.font("Comic Sans MS", style.bold, style.italic))

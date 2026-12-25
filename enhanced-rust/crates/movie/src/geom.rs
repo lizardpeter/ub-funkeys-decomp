@@ -110,6 +110,12 @@ impl From<&swf::ColorTransform> for Tint {
     }
 }
 
+impl Default for Rect {
+    fn default() -> Self {
+        Self::EMPTY
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Rect {
     pub min: [f32; 2],

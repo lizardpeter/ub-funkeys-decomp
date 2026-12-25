@@ -1,8 +1,6 @@
 //! The window: input, timing and the surface that wgpu draws to. The same code runs on a computer and in a browser.
-use crate::{
-    files::Files,
-    player::{FONT_LIBRARY, Player, Reader},
-};
+use crate::{files::Files, player::Player};
+use funkeys_game::{FONT_LIBRARY, Reader};
 use funkeys_render::Renderer;
 use std::sync::Arc;
 use web_time::{Duration, Instant};
@@ -163,7 +161,7 @@ impl App {
         }
         // the page may have been turned again in the meantime
         let Some(reader) = self.reader.as_ref().filter(|_| name == self.setup.movie) else { return };
-        match file.and_then(|f| reader.read(&f)) {
+        match file.and_then(|f| Player::read(reader, &f)) {
             Ok(player) => {
                 self.player = Some(player);
                 self.last = Instant::now();

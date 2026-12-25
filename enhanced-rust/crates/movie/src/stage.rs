@@ -1,5 +1,11 @@
-//! What is on the screen: the objects that a movie's timelines have put there, and how they change from frame to frame.
-use crate::{Button, Character, Drawing, Font, Label, Letter, Matrix, Morph, Movie, Op, Place, Rect, Style, Timeline, Tint};
+//! What is on the screen: the objects that timelines and scripts have put there, and how they change from frame to frame.
+//!
+//! Scripts are not run here. With [`Stage::scripted`] set, everything that concerns them is noted in [`Stage::happened`], in
+//! the order it happens; without it, a frame whose script starts by stopping its clip does just that.
+use crate::{
+    Button, Canvas, Character, Drawing, Event, Field, Font, Label, Layout, Matrix, Morph, Movie, Op, Place, Rect, Style,
+    Timeline, Tint,
+};
 use std::{collections::BTreeMap, sync::Arc};
 use swf::{BlendMode, ButtonState, Filter};
 
@@ -24,25 +30,41 @@ pub enum Node {
     },
 }
 
+/// Never means another object, even after this one is gone.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub struct Id(u32);
+pub struct Id {
+    index: u32,
+    age: u32,
+}
+
+/// Timelines count from 1. Scripts see these numbers 16384 lower.
+pub type Depth = i32;
 
 pub struct Object {
     pub movie: Arc<Movie>,
     pub parent: Option<Id>,
     pub character: u16,
-    pub depth: u16,
+    pub depth: Depth,
     pub name: Option<Arc<str>>,
     pub matrix: Matrix,
     pub tint: Tint,
     pub ratio: u16,
     /// Masks everything from here up to this depth.
-    pub clip_depth: Option<u16>,
+    pub clip_depth: Option<Depth>,
     pub filters: Arc<[Filter]>,
     pub blend: BlendMode,
     pub visible: bool,
-    /// The frame that put it there.
-    placed: usize,
+    /// Another object that this one shows through.
+    pub mask: Option<Id>,
+    /// Whether it is another object's mask, which hides it.
+    pub masks: bool,
+    /// Scripts have moved it, so its timeline no longer does.
+    pub moved: bool,
+    /// What scripts keep about it.
+    pub script: Option<u32>,
+    pub events: Arc<[Event]>,
+    /// The frame that put it there. None if a script did.
+    placed: Option<usize>,
     pub kind: Kind,
 }
 
@@ -50,13 +72,14 @@ pub enum Kind {
     Drawing(Arc<Drawing>),
     Morph(Arc<Morph>),
     Label(Arc<Label>),
-    /// A text field, with its letters in their places.
-    Field(Vec<Letter>),
-    Clip(Clip),
+    Field(Box<Field>),
+    Clip(Box<Clip>),
     Button {
         button: Arc<Button>,
         state: ButtonState,
-        children: BTreeMap<u16, Id>,
+        children: BTreeMap<Depth, Id>,
+        /// Its area for the pointer, in its own pixels.
+        area: Vec<(Arc<Drawing>, Matrix)>,
     },
 }
 
@@ -65,24 +88,57 @@ pub struct Clip {
     /// Counts from 0.
     pub frame: usize,
     pub playing: bool,
-    pub children: BTreeMap<u16, Id>,
+    pub children: BTreeMap<Depth, Id>,
+    pub canvas: Canvas,
+}
+
+impl Clip {
+    fn new(timeline: Arc<Timeline>) -> Kind {
+        let (children, canvas) = (BTreeMap::new(), Canvas::default());
+        Kind::Clip(Box::new(Clip { timeline, frame: 0, playing: true, children, canvas }))
+    }
+}
+
+/// Something that scripts have to know.
+pub enum Happening {
+    /// Anything that can have a name was put on the stage.
+    Added(Id),
+    /// Something with [`Object::script`] is gone. The path is where it was.
+    Removed(u32, String),
+    Script(Id, Arc<[u8]>),
+    Sound(Arc<Movie>, u16, Box<swf::SoundInfo>),
 }
 
 /// Finds a font to stand in for one whose letters are not in the movie.
 pub type Fallback = Arc<dyn Fn(&Style) -> Option<Arc<Font>> + Send + Sync>;
 
 pub struct Stage {
-    objects: Vec<Option<Object>>,
+    objects: Vec<(u32, Option<Object>)>,
     free: Vec<u32>,
     pub root: Id,
     fallback: Fallback,
+    pub scripted: bool,
+    pub happened: Vec<Happening>,
+    /// Every clip, the newest last. The newest goes first in each frame.
+    order: Vec<Id>,
+    unnamed: u32,
 }
 
 impl Stage {
     pub fn new(movie: Arc<Movie>, fallback: Fallback) -> Stage {
-        let mut stage = Stage { objects: Vec::new(), free: Vec::new(), root: Id(0), fallback };
-        let timeline = movie.root.clone();
-        stage.root = stage.add(Object {
+        let mut stage = Stage::waiting(movie, fallback, false);
+        stage.enter(stage.root, 0);
+        stage
+    }
+
+    /// A stage for scripts: nothing has happened yet, not even the first frame ([`Stage::begin`]).
+    pub fn scripted(movie: Arc<Movie>, fallback: Fallback) -> Stage {
+        Stage::waiting(movie, fallback, true)
+    }
+
+    fn waiting(movie: Arc<Movie>, fallback: Fallback, scripted: bool) -> Stage {
+        let kind = Clip::new(movie.root.clone());
+        let root = Object {
             movie,
             parent: None,
             character: 0,
@@ -95,19 +151,34 @@ impl Stage {
             filters: Arc::default(),
             blend: BlendMode::Normal,
             visible: true,
-            placed: 0,
-            kind: Kind::Clip(Clip { timeline, frame: 0, playing: true, children: BTreeMap::new() }),
-        });
-        stage.enter(stage.root, 0);
+            mask: None,
+            masks: false,
+            moved: false,
+            script: None,
+            events: Arc::default(),
+            placed: None,
+            kind,
+        };
+        let mut stage = Stage {
+            objects: Vec::new(),
+            free: Vec::new(),
+            root: Id { index: 0, age: 0 },
+            fallback,
+            scripted,
+            happened: Vec::new(),
+            order: Vec::new(),
+            unnamed: 0,
+        };
+        stage.root = stage.add(root);
         stage
     }
 
     pub fn get(&self, id: Id) -> Option<&Object> {
-        self.objects.get(id.0 as usize)?.as_ref()
+        self.objects.get(id.index as usize).filter(|(age, _)| *age == id.age)?.1.as_ref()
     }
 
     pub fn get_mut(&mut self, id: Id) -> Option<&mut Object> {
-        self.objects.get_mut(id.0 as usize)?.as_mut()
+        self.objects.get_mut(id.index as usize).filter(|(age, _)| *age == id.age)?.1.as_mut()
     }
 
     pub fn clip(&self, id: Id) -> Option<&Clip> {
@@ -118,51 +189,113 @@ impl Stage {
         if let Kind::Clip(c) = &mut self.get_mut(id)?.kind { Some(c) } else { None }
     }
 
+    pub fn field(&self, id: Id) -> Option<&Field> {
+        if let Kind::Field(f) = &self.get(id)?.kind { Some(f) } else { None }
+    }
+
+    pub fn field_mut(&mut self, id: Id) -> Option<&mut Field> {
+        if let Kind::Field(f) = &mut self.get_mut(id)?.kind { Some(f) } else { None }
+    }
+
+    pub fn children(&self, id: Id) -> Option<&BTreeMap<Depth, Id>> {
+        match &self.get(id)?.kind {
+            Kind::Clip(clip) => Some(&clip.children),
+            Kind::Button { children, .. } => Some(children),
+            _ => None,
+        }
+    }
+
     /// How many objects there are.
     pub fn count(&self) -> usize {
         self.objects.len() - self.free.len()
     }
 
-    fn add(&mut self, object: Object) -> Id {
-        if let Some(i) = self.free.pop() {
-            self.objects[i as usize] = Some(object);
-            return Id(i);
+    /// Everything that scripts keep something about.
+    pub fn tags(&self) -> impl Iterator<Item = u32> {
+        self.objects.iter().filter_map(|(_, o)| o.as_ref()?.script)
+    }
+
+    /// Where an object is, from the root, with dots.
+    pub fn path(&self, id: Id) -> String {
+        let Some(o) = self.get(id) else { return String::new() };
+        match o.parent {
+            None => "_level0".to_string(),
+            Some(parent) => format!("{}.{}", self.path(parent), o.name.as_deref().unwrap_or_default()),
         }
-        self.objects.push(Some(object));
-        Id(self.objects.len() as u32 - 1)
+    }
+
+    /// From an object's own pixels to the stage's.
+    pub fn place_of(&self, id: Id) -> Matrix {
+        let mut out = Matrix::IDENTITY;
+        let mut at = Some(id);
+        while let Some(o) = at.and_then(|id| self.get(id)) {
+            out = out.then(&o.matrix);
+            at = o.parent;
+        }
+        out
+    }
+
+    fn add(&mut self, object: Object) -> Id {
+        let clip = matches!(object.kind, Kind::Clip(_));
+        let id = if let Some(index) = self.free.pop() {
+            let slot = &mut self.objects[index as usize];
+            slot.1 = Some(object);
+            Id { index, age: slot.0 }
+        } else {
+            self.objects.push((0, Some(object)));
+            Id { index: self.objects.len() as u32 - 1, age: 0 }
+        };
+        if clip {
+            self.order.push(id);
+        }
+        id
     }
 
     fn remove(&mut self, id: Id) {
-        let Some(object) = self.objects[id.0 as usize].take() else { return };
-        self.free.push(id.0);
-        for child in children(&object).into_iter().flatten() {
-            self.remove(*child.1);
+        if let Some(tag) = self.get(id).and_then(|o| o.script) {
+            let path = self.path(id);
+            self.happened.push(Happening::Removed(tag, path));
         }
+        let inside = self.children(id).cloned().unwrap_or_default();
+        for child in inside.into_values() {
+            self.remove(child);
+        }
+        let slot = &mut self.objects[id.index as usize];
+        if slot.0 == id.age && slot.1.take().is_some() {
+            slot.0 += 1;
+            self.free.push(id.index);
+        }
+    }
+
+    /// Every clip, in the order that they go in a frame.
+    pub fn clips(&mut self) -> Vec<Id> {
+        let mut order = std::mem::take(&mut self.order);
+        order.retain(|id| self.get(*id).is_some());
+        self.order = order;
+        self.order.iter().rev().copied().collect()
     }
 
     /// Moves every clip that plays to its next frame.
     pub fn tick(&mut self) {
         // a clip that this step adds starts with the next one
-        let mut clips = Vec::new();
-        self.collect(self.root, &mut clips);
-        for id in clips {
-            let Some(clip) = self.clip(id).filter(|c| c.playing && c.timeline.frames.len() > 1) else { continue };
-            let next = clip.frame + 1;
-            if next < clip.timeline.frames.len() {
-                self.enter(id, next);
-            } else {
-                self.go(id, 0);
-            }
+        for id in self.clips() {
+            self.advance(id);
         }
     }
 
-    fn collect(&self, id: Id, out: &mut Vec<Id>) {
-        let Some(object) = self.get(id) else { return };
-        if matches!(object.kind, Kind::Clip(_)) {
-            out.push(id);
-        }
-        for child in children(object).into_iter().flatten() {
-            self.collect(*child.1, out);
+    /// Shows the first frame.
+    pub fn begin(&mut self) {
+        self.enter(self.root, 0);
+    }
+
+    /// Moves a clip to its next frame, if it plays.
+    pub fn advance(&mut self, id: Id) {
+        let Some(clip) = self.clip(id).filter(|c| c.playing && c.timeline.frames.len() > 1) else { return };
+        let next = clip.frame + 1;
+        if next < clip.timeline.frames.len() {
+            self.enter(id, next);
+        } else {
+            self.go(id, 0);
         }
     }
 
@@ -190,31 +323,39 @@ impl Stage {
                         Some(_) => {}
                         None => _ = end.insert(p.depth, ((**p).clone(), i)),
                     },
+                    Op::Script(_) | Op::Sound(..) => {}
                 }
             }
         }
         if from == 0 {
-            // Backwards: only what the same frame puts there again may stay.
+            // Backwards: only what the same frame puts there again may stay, and what scripts have put there.
             let old: Vec<_> = clip.children.iter().map(|(d, id)| (*d, *id)).collect();
             for (depth, child) in old {
-                let same = self.get(child).is_some_and(|o| {
-                    end.get(&depth).is_some_and(|(p, placed)| *placed == o.placed && p.character == Some(o.character))
+                let stays = self.get(child).is_some_and(|o| {
+                    o.placed.is_none()
+                        || u16::try_from(depth)
+                            .ok()
+                            .and_then(|d| end.get(&d))
+                            .is_some_and(|(p, placed)| Some(*placed) == o.placed && p.character == Some(o.character))
                 });
-                if !same {
+                if !stays {
                     self.take(id, depth);
                 }
             }
         } else {
             for depth in gone {
-                self.take(id, depth);
+                self.take(id, depth.into());
             }
-        }
-        for (place, placed) in end.values() {
-            let there = self.clip(id).is_some_and(|c| c.children.contains_key(&place.depth));
-            self.place(id, &Place { moves: there || place.moves, ..place.clone() }, *placed);
         }
         if let Some(clip) = self.clip_mut(id) {
             clip.frame = frame;
+        }
+        for (place, placed) in end.values() {
+            let there = self.clip(id).is_some_and(|c| c.children.contains_key(&place.depth.into()));
+            self.place(id, &Place { moves: there || place.moves, ..place.clone() }, *placed);
+        }
+        for op in &timeline.frames[frame].ops {
+            self.effect(id, op);
         }
         self.obey(id);
     }
@@ -228,23 +369,35 @@ impl Stage {
         for op in &f.ops {
             match op {
                 Op::Place(p) => self.place(id, p, frame),
-                Op::Remove(depth) => self.take(id, *depth),
+                Op::Remove(depth) => self.take(id, (*depth).into()),
+                Op::Script(_) | Op::Sound(..) => self.effect(id, op),
             }
         }
         self.obey(id);
     }
 
-    /// Until scripts run: a frame whose script says so at its top level stops.
+    fn effect(&mut self, id: Id, op: &Op) {
+        let Some(object) = self.get(id).filter(|_| self.scripted) else { return };
+        let happening = match op {
+            Op::Script(s) => Happening::Script(id, s.clone()),
+            Op::Sound(character, info) => Happening::Sound(object.movie.clone(), *character, info.clone()),
+            Op::Place(_) | Op::Remove(_) => return,
+        };
+        self.happened.push(happening);
+    }
+
     fn obey(&mut self, id: Id) {
-        let Some(object) = self.get(id) else { return };
+        let Some(object) = self.get(id).filter(|_| !self.scripted) else { return };
         let version = object.movie.version;
         let Some(clip) = self.clip_mut(id) else { return };
-        if clip.timeline.frames[clip.frame].scripts.iter().any(|s| stops(s, version)) {
+        let ops = clip.timeline.frames.get(clip.frame).map_or(&[][..], |f| &f.ops);
+        if ops.iter().any(|op| matches!(op, Op::Script(s) if stops(s, version))) {
             clip.playing = false;
         }
     }
 
-    fn take(&mut self, id: Id, depth: u16) {
+    /// Removes what is on a depth of a clip.
+    pub fn take(&mut self, id: Id, depth: Depth) {
         if let Some(child) = self.clip_mut(id).and_then(|c| c.children.remove(&depth)) {
             self.remove(child);
         }
@@ -252,22 +405,27 @@ impl Stage {
 
     fn place(&mut self, id: Id, p: &Place, frame: usize) {
         let Some(movie) = self.get(id).map(|o| o.movie.clone()) else { return };
-        let old = self.clip(id).and_then(|c| c.children.get(&p.depth).copied());
+        let depth = Depth::from(p.depth);
+        let old = self.clip(id).and_then(|c| c.children.get(&depth).copied());
         match (old, p.character) {
             (Some(child), character) if p.moves => {
-                let swap = character.filter(|c| self.get(child).is_some_and(|o| o.character != *c));
+                let Some(o) = self.get(child) else { return };
+                // a clip can't become something else, and nothing else a clip
+                let swap = character.filter(|c| o.character != *c && !matches!(o.kind, Kind::Clip(_)));
                 if let Some(character) = swap {
-                    let ratio = p.ratio.unwrap_or(0);
-                    let Some(kind) = self.make(&movie, character) else { return };
-                    let inside = self.get(child).and_then(children).cloned().unwrap_or_default();
+                    let Some(kind) = self.make(&movie, character).filter(|k| !matches!(k, Kind::Clip(_))) else { return };
+                    let inside = self.children(child).cloned().unwrap_or_default();
                     for grandchild in inside.into_values() {
                         self.remove(grandchild);
                     }
                     if let Some(o) = self.get_mut(child) {
-                        (o.character, o.kind, o.ratio, o.placed) = (character, kind, ratio, frame);
+                        (o.character, o.kind, o.placed) = (character, kind, Some(frame));
+                        o.ratio = p.ratio.unwrap_or(0);
                     }
                 }
-                if let Some(o) = self.get_mut(child) {
+                if let Some(o) = self.get_mut(child)
+                    && !o.moved
+                {
                     change(o, p);
                 }
                 if swap.is_some() {
@@ -276,31 +434,133 @@ impl Stage {
             }
             (None, Some(character)) => {
                 let Some(kind) = self.make(&movie, character) else { return };
-                let mut object = Object {
-                    movie,
-                    parent: Some(id),
-                    character,
-                    depth: p.depth,
-                    name: None,
-                    matrix: Matrix::IDENTITY,
-                    tint: Tint::NONE,
-                    ratio: 0,
-                    clip_depth: None,
-                    filters: Arc::default(),
-                    blend: BlendMode::Normal,
-                    visible: true,
-                    placed: frame,
-                    kind,
-                };
-                change(&mut object, p);
-                let child = self.add(object);
-                if let Some(clip) = self.clip_mut(id) {
-                    clip.children.insert(p.depth, child);
+                let name = p.name.clone();
+                let child = self.put(id, movie, character, depth, name, kind, Some(frame));
+                if let Some(o) = self.get_mut(child) {
+                    change(o, p);
+                    o.events = p.events.clone();
                 }
+                self.introduce(child);
                 self.start(child);
             }
             // Something is there already, or there is nothing to change.
             _ => {}
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn put(
+        &mut self,
+        parent: Id,
+        movie: Arc<Movie>,
+        character: u16,
+        depth: Depth,
+        name: Option<Arc<str>>,
+        kind: Kind,
+        placed: Option<usize>,
+    ) -> Id {
+        let named = matches!(kind, Kind::Clip(_) | Kind::Button { .. } | Kind::Field(_));
+        let name = name.or_else(|| {
+            named.then(|| {
+                self.unnamed += 1;
+                format!("instance{}", self.unnamed).into()
+            })
+        });
+        let child = self.add(Object {
+            movie,
+            parent: Some(parent),
+            character,
+            depth,
+            name,
+            matrix: Matrix::IDENTITY,
+            tint: Tint::NONE,
+            ratio: 0,
+            clip_depth: None,
+            filters: Arc::default(),
+            blend: BlendMode::Normal,
+            visible: true,
+            mask: None,
+            masks: false,
+            moved: false,
+            script: None,
+            events: Arc::default(),
+            placed,
+            kind,
+        });
+        if let Some(Kind::Clip(clip)) = self.get_mut(parent).map(|o| &mut o.kind) {
+            clip.children.insert(depth, child);
+        }
+        child
+    }
+
+    fn introduce(&mut self, id: Id) {
+        if self.scripted && matches!(self.get(id).map(|o| &o.kind), Some(Kind::Clip(_) | Kind::Button { .. } | Kind::Field(_)))
+        {
+            self.happened.push(Happening::Added(id));
+        }
+    }
+
+    /// Puts a character of `movie` into a clip, in place of what is on that depth. Its first frame waits for
+    /// [`Stage::start`], so that scripts can prepare it.
+    pub fn attach(&mut self, parent: Id, movie: &Arc<Movie>, character: u16, depth: Depth, name: &str) -> Option<Id> {
+        let kind = self.make(movie, character)?;
+        self.clip(parent)?;
+        self.take(parent, depth);
+        Some(self.put(parent, movie.clone(), character, depth, Some(name.into()), kind, None))
+    }
+
+    /// Puts an empty clip into a clip.
+    pub fn create(&mut self, parent: Id, depth: Depth, name: &str) -> Option<Id> {
+        let movie = self.get(parent)?.movie.clone();
+        self.clip(parent)?;
+        self.take(parent, depth);
+        let kind = Clip::new(Movie::empty().root.clone());
+        Some(self.put(parent, movie, 0, depth, Some(name.into()), kind, None))
+    }
+
+    /// Puts a new text field into a clip.
+    pub fn create_field(&mut self, parent: Id, depth: Depth, name: &str, bounds: Rect) -> Option<Id> {
+        let movie = self.get(parent)?.movie.clone();
+        self.clip(parent)?;
+        self.take(parent, depth);
+        Some(self.put(parent, movie, 0, depth, Some(name.into()), Kind::Field(Box::new(Field::new(bounds))), None))
+    }
+
+    /// Moves an object to another depth of its clip, and what is there to its own.
+    pub fn swap(&mut self, id: Id, to: Depth) {
+        let Some((parent, from)) = self.get(id).and_then(|o| Some((o.parent?, o.depth))) else { return };
+        let Some(clip) = self.clip_mut(parent).filter(|_| from != to) else { return };
+        let other = clip.children.insert(to, id);
+        match other {
+            Some(other) => clip.children.insert(from, other),
+            None => clip.children.remove(&from),
+        };
+        for (id, depth) in [(Some(id), to), (other, from)] {
+            if let Some(o) = id.and_then(|id| self.get_mut(id)) {
+                o.depth = depth;
+                // from now on its timeline leaves it alone
+                o.placed = None;
+            }
+        }
+    }
+
+    /// Replaces what is in a clip by a movie. [`Stage::start`] shows its first frame.
+    pub fn load(&mut self, id: Id, movie: Arc<Movie>) {
+        self.empty(id);
+        if let Some(o) = self.get_mut(id) {
+            o.kind = Clip::new(movie.root.clone());
+            (o.movie, o.character) = (movie, 0);
+        }
+    }
+
+    /// Takes everything out of a clip.
+    pub fn empty(&mut self, id: Id) {
+        let inside = self.children(id).cloned().unwrap_or_default();
+        for child in inside.into_values() {
+            self.remove(child);
+        }
+        if let Some(o) = self.get_mut(id) {
+            o.kind = Clip::new(Movie::empty().root.clone());
         }
     }
 
@@ -309,21 +569,21 @@ impl Stage {
             Character::Drawing(d) => Kind::Drawing(d.clone()),
             Character::Morph(m) => Kind::Morph(m.clone()),
             Character::Label(l) => Kind::Label(l.clone()),
-            Character::Field(f) => {
-                let fonts = |s: &Style| {
-                    let face = if s.face.is_empty() { f.font.as_ref().map_or("", |f| &f.name) } else { &s.face };
-                    let named = Style { face: face.to_string(), ..s.clone() };
-                    movie.font(face, s.bold, s.italic).cloned().or_else(|| (self.fallback)(&named))
-                };
-                Kind::Field(f.lay_out(&f.text, &fonts))
+            Character::Field(f) => Kind::Field(Box::new((**f).clone())),
+            Character::Clip(t) => Clip::new(t.clone()),
+            Character::Button(b) => {
+                let mut area = Vec::new();
+                for r in b.records.iter().filter(|r| r.states.contains(ButtonState::HIT_TEST)) {
+                    outline(movie, r.character, &r.matrix, &mut area);
+                }
+                Kind::Button { button: b.clone(), state: ButtonState::UP, children: BTreeMap::new(), area }
             }
-            Character::Clip(t) => Kind::Clip(Clip { timeline: t.clone(), frame: 0, playing: true, children: BTreeMap::new() }),
-            Character::Button(b) => Kind::Button { button: b.clone(), state: ButtonState::UP, children: BTreeMap::new() },
             Character::Bitmap(_) | Character::Font(_) | Character::Sound(_) => return None,
         })
     }
 
-    fn start(&mut self, id: Id) {
+    /// Shows the first frame of a new object.
+    pub fn start(&mut self, id: Id) {
         match self.get(id).map(|o| &o.kind) {
             Some(Kind::Clip(_)) => self.enter(id, 0),
             Some(Kind::Button { state, .. }) => self.press(id, *state),
@@ -335,7 +595,7 @@ impl Stage {
     pub fn press(&mut self, id: Id, to: ButtonState) {
         let Some(object) = self.get_mut(id) else { return };
         let movie = object.movie.clone();
-        let Kind::Button { button, state, children } = &mut object.kind else { return };
+        let Kind::Button { button, state, children, .. } = &mut object.kind else { return };
         *state = to;
         let (button, old) = (button.clone(), std::mem::take(children));
         for child in old.into_values() {
@@ -343,67 +603,118 @@ impl Stage {
         }
         for r in button.records.iter().filter(|r| r.states.intersects(to)) {
             let Some(kind) = self.make(&movie, r.character) else { continue };
-            let child = self.add(Object {
-                movie: movie.clone(),
-                parent: Some(id),
-                character: r.character,
-                depth: r.depth,
-                name: None,
-                matrix: r.matrix,
-                tint: r.tint,
-                ratio: 0,
-                clip_depth: None,
-                filters: r.filters.clone(),
-                blend: r.blend,
-                visible: true,
-                placed: 0,
-                kind,
-            });
-            if let Some(Kind::Button { children, .. }) = self.get_mut(id).map(|o| &mut o.kind) {
-                children.insert(r.depth, child);
+            let depth = r.depth.into();
+            let child = self.put(id, movie.clone(), r.character, depth, None, kind, Some(0));
+            if let Some(o) = self.get_mut(child) {
+                (o.matrix, o.tint, o.filters, o.blend) = (r.matrix, r.tint, r.filters.clone(), r.blend);
             }
+            if let Some(Kind::Button { children, .. }) = self.get_mut(id).map(|o| &mut o.kind) {
+                children.insert(depth, child);
+            }
+            self.introduce(child);
             self.start(child);
         }
     }
 
-    /// The button under a point of the stage, looking through everything that isn't one, as Flash does.
-    pub fn button_at(&self, at: [f32; 2]) -> Option<Id> {
-        self.find(self.root, at)
+    /// Finds the font for a look of text in a movie.
+    pub fn font(&self, movie: &Movie, style: &Style, own: Option<&Arc<Font>>) -> Option<Arc<Font>> {
+        let face = if style.face.is_empty() { own.map_or("", |f| &f.name) } else { &style.face };
+        let named = || Style { face: face.to_string(), ..style.clone() };
+        movie.font(face, style.bold, style.italic).cloned().or_else(|| (self.fallback)(&named()))
     }
 
-    fn find(&self, id: Id, at: [f32; 2]) -> Option<Id> {
-        let o = self.get(id).filter(|o| o.visible)?;
-        let at = o.matrix.invert()?.apply(at);
+    /// The letters of a text field in their places.
+    pub fn layout(&self, id: Id) -> Option<&Layout> {
+        let o = self.get(id)?;
+        let Kind::Field(f) = &o.kind else { return None };
+        Some(f.layout(&|s| self.font(&o.movie, s, f.font.as_ref())))
+    }
+
+    /// The box around an object and everything in it, after `matrix`.
+    pub fn bounds(&self, id: Id, matrix: &Matrix) -> Rect {
+        let Some(o) = self.get(id) else { return Rect::EMPTY };
         match &o.kind {
-            Kind::Button { button, .. } => {
-                let mut area = button.records.iter().filter(|r| r.states.contains(ButtonState::HIT_TEST));
-                area.any(|r| touches(&o.movie, r.character, &r.matrix, at)).then_some(id)
+            Kind::Drawing(d) => d.bounds.through(matrix),
+            Kind::Morph(m) => m.at(o.ratio).bounds.through(matrix),
+            Kind::Label(l) => l.bounds.through(matrix),
+            Kind::Field(_) => self.layout(id).map_or(Rect::EMPTY, |l| l.bounds.through(matrix)),
+            Kind::Clip(_) | Kind::Button { .. } => {
+                let canvas = self.clip(id).and_then(|c| c.canvas.drawing()).map_or(Rect::EMPTY, |d| d.bounds.through(matrix));
+                self.children(id).into_iter().flat_map(|c| c.values()).fold(canvas, |all, child| {
+                    let Some(c) = self.get(*child) else { return all };
+                    all.union(&self.bounds(*child, &c.matrix.then(matrix)))
+                })
             }
+        }
+    }
+
+    /// Whether an object has something at a point of its own pixels.
+    pub fn covers(&self, id: Id, at: [f32; 2]) -> bool {
+        let Some(o) = self.get(id) else { return false };
+        match &o.kind {
+            Kind::Drawing(d) => d.hit(at),
+            Kind::Morph(m) => m.at(o.ratio).hit(at),
+            Kind::Label(l) => l.bounds.contains(at),
+            Kind::Field(_) => self.layout(id).is_some_and(|l| l.bounds.contains(at)),
+            Kind::Button { area, .. } => area.iter().any(|(d, m)| m.invert().is_some_and(|m| d.hit(m.apply(at)))),
             Kind::Clip(clip) => {
-                // from the top down, but only what its masks let through
+                if clip.canvas.drawing().is_some_and(|d| d.hit(at)) {
+                    return true;
+                }
+                let inside = |id: Id| {
+                    let place = self.get(id).and_then(|o| o.matrix.invert());
+                    place.is_some_and(|m| self.covers(id, m.apply(at)))
+                };
+                let mut masks: Vec<(Depth, Id)> = Vec::new();
+                clip.children.iter().any(|(depth, child)| {
+                    let Some(c) = self.get(*child) else { return false };
+                    masks.retain(|(to, _)| to >= depth);
+                    if let Some(to) = c.clip_depth {
+                        masks.push((to, *child));
+                        return false;
+                    }
+                    c.visible && inside(*child) && masks.iter().all(|(_, m)| inside(*m))
+                })
+            }
+        }
+    }
+
+    /// The topmost object under a point that the pointer means something to. `reacts` says so for clips, buttons and fields;
+    /// `at` is in the pixels of the parent of `id`.
+    pub fn find(&self, id: Id, at: [f32; 2], reacts: &dyn Fn(Id, &Object) -> bool) -> Option<Id> {
+        let o = self.get(id).filter(|o| o.visible && !o.masks)?;
+        let here = o.matrix.invert()?.apply(at);
+        if let Some(mask) = o.mask.filter(|m| self.get(*m).is_some()) {
+            let place = o.parent.map_or(Matrix::IDENTITY, |p| self.place_of(p));
+            let to = place.then(&self.place_of(mask).invert()?).apply(at);
+            if !self.covers(mask, to) {
+                return None;
+            }
+        }
+        match &o.kind {
+            Kind::Button { .. } | Kind::Field(_) => (reacts(id, o) && self.covers(id, here)).then_some(id),
+            Kind::Clip(clip) => {
+                // a clip that reacts takes everything in it for its own
+                if reacts(id, o) {
+                    return self.covers(id, here).then_some(id);
+                }
                 let list: Vec<_> = clip.children.iter().filter_map(|(d, id)| Some((*d, *id, self.get(*id)?))).collect();
                 let masks: Vec<_> = list.iter().filter_map(|(d, id, o)| Some((*d, o.clip_depth?, *id))).collect();
-                (list.iter().rev().filter(|(_, _, o)| o.clip_depth.is_none())).find_map(|(depth, id, _)| {
-                    let shown = (masks.iter())
-                        .filter(|(from, to, _)| from < depth && depth <= to)
-                        .all(|(_, _, mask)| self.covers(*mask, at));
-                    if shown { self.find(*id, at) } else { None }
+                list.iter().rev().filter(|(_, _, o)| o.clip_depth.is_none()).find_map(|(depth, id, _)| {
+                    let shown = masks.iter().filter(|(from, to, _)| from < depth && depth <= to).all(|(_, _, mask)| {
+                        let place = self.get(*mask).and_then(|o| o.matrix.invert());
+                        place.is_some_and(|m| self.covers(*mask, m.apply(here)))
+                    });
+                    if shown { self.find(*id, here, reacts) } else { None }
                 })
             }
             _ => None,
         }
     }
 
-    fn covers(&self, id: Id, at: [f32; 2]) -> bool {
-        let Some(o) = self.get(id) else { return false };
-        let Some(at) = o.matrix.invert().map(|m| m.apply(at)) else { return false };
-        match &o.kind {
-            Kind::Drawing(d) => d.hit(at),
-            Kind::Morph(m) => m.at(o.ratio).hit(at),
-            Kind::Label(l) => l.bounds.contains(at),
-            Kind::Field(_) => false,
-            Kind::Clip(Clip { children, .. }) | Kind::Button { children, .. } => children.values().any(|c| self.covers(*c, at)),
-        }
+    /// The button under a point of the stage, looking through everything that isn't one.
+    pub fn button_at(&self, at: [f32; 2]) -> Option<Id> {
+        self.find(self.root, at, &|_, o| matches!(o.kind, Kind::Button { .. }))
     }
 
     pub fn scene(&self) -> Vec<Node> {
@@ -412,8 +723,31 @@ impl Stage {
         out
     }
 
+    /// What one object shows, with `matrix` in the place of its own, whether it is visible or not.
+    pub fn part(&self, id: Id, matrix: &Matrix) -> Vec<Node> {
+        let mut out = Vec::new();
+        if let Some(o) = self.get(id) {
+            self.draw_inside(id, o, matrix, &Tint::NONE, false, &mut out);
+        }
+        out
+    }
+
     fn draw(&self, id: Id, matrix: &Matrix, tint: &Tint, masking: bool, out: &mut Vec<Node>) {
-        let Some(o) = self.get(id).filter(|o| o.visible || masking) else { return };
+        let Some(o) = self.get(id).filter(|o| (o.visible && !o.masks) || masking) else { return };
+        if !masking && let Some(mask) = o.mask.filter(|m| self.get(*m).is_some()) {
+            let (mut shape, mut content) = (Vec::new(), Vec::new());
+            let place = self.get(mask).and_then(|m| m.parent).map_or(Matrix::IDENTITY, |p| self.place_of(p));
+            self.draw(mask, &place, &Tint::NONE, true, &mut shape);
+            self.draw_whole(id, o, matrix, tint, masking, &mut content);
+            if !content.is_empty() {
+                out.push(Node::Mask { mask: shape, content });
+            }
+            return;
+        }
+        self.draw_whole(id, o, matrix, tint, masking, out);
+    }
+
+    fn draw_whole(&self, id: Id, o: &Object, matrix: &Matrix, tint: &Tint, masking: bool, out: &mut Vec<Node>) {
         let matrix = o.matrix.then(matrix);
         let tint = o.tint.then(tint);
         if !masking && tint.hides() {
@@ -423,29 +757,38 @@ impl Stage {
             // Filters see the object's own colours; other layers are tinted piece by piece, like everything else.
             let (inner, outer) = if o.filters.is_empty() { (tint, Tint::NONE) } else { (Tint::NONE, tint) };
             let mut content = Vec::new();
-            self.draw_inside(o, &matrix, &inner, masking, &mut content);
+            self.draw_inside(id, o, &matrix, &inner, masking, &mut content);
             if !content.is_empty() {
                 out.push(Node::Layer { content, filters: o.filters.clone(), tint: outer, blend: o.blend });
             }
             return;
         }
-        self.draw_inside(o, &matrix, &tint, masking, out);
+        self.draw_inside(id, o, &matrix, &tint, masking, out);
     }
 
-    fn draw_inside(&self, o: &Object, matrix: &Matrix, tint: &Tint, masking: bool, out: &mut Vec<Node>) {
+    fn draw_inside(&self, id: Id, o: &Object, matrix: &Matrix, tint: &Tint, masking: bool, out: &mut Vec<Node>) {
+        let mut draw = |d: &Arc<Drawing>| out.push(Node::Draw { drawing: d.clone(), matrix: *matrix, tint: *tint });
         match &o.kind {
-            Kind::Drawing(d) => out.push(Node::Draw { drawing: d.clone(), matrix: *matrix, tint: *tint }),
-            Kind::Morph(m) => out.push(Node::Draw { drawing: m.at(o.ratio), matrix: *matrix, tint: *tint }),
+            Kind::Drawing(d) => draw(d),
+            Kind::Morph(m) => draw(&m.at(o.ratio)),
             Kind::Label(l) => out.extend(l.letters.iter().map(|l| l.node(matrix, tint))),
-            Kind::Field(letters) => out.extend(letters.iter().map(|l| l.node(matrix, tint))),
-            Kind::Clip(Clip { children, .. }) | Kind::Button { children, .. } => {
-                let list: Vec<_> = children.iter().map(|(d, id)| (*d, *id)).collect();
+            Kind::Field(_) => {
+                let Some(l) = self.layout(id) else { return };
+                l.back.iter().for_each(&mut draw);
+                l.front.iter().for_each(&mut draw);
+                out.extend(l.letters.iter().map(|l| l.node(matrix, tint)));
+            }
+            Kind::Clip(_) | Kind::Button { .. } => {
+                if let Some(d) = self.clip(id).and_then(|c| c.canvas.drawing()) {
+                    draw(d);
+                }
+                let list: Vec<_> = self.children(id).into_iter().flatten().map(|(d, id)| (*d, *id)).collect();
                 self.draw_list(&list, matrix, tint, masking, out);
             }
         }
     }
 
-    fn draw_list(&self, mut list: &[(u16, Id)], matrix: &Matrix, tint: &Tint, masking: bool, out: &mut Vec<Node>) {
+    fn draw_list(&self, mut list: &[(Depth, Id)], matrix: &Matrix, tint: &Tint, masking: bool, out: &mut Vec<Node>) {
         while let Some(((_, id), rest)) = list.split_first() {
             list = rest;
             let Some(top) = self.get(*id).and_then(|o| o.clip_depth) else {
@@ -478,29 +821,27 @@ pub fn bounds(nodes: &[Node]) -> Rect {
     })
 }
 
-/// Whether a character has something at a point, in its first frame.
-fn touches(movie: &Movie, character: u16, matrix: &Matrix, at: [f32; 2]) -> bool {
-    let Some(at) = matrix.invert().map(|m| m.apply(at)) else { return false };
+/// Everything that a character shows in its first frame.
+fn outline(movie: &Movie, character: u16, matrix: &Matrix, out: &mut Vec<(Arc<Drawing>, Matrix)>) {
+    let mut block = |r: Rect| {
+        let paint = crate::text::block(r, [255; 4], None);
+        out.push((Arc::new(Drawing::new(vec![paint])), *matrix));
+    };
     match movie.characters.get(&character) {
-        Some(Character::Drawing(d)) => d.hit(at),
-        Some(Character::Morph(m)) => m.at(0).hit(at),
-        Some(Character::Label(l)) => l.bounds.contains(at),
-        Some(Character::Field(f)) => f.bounds.contains(at),
-        Some(Character::Clip(t)) => (t.frames.iter().take(1).flat_map(|f| &f.ops)).any(|op| match op {
-            Op::Place(p) => {
-                let matrix = p.matrix.unwrap_or_default();
-                p.character.is_some_and(|c| touches(movie, c, &matrix, at))
+        Some(Character::Drawing(d)) => out.push((d.clone(), *matrix)),
+        Some(Character::Morph(m)) => out.push((m.at(0), *matrix)),
+        Some(Character::Label(l)) => block(l.bounds),
+        Some(Character::Field(f)) => block(f.bounds),
+        Some(Character::Clip(t)) => {
+            for op in t.frames.iter().take(1).flat_map(|f| &f.ops) {
+                if let Op::Place(p) = op
+                    && let Some(c) = p.character
+                {
+                    outline(movie, c, &p.matrix.unwrap_or_default().then(matrix), out);
+                }
             }
-            Op::Remove(_) => false,
-        }),
-        _ => false,
-    }
-}
-
-fn children(o: &Object) -> Option<&BTreeMap<u16, Id>> {
-    match &o.kind {
-        Kind::Clip(Clip { children, .. }) | Kind::Button { children, .. } => Some(children),
-        _ => None,
+        }
+        _ => {}
     }
 }
 
@@ -508,14 +849,11 @@ fn change(o: &mut Object, p: &Place) {
     o.matrix = p.matrix.unwrap_or(o.matrix);
     o.tint = p.tint.unwrap_or(o.tint);
     o.ratio = p.ratio.unwrap_or(o.ratio);
-    o.clip_depth = p.clip_depth.or(o.clip_depth);
+    o.clip_depth = p.clip_depth.map(Depth::from).or(o.clip_depth);
     o.blend = p.blend.unwrap_or(o.blend);
     o.visible = p.visible.unwrap_or(o.visible);
     if let Some(filters) = &p.filters {
         o.filters = filters.clone();
-    }
-    if let Some(name) = &p.name {
-        o.name = Some(name.clone());
     }
 }
 

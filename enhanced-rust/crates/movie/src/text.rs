@@ -1,6 +1,9 @@
 //! Letters: fonts inside a movie, text laid out by the editor, and text fields, which are laid out here.
-use crate::{Drawing, Matrix, Node, Rect, Tint};
-use std::{collections::HashMap, sync::Arc};
+use crate::{Cap, Contour, Drawing, Fill, Join, Matrix, Node, Paint, Rect, Segment, Stroke, Tint};
+use std::{
+    collections::HashMap,
+    sync::{Arc, OnceLock},
+};
 
 pub struct Glyph {
     pub code: u16,
@@ -141,12 +144,24 @@ pub struct Style {
     pub leading: f32,
 }
 
-/// A text field as the editor made it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AutoSize {
+    None,
+    Left,
+    Center,
+    Right,
+}
+
+/// A text field, as the editor made it or as scripts have changed it.
+#[derive(Clone)]
 pub struct Field {
+    /// Where it is without growing by itself.
     pub bounds: Rect,
     pub font: Option<Arc<Font>>,
+    /// For text that is put in later.
     pub style: Style,
-    pub text: String,
+    /// The text in styled pieces, with a line feed at the end of each paragraph but the last.
+    pub pieces: Vec<(Style, String)>,
     pub variable: String,
     pub html: bool,
     pub multiline: bool,
@@ -154,37 +169,116 @@ pub struct Field {
     pub password: bool,
     pub editable: bool,
     pub selectable: bool,
-    pub border: bool,
-    pub auto_size: bool,
-    pub max_length: Option<u16>,
+    pub border: Option<[u8; 4]>,
+    pub background: Option<[u8; 4]>,
+    pub auto_size: AutoSize,
+    pub max_length: Option<usize>,
+    /// The first line that shows, from 0.
+    pub scroll: usize,
+    /// How far it has moved sideways, in pixels.
+    pub side_scroll: f32,
+    /// Before which letter the cursor blinks, counted in UTF-16, while the field is typed into.
+    pub caret: Option<usize>,
+    made: OnceLock<Layout>,
+}
+
+/// A text field's letters in their places.
+#[derive(Clone, Default)]
+pub struct Layout {
+    /// Only what shows.
+    pub letters: Vec<Letter>,
+    pub lines: Vec<Line>,
+    /// The field with what it has grown.
+    pub bounds: Rect,
+    /// Of the text alone.
+    pub width: f32,
+    pub height: f32,
+    /// How far it can scroll.
+    pub last_scroll: usize,
+    /// Border, background, underlines and cursor.
+    pub back: Option<Arc<Drawing>>,
+    pub front: Option<Arc<Drawing>>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Line {
+    /// Of its first letter in the whole text, in UTF-16.
+    pub start: usize,
+    pub end: usize,
+    pub top: f32,
+    pub height: f32,
+    /// Where each letter begins, and where the last one ends.
+    pub stops: Vec<f32>,
+}
+
+pub(crate) fn block(r: Rect, color: [u8; 4], stroke: Option<Stroke>) -> Paint {
+    let ([x, y], [right, bottom]) = (r.min, r.max);
+    let segments = [[right, y], [right, bottom], [x, bottom], [x, y]].map(Segment::Line).to_vec();
+    Paint { fill: Fill::Color(color), stroke, contours: vec![Contour { start: r.min, segments }] }
 }
 
 impl Field {
+    /// A field that a script makes.
+    pub fn new(bounds: Rect) -> Field {
+        let style = Style {
+            face: "Times New Roman".into(),
+            bold: false,
+            italic: false,
+            underline: false,
+            size: 12.0,
+            color: [0, 0, 0, 255],
+            align: Align::Left,
+            left_margin: 0.0,
+            right_margin: 0.0,
+            indent: 0.0,
+            leading: 0.0,
+        };
+        Field {
+            bounds,
+            font: None,
+            style,
+            pieces: Vec::new(),
+            variable: String::new(),
+            html: false,
+            multiline: false,
+            wraps: false,
+            password: false,
+            editable: false,
+            selectable: true,
+            border: None,
+            background: None,
+            auto_size: AutoSize::None,
+            max_length: None,
+            scroll: 0,
+            side_scroll: 0.0,
+            caret: None,
+            made: OnceLock::new(),
+        }
+    }
+
     pub(crate) fn read(t: &swf::EditText, font: Option<Arc<Font>>, encoding: &'static swf::Encoding) -> Field {
         let layout = t.layout().cloned().unwrap_or_default();
         let px = |t: swf::Twips| t.to_pixels() as f32;
-        Field {
-            bounds: Rect::from(t.bounds()),
-            style: Style {
-                face: String::new(),
-                bold: font.as_ref().is_some_and(|f| f.bold),
-                italic: font.as_ref().is_some_and(|f| f.italic),
-                underline: false,
-                size: t.height().map_or(12.0, px),
-                color: t.color().map_or([0, 0, 0, 255], |c| [c.r, c.g, c.b, c.a]),
-                align: match layout.align {
-                    swf::TextAlign::Left => Align::Left,
-                    swf::TextAlign::Right => Align::Right,
-                    swf::TextAlign::Center => Align::Center,
-                    swf::TextAlign::Justify => Align::Justify,
-                },
-                left_margin: px(layout.left_margin),
-                right_margin: px(layout.right_margin),
-                indent: px(layout.indent),
-                leading: px(layout.leading),
+        let style = Style {
+            face: String::new(),
+            bold: font.as_ref().is_some_and(|f| f.bold),
+            italic: font.as_ref().is_some_and(|f| f.italic),
+            underline: false,
+            size: t.height().map_or(12.0, px),
+            color: t.color().map_or([0, 0, 0, 255], |c| [c.r, c.g, c.b, c.a]),
+            align: match layout.align {
+                swf::TextAlign::Left => Align::Left,
+                swf::TextAlign::Right => Align::Right,
+                swf::TextAlign::Center => Align::Center,
+                swf::TextAlign::Justify => Align::Justify,
             },
+            left_margin: px(layout.left_margin),
+            right_margin: px(layout.right_margin),
+            indent: px(layout.indent),
+            leading: px(layout.leading),
+        };
+        let mut out = Field {
             font,
-            text: t.initial_text().map(|s| s.to_string_lossy(encoding)).unwrap_or_default(),
             variable: t.variable_name().to_string_lossy(encoding),
             html: t.is_html(),
             multiline: t.is_multiline(),
@@ -192,58 +286,147 @@ impl Field {
             password: t.is_password(),
             editable: !t.is_read_only(),
             selectable: t.is_selectable(),
-            border: t.has_border(),
-            auto_size: t.is_auto_size(),
-            max_length: t.max_length(),
-        }
-    }
-
-    /// The text in styled pieces. A piece ends with a line feed where a paragraph does.
-    pub fn pieces(&self, text: &str) -> Vec<(Style, String)> {
-        if self.html {
-            pieces(text, &self.style)
+            border: t.has_border().then_some([0, 0, 0, 255]),
+            background: t.has_border().then_some([255; 4]),
+            auto_size: if t.is_auto_size() { AutoSize::Left } else { AutoSize::None },
+            max_length: t.max_length().map(usize::from),
+            style,
+            ..Field::new(Rect::from(t.bounds()))
+        };
+        let text = t.initial_text().map(|s| s.to_string_lossy(encoding)).unwrap_or_default();
+        if out.html {
+            out.set_html(&text);
         } else {
-            vec![(self.style.clone(), text.replace("\r\n", "\n").replace('\r', "\n"))]
+            out.set_text(&text);
         }
+        out
     }
 
-    /// Puts the letters of `text` in their places. `fonts` finds the font for a style that names one, or one to stand in for a
-    /// font whose letters are not in the movie.
-    pub fn lay_out(&self, text: &str, fonts: &dyn Fn(&Style) -> Option<Arc<Font>>) -> Vec<Letter> {
+    pub fn text(&self) -> String {
+        self.pieces.iter().map(|(_, t)| t.as_str()).collect()
+    }
+
+    /// Must follow every change that shows.
+    pub fn changed(&mut self) {
+        self.made = OnceLock::new();
+    }
+
+    pub fn set_text(&mut self, text: &str) {
+        let text = text.replace("\r\n", "\n").replace('\r', "\n");
+        self.pieces = if text.is_empty() { Vec::new() } else { vec![(self.style.clone(), text)] };
+        self.changed();
+    }
+
+    pub fn set_html(&mut self, html: &str) {
+        self.pieces = pieces(html, &self.style, self.multiline);
+        self.changed();
+    }
+
+    /// Changes how letters `from` to `to` look, counted in UTF-16.
+    pub fn restyle(&mut self, from: usize, to: usize, change: impl Fn(&mut Style)) {
+        let mut out: Vec<(Style, String)> = Vec::new();
+        let mut at = 0;
+        for (style, text) in std::mem::take(&mut self.pieces) {
+            for c in text.chars() {
+                let mut style = style.clone();
+                if (from..to).contains(&at) {
+                    change(&mut style);
+                }
+                at += c.len_utf16();
+                match out.last_mut() {
+                    Some((s, t)) if *s == style => t.push(c),
+                    _ => out.push((style, c.to_string())),
+                }
+            }
+        }
+        self.pieces = out;
+        self.changed();
+    }
+
+    /// Puts `new` in place of letters `from` to `to`, in the look of what was there.
+    pub fn replace(&mut self, from: usize, to: usize, new: &str) {
+        let mut at = 0;
+        let mut put = false;
+        let mut out: Vec<(Style, String)> = Vec::new();
+        for (style, text) in std::mem::take(&mut self.pieces) {
+            let mut left = String::new();
+            for c in text.chars() {
+                if at >= from && !put {
+                    left.push_str(new);
+                    put = true;
+                }
+                if !(from..to).contains(&at) {
+                    left.push(c);
+                }
+                at += c.len_utf16();
+            }
+            if at >= from && !put {
+                left.push_str(new);
+                put = true;
+            }
+            out.push((style, left));
+        }
+        if !put {
+            out.push((self.style.clone(), new.to_string()));
+        }
+        out.retain(|(_, t)| !t.is_empty());
+        self.pieces = out;
+        self.changed();
+    }
+
+    /// `fonts` finds the font for a style that names one, or one to stand in for a font whose letters are not in the movie.
+    pub fn layout(&self, fonts: &dyn Fn(&Style) -> Option<Arc<Font>>) -> &Layout {
+        self.made.get_or_init(|| self.lay_out(fonts))
+    }
+
+    fn lay_out(&self, fonts: &dyn Fn(&Style) -> Option<Arc<Font>>) -> Layout {
         // Flash keeps 2 pixels free on every side.
         const GUTTER: f32 = 2.0;
-        struct Item {
+        struct Item<'a> {
             code: u16,
-            style: usize,
+            style: &'a Style,
             font: Arc<Font>,
             advance: f32,
         }
-        let pieces = self.pieces(text);
+        let find = |style: &Style| {
+            let own = self.font.clone().filter(|f| style.face.is_empty() && f.bold == style.bold && f.italic == style.italic);
+            own.filter(|f| !f.glyphs.is_empty()).or_else(|| fonts(style))
+        };
         let mut items = Vec::new();
-        for (i, (style, text)) in pieces.iter().enumerate() {
-            let own =
-                || self.font.clone().filter(|f| style.face.is_empty() && f.bold == style.bold && f.italic == style.italic);
-            let Some(font) = own().filter(|f| !f.glyphs.is_empty()).or_else(|| fonts(style)) else { continue };
+        for (style, text) in &self.pieces {
+            let Some(font) = find(style) else { continue };
             for code in text.encode_utf16() {
                 let code = if self.password && code != 10 { u16::from(b'*') } else { code };
                 let advance = font.glyph(code).map_or(0.0, |g| g.advance) * style.size;
-                items.push(Item { code, style: i, font: font.clone(), advance });
+                items.push(Item { code, style, font: font.clone(), advance });
             }
         }
-
-        let mut out = Vec::new();
-        let mut y = self.bounds.min[1] + GUTTER;
-        let mut start = 0;
-        let mut first = true;
-        while start < items.len() {
-            let style = &pieces[items[start].style].0;
+        struct Row {
+            start: usize,
+            end: usize,
+            ended: bool,
+            width: f32,
+            solid: usize,
+            indent: f32,
+            ascent: f32,
+            height: f32,
+        }
+        let inner = self.bounds.width() - 2.0 * GUTTER;
+        let kern = |i: usize, end: usize| match (items.get(i), items.get(i + 1)) {
+            (Some(a), Some(b)) if i + 1 < end => a.font.kern(a.code, b.code) * a.style.size,
+            _ => 0.0,
+        };
+        let mut rows = Vec::new();
+        let (mut start, mut first) = (0, true);
+        // a line feed at the end opens one more, empty line
+        while start < items.len() || (start > 0 && items[start - 1].code == 10) {
+            let style = items.get(start).map_or_else(|| items[start - 1].style, |i| i.style);
             let indent = style.left_margin + if first { style.indent } else { 0.0 };
-            let room = self.bounds.width() - 2.0 * GUTTER - indent - style.right_margin;
+            let room = inner - indent - style.right_margin;
             // how much fits: up to the paragraph's end, or back to the last space
             let (mut end, mut width, mut space) = (start, 0.0, None);
             let mut ended = false;
-            while end < items.len() {
-                let item = &items[end];
+            while let Some(item) = items.get(end) {
                 if item.code == 10 {
                     ended = true;
                     break;
@@ -254,50 +437,104 @@ impl Field {
                     end = space.map_or(end, |s| s + 1);
                     break;
                 }
-                width += item.advance + items.get(end + 1).map_or(0.0, |n| item.font.kern(item.code, n.code)) * style.size;
+                width += item.advance + kern(end, items.len());
                 end += 1;
             }
-            let line = &items[start..end];
-            let kern = |i: usize| match (line.get(i), line.get(i + 1)) {
-                (Some(a), Some(b)) => a.font.kern(a.code, b.code) * pieces[a.style].0.size,
-                _ => 0.0,
-            };
             // spaces at the end don't count
-            let solid = line.iter().rposition(|i| i.code != 32).map_or(0, |i| i + 1);
-            let width: f32 = (0..solid).map(|i| line[i].advance + if i + 1 < solid { kern(i) } else { 0.0 }).sum();
-            let spare = room - width;
-            let gaps = line[..solid].iter().filter(|i| i.code == 32).count();
-            let last = ended || end == items.len();
-            let mut x = self.bounds.min[0] + GUTTER + indent;
-            let mut stretch = 0.0;
-            match style.align {
-                Align::Left => {}
-                Align::Right => x += spare,
-                Align::Center => x += spare / 2.0,
-                Align::Justify if !last && gaps > 0 => stretch = spare / gaps as f32,
-                Align::Justify => {}
-            }
-            let measure = |of: fn(&Font) -> f32| {
-                let ender = ended.then(|| &items[end]);
-                line.iter().chain(ender).map(|i| of(&i.font) * pieces[i.style].0.size).fold(0.0, f32::max)
-            };
+            let solid = items[start..end].iter().rposition(|i| i.code != 32).map_or(start, |i| start + i + 1);
+            let width = (start..solid).map(|i| items[i].advance + kern(i, solid)).sum();
+            let last = if start == end { &items[start.min(items.len() - 1)..][..1] } else { &items[start..end] };
+            let measure = |of: fn(&Font) -> f32| last.iter().map(|i| of(&i.font) * i.style.size).fold(0.0, f32::max);
             let (ascent, descent) = (measure(|f| f.ascent), measure(|f| f.descent));
-            for (i, item) in line.iter().enumerate() {
-                let style = &pieces[item.style].0;
-                let size = style.size * item.font.unit;
-                if let Some(glyph) = item.font.glyph(item.code).filter(|g| !g.drawing.paints.is_empty()) {
-                    let matrix = Matrix([size, 0.0, 0.0, size, x, y + ascent]);
-                    out.push(Letter { drawing: glyph.drawing.clone(), matrix, color: style.color });
-                }
-                x += item.advance + kern(i) + if item.code == 32 { stretch } else { 0.0 };
-            }
-            y += ascent + descent + style.leading;
+            rows.push(Row { start, end, ended, width, solid, indent, ascent, height: ascent + descent + style.leading });
             first = ended;
             start = end + usize::from(ended);
-            if !self.multiline && !self.wraps {
+            if start >= items.len() && !ended {
                 break;
             }
         }
+
+        let mut out = Layout { bounds: self.bounds, ..Layout::default() };
+        out.width = rows.iter().map(|r| r.width + r.indent).fold(0.0, f32::max);
+        out.height = rows.iter().map(|r| r.height).sum();
+        if self.auto_size != AutoSize::None {
+            if !self.wraps {
+                let wide = out.width + 2.0 * GUTTER;
+                let spare = self.bounds.width() - wide;
+                out.bounds.min[0] += match self.auto_size {
+                    AutoSize::Right => spare,
+                    AutoSize::Center => spare / 2.0,
+                    _ => 0.0,
+                };
+                out.bounds.max[0] = out.bounds.min[0] + wide;
+            }
+            out.bounds.max[1] = out.bounds.min[1] + out.height + 2.0 * GUTTER;
+        }
+        let visible = out.bounds.height() - 2.0 * GUTTER + 0.5;
+        let mut below = 0.0;
+        out.last_scroll = rows.len().saturating_sub(1);
+        for (i, row) in rows.iter().enumerate().rev() {
+            below += row.height;
+            if below > visible {
+                break;
+            }
+            out.last_scroll = i;
+        }
+        let from = self.scroll.min(out.last_scroll);
+        let mut y = out.bounds.min[1] + GUTTER - rows[..from.min(rows.len())].iter().map(|r| r.height).sum::<f32>();
+        let mut under = Vec::new();
+        for (n, row) in rows.iter().enumerate() {
+            let style = items.get(row.start).or(items.last()).map(|i| i.style);
+            let Some(style) = style else { continue };
+            let spare = out.bounds.width() - 2.0 * GUTTER - row.indent - style.right_margin - row.width;
+            let gaps = items[row.start..row.solid].iter().filter(|i| i.code == 32).count();
+            let mut x = out.bounds.min[0] + GUTTER + row.indent - self.side_scroll;
+            let mut stretch = 0.0;
+            match style.align {
+                Align::Right => x += spare,
+                Align::Center => x += spare / 2.0,
+                Align::Justify if !row.ended && n + 1 < rows.len() && gaps > 0 => stretch = spare / gaps as f32,
+                Align::Left | Align::Justify => {}
+            }
+            let shows = n >= from && (y + row.height <= out.bounds.max[1] + 0.5 || n == from);
+            let mut stops = Vec::with_capacity(row.end - row.start + 1);
+            for i in row.start..row.end {
+                let item = &items[i];
+                stops.push(x);
+                let size = item.style.size * item.font.unit;
+                let advance = item.advance + kern(i, row.end) + if item.code == 32 { stretch } else { 0.0 };
+                // letters past the sides are cut off whole, unless they only touch the edge
+                let inside = x + advance * 0.5 > out.bounds.min[0] && x + advance * 0.5 < out.bounds.max[0];
+                if shows && inside {
+                    if let Some(glyph) = item.font.glyph(item.code).filter(|g| !g.drawing.paints.is_empty()) {
+                        let matrix = Matrix([size, 0.0, 0.0, size, x, y + row.ascent]);
+                        out.letters.push(Letter { drawing: glyph.drawing.clone(), matrix, color: item.style.color });
+                    }
+                    if item.style.underline {
+                        let thick = (item.style.size / 16.0).max(1.0);
+                        let line = Rect::new(x, y + row.ascent + thick, advance, thick);
+                        under.push(block(line, item.style.color, None));
+                    }
+                }
+                x += advance;
+            }
+            stops.push(x);
+            if shows && let Some(caret) = self.caret.filter(|c| (row.start..=row.end).contains(c)) {
+                let x = stops[caret - row.start];
+                under.push(block(Rect::new(x, y, 1.0, row.height), style.color, None));
+            }
+            out.lines.push(Line { start: row.start, end: row.end, top: y, height: row.height, stops });
+            y += row.height;
+        }
+        if rows.is_empty() && self.caret.is_some() {
+            let caret = Rect::new(out.bounds.min[0] + GUTTER, out.bounds.min[1] + GUTTER, 1.0, self.style.size * 1.2);
+            under.push(block(caret, self.style.color, None));
+        }
+        let line = Stroke { width: 0.0, scales: false, start: Cap::Square, end: Cap::Square, join: Join::Miter(3.0) };
+        let back = self.background.map(|c| block(out.bounds, c, None)).into_iter();
+        let back: Vec<_> = back.chain(self.border.map(|c| block(out.bounds, c, Some(line)))).collect();
+        out.back = (!back.is_empty()).then(|| Arc::new(Drawing::new(back)));
+        out.front = (!under.is_empty()).then(|| Arc::new(Drawing::new(under)));
         out
     }
 }
@@ -319,7 +556,7 @@ fn entity(name: &str) -> Option<char> {
 }
 
 /// Flash's small part of HTML.
-fn pieces(html: &str, base: &Style) -> Vec<(Style, String)> {
+fn pieces(html: &str, base: &Style, multiline: bool) -> Vec<(Style, String)> {
     let mut out: Vec<(Style, String)> = Vec::new();
     let mut open: Vec<(String, Style)> = Vec::new();
     let mut style = base.clone();
@@ -336,7 +573,7 @@ fn pieces(html: &str, base: &Style) -> Vec<(Style, String)> {
             rest = &rest[end + 1..];
             if let Some(name) = tag.strip_prefix('/') {
                 let name = name.trim().to_ascii_lowercase();
-                if name == "p" || name == "li" {
+                if (name == "p" || name == "li") && multiline {
                     push(&style, "\n");
                 }
                 if let Some(at) = open.iter().rposition(|(n, _)| *n == name) {
@@ -448,8 +685,11 @@ mod tests {
 
     #[test]
     fn html_makes_styled_pieces() {
-        let got =
-            pieces("<P ALIGN=\"CENTER\"><FONT SIZE=\"20\" COLOR=\"#FF8000\">A&amp;B</FONT></P><p>c<b>d</b></p>", &style());
+        let got = pieces(
+            "<P ALIGN=\"CENTER\"><FONT SIZE=\"20\" COLOR=\"#FF8000\">A&amp;B</FONT></P><p>c<b>d</b></p>",
+            &style(),
+            true,
+        );
         let text: Vec<_> = got.iter().map(|(_, t)| t.as_str()).collect();
         assert_eq!(text, ["A&B", "\n", "c", "d"]);
         assert_eq!((got[0].0.size, got[0].0.color, got[0].0.align), (20.0, [255, 128, 0, 255], Align::Center));
@@ -462,25 +702,24 @@ mod tests {
         let drawing = Arc::new(area);
         let glyph = |c: char| Glyph { code: c as u16, advance: 0.5, drawing: drawing.clone() };
         let font = Font::new("test".into(), 1.0, " abc".chars().map(glyph).collect());
-        let field = Field {
-            bounds: Rect::new(0.0, 0.0, 24.0, 100.0),
-            font: Some(Arc::new(font)),
-            style: style(),
-            text: String::new(),
-            variable: String::new(),
-            html: false,
-            multiline: true,
-            wraps: true,
-            password: false,
-            editable: false,
-            selectable: false,
-            border: false,
-            auto_size: false,
-            max_length: None,
-        };
+        let mut field = Field { multiline: true, wraps: true, ..Field::new(Rect::new(0.0, 0.0, 24.0, 100.0)) };
+        (field.font, field.style) = (Some(Arc::new(font)), style());
+        field.set_text("aa bb c");
         // four letters of 5 pixels fit into 20
-        let at: Vec<_> = field.lay_out("aa bb c", &|_| None).iter().map(|l| (l.matrix.0[4], l.matrix.0[5])).collect();
+        let at: Vec<_> = field.layout(&|_| None).letters.iter().map(|l| (l.matrix.0[4], l.matrix.0[5])).collect();
         let (one, two) = (11.0, 22.0);
         assert_eq!(at, [(2.0, one), (7.0, one), (12.0, one), (2.0, two), (7.0, two), (12.0, two), (17.0, two)]);
+    }
+
+    #[test]
+    fn replacing_letters_keeps_the_look_around_them() {
+        let mut field = Field::new(Rect::new(0.0, 0.0, 100.0, 20.0));
+        field.set_text("abcd");
+        field.restyle(1, 3, |s| s.bold = true);
+        field.replace(2, 3, "XY");
+        let got: Vec<_> = field.pieces.iter().map(|(s, t)| (s.bold, t.as_str())).collect();
+        assert_eq!(got, [(false, "a"), (true, "bXY"), (false, "d")]);
+        field.replace(5, 5, "!");
+        assert_eq!(field.text(), "abXYd!");
     }
 }

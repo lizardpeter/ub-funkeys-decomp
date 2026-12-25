@@ -1,0 +1,12 @@
+[package]
+name = "funkeys-script"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+funkeys-movie.workspace = true
+indexmap = "2"
+log = "0.4"
+rustc-hash = "2"
