@@ -519,15 +519,26 @@ impl Vm {
         format!("{kind} {text}")
     }
 
-    /// Runs a method of the object at a path without arguments or with texts, for tests.
+    /// Runs a method of the object at a path, for tests. An argument is a text, or an object of texts: `a=1;b=2`.
     pub fn poke(&mut self, path: &str, args: &[&str]) -> String {
         let (on, name) = path.rsplit_once('.').unwrap_or(("", path));
         let mut at: Value = self.clip_object(self.stage.root).into();
         for part in on.split('.').filter(|p| !p.is_empty()) {
             at = self.guard("a poke", |vm| vm.get(&at, part));
         }
-        let args: Vec<Value> = args.iter().map(|a| Value::from(*a)).collect();
-        let got = self.guard("a poke", |vm| vm.call_method(&at, name, &args));
+        let mut list: Vec<Value> = Vec::new();
+        for a in args {
+            if !a.contains('=') {
+                list.push((*a).into());
+                continue;
+            }
+            let o = self.plain();
+            for (name, v) in a.split(';').filter_map(|p| p.split_once('=')) {
+                self.define(o, name, v, 0);
+            }
+            list.push(o.into());
+        }
+        let got = self.guard("a poke", |vm| vm.call_method(&at, name, &list));
         self.sync();
         self.run_queue();
         self.text(&got).map(|t| t.to_string()).unwrap_or_default()
