@@ -1,1 +1,5 @@
 id	build	va	function	source	kind	priority	description	evidence	enhanced
+B0001	UBFunkeys_v1	00496EBC			security	medium	Player passwords and password hints are stored readable: users.rdf is only scrambled with a fixed key that is the same on every computer	Function writes name, password, savepassword, hinta, hintq to users.rdf; tools/formats/rdf.py decodes the format	planned
+B0002	UBFunkeys_v1	004953D0			limit	low	Messages for Flash that arrive before the movie reports loaded are kept in a 50-entry list; later ones are dropped silently	Compare with 0x32 before storing; no else branch	planned
+B0003	UBFunkeys_v1				security	medium	The game server and update store addresses use plain http, so an update could be replaced on the way. Whether downloaded files are verified is not yet known	host and store in config.rdf on both discs	planned
+B0004	UBFunkeys_v1	00495FEC	TDataProcessing.load	uDataProcessing	robustness	low	load and save build a file path from the section and name attributes the movie sends without a visible check of them	00495FEC and 0049638C pass both to the path builder 00496DBC; only the local movie sends them today	planned

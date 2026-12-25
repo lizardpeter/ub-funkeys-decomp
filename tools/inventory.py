@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """List every file of an unpacked game folder with its size, sha256 and what it really is (from its bytes).
 
-    python3 tools/inventory.py <game-folder> [--targets]
+    python3 tools/inventory.py <game-folder> <name>
 
-Writes analysis/inventory/files.tsv. --targets prints target.toml entries for the executables and movies instead.
-Reads files only; nothing is executed.
+Writes analysis/inventory/<name>.tsv. Reads files only; nothing is executed.
 """
 import hashlib
 import re
@@ -100,16 +99,7 @@ def main():
             continue
         b = f.read_bytes()
         rows.append((f.relative_to(top).as_posix(), len(b), hashlib.sha256(b).hexdigest(), identify(b)))
-    if "--targets" in sys.argv:
-        for path, size, sha, what in rows:
-            table = "build" if what.startswith("PE") else "swf" if what.startswith("swf") and "no code" not in what else ""
-            if table:
-                ident = re.sub(r"\W+", "_", path.rsplit(".", 1)[0]).strip("_")
-                kind = 'kind = "retail"\n' if table == "build" else ""
-                print(f'# {what}\n[[{table}]]\nid = "{ident}"\n{kind}analyze = false\nkey = "{path}"\n'
-                      f'size = {size}\nsha256 = "{sha}"\n')
-        return
-    out = ROOT / "analysis" / "inventory" / "files.tsv"
+    out = ROOT / "analysis" / "inventory" / f"{sys.argv[2]}.tsv"
     out.parent.mkdir(parents=True, exist_ok=True)
     clean = lambda s: str(s).replace("\t", " ").replace("\n", " ")
     out.write_text("path\tsize\tsha256\tidentified_as\n" + "".join("\t".join(map(clean, r)) + "\n" for r in rows))

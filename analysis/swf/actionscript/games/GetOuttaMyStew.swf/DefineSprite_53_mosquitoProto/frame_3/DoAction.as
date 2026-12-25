@@ -1,0 +1,2 @@
+smallBuzzSnd.stop();
+gulpSnd.stop();

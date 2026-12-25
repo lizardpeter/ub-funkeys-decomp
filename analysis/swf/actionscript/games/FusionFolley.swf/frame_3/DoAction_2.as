@@ -1,0 +1,14 @@
+stop();
+pBVV = 2;
+pYou = 1;
+gameMode = 1;
+userLevel = 1;
+blnMouseControl = true;
+_global.myVolleyBall.gameMode = 1;
+_global.myVolleyBall.mcMode2.gotoAndStop("lblNoCheck");
+_global.myVolleyBall.mcMode3.gotoAndStop("lblNoCheck");
+_global.myVolleyBall.userLevel = 3;
+_global.myVolleyBall.mcLevel2.gotoAndStop("lblNoCheck");
+_global.myVolleyBall.mcLevel3.gotoAndStop("lblNoCheck");
+_global.myVolleyBall.mcMode2.gotoAndStop("lblCheck");
+_global.myVolleyBall.mcLevel3.gotoAndStop("lblCheck");

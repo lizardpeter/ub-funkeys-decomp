@@ -3,11 +3,11 @@
 Status ladder (see AGENTS.md):
     located -> named -> typed -> decompiled -> compiles -> matches -> integrated
 
-The first three come from analysis/ automatically. The rest come only from records/functions.tsv.
+The first two come from analysis/ automatically. The rest come only from records/functions.tsv.
 """
 import csv
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,27 +27,11 @@ class Fn:
     build: str
     va: str
     size: int = 0
-    name: str = ""          # PDB name (undecorated) when known
-    symbol: str = ""        # MAP decorated name when known: the cross-build identity
-    source: str = ""        # original source file, when a PDB or a match gives one
-    line: int = 0
-    type: str = ""
-    lib: str = ""           # library for CRT / SDK code that has no game source file
+    name: str = ""     # original name (Delphi class.method), else Ghidra's when it is a real name
+    unit: str = ""     # original source unit when known
     status: str = "located"
-    src: str = ""           # authored reconstruction file, once one exists
+    src: str = ""      # authored reconstruction file, once one exists
     note: str = ""
-    extra: dict = field(default_factory=dict)
-
-    @property
-    def key(self) -> str:
-        """Build-independent identity of the function."""
-        return self.symbol or (f"{self.source}::{self.name}" if self.source else self.name) or f"{self.build}:{self.va}"
-
-    @property
-    def subsystem(self) -> str:
-        if self.source and not self.source.startswith("<external>"):
-            return self.source.split("/")[0]
-        return "_external" if self.source else ("_lib:" + self.lib if self.lib else "_unknown")
 
 
 def config():
@@ -55,36 +39,16 @@ def config():
 
 
 def load(build: str) -> dict[str, Fn]:
-    a = ROOT / "analysis" / build
     fns: dict[str, Fn] = {}
-
-    def get(va):
-        return fns.setdefault(va, Fn(build=build, va=va))
-
-    for r in read_tsv(a / "map" / "publics.tsv"):
-        if "f" not in r["flags"]:
-            continue
-        f = get(r["va"])
-        f.symbol = f.symbol or r["name"]
-        f.lib = r["lib"]
-        f.status = "named"
-    for r in read_tsv(a / "pdb" / "functions.tsv"):
-        f = get(r["va"])
-        f.size = int(r["size"] or 0)
-        f.name = r["name"]
-        f.source = r["module_source"] or r["line_source"]
-        f.line = int(r["line"] or 0)
-        f.type = r["type"]
-        f.status = "typed" if r["type"] else "named"
-    for r in read_tsv(a / "functions.tsv"):  # joined Ghidra table, once the pipeline has run
-        f = get(r["va"])
-        f.size = f.size or int(r["size"] or 0)
-        f.name = f.name or r["pdb_name"] or r["ghidra_name"]
-        f.extra["bytes_sha256"] = r["bytes_sha256"]
-        f.extra["decompile"] = r["decompile"]
+    for r in read_tsv(ROOT / "analysis" / build / "functions.tsv"):
+        real = r["original_name"] or ("" if r["ghidra_name"].startswith(("FUN_", "thunk_FUN_")) else r["ghidra_name"])
+        named = bool(real) and ".virtual_" not in real
+        fns[r["va"]] = Fn(build, r["va"], int(r["size"] or 0), real, r["unit"], "named" if named else "located")
     for r in read_tsv(ROOT / "records" / "functions.tsv"):
-        if r["build"] != build or r["va"] not in fns:
+        if r["build"] != build:
             continue
+        if r["va"] not in fns:
+            raise SystemExit(f"records/functions.tsv: {build} has no function at {r['va']}")
         f = fns[r["va"]]
         if LADDER.index(r["status"]) > LADDER.index(f.status):
             f.status = r["status"]

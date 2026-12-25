@@ -1,0 +1,3 @@
+2026-12-25 01:17:00 INFO  PrepAnalysis.java> JVM max heap: 5120 MB, processors: 2  
+2026-12-25 01:17:03 INFO  ApplyDelphi.java> named 729 functions, 0 failed  
+2026-12-25 01:17:54 INFO  ExportAll.java> functions: 4267  

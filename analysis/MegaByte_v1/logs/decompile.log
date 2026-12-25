@@ -1,0 +1,52 @@
+2026-12-25 01:17:56 INFO  (LoggingInitialization) Using log config file: jar:file:/home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-25 01:17:56 INFO  (LoggingInitialization) Using log file: /home/claude/ub-funkeys-decomp/build/ghidra/MegaByte_v1_us/raw/decompile.log  
+2026-12-25 01:17:56 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-25 01:17:56 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-12-25 01:17:56 INFO  (ClassSearcher) Searching for classes...  
+2026-12-25 01:17:57 INFO  (ClassSearcher) Class search complete (1201 ms)  
+2026-12-25 01:17:58 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-25 01:17:58 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-25 01:17:58 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-25 01:17:58 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 115 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-25 01:17:58 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the OS trust store.  
+2026-12-25 01:17:58 INFO  (DefaultTrustManagerFactory) Loaded 146 trusted CA certificates from the Java default trust store.  
+2026-12-25 01:17:58 INFO  (AnalyzeHeadless) Headless startup complete (3156 ms)  
+2026-12-25 01:17:58 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-25 01:17:59 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/claude/ub-funkeys-decomp/tools/ghidra
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts  
+2026-12-25 01:17:59 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-25 01:17:59 INFO  (HeadlessAnalyzer) Opening existing project: /home/claude/ub-funkeys-decomp/build/ghidra/MegaByte_v1_us/proj/funkeys  
+2026-12-25 01:17:59 INFO  (HeadlessProject) Opening project: /home/claude/ub-funkeys-decomp/build/ghidra/MegaByte_v1_us/proj/funkeys  
+2026-12-25 01:18:00 DEBUG (SleighLanguage) Took 468ms (185ms inside lock) to initialize language /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.slaspec -> /home/claude/tc/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86.sla  
+2026-12-25 01:18:01 INFO  (HeadlessAnalyzer) REPORT: Processing read-only project file: /MegaByte.exe  
+2026-12-25 01:18:01 INFO  (HeadlessAnalyzer) REPORT: Execute script: Decompile.java '/home/claude/ub-funkeys-decomp/build/ghidra/MegaByte_v1_us/raw/decomp-0.jsonl' '0' '1' '90'   
+2026-12-25 01:18:01 INFO  (HeadlessAnalyzer) SCRIPT: /home/claude/ub-funkeys-decomp/tools/ghidra/Decompile.java  
+2026-12-25 01:18:07 INFO  (GhidraScript) Decompile.java> shard 0: 1000 ok, 0 failed, 5s  
+2026-12-25 01:18:12 INFO  (GhidraScript) Decompile.java> shard 0: 2000 ok, 0 failed, 10s  
+2026-12-25 01:18:15 WARN  (DecompileCallback) Decompiling 00461db8: Unable to read bytes at ram:082444d9  
+2026-12-25 01:18:15 WARN  (DecompileCallback) Decompiling 004642de: Unable to read bytes at ram:bbe8c031  
+2026-12-25 01:18:17 INFO  (GhidraScript) Decompile.java> shard 0: 3000 ok, 0 failed, 15s  
+2026-12-25 01:18:18 WARN  (DecompileCallback) Decompiling 00473fa4: Unable to read bytes at ram:8d28df52  
+2026-12-25 01:18:25 INFO  (GhidraScript) Decompile.java> shard 0 done: 3888 ok, 0 failed  

@@ -1,0 +1,10 @@
+_global.myPandaGame = this;
+fscommand("showmenu","false");
+stop();
+System.security.allowDomain(domainToAllow);
+System.security.allowDomain("http://freeplay.gamedek.com/");
+globalSound = new Sound(soundClip);
+globalSound.attachSound();
+MovieClip.prototype.tabEnabled = false;
+Button.prototype.tabEnabled = false;
+TextField.prototype.tabEnabled = false;

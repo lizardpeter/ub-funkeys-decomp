@@ -1,0 +1,9 @@
+ifFrameLoaded(113)
+{
+   with(_root.cover)
+   {
+      gotoAndStop(2);
+   }
+   gotoAndStop("loadComplete");
+   play();
+}

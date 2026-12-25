@@ -6,8 +6,9 @@
 <raw-dir> holds what ExportAll.java and Decompile.java wrote:
   functions.tsv callgraph.tsv symbols.tsv strings.tsv types.h disasm.jsonl decomp-*.jsonl
 
-Pseudocode and disassembly are grouped by original source file when a PDB or MAP extraction exists under
-analysis/<build>/, otherwise by 64 KB address block.
+Pseudocode and disassembly are grouped by original unit, from analysis/<build>/delphi/functions.tsv. A function without
+a name of its own joins a unit when its nearest named neighbours on both sides are in that unit (the linker keeps units
+together). The rest are grouped by 64 KB address block.
 
 Generated output only: never hand-edit what this writes.
 """
@@ -35,25 +36,25 @@ def safe(part: str) -> str:
     return re.sub(r"[^A-Za-z0-9._+\-/ ]", "_", part).strip("/ ") or "_unnamed"
 
 
-def group_of(va, pdb, mapobj):
-    p = pdb.get(va)
-    if p and p["module_source"]:
-        return safe(p["module_source"]), p
-    m = mapobj.get(va)
-    if m:
-        lib = Path(m["lib"]).stem if m["lib"] else ""
-        obj = Path(m["obj"]).stem
-        return safe((f"_lib/{lib}/{obj}" if lib else f"_obj/{obj}").lower()), p
-    # No PDB/MAP source for this function (retail builds): group by 64 KB address block until matching
-    # against a reference build assigns it a source file.
-    return f"_unattributed/{va[:4]}0000", p
+def units_of(vas, names):
+    """Unit per address: known ones, and gaps enclosed by the same unit."""
+    out, last, gap = {}, None, []
+    for va in sorted(vas):
+        unit = names.get(va, {}).get("unit")
+        if not unit:
+            gap.append(va)
+            continue
+        out[va] = unit
+        if unit == last:
+            out.update(dict.fromkeys(gap, unit))
+        last, gap = unit, []
+    return out
 
 
 def main():
     build, raw = sys.argv[1], Path(sys.argv[2])
     out = ROOT / "analysis" / build
-    pdb = {r["va"]: r for r in read_tsv(out / "pdb" / "functions.tsv")}
-    mapobj = {r["va"]: r for r in read_tsv(out / "map" / "publics.tsv") if "f" in r["flags"]}
+    names = {r["va"]: r for r in read_tsv(out / "delphi" / "functions.tsv")}
 
     gdir = out / "ghidra"
     gdir.mkdir(parents=True, exist_ok=True)
@@ -78,16 +79,15 @@ def main():
 
     groups = defaultdict(list)
     joined = []
+    units = units_of([g["va"] for g in ghidra], names)
     for g in ghidra:
         va = g["va"]
-        grp, p = group_of(va, pdb, mapobj)
-        line = int(p["line"]) if p and p["line"] else 1 << 30
-        groups[grp].append((line, va, g, p))
+        unit = units.get(va, "")
+        groups[safe(unit) if unit else f"_unattributed/{va[:4]}0000"].append((va, g))
         d = decomp.get(va)
         joined.append([
-            va, g["size"], g["name"], (p or {}).get("name", ""), (mapobj.get(va) or {}).get("name", ""),
-            grp, (p or {}).get("line", ""), g["thunk"], g["instructions"], g["bytes_sha256"],
-            "ok" if d and "c" in d else ("failed" if d else ("thunk" if g["thunk"] else "none")),
+            va, g["size"], g["name"], names.get(va, {}).get("name", ""), unit, g["thunk"], g["instructions"],
+            g["bytes_sha256"], "ok" if d and "c" in d else ("failed" if d else ("thunk" if g["thunk"] else "none")),
         ])
 
     # Only replace what this run actually produced: a missing stage must never wipe earlier results.
@@ -97,16 +97,16 @@ def main():
         if have:
             shutil.rmtree(out / sub, ignore_errors=True)
     for grp, items in groups.items():
-        items.sort(key=lambda t: (t[0], t[1]))
+        items.sort(key=lambda t: t[0])
         c_parts, a_parts = [], []
-        for line, va, g, p in items:
-            where = f"{p['line_source']}:{p['line']}" if p and p["line"] else "line unknown"
-            head = f"// {va}  {g['name']}  ({where})\n"
+        for va, g in items:
+            label = names.get(va, {}).get("name") or g["name"]
+            head = f"// {va}  {label}\n"
             d = decomp.get(va)
             if d is not None:
                 c_parts.append(head + (d.get("c") or f"// decompile failed: {d.get('error', '')}\n"))
             if va in disasm:
-                a_parts.append(f"; {va}  {g['name']}  ({where})\n" + disasm[va])
+                a_parts.append(f"; {va}  {label}\n" + disasm[va])
         for sub, parts, ext in (("pseudocode", c_parts, ".c"), ("disasm", a_parts, ".asm")):
             if parts and (decomp if sub == "pseudocode" else disasm):
                 path = out / sub / (grp + ext)
@@ -115,7 +115,7 @@ def main():
                                 + "\n".join(parts))
 
     with open(out / "functions.tsv", "w", newline="\n") as f:
-        f.write("va\tsize\tghidra_name\tpdb_name\tmap_name\tsource\tline\tthunk_of\tinstructions\tbytes_sha256\tdecompile\n")
+        f.write("va\tsize\tghidra_name\toriginal_name\tunit\tthunk_of\tinstructions\tbytes_sha256\tdecompile\n")
         for r in sorted(joined):
             f.write("\t".join(str(x) for x in r) + "\n")
 

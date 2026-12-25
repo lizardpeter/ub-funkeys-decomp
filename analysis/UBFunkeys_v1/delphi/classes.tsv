@@ -1,0 +1,363 @@
+va	name	parent	unit	instance_size
+00401144	TObject			4
+00401268	TInterfacedObject	TObject		12
+0040835C	Exception	TObject		12
+004083E8	EHeapException	Exception		16
+00408444	EOutOfMemory	EHeapException		16
+004084A0	EInOutError	Exception		16
+004084F8	EExternal	Exception		16
+00408550	EExternalException	EExternal		16
+004085B0	EIntError	EExternal		16
+00408608	EDivByZero	EIntError		16
+00408660	ERangeError	EIntError		16
+004086B8	EIntOverflow	EIntError		16
+00408714	EMathError	EExternal		16
+0040876C	EInvalidOp	EMathError		16
+004087C4	EZeroDivide	EMathError		16
+0040881C	EOverflow	EMathError		16
+00408874	EUnderflow	EMathError		16
+004088CC	EInvalidPointer	EHeapException		16
+00408928	EInvalidCast	Exception		12
+00408984	EConvertError	Exception		12
+004089E0	EAccessViolation	EExternal		16
+00408A40	EPrivilege	EExternal		16
+00408A98	EStackOverflow	EExternal		16
+00408AF4	EControlC	EExternal		16
+00408B4C	EVariantError	Exception		12
+00408BA8	EAssertionFailed	Exception		12
+00408C08	EAbstractError	Exception		12
+00408C64	EIntfCastError	Exception		12
+00408CC0	EOSError	Exception		16
+00408D18	ESafecallException	Exception		12
+00408EA4	TThreadLocalCounter	TObject		68
+00408F80	TMultiReadExclusiveWriteSynchronizer	TInterfacedObject		48
+004106A8	TCustomVariantType	TObject		12
+00410774	EVariantInvalidOpError	EVariantError		12
+004107D8	EVariantTypeCastError	EVariantError		12
+0041083C	EVariantOverflowError	EVariantError		12
+004108A0	EVariantInvalidArgError	EVariantError		12
+00410904	EVariantBadVarTypeError	EVariantError		12
+00410968	EVariantBadIndexError	EVariantError		12
+004109CC	EVariantArrayLockedError	EVariantError		12
+00410A34	EVariantArrayCreateError	EVariantError		12
+00410A9C	EVariantNotImplError	EVariantError		12
+00410B00	EVariantOutOfMemoryError	EVariantError		12
+00410B68	EVariantUnexpectedError	EVariantError		12
+00410BCC	EVariantDispatchError	EVariantError		12
+00410C30	EVariantInvalidNullOpError	EVariantInvalidOpError		12
+00418E20	EStreamError	Exception		12
+00418E7C	EFileStreamError	EStreamError		12
+00418EDC	EFCreateError	EFileStreamError		12
+00418F38	EFOpenError	EFileStreamError		12
+00418F90	EFilerError	EStreamError		12
+00418FE8	EReadError	EFilerError		12
+00419040	EWriteError	EFilerError		12
+00419098	EClassNotFound	EFilerError		12
+004190F4	EResNotFound	Exception		12
+00419150	EListError	Exception		12
+004191A8	EBitsError	Exception		12
+00419200	EStringListError	Exception		12
+00419260	EComponentError	Exception		12
+004192BC	EOutOfResources	EOutOfMemory		16
+00419318	EInvalidOperation	Exception		12
+00419378	TList	TObject		16
+004193DC	TThreadList	TObject		36
+00419584	TInterfaceList	TInterfacedObject		20
+004195E0	TBits	TObject		12
+00419634	TPersistent	TObject	Classes	4
+00419724	TInterfacedPersistent	TPersistent	Classes	12
+004197D8	TCollectionItem	TPersistent	Classes	12
+00419890	TCollection	TPersistent	Classes	24
+00419964	TOwnedCollection	TCollection	Classes	28
+00419A58	TStrings	TPersistent	Classes	16
+00419B88	TStringList	TStrings	Classes	48
+00419CA0	TStream	TObject		4
+00419D34	THandleStream	TStream		8
+00419DAC	TFileStream	THandleStream		8
+00419E20	TCustomMemoryStream	TStream		16
+00419E9C	TMemoryStream	TCustomMemoryStream		20
+00419F18	TStringStream	TStream		12
+00419FA0	TResourceStream	TCustomMemoryStream		24
+0041A12C	TStreamAdapter	TInterfacedObject		24
+0041A1B4	TClassFinder	TObject		8
+0041A210	TFiler	TObject		40
+0041A274	TReader	TFiler		124
+0041A304	EThread	Exception		12
+0041A358	TThread	TObject		60
+0041A4A8	TComponent	TPersistent	Classes	48
+0041A608	TBasicActionLink	TObject		20
+0041A688	TBasicAction	TComponent	Classes	84
+0041A75C	TDataModule	TComponent	Classes	84
+0041A948	TRegGroup	TObject		20
+0041A9A0	TRegGroups	TObject		36
+0041B650	TIntConst	TObject		16
+0041F71C	TPropFixup	TObject		24
+0041F794	TPropIntfFixup	TPropFixup		24
+00424BFC	EInvalidGraphic	Exception		12
+00424C58	EInvalidGraphicOperation	Exception		12
+00424F38	TGraphicsObject	TPersistent	Graphics	24
+0042500C	TFont	TGraphicsObject	Graphics	36
+00425188	TPen	TGraphicsObject	Graphics	28
+00425288	TBrush	TGraphicsObject	Graphics	24
+0042534C	TCanvas	TPersistent	Graphics	88
+004255A8	TGraphic	TInterfacedPersistent	Graphics	40
+004256FC	TPicture	TInterfacedPersistent	Graphics	44
+004257A8	TMetafileCanvas	TCanvas	Graphics	92
+00425848	TSharedImage	TObject		8
+004258A8	TMetafileImage	TSharedImage		36
+00425908	TMetafile	TGraphic	Graphics	48
+004259E8	TBitmapImage	TSharedImage		116
+00425A48	TBitmap	TGraphic	Graphics	60
+00425B30	TIconImage	TSharedImage		24
+00425B8C	TIcon	TGraphic	Graphics	52
+00425C78	TResourceManager	TObject		36
+0042917C	TFileFormatsList	TList		16
+00429490	TClipboardFormats	TObject		12
+0042AD58	TBitmapCanvas	TCanvas	Graphics	100
+0042D9F8	TPatternManager	TObject		32
+0042DF4C	TObjectList	TList		20
+0042DFB4	TComponentList	TObjectList		24
+0042E020	TOrderedList	TObject		8
+0042E088	TStack	TOrderedList		8
+0042E1DC	TComponentListNexus	TComponent	Contnrs	56
+0042EEC0	EHelpSystemException	Exception		12
+0042EF24	THelpViewerNode	TObject		12
+0042F094	THelpManager	TInterfacedObject		48
+004300F8	TSynchroObject	TObject		4
+0043015C	TCriticalSection	TSynchroObject		28
+00430E80	TCommonDialog	TComponent	Dialogs	88
+004312B0	TMessageForm	TForm	Dialogs	764
+004321B0	TImage	TGraphicControl	ExtCtrls	384
+00432734	TTimer	TComponent	ExtCtrls	68
+00433590	EIniFileException	Exception		12
+004335F0	TCustomIniFile	TObject		8
+004336B8	TIniFile	TCustomIniFile		8
+004345A4	TRegistry	TObject		28
+0043460C	TRegIniFile	TRegistry		32
+004349D4	TConversion	TObject		4
+00434B54	TThemeServices	TObject		112
+004355A0	TCustomLabel	TGraphicControl	StdCtrls	396
+004356E4	TLabel	TCustomLabel	StdCtrls	400
+00435D78	TButtonActionLink	TWinControlActionLink		44
+00435E54	TButtonControl	TWinControl	StdCtrls	524
+00435FC8	TButton	TButtonControl	StdCtrls	536
+004372E8	THintAction	TCustomAction	StdActns	160
+00437584	TWinHelpViewer	TInterfacedObject		36
+00438200	TDragObject	TObject		52
+004382A4	TBaseDragControlObject	TDragObject		60
+00438368	TDragControlObject	TBaseDragControlObject		64
+004383F4	TDragControlObjectEx	TDragControlObject		64
+00438484	TDragDockObject	TBaseDragControlObject		112
+00438548	TDragDockObjectEx	TDragDockObject		112
+004385E4	TControlCanvas	TCanvas	Controls	100
+00438684	TControlActionLink	TActionLink		28
+00438900	TSizeConstraints	TPersistent	Controls	32
+004391B4	TControl	TComponent	Controls	348
+004395C4	TWinControlActionLink	TControlActionLink		36
+00439704	TWinControl	TControl	Controls	516
+00439AE0	TGraphicControl	TControl	Controls	356
+00439C00	TCustomControl	TWinControl	Controls	524
+00439D5C	THintWindow	TCustomControl	Controls	536
+00439ED8	TDockZone	TObject		40
+0043A024	TDockTree	TInterfacedObject		120
+0043A0A8	TMouse	TObject		40
+0043A530	TSiteList	TList		16
+00448A98	TContainedAction	TBasicAction	ActnList	96
+00448C00	TCustomActionList	TComponent	ActnList	104
+00448CDC	TShortCutList	TStringList	ActnList	48
+00448DF8	TCustomAction	TContainedAction	ActnList	160
+00448F00	TActionLink	TBasicActionLink		24
+00449D70	TChangeLink	TObject		16
+00449DEC	TCustomImageList	TComponent	ImgList	104
+0044B454	EMenuError	Exception		12
+0044B708	TMenuActionLink	TActionLink		28
+0044B7E0	TMenuItem	TComponent	Menus	172
+0044BC04	TMenu	TComponent	Menus	88
+0044BCF8	TMainMenu	TMenu	Menus	96
+0044BFDC	TPopupMenu	TMenu	Menus	120
+0044C280	TPopupList	TList		20
+0044C2EC	TMenuItemStack	TStack		8
+00451B98	TControlScrollBar	TPersistent	Forms	72
+00451E34	TScrollingWinControl	TWinControl	Forms	540
+00452430	TCustomForm	TScrollingWinControl	Forms	760
+00452734	TForm	TCustomForm	Forms	760
+004534D4	TCustomDockForm	TCustomForm	Forms	760
+004536AC	TMonitor	TObject		12
+00453704	TScreen	TComponent	Forms	160
+00453958	TApplication	TComponent	Forms	320
+0045E194	EOleError	Exception		12
+0045E1EC	EOleSysError	EOleError		16
+0045E248	EOleException	EOleSysError		24
+0045F4CC	TCustomAdapter	TInterfacedObject		28
+0045F5B8	TAdapterNotifier	TInterfacedObject		20
+0045F6D4	TFontAdapter	TCustomAdapter		40
+0045F7F4	TPictureAdapter	TCustomAdapter		40
+0045F858	TOleGraphic	TGraphic	AxCtrls	44
+00460D60	TEventDispatch	TObject		12
+00461330	TOleControl	TWinControl	OleCtrls	616
+00464438	TServerEventDispatch	TObject		16
+004644EC	TOleServer	TComponent	OleServer	80
+00464D7C	TShockwaveFlash	TOleControl	ShockwaveFlashObjects_TLB	652
+00465A04	TMSDOMInterface	TInterfacedObject		12
+00465AD4	TMSDOMImplementation	TMSDOMInterface		20
+00465DEC	TMSDOMNode	TMSDOMInterface		40
+00465EDC	TMSDOMNodeList	TMSDOMInterface		20
+0046600C	TMSDOMNamedNodeMap	TMSDOMInterface		20
+00466280	TMSDOMCharacterData	TMSDOMNode		44
+004664B4	TMSDOMAttr	TMSDOMNode		44
+00466778	TMSDOMElement	TMSDOMNode		44
+004669E0	TMSDOMText	TMSDOMCharacterData		48
+00466C34	TMSDOMComment	TMSDOMCharacterData		48
+00466E9C	TMSDOMCDATASection	TMSDOMText		52
+004670DC	TMSDOMDocumentType	TMSDOMNode		52
+00467304	TMSDOMNotation	TMSDOMNode		44
+00467518	TMSDOMEntity	TMSDOMNode		44
+00467700	TMSDOMEntityReference	TMSDOMNode		44
+0046791C	TMSDOMProcessingInstruction	TMSDOMNode		44
+00467B14	TMSDOMDocumentFragment	TMSDOMNode		44
+00467C0C	TMSDOMEventHandler	TInterfacedObject		36
+00468134	TMSDOMDocument	TMSDOMNode		56
+00468190	TMSDOMImplementationFactory	TDOMVendor	msxmldom	4
+0046CF88	DOMException	Exception		16
+0046CFE4	EDOMParseError	Exception		16
+0046D2AC	TDOMVendor	TObject	xmldom	4
+0046D35C	TDOMVendorList	TObject		8
+0046DB34	EXMLDocError	Exception		12
+0046EA34	TXMLNodeList	TInterfacedObject		40
+0046EED8	TXMLNode	TInterfacedObject		76
+0046F378	TXMLDocument	TComponent	XMLDoc	208
+00477050	TCommandParser	TObject	uCommandParser	4
+004774EC	TLBBase	TComponent	LbCipher	48
+004789BC	ECipherException	Exception		12
+004795CC	TLBBaseComponent	TLBBase	LbClass	48
+004796DC	TLbCipher	TLBBaseComponent	LbClass	48
+004797A4	TLbSymmetricCipher	TLbCipher	LbClass	52
+00479884	TLbBlowfish	TLbSymmetricCipher	LbClass	68
+0047997C	TLbHash	TLBBaseComponent	LbClass	1072
+00479A34	TLbMD5	TLbHash	LbClass	1088
+00479F80	TLogger	TDataModule	uLogger	296
+0047A564	TCrypt	TObject	uCrypt	12
+0047AA00	EIdException	Exception		12
+0047AA5C	EIdSilentException	EIdException		12
+0047AABC	EIdConnClosedGracefully	EIdSilentException		12
+0047AB20	EIdAlreadyConnected	EIdException		12
+0047AB80	EIdClosedSocket	EIdException		12
+0047ABDC	EIdReadTimeout	EIdException		12
+0047AC38	EIdReadLnMaxLineLengthExceeded	EIdException		12
+0047ACA4	EIdInvalidServiceName	EIdException		12
+0047AD08	EIdProtocolReplyError	EIdException		16
+0047AD70	EIdSSLProtocolReplyError	EIdProtocolReplyError		16
+0047ADDC	EIdConnectTimeout	EIdException		12
+0047AE3C	EIdConnectException	EIdException		12
+0047AE9C	EIdSocksError	EIdException		12
+0047AEF8	EIdSocksRequestFailed	EIdSocksError		12
+0047AF5C	EIdSocksRequestServerFailed	EIdSocksError		12
+0047AFC4	EIdSocksRequestIdentFailed	EIdSocksError		12
+0047B02C	EIdSocksUnknownError	EIdSocksError		12
+0047B090	EIdSocksServerRespondError	EIdSocksError		12
+0047B0F8	EIdSocksAuthMethodError	EIdSocksError		12
+0047B15C	EIdSocksAuthError	EIdSocksError		12
+0047B1BC	EIdSocksServerGeneralError	EIdSocksError		12
+0047B224	EIdSocksServerPermissionError	EIdSocksError		12
+0047B290	EIdSocksServerNetUnreachableError	EIdSocksError		12
+0047B300	EIdSocksServerHostUnreachableError	EIdSocksError		12
+0047B370	EIdSocksServerConnectionRefusedError	EIdSocksError		12
+0047B3E4	EIdSocksServerTTLExpiredError	EIdSocksError		12
+0047B450	EIdSocksServerCommandError	EIdSocksError		12
+0047B4B8	EIdSocksServerAddressError	EIdSocksError		12
+0047B520	EIdInvalidSocket	EIdException		12
+0047B580	EIdSocketError	EIdException		16
+0047BA38	EIdWS2StubError	EIdException		24
+0047CB98	TIdSocketList	TObject		4
+0047CC04	TIdStack	TObject		16
+0047CCF0	EIdStackError	EIdException		12
+0047CD4C	EIdStackInitializationFailed	EIdStackError		12
+0047CDB8	EIdStackSetSizeExceeded	EIdStackError		12
+0047D5B0	TIdSocketListWindows	TIdSocketList		264
+0047D624	TIdStackWindows	TIdStack		16
+0047E6C4	TIdURI	TObject		44
+0047E778	EIdURIException	EIdException		12
+0047EFEC	TIdReadMemoryStream	TCustomMemoryStream		16
+0047F068	EIdFailedToRetreiveTimeZoneInfo	EIdException		12
+00480750	TIdHeaderList	TStringList	IdHeaderList	60
+004811D4	TIdBaseComponent	TComponent	IdBaseComponent	48
+004812D0	TIdEncoder	TIdBaseComponent	IdCoder	48
+00481380	TIdDecoder	TIdBaseComponent	IdCoder	48
+00481530	TIdEncoder3to4	TIdEncoder	IdCoder3to4	56
+0048164C	TIdDecoder4to3	TIdDecoder	IdCoder3to4	176
+00481BB8	TIdEncoderMIME	TIdEncoder3to4	IdCoderMIME	56
+00481D64	TIdAuthentication	TPersistent	IdAuthentication	16
+00481E24	TIdBasicAuthentication	TIdAuthentication	IdAuthentication	20
+00481F04	EIdAlreadyRegisteredAuthenticationMethod	EIdException		12
+00481F7C	TAuthListObject	TObject		8
+0048267C	TIdEntityHeaderInfo	TPersistent	IdHTTPHeaderInfo	80
+00482990	TIdProxyConnectionInfo	TPersistent	IdHTTPHeaderInfo	28
+00482B28	TIdRequestHeaderInfo	TIdEntityHeaderInfo	IdHTTPHeaderInfo	136
+00482E04	TIdResponseHeaderInfo	TIdEntityHeaderInfo	IdHTTPHeaderInfo	100
+004843C0	TIdAntiFreezeBase	TIdBaseComponent	IdAntiFreezeBase	60
+004848D8	TIdComponent	TIdBaseComponent	IdComponent	104
+00484CF4	TIdSocketHandle	TCollectionItem	IdSocketHandle	44
+00484E54	EIdSocketHandleError	EIdException		12
+00484EB8	EIdCouldNotBindSocket	EIdSocketHandleError		12
+00484F1C	EIdCanNotBindPortInRange	EIdSocketHandleError		12
+00484F84	EIdInvalidPortRange	EIdSocketHandleError		12
+00486980	TIdIOHandler	TIdComponent	IdIOHandler	104
+00486B7C	TIdConnectionIntercept	TIdBaseComponent	IdIntercept	96
+00486E80	TIdRFCReply	TCollectionItem	IdRFCReply	24
+00487300	TIdSocksInfo	TIdComponent	IdSocks	132
+00487E20	TIdIOHandlerSocket	TIdIOHandler	IdIOHandlerSocket	116
+00487F5C	TIdConnectThread	TThread		72
+00488694	TIdSimpleBuffer	TMemoryStream		32
+00488718	TIdManagedBuffer	TIdSimpleBuffer		40
+004887A0	TIdTCPConnection	TIdComponent	IdTCPConnection	184
+00488A84	EIdTCPConnectionError	EIdException		12
+00488AE8	EIdNotEnoughDataInBuffer	EIdTCPConnectionError		12
+00488B50	EIdIOHandlerPropInvalid	EIdTCPConnectionError		12
+00488BB4	EIdNoDataToRead	EIdTCPConnectionError		12
+00488C10	EIdNotConnected	EIdTCPConnectionError		12
+00488C6C	EIdFileNotFound	EIdTCPConnectionError		12
+0048A7E0	TIdServerIOHandler	TIdComponent	IdServerIOHandler	104
+0048ABDC	TIdSSLOptions	TPersistent	IdSSLOpenSSL	36
+0048ADE4	TIdSSLContext	TObject		56
+0048AE70	TIdSSLSocket	TObject		24
+0048AECC	TIdSSLIOHandlerSocket	TIdIOHandlerSocket	IdSSLOpenSSL	180
+0048B078	TIdServerIOHandlerSSL	TIdServerIOHandler	IdSSLOpenSSL	144
+0048B1FC	TIdX509	TObject		16
+0048B27C	TIdSSLCipher	TObject		8
+0048B2D8	EIdOpenSSLError	EIdException		12
+0048B334	EIdOpenSSLLoadError	EIdOpenSSLError		12
+0048B394	EIdOSSLCouldNotLoadSSLLibrary	EIdOpenSSLLoadError		12
+0048B400	EIdOSSLModeNotSet	EIdOpenSSLError		12
+0048B460	EIdOSSLGetMethodError	EIdOpenSSLError		12
+0048B4C4	EIdOSSLCreatingContextError	EIdOpenSSLError		12
+0048B52C	EIdOSSLLoadingRootCertError	EIdOpenSSLLoadError		12
+0048B594	EIdOSSLLoadingCertError	EIdOpenSSLLoadError		12
+0048B5F8	EIdOSSLLoadingKeyError	EIdOpenSSLLoadError		12
+0048B65C	EIdOSSLSettingCipherError	EIdOpenSSLError		12
+0048B6C4	EIdOSSLDataBindingError	EIdOpenSSLError		12
+0048B728	EIdOSSLAcceptError	EIdOpenSSLError		12
+0048B788	EIdOSSLConnectError	EIdOpenSSLError		12
+0048D134	TIdTCPClient	TIdTCPConnection	IdTCPClient	228
+0048D5D4	TIdCookieList	TStringList	IdCookie	48
+0048D6F0	TIdNetscapeCookie	TCollectionItem	IdCookie	44
+0048D7EC	TIdCookieRFC2109	TIdNetscapeCookie	IdCookie	64
+0048D8EC	TIdCookieRFC2965	TIdCookieRFC2109	IdCookie	76
+0048D9C8	TIdCookies	TOwnedCollection	IdCookie	36
+0048ED80	TIdCookieManager	TIdBaseComponent	IdCookieManager	76
+0048F520	TIdAuthenticationItem	TCollectionItem	IdAuthenticationManager	20
+0048F9FC	TIdHTTPResponse	TIdResponseHeaderInfo	IdHTTP	128
+0048FAB4	TIdHTTPRequest	TIdRequestHeaderInfo	IdHTTP	156
+0048FB6C	TIdHTTPProtocol	TObject		16
+0048FBC8	TIdCustomHTTP	TIdTCPClient	IdHTTP	328
+0048FCF8	TIdHTTP	TIdCustomHTTP	IdHTTP	328
+0049009C	EIdUnknownProtocol	EIdException		12
+004900FC	EIdHTTPProtocolException	EIdProtocolReplyError		20
+00492924	TSettings	TObject	uSettings	16
+00492E2C	TCustomApplicationEvents	TComponent	AppEvnts	176
+00492EF8	TApplicationEvents	TCustomApplicationEvents	AppEvnts	176
+004931C0	TMultiCaster	TComponent	AppEvnts	64
+004940F0	TMainForm	TForm	uMainForm	824
+004951DC	TFlashManager	TObject	uFlashManager	236
+00495F08	TDataProcessing	TCommandParser	uDataProcessing	8
+004977F8	TLoadUpdate	TThread	uLoadUpdate	84
+004984C8	TCheckUpdate	TThread	uCheckUpdate	108

@@ -1,0 +1,1 @@
+mcHelp.removeMovieClip();

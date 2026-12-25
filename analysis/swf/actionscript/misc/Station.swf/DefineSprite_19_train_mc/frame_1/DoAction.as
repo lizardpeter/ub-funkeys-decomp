@@ -1,0 +1,2 @@
+stop();
+gotoAndStop("in");

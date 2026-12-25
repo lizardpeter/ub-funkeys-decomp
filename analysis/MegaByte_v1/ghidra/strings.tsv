@@ -1,0 +1,1984 @@
+va	type	value
+00401960	string	Sysutils::Exception
+00401A14	string	Exception &
+00401A50	string	System::AnsiString
+00401A7C	string	AnsiString *
+00401B6C	string	System::TObject
+00401B94	string	Exception *
+00401D50	string	TfMain *
+00402210	string	TIniFile *[2]
+0040244C	string	TIniFile *
+00402488	string	Inifiles::TIniFile
+004024E4	string	Forms::TForm
+00402778	string	Forms::TCustomForm
+004027F4	string	Inifiles::TCustomIniFile
+004028CC	string	Forms::TScrollingWinControl
+00402930	string	System::DelphiInterface<Forms::IDesignerHook>
+0040299C	string	System::DelphiInterface<Forms::IOleForm>
+00402A04	string	System::DynamicArray<Forms::TPopupWnd>
+00402A44	string	TCustomIniFile *
+00402B08	string	Controls::TWinControl
+00402C54	string	Controls::TControl
+00402CC0	string	System::DelphiInterface<Controls::IDockManager>
+00402D6C	string	Classes::TComponent
+00402DD0	string	Classes::TPersistent
+00403F0F	string	 2001, 2002 Mike Lischke
+00403F28	unicode	button
+00403F38	unicode	clock
+00403F44	unicode	combobox
+00403F58	unicode	edit
+00403F64	unicode	explorerbar
+00403F7C	unicode	header
+00403F8C	unicode	listview
+00403FA0	unicode	menu
+00403FAC	unicode	page
+00403FB8	unicode	progress
+00403FCC	unicode	rebar
+00403FD8	unicode	scrollbar
+00403FEC	unicode	spin
+00403FF8	unicode	startpanel
+00404010	unicode	status
+00404028	unicode	taskband
+0040403C	unicode	taskbar
+0040404C	unicode	toolbar
+0040405C	unicode	tooltip
+0040406C	unicode	trackbar
+00404080	unicode	traynotify
+00404098	unicode	treeview
+004040AC	unicode	window
+0040415C	string	comctl32.dll
+00404FE4	string	clWebSnow
+00404FF8	string	clWebFloralWhite
+00405014	string	clWebLavenderBlush
+00405030	string	clWebOldLace
+00405048	string	clWebIvory
+0040505C	string	clWebCornSilk
+00405074	string	clWebBeige
+00405088	string	clWebAntiqueWhite
+004050A4	string	clWebWheat
+004050B8	string	clWebAliceBlue
+004050D0	string	clWebGhostWhite
+004050E8	string	clWebLavender
+00405100	string	clWebSeashell
+00405118	string	clWebLightYellow
+00405134	string	clWebPapayaWhip
+0040514C	string	clWebNavajoWhite
+00405168	string	clWebMoccasin
+00405180	string	clWebBurlywood
+00405198	string	clWebAzure
+004051AC	string	clWebMintcream
+004051C4	string	clWebHoneydew
+004051DC	string	clWebLinen
+004051F0	string	clWebLemonChiffon
+0040520C	string	clWebBlanchedAlmond
+00405228	string	clWebBisque
+0040523C	string	clWebPeachPuff
+00405254	string	clWebTan
+00405268	string	clWebYellow
+0040527C	string	clWebDarkOrange
+00405294	string	clWebRed
+004052A8	string	clWebDarkRed
+004052C0	string	clWebMaroon
+004052D4	string	clWebIndianRed
+004052EC	string	clWebSalmon
+00405300	string	clWebCoral
+00405314	string	clWebGold
+00405328	string	clWebTomato
+0040533C	string	clWebCrimson
+00405354	string	clWebBrown
+00405368	string	clWebChocolate
+00405380	string	clWebSandyBrown
+00405398	string	clWebLightSalmon
+004053B4	string	clWebLightCoral
+004053CC	string	clWebOrange
+004053E0	string	clWebOrangeRed
+004053F8	string	clWebFirebrick
+00405410	string	clWebSaddleBrown
+0040542C	string	clWebSienna
+00405440	string	clWebPeru
+00405454	string	clWebDarkSalmon
+0040546C	string	clWebRosyBrown
+00405484	string	clWebPaleGoldenrod
+004054A0	string	clWebLightGoldenrodYellow
+004054C4	string	clWebOlive
+004054D8	string	clWebForestGreen
+004054F4	string	clWebGreenYellow
+00405510	string	clWebChartreuse
+00405528	string	clWebLightGreen
+00405540	string	clWebAquamarine
+00405558	string	clWebSeaGreen
+00405570	string	clWebGoldenRod
+0040559C	string	clWebOliveDrab
+004055B4	string	clWebGreen
+004055C8	string	clWebYellowGreen
+004055E4	string	clWebLawnGreen
+004055FC	string	clWebPaleGreen
+00405614	string	clWebMediumAquamarine
+00405634	string	clWebMediumSeaGreen
+00405650	string	clWebDarkGoldenRod
+0040566C	string	clWebDarkKhaki
+00405684	string	clWebDarkOliveGreen
+004056A0	string	clWebDarkgreen
+004056B8	string	clWebLimeGreen
+004056D0	string	clWebLime
+004056E4	string	clWebSpringGreen
+00405700	string	clWebMediumSpringGreen
+00405720	string	clWebDarkSeaGreen
+0040573C	string	clWebLightSeaGreen
+00405758	string	clWebPaleTurquoise
+00405774	string	clWebLightCyan
+0040578C	string	clWebLightBlue
+004057A4	string	clWebLightSkyBlue
+004057C0	string	clWebCornFlowerBlue
+004057DC	string	clWebDarkBlue
+004057F4	string	clWebIndigo
+00405808	string	clWebMediumTurquoise
+00405828	string	clWebTurquoise
+00405840	string	clWebCyan
+00405854	string	clWebPowderBlue
+0040586C	string	clWebSkyBlue
+00405884	string	clWebRoyalBlue
+0040589C	string	clWebMediumBlue
+004058B4	string	clWebMidnightBlue
+004058D0	string	clWebDarkTurquoise
+004058EC	string	clWebCadetBlue
+00405904	string	clWebDarkCyan
+0040591C	string	clWebTeal
+00405930	string	clWebDeepskyBlue
+0040594C	string	clWebDodgerBlue
+00405964	string	clWebBlue
+0040598C	string	clWebDarkViolet
+004059A4	string	clWebDarkOrchid
+004059BC	string	clWebMagenta
+004059D4	string	clWebDarkMagenta
+004059F0	string	clWebMediumVioletRed
+00405A10	string	clWebPaleVioletRed
+00405A2C	string	clWebBlueViolet
+00405A44	string	clWebMediumOrchid
+00405A60	string	clWebMediumPurple
+00405A7C	string	clWebPurple
+00405A90	string	clWebDeepPink
+00405AA8	string	clWebLightPink
+00405AC0	string	clWebViolet
+00405AD4	string	clWebOrchid
+00405AE8	string	clWebPlum
+00405AFC	string	clWebThistle
+00405B14	string	clWebHotPink
+00405B2C	string	clWebPink
+00405B40	string	clWebLightSteelBlue
+00405B5C	string	clWebMediumSlateBlue
+00405B7C	string	clWebLightSlateGray
+00405B98	string	clWebWhite
+00405BAC	string	clWebLightgrey
+00405BC4	string	clWebGray
+00405BD8	string	clWebSteelBlue
+00405BF0	string	clWebSlateBlue
+00405C08	string	clWebSlateGray
+00405C20	string	clWebWhiteSmoke
+00405C38	string	clWebSilver
+00405C4C	string	clWebDimGray
+00405C64	string	clWebMistyRose
+00405C7C	string	clWebDarkSlateBlue
+00405C98	string	clWebDarkSlategray
+00405CB4	string	clWebGainsboro
+00405CCC	string	clWebDarkGray
+00405CE4	string	clWebBlack
+00405ECA	string	THintActiond^@
+004060C2	string	TCustomImageList\\`@
+004060DD	string	ImgList
+00407334	string	Bitmap
+00407960	string	comctl32.dll
+00407970	string	comctl32.dll
+00407980	string	ImageList_WriteEx
+00407C4B	string	TCustomActionList`|@
+00407C7E	string	ActnList
+00407D9A	string	ActnList
+00407EA2	string	ActnList
+00409715	string	StdCtrls
+00409823	string	StdCtrls)
+00409867	string	 Alignment@9C
+0040988C	string	Anchorsp!G
+004098F4	string	Caption8bA
+004099C7	string	EllipsisPositionp!G
+00409A5A	string	ParentBiDiModep!G
+00409A83	string	ParentColorp!G
+00409AA8	string	 ParentFontp!G
+00409AF6	string	 PopupMenup!G
+00409B1A	string	 ShowAccelCharp!G
+00409B43	string	ShowHintp!G
+00409B8C	string	Layoutp!G
+00409BAD	string	Visiblep!G
+00409C86	string	 OnDragOver<@C
+00409CAB	string	 OnEndDock<@C
+00409D1E	string	OnMouseDownh=C
+0040A1CF	string	Anchorsp!G
+0040A1F0	string	 AutoSelectp!G
+0040A238	string	 BevelEdgesPKC
+0040A282	string	 BevelKindPKC
+0040A2A6	string	 BevelOuter8LC
+0040A33A	string	CharCase8bA
+0040A37D	string	Constraintsp!G
+0040A40B	string	DragModep!G
+0040A497	string	ImeMode$KC
+0040A4DA	string	 MaxLengthp!G
+0040A4FE	string	 OEMConvertp!G
+0040A524	string	ParentBiDiModep!G
+0040A54D	string	ParentColorp!G
+0040A573	string	ParentCtl3Dp!G
+0040A598	string	 ParentFontp!G
+0040A60D	string	 PopupMenup!G
+0040A632	string	ReadOnlyp!G
+0040A678	string	TabOrderp!G
+0040A7B5	string	 OnDragOver<@C
+0040A7DA	string	 OnEndDock<@C
+0040A948	string	OnMouseLeaveh=C
+0040AC57	string	StdCtrls
+0040AE0D	string	Action 0C
+0040AE70	string	BiDiModep!G
+0040AED6	string	Constraintsp!G
+0040AF66	string	DragModep!G
+0040AFCA	string	ModalResultp!G
+0040AFF0	string	ParentBiDiModep!G
+0040B018	string	 ParentFontp!G
+0040B066	string	 PopupMenup!G
+0040B0AE	string	TabOrderp!G
+0040B0D1	string	TabStopp!G
+0040B0F3	string	Visiblep!G
+0040B1A7	string	 OnDragOver<@C
+0040B1CC	string	 OnEndDock<@C
+0040B33A	string	OnMouseLeaveh=C
+0040B59A	string	StdCtrls
+0040B6F0	string	StdCtrls-
+0040B734	string	 Alignment@9C
+0040B759	string	Anchorsp!G
+0040B79D	string	 BevelEdgesPKC
+0040B7E7	string	 BevelKindPKC
+0040B87A	string	Caption8bA
+0040B92A	string	DragModep!G
+0040B9B5	string	ParentBiDiModep!G
+0040B9DE	string	ParentColorp!G
+0040BA03	string	 ParentFontp!G
+0040BA51	string	 PopupMenup!G
+0040BA75	string	 ShowAccelCharp!G
+0040BAC1	string	TabOrderp!G
+0040BAE4	string	TabStopp!G
+0040BB06	string	Transparentp!G
+0040BBE2	string	 OnDragOver<@C
+0040BC07	string	 OnEndDock<@C
+0040BCC7	string	OnMouseLeaveh=C
+0040D984	string	BUTTON
+0040DD44	string	STATIC
+0040E2E6	string	TMenuChangeEvent
+0040E30A	string	Source TMenuItem
+0040E324	string	Boolean
+0040E33E	string	TMenuDrawItemEvent
+0040E37B	string	TRect
+0040E38B	string	Boolean
+0040E3AA	string	TAdvancedMenuDrawItemEvent
+0040E3EF	string	TRect
+0040E3FC	string	TOwnerDrawState
+0040E422	string	TMenuMeasureItemEvent
+0040E472	string	Integer
+0040E6F4	string	Actionp!G
+0040E7CC	string	Captionp!G
+0040E80F	string	 SubMenuImagesp!G
+0040E838	string	Defaultp!G
+0040E8A1	string	HelpContext<"G
+0040E8E5	string	 ImageIndexp!G
+0040E92F	string	ShortCutp!G
+0040EBEA	string	AutoLineReductionp!G
+0040EC5D	string	Imagesp!G
+0040EC7D	string	 OwnerDrawp!G
+0040EE8F	string	Menus 
+0040EEFB	string	AutoLineReductionp!G
+0040EFB4	string	 MenuAnimationp!G
+0040EFDC	string	 OwnerDrawp!G
+0040F158	string	1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ
+00410600	string	ShortCutText
+00414234	string	\\SYSTEM\\CurrentControlSet\\Control\\Keyboard Layouts\\
+00414270	string	Layout File
+0041427C	string	KbdLayerDescriptor
+00416634	string	Graphics
+0041672B	string	Charset8bA
+0041676D	string	HeightXcA
+004168B2	string	ColorldA
+0041697E	string	TBrushdiA
+004169B4	string	Color(eA
+00416A41	string	TCanvasLjA
+00416C41	string	Graphics
+00416DDA	string	TBitmapXmA
+00416DEC	string	Graphics
+00416F26	string	Graphics
+0041755C	string	clBlack
+0041756C	string	clMaroon
+00417580	string	clGreen
+00417590	string	clOlive
+004175B0	string	clPurple
+004175C4	string	clTeal
+004175D4	string	clGray
+004175E4	string	clSilver
+004175F8	string	clRed
+00417608	string	clLime
+00417618	string	clYellow
+0041762C	string	clBlue
+0041763C	string	clFuchsia
+00417660	string	clWhite
+00417670	string	clMoneyGreen
+00417688	string	clSkyBlue
+0041769C	string	clCream
+004176AC	string	clMedGray
+004176C0	string	clActiveBorder
+004176D8	string	clActiveCaption
+004176F0	string	clAppWorkSpace
+00417708	string	clBackground
+00417720	string	clBtnFace
+00417734	string	clBtnHighlight
+0041774C	string	clBtnShadow
+00417760	string	clBtnText
+00417774	string	clCaptionText
+0041778C	string	clDefault
+004177A0	string	clGradientActiveCaption
+004177C0	string	clGradientInactiveCaption
+004177E4	string	clGrayText
+004177F8	string	clHighlight
+0041780C	string	clHighlightText
+00417824	string	clHotLight
+00417838	string	clInactiveBorder
+00417854	string	clInactiveCaption
+00417870	string	clInactiveCaptionText
+00417890	string	clInfoBk
+004178A4	string	clInfoText
+004178B8	string	clMenu
+004178C8	string	clMenuBar
+004178DC	string	clMenuHighlight
+004178F4	string	clMenuText
+00417908	string	clNone
+00417918	string	clScrollBar
+0041792C	string	cl3DDkShadow
+00417944	string	cl3DLight
+00417958	string	clWindow
+0041796C	string	clWindowFrame
+00417984	string	clWindowText
+00417A80	string	ANSI_CHARSET
+00417A98	string	DEFAULT_CHARSET
+00417AB0	string	SYMBOL_CHARSET
+00417AC8	string	MAC_CHARSET
+00417ADC	string	SHIFTJIS_CHARSET
+00417AF8	string	HANGEUL_CHARSET
+00417B10	string	JOHAB_CHARSET
+00417B28	string	GB2312_CHARSET
+00417B40	string	CHINESEBIG5_CHARSET
+00417B5C	string	GREEK_CHARSET
+00417B74	string	TURKISH_CHARSET
+00417B8C	string	HEBREW_CHARSET
+00417BA4	string	ARABIC_CHARSET
+00417BBC	string	BALTIC_CHARSET
+00417BD4	string	RUSSIAN_CHARSET
+00417BEC	string	THAI_CHARSET
+00417C04	string	EASTEUROPE_CHARSET
+00417C20	string	OEM_CHARSET
+0041825C	string	Default
+0041B19E	string	Graphics
+0041E774	string	Tahoma
+0041E784	string	SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\FontSubstitutes
+0041E7CC	string	MS Shell Dlg 2
+0041EE7B	string	 ButtonSize8bA
+0041EEE5	string	Marginp!G
+0041EFCE	string	 ThumbSizep!G
+0041EFF3	string	Trackingp!G
+0041F4E1	string	Anchorsp!G
+0041F502	string	 AutoScrollp!G
+0041F54A	string	 BevelEdgesPKC
+0041F56F	string	 BevelInnerPKC
+0041F5B9	string	 BevelKind8LC
+0041F64C	string	Constraintsp!G
+0041F6DD	string	DragModep!G
+0041F700	string	Enabled8bA
+0041F781	string	Paddingp!G
+0041F7A3	string	ParentBiDiModep!G
+0041F7CC	string	ParentBackgroundp!G
+0041F7F7	string	ParentColorp!G
+0041F81D	string	ParentCtl3Dp!G
+0041F842	string	 ParentFontp!G
+0041F890	string	 PopupMenup!G
+0041F8D8	string	TabOrderp!G
+0041F8FB	string	TabStopp!G
+0041F965	string	OnClickDCC
+0041FA02	string	 OnDockDrop
+0041FA71	string	 OnDragOver<@C
+0041FA96	string	 OnEndDock<@C
+0041FB01	string	OnExitHBC
+0041FBC1	string	OnMouseLeaveh=C
+0041FC32	string	OnMouseWheel\\DC
+0041FC59	string	OnMouseWheelDown\\DC
+0041FFF2	string	TCloseEvent
+00420018	string	TCloseAction
+00420036	string	TCloseQueryEvent
+00420063	string	Boolean
+0042007A	string	TShortCutEvent
+004200A0	string	Boolean
+004200F1	string	Booleanp!G
+00420674	string	 ActiveControl 0C
+004206E2	string	AlphaBlendValue@9C
+0042070C	string	Anchorsp!G
+0042072D	string	 AutoScrollp!G
+004207BF	string	BorderStyle4KC
+00420854	string	ClientWidth8bA
+0042089A	string	TransparentColor8bA
+004208F5	string	Constraintsp!G
+00420964	string	DefaultMonitorp!G
+004209D3	string	DragModep!G
+004209F6	string	Enabledp!G
+00420B0A	string	 KeyPreviewL<C
+00420B9A	string	ObjectMenuItemp!G
+00420CA4	string	 PrintScalep!G
+00420CCA	string	Scaledp!G
+00420CEA	string	 ScreenSnapp!G
+00420D57	string	 VertScrollBarp!G
+00420ED2	string	OnClose0
+00420EF4	string	OnCloseQueryDCC
+00421004	string	 OnDockDrop
+00421073	string	 OnDragOver<@C
+00421098	string	 OnEndDockHBC
+00421209	string	OnMouseLeaveh=C
+0042127A	string	OnMouseWheel\\DC
+004212A1	string	OnMouseWheelDown\\DC
+00421317	string	OnResizet
+004216AD	string	 THintInfo@
+004245C0	string	PixelsPerInch
+004245D8	string	TextHeight
+004245EC	string	IgnoreFontProperty
+004275F8	string	MDICLIENT
+0042BADC	string	System\\CurrentControlSet\\Control\\Keyboard Layouts\\%.8x
+0042BB14	string	layout text
+0042C8D4	string	TApplication
+0042CB60	string	MAINICON
+0042DD0C	string	vcltest3.dll
+0042DD1C	string	RegisterAutomation
+004303B4	string	User32.dll
+004303C0	string	SetLayeredWindowAttributes
+0043057C	string	TaskbarCreated
+0043079A	string	Constraintsp!G
+00430AE9	string	ExtCtrls
+00430C7F	string	 Alignment@9C
+00430CA4	string	Anchorsp!G
+00430CE8	string	 BevelEdgesPKC
+00430D32	string	 BevelKindPKC
+00430D56	string	 BevelOuter8LC
+00430DA1	string	BiDiMode4KC
+00430E10	string	Caption8bA
+00430E52	string	Constraintsp!G
+00430E98	string	UseDockManagerp!G
+00430F2C	string	DragModep!G
+00430F4F	string	Enabledp!G
+00430FB6	string	LockedL<C
+00430FD7	string	Paddingp!G
+00430FF9	string	ParentBiDiModep!G
+00431022	string	ParentBackgroundp!G
+0043104D	string	ParentColorp!G
+00431073	string	ParentCtl3Dp!G
+00431098	string	 ParentFontp!G
+004310E6	string	 PopupMenup!G
+0043112E	string	TabOrderp!G
+00431151	string	TabStop, E
+00431173	string	VerticalAlignmentp!G
+0043123F	string	OnClickDCC
+004312B7	string	 OnDockDrop
+0043134B	string	 OnDragOver<@C
+00431370	string	 OnEndDock<@C
+004313DB	string	OnExitHBC
+0043149B	string	OnMouseLeaveh=C
+00432828	string	TaskbarCreated
+00432D84	string	Cancel
+00432D94	string	Abort
+00432DA4	string	Retry
+00432DB4	string	Ignore
+00432DD0	string	NoToAll
+00432DE0	string	YesToAll
+00432E5C	string	commdlg_help
+00432E6C	string	commdlg_FindReplace
+00432E80	string	WndProcPtr%.8X%.8X
+00433114	string	Controls
+00433257	string	Controls
+0043343C	string	Controls
+00433562	string	TControlCanvas45C
+0043357B	string	Controls
+00433665	string	Controls
+00433A2D	string	 MaxHeightT9C
+00433A74	string	 MinHeightT9C
+00433C52	string	TPadding$<C
+00433CF6	string	TMouseEvent
+00433D0C	string	TObject
+00433D1C	string	TMouseButton
+00433D30	string	TShiftState
+00433D3F	string	Integer
+00433D4A	string	Integer
+00433D6E	string	TMouseMoveEvent
+00433D88	string	TObject
+00433D97	string	TShiftState
+00433DA6	string	Integer
+00433DB1	string	Integer
+00433DD2	string	TMouseActivateEvent
+00433DF0	string	TObject
+00433E00	string	TMouseButton
+00433E14	string	TShiftState
+00433E23	string	Integer
+00433E2E	string	Integer
+00433E56	string	TMouseActivate
+00433E89	string	 TKeyEvent
+00433EB7	string	TShiftState
+00433ED6	string	TKeyPressEvent
+00433F12	string	TDragOverEvent
+00433F3B	string	TObject
+00433F46	string	Integer
+00433F51	string	Integer
+00433F73	string	Boolean
+00433F9A	string	TDragDropEvent
+00433FC3	string	TObject
+00433FCE	string	Integer
+00433FD9	string	Integer
+00433FFA	string	TStartDragEvent
+00434028	string	TDragObject
+00434041	string	 TEndDragEvent
+0043406A	string	TObject
+00434075	string	Integer
+00434080	string	Integer
+0043409E	string	TDockDropEvent
+004340C7	string	TDragDockObject
+004340DA	string	Integer
+004340E5	string	Integer
+00434106	string	TDockOverEvent
+0043412F	string	TDragDockObject
+00434142	string	Integer
+0043414D	string	Integer
+0043416F	string	Boolean
+00434196	string	TUnDockEvent
+004341E4	string	Boolean
+00434202	string	TStartDockEvent
+00434230	string	TDragDockObject
+0043424E	string	TGetSiteInfoEvent
+004342B6	string	Boolean
+004342DA	string	TCanResizeEvent
+00434329	string	Boolean
+0043434A	string	TConstrainedResizeEvent
+004343B6	string	Integer
+004343DA	string	TMouseWheelEvent
+004343F5	string	TObject
+00434404	string	TShiftState
+0043443E	string	Boolean
+00434462	string	TMouseWheelUpDownEvent
+00434483	string	TObject
+004344B8	string	Boolean
+004344D6	string	TContextPopupEvent
+00434515	string	Boolean
+00434802	string	TControlxEC
+00434923	string	HelpType<"G
+0043496C	string	HelpContext4;C
+00434CD6	string	Booleanp!G
+00434CF6	string	TAlignPositionEvent
+00434D89	string	 AlignInfo TAlignInfo
+004351C4	string	Controls
+004352E8	string	Controls
+0043543A	string	TCustomControl@SC
+00435453	string	Controls
+004355E4	string	Controls
+00435AB4	string	crDefault
+00435AC8	string	crArrow
+00435AD8	string	crCross
+00435AE8	string	crIBeam
+00435AF8	string	crSizeNESW
+00435B0C	string	crSizeNS
+00435B20	string	crSizeNWSE
+00435B34	string	crSizeWE
+00435B48	string	crUpArrow
+00435B5C	string	crHourGlass
+00435B70	string	crDrag
+00435B80	string	crNoDrop
+00435B94	string	crHSplit
+00435BA8	string	crVSplit
+00435BBC	string	crMultiDrag
+00435BD0	string	crSQLWait
+00435BF4	string	crAppStart
+00435C08	string	crHelp
+00435C18	string	crHandPoint
+00435C2C	string	crSizeAll
+00435C40	string	crSize
+00438200	string	%s (%s)
+0043C154	string	IsControl
+0043C168	string	ExplicitLeft
+0043C180	string	ExplicitTop
+0043C194	string	ExplicitWidth
+0043C1AC	string	ExplicitHeight
+0043F954	string	DesignSize
+0044A828	string	USER32
+0044A830	string	WINNLSEnableIME
+0044A840	string	imm32.dll
+0044A84C	string	ImmGetContext
+0044A85C	string	ImmReleaseContext
+0044A870	string	ImmGetConversionStatus
+0044A888	string	ImmSetConversionStatus
+0044A8A0	string	ImmSetOpenStatus
+0044A8B4	string	ImmSetCompositionWindow
+0044A8CC	string	ImmSetCompositionFontA
+0044A8E4	string	ImmGetCompositionStringA
+0044A900	string	ImmIsIME
+0044A90C	string	ImmNotifyIME
+0044AC94	string	Delphi%.8X
+0044ACA8	string	ControlOfs%.8X%.8X
+0044ACBC	string	USER32
+0044ACC4	string	AnimateWindow
+0044B4FE	string	BiDiModep!G
+0044B63A	string	ComCtrls
+0044B64A	string	TSBCreatePanelClassEvent
+0044B68A	string	TStatusPanelClass
+0044B879	string	ComCtrls
+0044B88A	string	TDrawPanelEvent
+0044B8CC	string	TRect
+0044BA3B	string	ComCtrls,
+0044BA60	string	Actionp!G
+0044BA81	string	AutoHint 0C
+0044BAE6	string	BiDiMode4KC
+0044BB09	string	BorderWidth8bA
+0044BB97	string	DragModep!G
+0044BC42	string	ParentBiDiModep!G
+0044BC6B	string	ParentColorp!G
+0044BC90	string	 ParentFontp!G
+0044BCDE	string	 PopupMenup!G
+0044BD03	string	ShowHintp!G
+0044BD26	string	SimplePanel<"G
+0044BD4B	string	 SimpleTextp!G
+0044BD71	string	SizeGripp!G
+0044BD93	string	 UseSystemFontp!G
+0044BE9F	string	 OnDragOver<@C
+0044BEC4	string	 OnEndDock<@C
+0044BFA5	string	OnMouseLeaveh=C
+0044C768	string	msctls_statusbar32
+0044D7A8	string	Delphi Picture
+0044D7B8	string	Delphi Component
+0044DA84	string	Magellan MSWHEEL
+0044DA98	string	MouseZ
+0044DAA0	string	MSWHEEL_ROLLMSG
+0044DAB0	string	MSH_WHEELSUPPORT_MSG
+0044DAC8	string	MSH_SCROLL_LINES_MSG
+0044E208	string	uxtheme.dll
+0044E214	string	OpenThemeData
+0044E224	string	CloseThemeData
+0044E234	string	DrawThemeBackground
+0044E248	string	DrawThemeText
+0044E258	string	GetThemeBackgroundContentRect
+0044E278	string	GetThemePartSize
+0044E28C	string	GetThemeTextExtent
+0044E2A0	string	GetThemeTextMetrics
+0044E2B4	string	GetThemeBackgroundRegion
+0044E2D0	string	HitTestThemeBackground
+0044E2E8	string	DrawThemeEdge
+0044E2F8	string	DrawThemeIcon
+0044E308	string	IsThemePartDefined
+0044E31C	string	IsThemeBackgroundPartiallyTransparent
+0044E344	string	GetThemeColor
+0044E354	string	GetThemeMetric
+0044E364	string	GetThemeString
+0044E374	string	GetThemeBool
+0044E384	string	GetThemeInt
+0044E390	string	GetThemeEnumValue
+0044E3A4	string	GetThemePosition
+0044E3B8	string	GetThemeFont
+0044E3C8	string	GetThemeRect
+0044E3D8	string	GetThemeMargins
+0044E3E8	string	GetThemeIntList
+0044E3F8	string	GetThemePropertyOrigin
+0044E410	string	SetWindowTheme
+0044E420	string	GetThemeFilename
+0044E434	string	GetThemeSysColor
+0044E448	string	GetThemeSysColorBrush
+0044E460	string	GetThemeSysBool
+0044E470	string	GetThemeSysSize
+0044E480	string	GetThemeSysFont
+0044E490	string	GetThemeSysString
+0044E4A4	string	GetThemeSysInt
+0044E4B4	string	IsThemeActive
+0044E4C4	string	IsAppThemed
+0044E4D0	string	GetWindowTheme
+0044E4E0	string	EnableThemeDialogTexture
+0044E4FC	string	IsThemeDialogTextureEnabled
+0044E518	string	GetThemeAppProperties
+0044E530	string	SetThemeAppProperties
+0044E548	string	GetCurrentThemeName
+0044E55C	string	GetThemeDocumentationProperty
+0044E57C	string	DrawThemeParentBackground
+0044E598	string	EnableTheming
+0044E85C	string	GetMonitorInfoA
+0044E8FC	string	GetSystemMetrics
+0044E9A0	string	MonitorFromRect
+0044EA48	string	MonitorFromWindow
+0044EAE4	string	MonitorFromPoint
+0044EBDC	string	GetMonitorInfo
+0044EBEC	string	DISPLAY
+0044ECD8	string	GetMonitorInfoA
+0044ECE8	string	DISPLAY
+0044EDD4	string	GetMonitorInfoW
+0044EDE4	string	DISPLAY
+0044EF24	string	EnumDisplayMonitors
+0044EF9C	string	USER32.DLL
+0044F02C	string	MAPI32.DLL
+0044F30C	string	comctl32.dll
+0044F31C	string	InitializeFlatSB
+0044F330	string	UninitializeFlatSB
+0044F344	string	FlatSB_GetScrollProp
+0044F35C	string	FlatSB_SetScrollProp
+0044F374	string	FlatSB_EnableScrollBar
+0044F38C	string	FlatSB_ShowScrollBar
+0044F3A4	string	FlatSB_GetScrollRange
+0044F3BC	string	FlatSB_GetScrollInfo
+0044F3D4	string	FlatSB_GetScrollPos
+0044F3E8	string	FlatSB_SetScrollPos
+0044F3FC	string	FlatSB_SetScrollInfo
+0044F414	string	FlatSB_SetScrollRange
+0044F51C	string	comctl32.dll
+0044F52C	string	InitCommonControlsEx
+0044F6C3	string	: HelpIntfs 
+00450B62	string	TNotifyEvent
+00450B79	string	TObject
+00451280	string	Classes
+0045138A	string	Classes
+00451440	string	Classes
+00451514	string	Classes
+00451661	string	Classes
+0045179C	string	Classes
+00452169	string	Classes
+00454970	string	%s[%d]
+00455390	string	Strings
+00457D9C	string	Owner
+00459584	string	False
+00459F90	string	%s_%d
+0045CECC	string	TPUtilWindow
+0045D2F8	string	False
+00461154	string	Apartment
+00461188	string	Neutral
+0046144C	string	ole32.dll
+00461458	string	CoCreateInstanceEx
+0046146C	string	CoInitializeEx
+0046147C	string	CoAddRefServerProcess
+00461494	string	CoReleaseServerProcess
+004614AC	string	CoResumeClassObjects
+004614C4	string	CoSuspendClassObjects
+0046388C	string	False
+00466014	string	AM/PM
+00468C54	string	m/d/yy
+00468C64	string	mmmm d, yyyy
+00468CAC	string	 AMPM
+00468CBC	string	AMPM 
+00468CD8	string	:mm:ss
+0046928C	string	kernel32.dll
+0046929C	string	GetDiskFreeSpaceExA
+0046A938	string	oleaut32.dll
+0046A948	string	VariantChangeTypeEx
+0046A95C	string	VarNeg
+0046A964	string	VarNot
+0046A96C	string	VarAdd
+0046A974	string	VarSub
+0046A97C	string	VarMul
+0046A984	string	VarDiv
+0046A98C	string	VarIdiv
+0046A994	string	VarMod
+0046A99C	string	VarAnd
+0046A9A4	string	VarOr
+0046A9AC	string	VarXor
+0046A9B4	string	VarCmp
+0046A9BC	string	VarI4FromStr
+0046A9CC	string	VarR4FromStr
+0046A9DC	string	VarR8FromStr
+0046A9EC	string	VarDateFromStr
+0046A9FC	string	VarCyFromStr
+0046AA0C	string	VarBoolFromStr
+0046AA1C	string	VarBstrFromCy
+0046AA2C	string	VarBstrFromDate
+0046AA3C	string	VarBstrFromBool
+0046AB9F	string	Variants
+00470188	string	Empty
+004701A8	string	Smallint
+004701BC	string	Integer
+004701CC	string	Single
+004701DC	string	Double
+004701EC	string	Currency
+00470210	string	OleStr
+00470220	string	Dispatch
+00470234	string	Error
+00470244	string	Boolean
+00470254	string	Variant
+00470264	string	Unknown
+00470274	string	Decimal
+00470290	string	ShortInt
+004702C4	string	LongWord
+004702D8	string	Int64
+0047041C	string	String
+00470438	string	Array 
+00470448	string	ByRef 
+00472242	string	stringL"G
+004722C4	string	System
+004722D1	string	 IInterface
+00472428	string	 2004, 2005 Pierre le Riche / Professional Software Development
+00473A10	string	An unexpected memory leak has occurred. 
+00473A3C	string	The unexpected small block leaks are:  
+00473A64	string	 bytes: 
+00473A70	string	Unknown
+00473A78	string	String
+00473A80	string	The sizes of unexpected leaked medium and large blocks are: 
+00473AC4	string	Unexpected Memory Leak
+004749BC	string	SOFTWARE\\Borland\\Delphi\\RTL
+004749D8	string	FPUMaskValue
+00476E30	string	kernel32.dll
+00476E40	string	GetLongPathNameA
+00477084	string	Software\\Borland\\Locales
+004770A0	string	Software\\Borland\\Delphi\\Locales
+004778F4	string	std::_Lockit
+004779CC	string	std::exception
+0047A1F4	string	std::ios_base::failure
+0047A924	string	std::basic_string<char,std::char_traits<char>,std::allocator<char> >
+0047AB04	string	std::locale
+0047AB34	string	std::locale *
+0047AD64	string	std::ios_base::failure *
+0047AD8C	string	std::exception *
+0047ADB0	string	std::locale::facet *[2]
+0047ADD4	string	std::locale::facet *
+0047ADFC	string	std::_Locbase<int>
+0047AE84	string	std::_String_val<char,std::allocator<char> >
+0047AEF8	string	std::runtime_error
+0047AF5C	string	std::ios_base
+0047B06C	string	std::_Iosb<int>
+0047B09C	string	std::_String_base
+0047B0F4	string	std::locale::facet
+0047B120	string	std::runtime_error *
+0047B168	string	std::_Container_base
+0047CB48	string	std::bad_cast
+0047CBF4	string	std::ios_base::Init *
+0047CC18	string	filebuf *
+0047CC30	string	istream *
+0047CC48	string	std::ctype<char> *
+0047CC8C	string	std::_Locinfo
+0047CCCC	string	ostream *
+0047CE94	string	std::ios_base::Init
+0047CEE4	string	std::_Winit
+0047CF2C	string	std::basic_filebuf<char,std::char_traits<char> >
+0047CFA8	string	std::basic_istream<char,std::char_traits<char> >
+0047D024	string	std::basic_ostream<char,std::char_traits<char> >
+0047D700	string	std::basic_ios<char,std::char_traits<char> >
+0047D8AC	string	std::basic_streambuf<char,std::char_traits<char> >
+0047D91C	string	std::ctype<char>
+0047D9C8	string	std::ctype_base
+0047F300	string	std::ctype_base *
+0047F360	string	std::codecvt<char,char,int> *
+0047F3B0	string	std::codecvt_base
+0047F4C4	string	std::codecvt<char,char,int>
+0047F5C4	string	std::codecvt_base *
+0047F6AC	string	std::locale::_Locimp *
+0047F754	string	std::bad_alloc
+0047F7C0	string	std::_Locinfo *
+0047F7DC	string	std::bad_alloc *
+0047F864	string	std::locale::_Locimp
+0047FAE8	string	std::_Fac_deletable *[2]
+0048044C	string	std::_Fac_node *
+00481A30	string	std::_Fac_node
+00481A58	string	std::_Fac_deletable *
+00481AA0	string	std::_Fac_deletable
+00482928	string	std::length_error
+004839C4	string	std::out_of_range
+00483EE8	string	std::logic_error
+00483FCC	string	std::out_of_range *
+00483FEC	string	std::length_error *
+004840E4	string	std::logic_error *
+00485A00	string	std::_Winit *
+00485A1C	string	std::wfilebuf *
+00485A38	string	std::wistream *
+00485A54	string	std::ctype<wchar_t> *
+00485A78	string	std::wostream *
+00485C44	string	std::basic_filebuf<wchar_t,std::char_traits<wchar_t> >
+00485CC4	string	std::basic_istream<wchar_t,std::char_traits<wchar_t> >
+00485D44	string	std::basic_ostream<wchar_t,std::char_traits<wchar_t> >
+00486424	string	std::basic_ios<wchar_t,std::char_traits<wchar_t> >
+004865D4	string	std::basic_streambuf<wchar_t,std::char_traits<wchar_t> >
+0048664C	string	std::ctype<wchar_t>
+0048824C	string	std::wios *
+00488264	string	std::codecvt<wchar_t,char,int> *
+004882B8	string	std::codecvt<wchar_t,char,int>
+00488940	string	std::_Init_atexit
+00489EBC	string	std::bad_typeid
+00489FD0	string	std::type_info
+0048A01C	string	type_info_hash
+00493AA4	string	EDivByZero &
+00493AC0	string	ERangeError &
+00493ADC	string	EIntOverflow &
+00493AF8	string	EInvalidOp &
+00493B14	string	EZeroDivide &
+00493B30	string	EOverflow &
+00493B48	string	EUnderflow &
+00493B64	string	EAccessViolation &
+00493B84	string	EPrivilege &
+00493BA0	string	EControlC &
+00493BB8	string	EStackOverflow &
+00494A54	string	Exception *[2]
+00494B1C	string	EDivByZero *
+00494B38	string	ERangeError *
+00494B54	string	EIntOverflow *
+00494C1C	string	EInvalidOp *
+00494C38	string	EZeroDivide *
+00494C54	string	EOverflow *
+00494C6C	string	EUnderflow *
+00494D34	string	EAccessViolation *
+00494D54	string	EPrivilege *
+00494D70	string	EControlC *
+00494D88	string	EStackOverflow *
+00494DA8	string	EIntError *
+00494DC0	string	EMathError *
+00494DDC	string	EExternal *
+00494E18	string	Sysutils::EExternal
+00494E74	string	Sysutils::EMathError
+00494ED4	string	Sysutils::EIntError
+00494F30	string	Sysutils::EStackOverflow
+00494F94	string	Sysutils::EControlC
+00494FF0	string	Sysutils::EPrivilege
+00495050	string	Sysutils::EAccessViolation
+004950B4	string	Sysutils::EUnderflow
+00495114	string	Sysutils::EOverflow
+00495170	string	Sysutils::EZeroDivide
+004951D0	string	Sysutils::EInvalidOp
+00495230	string	Sysutils::EIntOverflow
+00495290	string	Sysutils::ERangeError
+004952F0	string	Sysutils::EDivByZero
+00495C02	string	SqlTimSt 
+00495C26	string	 AsDateTime<"G
+00496F8A	string	TFMTBcdDataloI
+0049702E	string	 AsSmallInt<"G
+0049B970	string	Unknown
+0049B980	string	String
+0049B990	string	SmallInt
+0049B9A4	string	Integer
+0049B9C4	string	Boolean
+0049B9D4	string	Float
+0049B9E4	string	Currency
+0049BA24	string	DateTime
+0049BA38	string	Bytes
+0049BA48	string	VarBytes
+0049BA5C	string	AutoInc
+0049BA8C	string	Graphic
+0049BA9C	string	FmtMemo
+0049BAAC	string	ParadoxOle
+0049BAC0	string	dBaseOle
+0049BAD4	string	TypedBinary
+0049BAE8	string	Cursor
+0049BAF8	string	FixedChar
+0049BB0C	string	WideString
+0049BB20	string	LargeInt
+0049BB40	string	Array
+0049BB50	string	Reference
+0049BB64	string	DataSet
+0049BB74	string	HugeBlob
+0049BB88	string	HugeClob
+0049BB9C	string	Variant
+0049BBAC	string	Interface
+0049BBC0	string	Dispatch
+0049BBE4	string	SQLTimeStamp
+0049BBFC	string	FMTBcdField
+0049BC10	string	FixedWideChar
+0049BC28	string	WideMemo
+0049E000	string	Borland C++ - Copyright 2005 Borland Corporation
+0049E0D7	string	-MBDebug
+0049E27B	string	-MBRun
+0049E282	string	..\\Config.ini
+0049E290	string	Common
+0049E297	string	ServerType
+0049E2A2	string	RadicaGame
+0049E2AD	string	ClassName
+0049E2B7	string	TMainForm
+0049E2C1	string	WindowName
+0049E2CC	string	Radica Server
+0049E2DA	string	Not Ready!
+0049E2E5	string	Ready...
+0049E2EE	string	Not Ready!
+0049E2F9	string	Ready...
+0049E967	string	Mega Byte attached...
+0049E97D	string	DeviceAttach: failed allocating memory
+0049E9A4	string	Mega Byte detached...
+0049E9CB	string	Cannot alloc memory for EP0
+0049E9E7	string	ReadWritePipes: WDU_Transfer() failed!
+0049EA0E	string	WDU_GetDeviceInfo() failed!
+0049EA2A	string	InitDevice: OsEventCreate() failed!
+0049EA4E	string	InitDevice: OsMutexCreate() failed!
+0049EA72	string	InitDevice: OsEventCreate(Unused) failed!
+0049EA9C	string	6f1ea7e7635967b1d42628994882df6acd1144356dccba.Radica Ltd.
+0049EAD7	string	InitDevice: failed to initialize USB driver!
+0049ECF5	string	0000000000000000
+0049ED06	string	FFFFFFFFFFFFFFFF
+0049ED17	string	FFFFFFF0
+0049ED20	string	FFFFFFFF
+0049ED29	string	FFFFFFF0
+0049ED32	string	00000000
+0049ED3B	string	FFFFFFF0
+0049ED44	string	0000000
+0049ED4C	string	000000
+0049ED53	string	00000
+0049F433	string	 MS Sans Serif
+0049FABC	string	0123456789ABCDEF
+004A0708	string	Error
+004A0710	string	Runtime error     at 00000000
+004A0730	string	0123456789ABCDEF
+004A07BD	string	ios_base::badbit set
+004A07D2	string	ios_base::failbit set
+004A07E8	string	ios_base::eofbit set
+004A0C00	string	Copyright (c) 1992-2003 by P.J. Plauger, licensed by Dinkumware, Ltd. ALL RIGHTS RESERVED.
+004A1894	string	bad locale name
+004A18A8	string	bad locale name
+004A18BE	string	false
+004A18C9	string	bad allocation
+004A18EB	string	0123456789abcdefABCDEF
+004A1FAC	string	bad allocation
+004A1FBE	string	string too long
+004A1FCE	string	invalid string position
+004A2FCC	string	borlndmm
+004A2FD5	string	hrdir_b.c: LoadLibrary != mmdll borlndmm failed
+004A3005	string	borlndmm
+004A300E	string	@Borlndmm@SysGetMem$qqri
+004A3027	string	@Borlndmm@SysFreeMem$qqrpv
+004A3042	string	@Borlndmm@SysReallocMem$qqrpvi
+004A3061	string	@Borlndmm@SysAllocMem$qqri
+004A307C	string	@Borlndmm@SysRegisterExpectedMemoryLeak$qqrpi
+004A30AA	string	@Borlndmm@SysUnregisterExpectedMemoryLeak$qqrpi
+004A30DA	string	borlndmm
+004A30E3	string	@Borlndmm@HeapAddRef$qqrv
+004A30FD	string	@Borlndmm@HeapRelease$qqrv
+004A3118	string	hrdir_b.c: GetMem or FreeMem or ReallocMem from borlndmm failed
+004A3158	string	hrdir_b.c: FATAL!!! memory has been allocated prior to heap redirector hook!
+004A31D8	string	<notype>
+004A31E1	string	id->tpName
+004A31EC	string	xxtype.cpp
+004A31FB	string	xxtype.cpp
+004A320A	string	xxtype.cpp
+004A3215	string	tp1->tpName
+004A3221	string	xxtype.cpp
+004A322C	string	tp2->tpName
+004A3238	string	xxtype.cpp
+004A3243	string	IS_STRUC(base->tpMask)
+004A325A	string	xxtype.cpp
+004A3265	string	IS_STRUC(derv->tpMask)
+004A327C	string	xxtype.cpp
+004A3287	string	derv->tpClass.tpcFlags & CF_HAS_BASES
+004A32AD	string	xxtype.cpp
+004A32B8	string	((unsigned __far *)vtablePtr)[-1] == 0
+004A32DF	string	xxtype.cpp
+004A32EA	string	<notype>
+004A32F3	string	topTypPtr != 0 && IS_STRUC(topTypPtr->tpMask)
+004A3321	string	xxtype.cpp
+004A332C	string	tgtTypPtr != 0 && IS_STRUC(tgtTypPtr->tpMask)
+004A335A	string	xxtype.cpp
+004A3365	string	srcTypPtr == 0 || IS_STRUC(srcTypPtr->tpMask)
+004A3393	string	xxtype.cpp
+004A339E	string	__isSameTypeID(srcTypPtr, tgtTypPtr) == 0
+004A33C8	string	xxtype.cpp
+004A33D3	string	tgtTypPtr != 0 && __isSameTypeID(topTypPtr, tgtTypPtr) == 0
+004A340F	string	xxtype.cpp
+004A341A	string	srcTypPtr
+004A3424	string	xxtype.cpp
+004A342F	string	((unsigned __far *)vtablePtr)[-1] == 0
+004A3456	string	xxtype.cpp
+004A3466	string	xxtype.cpp
+004A3471	string	Can't adjust class address (no base class entry found)
+004A34A8	string	!"Can't adjust class address (no base class entry found)"
+004A34E2	string	xxtype.cpp
+004A35D8	string	___CPPdebugHook
+004A3624	string	Stack Overflow!
+004A3BC4	string	allocating handle lock table
+004A3BE1	string	creating handle lock
+004A3BF6	string	hlocks
+004A3BFD	string	handles.c
+004A3C07	string	creating global handle lock
+004A3E28	string	Error 0
+004A3E30	string	Invalid function number
+004A3E48	string	No such file or directory
+004A3E62	string	Path not found
+004A3E71	string	Too many open files
+004A3E85	string	Permission denied
+004A3E97	string	Bad file number
+004A3EA7	string	Memory arena trashed
+004A3EBC	string	Not enough memory
+004A3ECE	string	Invalid memory block address
+004A3EEB	string	Invalid environment
+004A3EFF	string	Invalid format
+004A3F0E	string	Invalid access code
+004A3F22	string	Invalid data
+004A3F2F	string	Bad address
+004A3F3B	string	No such device
+004A3F4A	string	Attempted to remove current directory
+004A3F70	string	Not same device
+004A3F80	string	No more files
+004A3F8E	string	Invalid argument
+004A3F9F	string	Arg list too big
+004A3FB0	string	Exec format error
+004A3FC2	string	Cross-device link
+004A3FD4	string	Too many open files
+004A3FE8	string	No child processes
+004A3FFB	string	Inappropriate I/O control operation
+004A401F	string	Executable file in use
+004A4036	string	File too large
+004A4045	string	No space left on device
+004A405D	string	Illegal seek
+004A406A	string	Read-only file system
+004A4080	string	Too many links
+004A408F	string	Broken pipe
+004A409B	string	Math argument
+004A40A9	string	Result too large
+004A40BA	string	File already exists
+004A40CE	string	Possible deadlock
+004A40E0	string	Operation not permitted
+004A40F8	string	No such process
+004A4108	string	Interrupted function call
+004A4122	string	Input/output error
+004A4135	string	No such device or address
+004A414F	string	Resource temporarily unavailable
+004A4170	string	Block device required
+004A4186	string	Resource busy
+004A4194	string	Not a directory
+004A41A4	string	Is a directory
+004A41B4	string	Filename too long
+004A41C6	string	Directory not empty
+004A41DA	string	Unknown error
+004A41F4	string	creating global stream lock
+004A4210	string	allocating stream lock table
+004A422D	string	creating stream lock
+004A4242	string	strm_locks
+004A424D	string	streams.c
+004A4734	string	LC_MONETARY
+004A4740	string	LC_NUMERIC
+004A474B	string	LC_TIME
+004A4753	string	LC_COLLATE
+004A475E	string	LC_CTYPE
+004A4767	string	en_US
+004A4771	string	en_GB
+004A477B	string	fr_FR
+004A4785	string	de_DE
+004A4791	string	LC_MONETARY
+004A479D	string	LC_TIME
+004A47A5	string	LC_NUMERIC
+004A47B0	string	LC_COLLATE
+004A47BB	string	LC_CTYPE
+004A47C4	string	LC_CTYPE
+004A47CD	string	LC_TIME
+004A47D5	string	LC_NUMERIC
+004A47E0	string	LC_MONETARY
+004A47EC	string	LC_COLLATE
+004A4959	string	%H:%M:%S
+004A4962	string	%m/%d/%y
+004A496B	string	%A, %B %d, %Y
+004A497F	string	Monday
+004A4986	string	Tuesday
+004A498E	string	Wednesday
+004A4998	string	Thursday
+004A49A1	string	Friday
+004A49A8	string	Saturday
+004A49B1	string	Sunday
+004A49D4	string	January
+004A49DC	string	February
+004A49E5	string	March
+004A49EB	string	April
+004A49FF	string	August
+004A4A06	string	September
+004A4A10	string	October
+004A4A18	string	November
+004A4A21	string	December
+004A4AE0	string	($ v)
+004A4AE6	string	(v $)
+004A4BBC	string	printf : floating point formats not linked
+004A4BE7	string	scanf : floating point formats not linked
+004A4C24	string	printf : floating point formats not linked
+004A4C4F	string	scanf : floating point formats not linked
+004A4D20	unicode	-INF
+004A4D2A	unicode	+INF
+004A4D34	unicode	-NAN
+004A4D3E	unicode	+NAN
+004A4D9C	string	Error: system code page access failure; MBCS table not initialized
+004A4DE0	string	Assertion failed: 
+004A4DF3	string	, file 
+004A4DFB	string	, line 
+004A4E04	string	%02d/%02d/%04d %02d:%02d:%02d.%03d 
+004A4E38	string	Abnormal program termination
+004A4E7C	string	No space for command line argument vector
+004A4EA6	string	No space for command line argument
+004A4ED0	string	No space for copy of command line
+004A4EF4	string	No space for copy of command line
+004A4F24	string	Out of memory in _setargv0
+004A4F44	string	GetEnvironmentStrings failed
+004A4F61	string	Could not allocate memory for environment block
+004A4F91	string	creating environment lock
+004A5014	string	creating atexit lock
+004A502C	string	creating thread data lock
+004A5048	string	Semaphore error 
+004A52EC	string	___CPPdebugHook
+004A52FC	string	EDivByZero
+004A5307	string	ERangeError
+004A5313	string	EIntOverflow
+004A5320	string	EInvalidOp
+004A532B	string	EZeroDivide
+004A5337	string	EOverflow
+004A5341	string	EUnderflow
+004A534C	string	EAccessViolation
+004A535D	string	EPrivilege
+004A5368	string	EControlC
+004A5372	string	EStackOverflow
+004A5381	string	Bad exception number
+004A5396	string	!"Bad exception number"
+004A53AE	string	xx.cpp
+004A53B5	string	mask & TM_IS_REF
+004A53C6	string	xx.cpp
+004A53CD	string	srcmask & TM_IS_REF
+004A53E1	string	xx.cpp
+004A53E8	string	(ctorMask & 0x0100) != 0 || (ctorMask & 0x0020) == 0
+004A541D	string	xx.cpp
+004A5424	string	(ctorMask & 0x0080) == 0
+004A543D	string	xx.cpp
+004A5444	string	what?
+004A544A	string	!"what?"
+004A5453	string	xx.cpp
+004A545A	string	what?
+004A5460	string	!"what?"
+004A5469	string	xx.cpp
+004A5470	string	(dtorMask & 0x0080) == 0
+004A5489	string	xx.cpp
+004A5490	string	what?
+004A5496	string	!"what?"
+004A549F	string	xx.cpp
+004A54A6	string	(mfnMask & 0x0080) == 0
+004A54BE	string	xx.cpp
+004A54C5	string	what?
+004A54CB	string	!"what?"
+004A54D4	string	xx.cpp
+004A54DB	string	typeID || (reThrow && (flags & XDF_ISDELPHIEXCEPTION))
+004A5512	string	xx.cpp
+004A5519	string	cctrAddr
+004A5522	string	xx.cpp
+004A5529	string	xdp->xdArgBuff
+004A5538	string	xx.cpp
+004A553F	string	dtorAddr
+004A5548	string	xx.cpp
+004A554F	string	argType
+004A5557	string	xx.cpp
+004A555E	string	__CPPexceptionList
+004A5571	string	xx.cpp
+004A557B	string	xx.cpp
+004A5582	string	xdrPtr->xdERRaddr == xl
+004A559A	string	xx.cpp
+004A55A1	string	!tpid || tpid->tpMask & (TM_IS_PTR | TM_IS_REF)
+004A55D1	string	xx.cpp
+004A55D8	string	dscPtr->xdERRaddr == errPtr
+004A55F4	string	xx.cpp
+004A55FB	string	dscPtr->xdHtabAdr == hdtPtr
+004A5617	string	xx.cpp
+004A561E	string	dscPtr->xdArgCopy == 0
+004A5635	string	xx.cpp
+004A563C	string	(dscPtr->xdMask & TM_IS_PTR) == 0
+004A565E	string	xx.cpp
+004A5665	string	mask & TM_IS_PTR
+004A5676	string	xx.cpp
+004A567D	string	dscPtr->xdMask & TM_IS_PTR
+004A5698	string	xx.cpp
+004A569F	string	dscPtr->xdTypeID == dscPtr->xdBase
+004A56C2	string	xx.cpp
+004A56C9	string	hdtPtr->HDcctrAddr
+004A56DC	string	xx.cpp
+004A56E3	string	dscPtr->xdSize == size
+004A56FA	string	xx.cpp
+004A5701	string	xdrPtr && xdrPtr == *xdrLPP
+004A571D	string	xx.cpp
+004A5724	string	bogus context in Local_unwind()
+004A5744	string	!"bogus context in Local_unwind()"
+004A5767	string	xx.cpp
+004A576E	string	const 
+004A5775	string	volatile 
+004A577F	string	bogus context in _ExceptionHandler()
+004A57A4	string	!"bogus context in _ExceptionHandler()"
+004A57CC	string	xx.cpp
+004A57D3	string	varType->tpClass.tpcFlags & CF_HAS_DTOR
+004A57FB	string	xx.cpp
+004A5802	string	varType->tpClass.tpcDtorAddr
+004A581F	string	xx.cpp
+004A5826	string	(vbFlag && (errPtr->ERRcInitDtc >= varType->tpClass.tpcDtorCount)) || (!vbFlag && (errPtr->ERRcInitDtc >= varType->tpClass.tpcNVdtCount)) || flags
+004A58B9	string	xx.cpp
+004A58C0	string	varType->tpClass.tpcFlags & CF_HAS_DTOR
+004A58E8	string	xx.cpp
+004A58F2	string	xx.cpp
+004A58F9	string	bl->blOffs == 0
+004A5909	string	xx.cpp
+004A5910	string	dtorCnt < varCount
+004A5923	string	xx.cpp
+004A592A	string	IS_STRUC(blType->tpMask)
+004A5943	string	xx.cpp
+004A594A	string	IS_STRUC(blType->tpMask)
+004A5963	string	xx.cpp
+004A596A	string	memType
+004A5972	string	xx.cpp
+004A5979	string	memType->tpClass.tpcFlags & CF_HAS_DTOR
+004A59A1	string	xx.cpp
+004A59A8	string	varType->tpMask & TM_IS_ARRAY
+004A59C6	string	xx.cpp
+004A59CD	string	varType->tpArr.tpaElemType->tpClass.tpcFlags & CF_HAS_DTOR
+004A5A08	string	xx.cpp
+004A5A0F	string	vdtCount
+004A5A18	string	xx.cpp
+004A5A1F	string	etdCount <= elemCount || elemCount == 0
+004A5A47	string	xx.cpp
+004A5A4E	string	dtrCount <= vdtCount
+004A5A63	string	xx.cpp
+004A5A6A	string	IS_CLASS(varType->tpMask)
+004A5A84	string	xx.cpp
+004A5A8B	string	((unsigned __far *)vftAddr)[-1] == 0
+004A5AB0	string	xx.cpp
+004A5AB7	string	dttPtr->dttFlags & (DTCVF_PTRVAL|DTCVF_RETVAL)
+004A5AE6	string	xx.cpp
+004A5AED	string	dttPtr->dttType->tpMask & TM_IS_PTR
+004A5B11	string	xx.cpp
+004A5B18	string	dttPtr->dttType->tpPtr.tppBaseType->tpClass.tpcFlags & CF_HAS_DTOR
+004A5B5B	string	xx.cpp
+004A5B62	string	IS_CLASS(dttPtr->dttType->tpMask) && (dttPtr->dttType->tpClass.tpcFlags & CF_HAS_DTOR)
+004A5BB9	string	xx.cpp
+004A5BC0	string	dtvtPtr->dttType->tpMask & TM_IS_ARRAY
+004A5BE7	string	xx.cpp
+004A5BEE	string	varType->tpClass.tpcFlags & CF_HAS_DTOR
+004A5C16	string	xx.cpp
+004A5C1D	string	elemType->tpClass.tpcFlags & CF_HAS_DTOR
+004A5C46	string	xx.cpp
+004A5C4D	string	varType->tpMask & TM_IS_ARRAY
+004A5C6B	string	xx.cpp
+004A5C72	string	varType->tpMask & TM_IS_PTR
+004A5C8E	string	xx.cpp
+004A5C98	string	xx.cpp
+004A65C0	string	false
+004B1CF8	TerminatedCString	ADVAPI32.DLL
+004B1D05	TerminatedCString	KERNEL32.DLL
+004B1D12	TerminatedCString	VERSION.DLL
+004B1D1E	TerminatedCString	COMCTL32.DLL
+004B1D2B	TerminatedCString	GDI32.DLL
+004B1D35	TerminatedCString	USER32.DLL
+004B1D40	TerminatedCString	OLE32.DLL
+004B1D4A	TerminatedCString	OLEAUT32.DLL
+004B1D57	TerminatedCString	WDAPI811.DLL
+004B1D66	TerminatedCString	RegCloseKey
+004B1D74	TerminatedCString	RegFlushKey
+004B1D82	TerminatedCString	RegOpenKeyExA
+004B1D92	TerminatedCString	RegQueryValueExA
+004B1DA6	TerminatedCString	CloseHandle
+004B1DB4	TerminatedCString	CompareStringA
+004B1DC6	TerminatedCString	CreateEventA
+004B1DD6	TerminatedCString	CreateFileA
+004B1DE4	TerminatedCString	CreateThread
+004B1DF4	TerminatedCString	DeleteCriticalSection
+004B1E0C	TerminatedCString	DeleteFileA
+004B1E1A	TerminatedCString	DeviceIoControl
+004B1E2C	TerminatedCString	EnterCriticalSection
+004B1E44	TerminatedCString	EnumCalendarInfoA
+004B1E58	TerminatedCString	ExitProcess
+004B1E66	TerminatedCString	FindClose
+004B1E72	TerminatedCString	FindFirstFileA
+004B1E84	TerminatedCString	FindResourceA
+004B1E94	TerminatedCString	FormatMessageA
+004B1EA6	TerminatedCString	FreeLibrary
+004B1EB4	TerminatedCString	FreeResource
+004B1EC4	TerminatedCString	GetACP
+004B1ECE	TerminatedCString	GetCPInfo
+004B1EDA	TerminatedCString	GetCommandLineA
+004B1EEC	TerminatedCString	GetCurrentProcessId
+004B1F02	TerminatedCString	GetCurrentThreadId
+004B1F18	TerminatedCString	GetDateFormatA
+004B1F2A	TerminatedCString	GetDiskFreeSpaceA
+004B1F3E	TerminatedCString	GetEnvironmentStrings
+004B1F56	TerminatedCString	GetFileAttributesA
+004B1F6C	TerminatedCString	GetFileType
+004B1F7A	TerminatedCString	GetFullPathNameA
+004B1F8E	TerminatedCString	GetLastError
+004B1F9E	TerminatedCString	GetLocalTime
+004B1FAE	TerminatedCString	GetLocaleInfoA
+004B1FC0	TerminatedCString	GetModuleFileNameA
+004B1FD6	TerminatedCString	GetModuleHandleA
+004B1FEA	TerminatedCString	GetOEMCP
+004B1FF6	TerminatedCString	GetPrivateProfileStringA
+004B2012	TerminatedCString	GetProcAddress
+004B2024	TerminatedCString	GetProcessHeap
+004B2036	TerminatedCString	GetStartupInfoA
+004B2048	TerminatedCString	GetStdHandle
+004B2058	TerminatedCString	GetStringTypeA
+004B206A	TerminatedCString	GetStringTypeW
+004B207C	TerminatedCString	GetSystemDefaultLangID
+004B2096	TerminatedCString	GetThreadLocale
+004B20A8	TerminatedCString	GetTickCount
+004B20B8	TerminatedCString	GetUserDefaultLCID
+004B20CE	TerminatedCString	GetVersion
+004B20DC	TerminatedCString	GetVersionExA
+004B20EC	TerminatedCString	GlobalAddAtomA
+004B20FE	TerminatedCString	GlobalDeleteAtom
+004B2112	TerminatedCString	GlobalFindAtomA
+004B2124	TerminatedCString	HeapAlloc
+004B2130	TerminatedCString	HeapFree
+004B213C	TerminatedCString	InitializeCriticalSection
+004B2158	TerminatedCString	InterlockedDecrement
+004B2170	TerminatedCString	InterlockedExchange
+004B2186	TerminatedCString	InterlockedIncrement
+004B219E	TerminatedCString	IsValidLocale
+004B21AE	TerminatedCString	LCMapStringA
+004B21BE	TerminatedCString	LeaveCriticalSection
+004B21D6	TerminatedCString	LoadLibraryA
+004B21E6	TerminatedCString	LoadLibraryExA
+004B21F8	TerminatedCString	LoadResource
+004B2208	TerminatedCString	LockResource
+004B2218	TerminatedCString	MulDiv
+004B2222	TerminatedCString	MultiByteToWideChar
+004B2238	TerminatedCString	RaiseException
+004B224A	TerminatedCString	ReadFile
+004B2256	TerminatedCString	ResetEvent
+004B2264	TerminatedCString	RtlUnwind
+004B2270	TerminatedCString	SetConsoleCtrlHandler
+004B2288	TerminatedCString	SetEndOfFile
+004B2298	TerminatedCString	SetErrorMode
+004B22A8	TerminatedCString	SetEvent
+004B22B4	TerminatedCString	SetFilePointer
+004B22C6	TerminatedCString	SetHandleCount
+004B22D8	TerminatedCString	SetLastError
+004B22E8	TerminatedCString	SetThreadLocale
+004B22FA	TerminatedCString	SizeofResource
+004B230C	TerminatedCString	Sleep
+004B2314	TerminatedCString	TlsAlloc
+004B2320	TerminatedCString	TlsFree
+004B232A	TerminatedCString	TlsGetValue
+004B2338	TerminatedCString	TlsSetValue
+004B2346	TerminatedCString	UnhandledExceptionFilter
+004B2362	TerminatedCString	VirtualAlloc
+004B2372	TerminatedCString	VirtualFree
+004B2380	TerminatedCString	VirtualQuery
+004B2390	TerminatedCString	WaitForSingleObject
+004B23A6	TerminatedCString	WideCharToMultiByte
+004B23BC	TerminatedCString	WriteFile
+004B23C8	TerminatedCString	WritePrivateProfileStringA
+004B23E6	TerminatedCString	lstrcpyA
+004B23F2	TerminatedCString	lstrcpynA
+004B23FE	TerminatedCString	lstrlenA
+004B240A	TerminatedCString	GetFileVersionInfoA
+004B2420	TerminatedCString	GetFileVersionInfoSizeA
+004B243A	TerminatedCString	VerQueryValueA
+004B244C	TerminatedCString	ImageList_Add
+004B245C	TerminatedCString	ImageList_BeginDrag
+004B2472	TerminatedCString	ImageList_Destroy
+004B2486	TerminatedCString	ImageList_DragEnter
+004B249C	TerminatedCString	ImageList_DragLeave
+004B24B2	TerminatedCString	ImageList_DragMove
+004B24C8	TerminatedCString	ImageList_DragShowNolock
+004B24E4	TerminatedCString	ImageList_Draw
+004B24F6	TerminatedCString	ImageList_DrawEx
+004B250A	TerminatedCString	ImageList_EndDrag
+004B251E	TerminatedCString	ImageList_GetBkColor
+004B2536	TerminatedCString	ImageList_GetIconSize
+004B254E	TerminatedCString	ImageList_GetImageCount
+004B2568	TerminatedCString	ImageList_Read
+004B257A	TerminatedCString	ImageList_Remove
+004B258E	TerminatedCString	ImageList_SetBkColor
+004B25A6	TerminatedCString	ImageList_SetIconSize
+004B25BE	TerminatedCString	ImageList_Write
+004B25D0	TerminatedCString	_TrackMouseEvent
+004B25E4	TerminatedCString	ImageList_Create
+004B25F8	TerminatedCString	BitBlt
+004B2602	TerminatedCString	CreateBitmap
+004B2612	TerminatedCString	CreateBrushIndirect
+004B2628	TerminatedCString	CreateCompatibleBitmap
+004B2642	TerminatedCString	CreateCompatibleDC
+004B2658	TerminatedCString	CreateDIBSection
+004B266C	TerminatedCString	CreateDIBitmap
+004B267E	TerminatedCString	CreateFontIndirectA
+004B2694	TerminatedCString	CreateHalftonePalette
+004B26AC	TerminatedCString	CreatePalette
+004B26BC	TerminatedCString	CreatePenIndirect
+004B26D0	TerminatedCString	CreateSolidBrush
+004B26E4	TerminatedCString	DeleteDC
+004B26F0	TerminatedCString	DeleteObject
+004B2700	TerminatedCString	ExcludeClipRect
+004B2712	TerminatedCString	GetBitmapBits
+004B2722	TerminatedCString	GetBrushOrgEx
+004B2732	TerminatedCString	GetClipBox
+004B2740	TerminatedCString	GetCurrentPositionEx
+004B2758	TerminatedCString	GetDCOrgEx
+004B2766	TerminatedCString	GetDIBColorTable
+004B277A	TerminatedCString	GetDIBits
+004B2786	TerminatedCString	GetDeviceCaps
+004B2796	TerminatedCString	GetObjectA
+004B27A4	TerminatedCString	GetPaletteEntries
+004B27B8	TerminatedCString	GetPixel
+004B27C4	TerminatedCString	GetRgnBox
+004B27D0	TerminatedCString	GetStockObject
+004B27E2	TerminatedCString	GetSystemPaletteEntries
+004B27FC	TerminatedCString	GetTextExtentPoint32A
+004B2814	TerminatedCString	GetTextMetricsA
+004B2826	TerminatedCString	GetWindowOrgEx
+004B2838	TerminatedCString	IntersectClipRect
+004B284C	TerminatedCString	LineTo
+004B2856	TerminatedCString	MaskBlt
+004B2860	TerminatedCString	MoveToEx
+004B286C	TerminatedCString	PatBlt
+004B2876	TerminatedCString	Polyline
+004B2882	TerminatedCString	RealizePalette
+004B2894	TerminatedCString	RectVisible
+004B28A2	TerminatedCString	Rectangle
+004B28AE	TerminatedCString	RestoreDC
+004B28BA	TerminatedCString	SaveDC
+004B28C4	TerminatedCString	SelectObject
+004B28D4	TerminatedCString	SelectPalette
+004B28E4	TerminatedCString	SetBkColor
+004B28F2	TerminatedCString	SetBkMode
+004B28FE	TerminatedCString	SetBrushOrgEx
+004B290E	TerminatedCString	SetDIBColorTable
+004B2922	TerminatedCString	SetPixel
+004B292E	TerminatedCString	SetROP2
+004B2938	TerminatedCString	SetStretchBltMode
+004B294C	TerminatedCString	SetTextColor
+004B295C	TerminatedCString	SetViewportOrgEx
+004B2970	TerminatedCString	SetWindowOrgEx
+004B2982	TerminatedCString	StretchBlt
+004B2990	TerminatedCString	UnrealizeObject
+004B29A2	TerminatedCString	ActivateKeyboardLayout
+004B29BC	TerminatedCString	AdjustWindowRectEx
+004B29D2	TerminatedCString	BeginPaint
+004B29E0	TerminatedCString	CallNextHookEx
+004B29F2	TerminatedCString	CallWindowProcA
+004B2A04	TerminatedCString	CharLowerA
+004B2A12	TerminatedCString	CharNextA
+004B2A1E	TerminatedCString	CharNextW
+004B2A2A	TerminatedCString	CharToOemA
+004B2A38	TerminatedCString	CharUpperBuffA
+004B2A4A	TerminatedCString	CheckMenuItem
+004B2A5A	TerminatedCString	ClientToScreen
+004B2A6C	TerminatedCString	CreateIcon
+004B2A7A	TerminatedCString	CreateMenu
+004B2A88	TerminatedCString	CreatePopupMenu
+004B2A9A	TerminatedCString	CreateWindowExA
+004B2AAC	TerminatedCString	DefFrameProcA
+004B2ABC	TerminatedCString	DefMDIChildProcA
+004B2AD0	TerminatedCString	DefWindowProcA
+004B2AE2	TerminatedCString	DeleteMenu
+004B2AF0	TerminatedCString	DestroyCursor
+004B2B00	TerminatedCString	DestroyIcon
+004B2B0E	TerminatedCString	DestroyMenu
+004B2B1C	TerminatedCString	DestroyWindow
+004B2B2C	TerminatedCString	DispatchMessageA
+004B2B40	TerminatedCString	DispatchMessageW
+004B2B54	TerminatedCString	DrawEdge
+004B2B60	TerminatedCString	DrawFrameControl
+004B2B74	TerminatedCString	DrawIcon
+004B2B80	TerminatedCString	DrawIconEx
+004B2B8E	TerminatedCString	DrawMenuBar
+004B2B9C	TerminatedCString	DrawTextA
+004B2BA8	TerminatedCString	EnableMenuItem
+004B2BBA	TerminatedCString	EnableScrollBar
+004B2BCC	TerminatedCString	EnableWindow
+004B2BDC	TerminatedCString	EndPaint
+004B2BE8	TerminatedCString	EnumChildWindows
+004B2BFC	TerminatedCString	EnumThreadWindows
+004B2C10	TerminatedCString	EnumWindows
+004B2C1E	TerminatedCString	EqualRect
+004B2C2A	TerminatedCString	FillRect
+004B2C36	TerminatedCString	FindWindowA
+004B2C44	TerminatedCString	FrameRect
+004B2C50	TerminatedCString	GetActiveWindow
+004B2C62	TerminatedCString	GetCapture
+004B2C70	TerminatedCString	GetClassInfoA
+004B2C80	TerminatedCString	GetClassLongA
+004B2C90	TerminatedCString	GetClientRect
+004B2CA0	TerminatedCString	GetCursor
+004B2CAC	TerminatedCString	GetCursorPos
+004B2CBC	TerminatedCString	GetDC
+004B2CC4	TerminatedCString	GetDCEx
+004B2CCE	TerminatedCString	GetDesktopWindow
+004B2CE2	TerminatedCString	GetFocus
+004B2CEE	TerminatedCString	GetForegroundWindow
+004B2D04	TerminatedCString	GetIconInfo
+004B2D12	TerminatedCString	GetKeyNameTextA
+004B2D24	TerminatedCString	GetKeyState
+004B2D32	TerminatedCString	GetKeyboardLayout
+004B2D46	TerminatedCString	GetKeyboardLayoutList
+004B2D5E	TerminatedCString	GetKeyboardLayoutNameA
+004B2D78	TerminatedCString	GetKeyboardState
+004B2D8C	TerminatedCString	GetKeyboardType
+004B2D9E	TerminatedCString	GetLastActivePopup
+004B2DB4	TerminatedCString	GetMenu
+004B2DBE	TerminatedCString	GetMenuItemCount
+004B2DD2	TerminatedCString	GetMenuItemID
+004B2DE2	TerminatedCString	GetMenuItemInfoA
+004B2DF6	TerminatedCString	GetMenuState
+004B2E06	TerminatedCString	GetMenuStringA
+004B2E18	TerminatedCString	GetMessagePos
+004B2E28	TerminatedCString	GetParent
+004B2E34	TerminatedCString	GetPropA
+004B2E40	TerminatedCString	GetScrollInfo
+004B2E50	TerminatedCString	GetScrollPos
+004B2E60	TerminatedCString	GetScrollRange
+004B2E72	TerminatedCString	GetSubMenu
+004B2E80	TerminatedCString	GetSysColor
+004B2E8E	TerminatedCString	GetSysColorBrush
+004B2EA2	TerminatedCString	GetSystemMenu
+004B2EB2	TerminatedCString	GetTopWindow
+004B2EC2	TerminatedCString	GetWindow
+004B2ECE	TerminatedCString	GetWindowDC
+004B2EDC	TerminatedCString	GetWindowLongA
+004B2EEE	TerminatedCString	GetWindowLongW
+004B2F00	TerminatedCString	GetWindowPlacement
+004B2F16	TerminatedCString	GetWindowRect
+004B2F26	TerminatedCString	GetWindowTextA
+004B2F38	TerminatedCString	GetWindowThreadProcessId
+004B2F54	TerminatedCString	InflateRect
+004B2F62	TerminatedCString	InsertMenuA
+004B2F70	TerminatedCString	InsertMenuItemA
+004B2F82	TerminatedCString	IntersectRect
+004B2F92	TerminatedCString	InvalidateRect
+004B2FA4	TerminatedCString	IsChild
+004B2FAE	TerminatedCString	IsDialogMessageA
+004B2FC2	TerminatedCString	IsDialogMessageW
+004B2FD6	TerminatedCString	IsIconic
+004B2FE2	TerminatedCString	IsRectEmpty
+004B2FF0	TerminatedCString	IsWindow
+004B2FFC	TerminatedCString	IsWindowEnabled
+004B300E	TerminatedCString	IsWindowUnicode
+004B3020	TerminatedCString	IsWindowVisible
+004B3032	TerminatedCString	IsZoomed
+004B303E	TerminatedCString	KillTimer
+004B304A	TerminatedCString	LoadBitmapA
+004B3058	TerminatedCString	LoadCursorA
+004B3066	TerminatedCString	LoadIconA
+004B3072	TerminatedCString	LoadKeyboardLayoutA
+004B3088	TerminatedCString	LoadStringA
+004B3096	TerminatedCString	MapVirtualKeyA
+004B30A8	TerminatedCString	MapWindowPoints
+004B30BA	TerminatedCString	MessageBoxA
+004B30C8	TerminatedCString	OemToCharA
+004B30D6	TerminatedCString	OffsetRect
+004B30E4	TerminatedCString	PeekMessageA
+004B30F4	TerminatedCString	PeekMessageW
+004B3104	TerminatedCString	PostMessageA
+004B3114	TerminatedCString	PostQuitMessage
+004B3126	TerminatedCString	PtInRect
+004B3132	TerminatedCString	RedrawWindow
+004B3142	TerminatedCString	RegisterClassA
+004B3154	TerminatedCString	RegisterClipboardFormatA
+004B3170	TerminatedCString	RegisterWindowMessageA
+004B318A	TerminatedCString	ReleaseCapture
+004B319C	TerminatedCString	ReleaseDC
+004B31A8	TerminatedCString	RemoveMenu
+004B31B6	TerminatedCString	RemovePropA
+004B31C4	TerminatedCString	ScreenToClient
+004B31D6	TerminatedCString	ScrollWindow
+004B31E6	TerminatedCString	SendMessageA
+004B31F6	TerminatedCString	SendMessageW
+004B3206	TerminatedCString	SetActiveWindow
+004B3218	TerminatedCString	SetCapture
+004B3226	TerminatedCString	SetClassLongA
+004B3236	TerminatedCString	SetCursor
+004B3242	TerminatedCString	SetFocus
+004B324E	TerminatedCString	SetForegroundWindow
+004B3264	TerminatedCString	SetMenu
+004B326E	TerminatedCString	SetMenuItemInfoA
+004B3282	TerminatedCString	SetParent
+004B328E	TerminatedCString	SetPropA
+004B329A	TerminatedCString	SetRect
+004B32A4	TerminatedCString	SetScrollInfo
+004B32B4	TerminatedCString	SetScrollPos
+004B32C4	TerminatedCString	SetScrollRange
+004B32D6	TerminatedCString	SetTimer
+004B32E2	TerminatedCString	SetWindowLongA
+004B32F4	TerminatedCString	SetWindowLongW
+004B3306	TerminatedCString	SetWindowPlacement
+004B331C	TerminatedCString	SetWindowPos
+004B332C	TerminatedCString	SetWindowTextA
+004B333E	TerminatedCString	SetWindowsHookExA
+004B3352	TerminatedCString	ShowOwnedPopups
+004B3364	TerminatedCString	ShowScrollBar
+004B3374	TerminatedCString	ShowWindow
+004B3382	TerminatedCString	SystemParametersInfoA
+004B339A	TerminatedCString	TrackPopupMenu
+004B33AC	TerminatedCString	TranslateMDISysAccel
+004B33C4	TerminatedCString	TranslateMessage
+004B33D8	TerminatedCString	UnhookWindowsHookEx
+004B33EE	TerminatedCString	UnregisterClassA
+004B3402	TerminatedCString	UpdateWindow
+004B3412	TerminatedCString	WaitMessage
+004B3420	TerminatedCString	WindowFromPoint
+004B3432	TerminatedCString	wsprintfA
+004B343E	TerminatedCString	GetSystemMetrics
+004B3452	TerminatedCString	CoInitialize
+004B3462	TerminatedCString	CoUninitialize
+004B4096	TerminatedCString	MegaByte.exe
+004B40A3	TerminatedCString	@@Calcid@Finalize
+004B40B5	TerminatedCString	@@Calcid@Initialize
+004B40C9	TerminatedCString	@@Main@Finalize
+004B40D9	TerminatedCString	@@Main@Initialize
+004B40EB	TerminatedCString	@@Sendmsg@Finalize
+004B40FE	TerminatedCString	@@Sendmsg@Initialize
+004B4113	TerminatedCString	@@Usbctrl@Finalize
+004B4126	TerminatedCString	@@Usbctrl@Initialize
+004B413B	TerminatedCString	__GetExceptDLLinfo
+004B414E	TerminatedCString	___CPPdebugHook
+004B415E	TerminatedCString	_fMain
+004B7B78	PascalUnicode	Wednesday
+004B7B8C	PascalUnicode	Thursday
+004B7B9E	PascalUnicode	Friday
+004B7BAC	PascalUnicode	Saturday
+004B7BBE	PascalUnicode	BCD overflow
+004B7BD8	PascalUnicode	%s is not a valid BCD value
+004B7C10	PascalUnicode	Could not parse SQL TimeStamp string
+004B7C5A	PascalUnicode	Invalid SQL date/time values
+004B7C94	PascalUnicode	Remote Login
+004B7CAE	PascalUnicode	
+004B7CB0	PascalUnicode	
+004B7CB2	PascalUnicode	
+004B7CB4	PascalUnicode	
+004B7CB6	PascalUnicode	
+004B7CB8	PascalUnicode	
+004B7CBA	PascalUnicode	
+004B7CD0	PascalUnicode	July
+004B7CDA	PascalUnicode	August
+004B7CE8	PascalUnicode	September
+004B7CFC	PascalUnicode	October
+004B7D0C	PascalUnicode	November
+004B7D1E	PascalUnicode	December
+004B7D30	PascalUnicode	Sun
+004B7D38	PascalUnicode	Mon
+004B7D40	PascalUnicode	Tue
+004B7D48	PascalUnicode	Wed
+004B7D50	PascalUnicode	Thu
+004B7D58	PascalUnicode	Fri
+004B7D60	PascalUnicode	Sat
+004B7D68	PascalUnicode	Sunday
+004B7D76	PascalUnicode	Monday
+004B7D84	PascalUnicode	Tuesday
+004B7DB4	PascalUnicode	Mar
+004B7DBC	PascalUnicode	Apr
+004B7DC4	PascalUnicode	May
+004B7DCC	PascalUnicode	Jun
+004B7DD4	PascalUnicode	Jul
+004B7DDC	PascalUnicode	Aug
+004B7DE4	PascalUnicode	Sep
+004B7DEC	PascalUnicode	Oct
+004B7DF4	PascalUnicode	Nov
+004B7DFC	PascalUnicode	Dec
+004B7E04	PascalUnicode	January
+004B7E14	PascalUnicode	February
+004B7E26	PascalUnicode	March
+004B7E32	PascalUnicode	April
+004B7E3E	PascalUnicode	May
+004B7E46	PascalUnicode	June
+004B7E70	PascalUnicode	Variant overflow
+004B7E92	PascalUnicode	Invalid argument
+004B7EB4	PascalUnicode	Invalid variant type
+004B7EDE	PascalUnicode	Operation not supported
+004B7F0E	PascalUnicode	Unexpected variant error
+004B7F40	PascalUnicode	External exception %x
+004B7F6C	PascalUnicode	Assertion failed
+004B7F8E	PascalUnicode	Interface not supported
+004B7FBE	PascalUnicode	Exception in safecall method
+004B7FF8	PascalUnicode	%s (%s, line %d)
+004B801A	PascalUnicode	Abstract Error
+004B8038	PascalUnicode	Access violation at address %p in module '%s'. %s of address %p
+004B80B8	PascalUnicode	System Error.  Code: %d.  %s
+004B80F2	PascalUnicode	A call to an OS function failed
+004B8132	PascalUnicode	Jan
+004B813A	PascalUnicode	Feb
+004B8164	PascalUnicode	No argument for format '%s'
+004B819C	PascalUnicode	Variant method calls not supported
+004B81E2	PascalUnicode	Read
+004B81EC	PascalUnicode	Write
+004B81F8	PascalUnicode	Error creating variant or safe array
+004B8242	PascalUnicode	Variant or safe array index out of bounds
+004B8296	PascalUnicode	Variant or safe array is locked
+004B82D6	PascalUnicode	Invalid variant type conversion
+004B8316	PascalUnicode	Invalid variant operation
+004B834A	PascalUnicode	Invalid variant operation (%s%.8x) %s
+004B8396	PascalUnicode	Custom variant type (%s%.4x) is out of range
+004B83F0	PascalUnicode	Custom variant type (%s%.4x) already used by %s
+004B8450	PascalUnicode	Custom variant type (%s%.4x) is not usable
+004B84A6	PascalUnicode	Too many custom variant types have been registered
+004B850C	PascalUnicode	Could not convert variant of type (%s) into type (%s)
+004B8578	PascalUnicode	Overflow while converting variant of type (%s) into type (%s)
+004B8614	PascalUnicode	Range check error
+004B8638	PascalUnicode	Integer overflow
+004B865A	PascalUnicode	Invalid floating point operation
+004B869C	PascalUnicode	Floating point division by zero
+004B86DC	PascalUnicode	Floating point overflow
+004B870C	PascalUnicode	Floating point underflow
+004B873E	PascalUnicode	Invalid pointer operation
+004B8772	PascalUnicode	Invalid class typecast
+004B87A0	PascalUnicode	Access violation at address %p. %s of address %p
+004B8802	PascalUnicode	Access violation
+004B8824	PascalUnicode	Stack overflow
+004B8842	PascalUnicode	Control-C hit
+004B885E	PascalUnicode	Privileged instruction
+004B888C	PascalUnicode	Exception %s in module %s at %p.  %s%s  
+004B88DE	PascalUnicode	Application Error
+004B8902	PascalUnicode	Format '%s' invalid or incompatible with argument
+004B8988	PascalUnicode	'%s' is not a valid floating point value
+004B89DA	PascalUnicode	'%s' is not a valid date
+004B8A0C	PascalUnicode	'%s' is not a valid time
+004B8A3E	PascalUnicode	'%s' is not a valid date and time
+004B8A82	PascalUnicode	Invalid argument to time encode
+004B8AC2	PascalUnicode	Invalid argument to date encode
+004B8B02	PascalUnicode	Out of memory
+004B8B1E	PascalUnicode	I/O error %d
+004B8B38	PascalUnicode	File not found
+004B8B56	PascalUnicode	Invalid filename
+004B8B78	PascalUnicode	Too many open files
+004B8BA0	PascalUnicode	File access denied
+004B8BC6	PascalUnicode	Read beyond end of file
+004B8BF6	PascalUnicode	Disk full
+004B8C0A	PascalUnicode	Invalid numeric input
+004B8C36	PascalUnicode	Division by zero
+004B8C78	PascalUnicode	Out of memory while expanding memory stream
+004B8CD0	PascalUnicode	Error reading %s%s%s: %s
+004B8D02	PascalUnicode	Stream read error
+004B8D26	PascalUnicode	Property is read-only
+004B8D52	PascalUnicode	Failed to get data for '%s'
+004B8D8A	PascalUnicode	Resource %s not found
+004B8DB6	PascalUnicode	%s.Seek not implemented
+004B8DE6	PascalUnicode	Operation not allowed on sorted list
+004B8E30	PascalUnicode	%s not in a class registration group
+004B8E7A	PascalUnicode	Property %s does not exist
+004B8EB0	PascalUnicode	Stream write error
+004B8ED6	PascalUnicode	OLE error %.8x
+004B8EF4	PascalUnicode	Method '%s' not supported by automation object
+004B8F52	PascalUnicode	Variant does not reference an automation object
+004B8FB2	PascalUnicode	Dispatch methods do not support more than 64 parameters
+004B9022	PascalUnicode	'%s' is not a valid integer value
+004B9088	PascalUnicode	A component named %s already exists
+004B90D0	PascalUnicode	String list does not allow duplicates
+004B911C	PascalUnicode	Cannot create file "%s". %s
+004B9154	PascalUnicode	Cannot open file "%s". %s
+004B9188	PascalUnicode	Unable to write to %s
+004B91B4	PascalUnicode	Invalid stream format
+004B91E0	PascalUnicode	''%s'' is not a valid component name
+004B922A	PascalUnicode	Invalid property value
+004B9258	PascalUnicode	Invalid property element: %s
+004B9292	PascalUnicode	Invalid property path
+004B92BE	PascalUnicode	Invalid property type: %s
+004B92F2	PascalUnicode	Invalid property value
+004B9320	PascalUnicode	Invalid data type for '%s'
+004B9356	PascalUnicode	List capacity out of bounds (%d)
+004B9398	PascalUnicode	List count out of bounds (%d)
+004B93D4	PascalUnicode	List index out of bounds (%d)
+004B9430	PascalUnicode	Big Endian Unicode
+004B9456	PascalUnicode	UTF-8
+004B9462	PascalUnicode	UTF-7
+004B946E	PascalUnicode	Unable to find a Table of Contents
+004B94B4	PascalUnicode	No help found for %s
+004B94DE	PascalUnicode	No context-sensitive help installed
+004B9526	PascalUnicode	No help found for context
+004B955A	PascalUnicode	No topic-based help system installed
+004B95A4	PascalUnicode	Ancestor for '%s' not found
+004B95DC	PascalUnicode	Cannot assign a %s to a %s
+004B9612	PascalUnicode	Bits index out of range
+004B9642	PascalUnicode	Can't write to a read-only resource stream
+004B9698	PascalUnicode	CheckSynchronize called from thread $%x, which is NOT the main thread
+004B9724	PascalUnicode	Class %s not found
+004B974A	PascalUnicode	A class named %s already exists
+004B978A	PascalUnicode	List does not allow duplicates ($0%x)
+004B97F8	PascalUnicode	Down
+004B9802	PascalUnicode	Ins
+004B980A	PascalUnicode	Del
+004B9812	PascalUnicode	Shift+
+004B9820	PascalUnicode	Ctrl+
+004B982C	PascalUnicode	Alt+
+004B9836	PascalUnicode	Clipboard does not support Icons
+004B9878	PascalUnicode	Menu '%s' is already being used by another form
+004B98D8	PascalUnicode	Docked control must have a name
+004B9918	PascalUnicode	Error removing control from dock tree
+004B9964	PascalUnicode	 - Dock zone not found
+004B9992	PascalUnicode	 - Dock zone has no control
+004B99CA	PascalUnicode	Error loading dock zone from the stream. Expecting version %d, but found %d.
+004B9A64	PascalUnicode	ANSI
+004B9A6E	PascalUnicode	ASCII
+004B9A7A	PascalUnicode	Unicode
+004B9AAC	PascalUnicode	&Ignore
+004B9ABC	PascalUnicode	&All
+004B9AC6	PascalUnicode	N&o to All
+004B9ADC	PascalUnicode	Yes to &All
+004B9AF4	PascalUnicode	BkSp
+004B9AFE	PascalUnicode	Tab
+004B9B06	PascalUnicode	Esc
+004B9B0E	PascalUnicode	Enter
+004B9B1A	PascalUnicode	Space
+004B9B26	PascalUnicode	PgUp
+004B9B30	PascalUnicode	PgDn
+004B9B3A	PascalUnicode	End
+004B9B42	PascalUnicode	Home
+004B9B4C	PascalUnicode	Left
+004B9B56	PascalUnicode	Up
+004B9B5C	PascalUnicode	Right
+004B9B88	PascalUnicode	&Ignore
+004B9B98	PascalUnicode	&Retry
+004B9BA6	PascalUnicode	Abort
+004B9BB2	PascalUnicode	&All
+004B9BBC	PascalUnicode	Cannot drag a form
+004B9BE2	PascalUnicode	Warning
+004B9BF2	PascalUnicode	Error
+004B9BFE	PascalUnicode	Information
+004B9C16	PascalUnicode	Confirm
+004B9C26	PascalUnicode	&Yes
+004B9C30	PascalUnicode	&No
+004B9C38	PascalUnicode	OK
+004B9C3E	PascalUnicode	Cancel
+004B9C4C	PascalUnicode	&Help
+004B9C58	PascalUnicode	&Abort
+004B9C66	PascalUnicode	&Retry
+004B9C94	PascalUnicode	Cannot hide an MDI Child Form
+004B9CD0	PascalUnicode	Cannot change Visible in OnShow or OnHide
+004B9D24	PascalUnicode	Cannot make a visible window modal
+004B9D6A	PascalUnicode	Menu index out of range
+004B9D9A	PascalUnicode	Menu inserted twice
+004B9DC2	PascalUnicode	Sub-menu is not in menu
+004B9DF2	PascalUnicode	Not enough timers available
+004B9E2A	PascalUnicode	GroupIndex cannot be less than a previous menu item's GroupIndex
+004B9EAC	PascalUnicode	Cannot create form. No MDI forms are currently active
+004B9F18	PascalUnicode	A control cannot have itself as its parent
+004B9F6E	PascalUnicode	OK
+004B9F74	PascalUnicode	Cancel
+004B9F82	PascalUnicode	&Yes
+004B9F8C	PascalUnicode	&No
+004B9F94	PascalUnicode	&Help
+004B9FA0	PascalUnicode	&Close
+004B9FD0	PascalUnicode	Bitmap image is not valid
+004BA004	PascalUnicode	Icon image is not valid
+004BA034	PascalUnicode	Cannot change the size of an icon
+004BA078	PascalUnicode	Unsupported clipboard format
+004BA0B2	PascalUnicode	Out of system resources
+004BA0E2	PascalUnicode	Canvas does not allow drawing
+004BA11E	PascalUnicode	Invalid image size
+004BA144	PascalUnicode	Invalid ImageList
+004BA168	PascalUnicode	Invalid ImageList Index
+004BA198	PascalUnicode	Failed to read ImageList data from stream
+004BA1EC	PascalUnicode	Failed to write ImageList data to stream
+004BA23E	PascalUnicode	Error creating window device context
+004BA288	PascalUnicode	Error creating window class
+004BA2C0	PascalUnicode	Cannot focus a disabled or invisible window
+004BA318	PascalUnicode	Control '%s' has no parent window
+004BA35C	PascalUnicode	Parent given is not a parent of '%s'
+004BB076	TerminatedUnicode	StringFileInfo
+004BB09A	TerminatedUnicode	0C0403B6
+004BB0B2	TerminatedUnicode	CompanyName
+004BB0CC	TerminatedUnicode	Radica Limited
+004BB0F2	TerminatedUnicode	FileDescription
+004BB114	TerminatedUnicode	
+004BB11E	TerminatedUnicode	FileVersion
+004BB138	TerminatedUnicode	1.1.1.5
+004BB14E	TerminatedUnicode	InternalName
+004BB168	TerminatedUnicode	
+004BB172	TerminatedUnicode	LegalCopyright
+004BB190	TerminatedUnicode	
+004BB19A	TerminatedUnicode	LegalTrademarks
+004BB1BC	TerminatedUnicode	
+004BB1C6	TerminatedUnicode	OriginalFilename
+004BB1E8	TerminatedUnicode	
+004BB1F2	TerminatedUnicode	ProductName
+004BB20C	TerminatedUnicode	
+004BB216	TerminatedUnicode	ProductVersion
+004BB234	TerminatedUnicode	1.0.0.0
+004BB24A	TerminatedUnicode	Comments
+004BB25C	TerminatedUnicode	
+004BB266	TerminatedUnicode	VarFileInfo
+004BB286	TerminatedUnicode	Translation

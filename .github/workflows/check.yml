@@ -1,12 +1,24 @@
-# Every push: generated files are current and records/ only names things analysis/ has.
+# Every push: the data format tool reproduces the originals, and generated files are current.
 name: check
 on: [push, pull_request]
 permissions: { contents: read }
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m compileall -q tools
-      - run: python3 tools/status.py && git diff --exit-code STATUS.md
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q p7zip-full >/dev/null && pip install -q --break-system-packages pycdlib==1.23.0
+      - uses: actions/cache@v4
+        with:
+          path: .work/originals/*.img
+          key: discs-${{ hashFiles('target.toml') }}
+      - run: python3 tools/fetch_originals.py
+      - name: Data files survive decoding and encoding
+        run: for d in v1_us v1_eu; do python3 tools/formats/rdf.py check .work/originals/$d/files; done
+      - name: Generated files are current
+        run: |
+          for d in v1_us v1_eu; do python3 tools/inventory.py .work/originals/$d/files $d; done
+          for b in UBFunkeys_v1 MegaByte_v1; do python3 tools/delphi/extract.py $b; done
+          python3 tools/status.py
+          git diff --exit-code --stat

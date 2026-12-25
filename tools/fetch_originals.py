@@ -1,44 +1,112 @@
 #!/usr/bin/env python3
-"""Get one original named in target.toml into .work/originals/ and check it. Never runs it.
+"""Download the original discs, check them, and unpack disc and installer. Nothing is executed.
 
-    python3 tools/fetch_originals.py <id>
+    python3 tools/fetch_originals.py [<disc-id> ...]      all discs when none is named
 
-A valid copy already in .work/originals/ is reused, so a local file works without any download.
+Writes .work/originals/<disc>/files/ (the installed game) and .work/originals/<disc>/disc/ (the CD itself).
+Needs 7z and the pycdlib package.
 """
 import hashlib
+import shutil
+import subprocess
 import sys
-import urllib.parse
+import time
 import urllib.request
-from pathlib import PurePosixPath
+from pathlib import Path
 
 from model import ROOT, config
 
+WORK = ROOT / ".work" / "originals"
 
-def entry(ident):
+
+def sha256(path):
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def download(disc, image):
+    if image.exists() and sha256(image) == disc["sha256"]:
+        return
+    req = urllib.request.Request(disc["url"], headers={"User-Agent": "ub-funkeys-decomp"})
+    for attempt in range(4):  # archive.org is sometimes briefly unavailable
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r, open(image, "wb") as f:
+                shutil.copyfileobj(r, f, 1 << 20)
+            break
+        except OSError as e:
+            if attempt == 3:
+                raise
+            print(f"retrying after {e}")
+            time.sleep(15 * (attempt + 1))
+    if sha256(image) != disc["sha256"]:
+        sys.exit(f"{disc['id']}: sha256 mismatch")
+
+
+def to_iso(image, iso):
+    """Copy the image as plain 2048-byte sectors; raw dumps hold 2352-byte MODE1 sectors."""
+    with open(image, "rb") as f, open(iso, "wb") as out:
+        head = f.read(16)
+        f.seek(0)
+        if not head.startswith(b"\0" + b"\xFF" * 10 + b"\0"):
+            shutil.copyfileobj(f, out, 1 << 20)
+            return
+        if head[15] != 1:
+            sys.exit(f"{image.name}: sector mode {head[15]} is not supported")
+        while sector := f.read(2352):
+            out.write(sector[16:2064])
+
+
+def unpack_iso(iso_path, dest):
+    import pycdlib
+    iso = pycdlib.PyCdlib()
+    iso.open(str(iso_path))
+    kind = "joliet_path" if iso.has_joliet() else "iso_path"
+    for folder, _, names in iso.walk(**{kind: "/"}):
+        for name in names:
+            source = folder.rstrip("/") + "/" + name
+            target = (dest / source.split(";")[0].lstrip("/")).resolve()
+            if not target.is_relative_to(dest.resolve()):
+                sys.exit(f"unsafe path on disc: {source}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            iso.get_file_from_iso(str(target), **{kind: source})
+    iso.close()
+
+
+def fetch(disc):
+    top = WORK / disc["id"]
+    done = top / "complete"
+    if done.exists() and done.read_text() == disc["sha256"]:
+        return top / "files"
+    shutil.rmtree(top, ignore_errors=True)
+    top.mkdir(parents=True)
+    image, iso = WORK / f"{disc['id']}.img", top / "disc.iso"
+    download(disc, image)
+    to_iso(image, iso)
+    unpack_iso(iso, top / "disc")
+    iso.unlink()
+    # The installer is NSIS; 7z reads its archive. Exit code 1 is a warning (padding after the archive).
+    r = subprocess.run(["7z", "x", "-y", "-tNsis", f"-o{top / 'files'}", str(top / "disc" / "Setup.exe")],
+                       capture_output=True, text=True)
+    if r.returncode > 1 or "Everything is Ok" not in r.stdout:
+        sys.exit(f"{disc['id']}: 7z failed\n{r.stdout[-2000:]}{r.stderr[-2000:]}")
+    done.write_text(disc["sha256"])
+    return top / "files"
+
+
+def build_path(ident):
+    """The verified executable of a [[build]] entry."""
     cfg = config()
-    for e in cfg.get("build", []) + cfg.get("swf", []):
-        if e["id"] == ident:
-            return cfg, e
-    sys.exit(f"{ident} is not in target.toml")
-
-
-def fetch(ident):
-    cfg, e = entry(ident)
-    out = ROOT / ".work" / "originals" / (ident + PurePosixPath(e["key"]).suffix.lower())
-    if out.exists() and hashlib.sha256(out.read_bytes()).hexdigest() == e["sha256"]:
-        return out
-    if not cfg["originals_url"]:
-        sys.exit(f"{out} is missing or wrong, and target.toml has no originals_url")
-    req = urllib.request.Request(cfg["originals_url"].rstrip("/") + "/" + urllib.parse.quote(e["key"]),
-                                 headers={"User-Agent": "ub-funkeys-decomp"})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        data = r.read(e["size"] + 1)
-    if len(data) != e["size"] or hashlib.sha256(data).hexdigest() != e["sha256"]:
-        sys.exit(f"size or sha256 mismatch for {e['key']}")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_bytes(data)
-    return out
+    build = next((b for b in cfg["build"] if b["id"] == ident), None) or sys.exit(f"{ident} is not in target.toml")
+    path = fetch(next(d for d in cfg["disc"] if d["id"] == build["disc"])) / build["path"]
+    if sha256(path) != build["sha256"]:
+        sys.exit(f"{ident}: sha256 mismatch")
+    return path
 
 
 if __name__ == "__main__":
-    print(fetch(sys.argv[1]))
+    if sys.argv[1:2] == ["--build"]:
+        print(build_path(sys.argv[2]))
+    else:
+        for d in config()["disc"]:
+            if not sys.argv[1:] or d["id"] in sys.argv[1:]:
+                print(fetch(d))

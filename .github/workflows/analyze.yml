@@ -1,17 +1,18 @@
-# Ghidra on native builds and FFDec on Flash movies, then commit analysis/. Runs on entries marked `analyze = true` when
-# target.toml or the pipeline changes; a manual run can name any ids.
+# Redo the analysis from the original discs and commit analysis/. Manual only: the results are already in the repo, so this
+# is for tool changes and new builds.
 name: analyze
 
 on:
   workflow_dispatch:
     inputs:
-      ids:
-        description: "Space-separated build or swf ids (empty: those with analyze = true)"
+      builds:
+        description: "Space-separated build ids from target.toml for Ghidra (empty: none)"
         required: false
         default: ""
-  push:
-    branches: [main]
-    paths: [target.toml, tools/ghidra/**, tools/swf/**, tools/fetch_originals.py, .github/workflows/analyze.yml]
+      swf:
+        description: "Decompile the Flash movies again"
+        type: boolean
+        default: false
 
 concurrency:
   group: analyze
@@ -30,26 +31,15 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
-      - id: pick
-        env: { REQUESTED: "${{ github.event.inputs.ids }}" }
-        run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import os, tomllib
-          cfg = tomllib.load(open("target.toml", "rb"))
-          req = os.environ["REQUESTED"].split()
-          known = set()
-          for table in ("build", "swf"):
-              rows = cfg.get(table, [])
-              known |= {e["id"] for e in rows}
-              print(f"{table}=" + " ".join(e["id"] for e in rows if (e["id"] in req if req else e.get("analyze"))))
-          assert set(req) <= known, f"unknown ids: {set(req) - known}"
-          PY
+      - run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q p7zip-full >/dev/null
+          pip install -q --break-system-packages pycdlib==1.23.0
+          python3 tools/fetch_originals.py
       - uses: actions/setup-java@v4
-        if: steps.pick.outputs.build != '' || steps.pick.outputs.swf != ''
         with: { distribution: temurin, java-version: "25" }
       - name: Ghidra
-        if: steps.pick.outputs.build != ''
-        env: { IDS: "${{ steps.pick.outputs.build }}", HEAP: 10G }
+        if: inputs.builds != ''
+        env: { IDS: "${{ inputs.builds }}", HEAP: 10G }
         run: |
           curl -sSfL -o /tmp/ghidra.zip "$GHIDRA_URL"
           echo "$GHIDRA_SHA256  /tmp/ghidra.zip" | sha256sum -c
@@ -57,19 +47,18 @@ jobs:
           export GHIDRA=$(echo /tmp/ghidra/ghidra_*)
           for i in $IDS; do tools/ghidra/run.sh "$i"; done
       - name: FFDec
-        if: steps.pick.outputs.swf != ''
-        env: { IDS: "${{ steps.pick.outputs.swf }}" }
+        if: inputs.swf
         run: |
           curl -sSfL -o /tmp/ffdec.zip "$FFDEC_URL"
           echo "$FFDEC_SHA256  /tmp/ffdec.zip" | sha256sum -c
           unzip -q /tmp/ffdec.zip -d /tmp/ffdec
-          for i in $IDS; do FFDEC=/tmp/ffdec/ffdec.jar tools/swf/run.sh "$i"; done
+          FFDEC=/tmp/ffdec/ffdec.jar python3 tools/swf/export.py
       - name: Commit
-        if: steps.pick.outputs.build != '' || steps.pick.outputs.swf != ''
         run: |
+          for d in v1_us v1_eu; do python3 tools/inventory.py .work/originals/$d/files $d; done
           python3 tools/status.py
           git config user.name "analysis-pipeline"
           git config user.email "analysis-pipeline@users.noreply.github.com"
           git add analysis STATUS.md
-          git commit -q -m "Analysis: ${{ steps.pick.outputs.build }} ${{ steps.pick.outputs.swf }}" || { echo "nothing to commit"; exit 0; }
+          git commit -q -m "Redo analysis" || { echo "nothing to commit"; exit 0; }
           for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && exit 0; git rebase --abort || true; sleep 10; done; exit 1

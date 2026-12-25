@@ -1,0 +1,15 @@
+stop();
+this._btn.useHandCursor = false;
+this.book_btn.onRelease = function()
+{
+   var _loc2_ = {x:this._x,y:this._y};
+   localToGlobal(_loc2_);
+   this._parent.gameroom_mc.clickOnBook(_loc2_);
+};
+this.door_btn.onRelease = function()
+{
+   var _loc2_ = {x:this._x,y:this._y};
+   localToGlobal(_loc2_);
+   this._parent.gameroom_mc.clickOnDoor(_loc2_);
+};
+this.gameroom_mc.onShowRoom();

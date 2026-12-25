@@ -1,16 +1,44 @@
-# What this repo reverses. Every tool checks a file's sha256 before using it.
+# What this repo reverses. Originals are never committed: tools/fetch_originals.py downloads the discs, checks their
+# sha256 and unpacks them into .work/originals/<disc>/ without running anything.
 
 project = "ub-funkeys"
 title = "U.B. Funkeys (Windows)"
 ghidra = "12.2"
 ffdec = "26.6.0"
-# Base address for the `key` of each original. Empty until the game files have a home.
-originals_url = ""
 
-# [[build]]: one native executable or library.
-#   id, kind ("retail" = the target, "related" = another version, "third_party" = not ours to reconstruct),
-#   analyze (true = include in the next Ghidra run), key (path below originals_url), size, sha256
-#
-# [[swf]]: one Flash movie holding game code. Same fields without kind; `analyze` selects it for the FFDec run.
-#
-# tools/inventory.py prints ready-made entries from an unpacked game folder.
+# Final version is 5.0 (Paradox Green, July 2009), an online update. No copy with a known origin yet; it becomes the
+# target when there is one. Until then the first release is reconstructed.
+
+# US starter kit CD. game = the disc whose Flash movies are decompiled into analysis/swf/.
+[[disc]]
+id = "v1_us"
+game = true
+url = "https://archive.org/download/UBFunkeys/U%2CB%2C%20Funkeys.iso"
+size = 192542720
+sha256 = "83eb34d651a0062ba7b91277fcf5ffb5239f5b1bbe43e3c69e3513f6c2d388d1"
+
+# European CD (Redump 78984). Same Flash movies as v1_us except item 146, which it lacks (docs/builds.md).
+[[disc]]
+id = "v1_eu"
+url = "https://archive.org/download/redump-id-78984/U.B.%20Funkeys%20%28Europe%29.bin"
+size = 197492736
+sha256 = "a0b78a23051a0004418b492f2842f63073ad891607945eb11d774896542727d1"
+
+# The game window: hosts Flash Player and answers the movie. Delphi. Identical on both discs.
+[[build]]
+id = "UBFunkeys_v1"
+kind = "retail"
+disc = "v1_us"
+path = "RadicaGame/UBFunkeys.exe"
+size = 741376
+sha256 = "f57e1c87382f7f1ed31ecf84212f72d382884a0e8f7a1a2f750ab285da9aec6a"
+
+# Reads the USB hub and tells the game which figure is on it. C++Builder.
+# The European copy is the same code plus a Mattel signature (docs/builds.md).
+[[build]]
+id = "MegaByte_v1"
+kind = "retail"
+disc = "v1_us"
+path = "MegaByte/MegaByte.exe"
+size = 752640
+sha256 = "fafb61229846edfa57a49054f8c3d6c6d1e6554e83aa738a2ce8bc7253314626"

@@ -16,18 +16,19 @@ If a generated file is wrong, fix the script that wrote it and re-run.
 ## Layout
 
 ```
-target.toml                 every original: id, size, sha256; tool versions
-analysis/inventory/         GENERATED list of every game file and what it is
-analysis/<build>/           GENERATED per native build: functions.tsv, ghidra/ (exports + saved project),
-                            pseudocode/, disasm/, logs/
-analysis/swf/<id>/          GENERATED per Flash movie: actionscript/, pcode/
+target.toml                 the discs (URL, sha256), the native builds on them, tool versions
+analysis/inventory/<disc>.tsv  GENERATED every installed file: size, sha256, what it is
+analysis/<build>/           GENERATED per native build: functions.tsv, delphi/ (original class, method and unit names),
+                            ghidra/ (exports + saved project), pseudocode/<unit>.c, disasm/, logs/
+analysis/swf/index.tsv      GENERATED every script of every Flash movie, and which file holds its text
+analysis/swf/actionscript/  GENERATED each distinct script once, as <movie>/<script>
 records/functions.tsv       status of each reconstructed native function
 records/scripts.tsv         status of each reconstructed ActionScript file
 records/bugs.tsv            everything in the original worth fixing, for the enhanced build
 src/ include/               faithful reconstruction
 enhanced/                   (once needed) the Rust build
 docs/<topic>.md             method notes and findings: topic names, never dates
-tools/                      inventory.py, fetch_originals.py, ghidra/, swf/, model.py, status.py
+tools/                      fetch_originals.py, inventory.py, delphi/, ghidra/, swf/, formats/, model.py, status.py
 ```
 
 `.work/` and `build/` are local scratch and ignored by git.
@@ -43,8 +44,8 @@ description, evidence, enhanced (`planned`, `fixed <patch id>`, `keep`).
 
 ## Addresses
 
-Native: virtual addresses, 8 upper-case hex digits without `0x` (`00401000`). ActionScript: movie id + script path as
-in `analysis/swf/<id>/actionscript/`.
+Native: virtual addresses, 8 upper-case hex digits without `0x` (`00401000`). ActionScript: movie + script path as
+in `analysis/swf/index.tsv`.
 
 ## Status ladder
 
@@ -52,9 +53,20 @@ in `analysis/swf/<id>/actionscript/`.
 
 `matches` needs a passing automated test. Progress is tracked only in `records/`; `STATUS.md` is computed from it.
 
+## Running the tools
+
+```
+pip install pycdlib; apt install p7zip-full
+python3 tools/fetch_originals.py
+GHIDRA=<ghidra 12.2 folder> tools/ghidra/run.sh UBFunkeys_v1        needs JDK 25
+FFDEC=<ffdec.jar> python3 tools/swf/export.py
+python3 tools/status.py
+```
+
 ## Rules
 
 - Analysis stays in git, Ghidra project included.
 - There is no graph database for this repo.
 - Never run the original executables in CI; tools only read them.
-- Libraries and the Flash player itself are not reconstructed.
+- Originals are never committed; `tools/fetch_originals.py` downloads and unpacks them.
+- Libraries (Delphi VCL, Indy, LockBox, as2lib, Macromedia components) and the Flash player itself are not reconstructed.
