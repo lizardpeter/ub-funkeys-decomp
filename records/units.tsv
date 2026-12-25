@@ -9,3 +9,8 @@ UBFunkeys_v5	004BCB4C	uLists	high	The unit's name is a string in it
 UBFunkeys_v5	004C0EE0	uUtils	high	The unit's name is in its error messages
 UBFunkeys_v5	004C11C4	uPlacesWindow	high	Class table of TPlacesWND
 UBFunkeys_v5	004C25C8	uRadicaManager	medium	Start of the program and installing updates; no other unit left fits
+MegaByte_v5	0040333C	Main	high	Exported name of its finalization code, the last function of the unit
+MegaByte_v5	00403DF0	Windriverctrl	high	Exported name of its finalization code, the last function of the unit
+MegaByte_v5	0040447C	Hidctrl	high	Exported name of its finalization code, the last function of the unit
+MegaByte_v5	0040476C	Calcid	high	Exported name of its finalization code, the last function of the unit
+MegaByte_v5	00404A68	Sendmsg	high	Exported name of its finalization code, the last function of the unit

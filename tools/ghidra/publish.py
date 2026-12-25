@@ -36,8 +36,9 @@ def safe(part: str) -> str:
     return re.sub(r"[^A-Za-z0-9._+\-/ ]", "_", part).strip("/ ") or "_unnamed"
 
 
-def units_of(vas, names, ends):
-    """Unit per address: from the ends of the units where known, else known ones and gaps enclosed by the same unit."""
+def units_of(vas, names, ends, ours):
+    """Unit per address: from the ends of the units where known, else known ones and gaps enclosed by the same unit, and what
+    lies between two ends in records/units.tsv."""
     if ends:
         out, i = {}, 0
         for va in sorted(vas):
@@ -56,6 +57,9 @@ def units_of(vas, names, ends):
         if unit == last:
             out.update(dict.fromkeys(gap, unit))
         last, gap = unit, []
+    known = sorted(ours.items())
+    for (before, _), (end, unit) in zip(known, known[1:]):
+        out.update({va: unit for va in vas if before < va <= end})
     return out
 
 
@@ -89,7 +93,7 @@ def main():
     joined = []
     ours = {r["end"]: r["unit"] for r in read_tsv(ROOT / "records" / "units.tsv") if r["build"] == build}
     ends = [(r["end"], r["unit"] or ours.get(r["end"], "")) for r in read_tsv(out / "delphi" / "unit_ends.tsv")]
-    units = units_of([g["va"] for g in ghidra], names, ends)
+    units = units_of([g["va"] for g in ghidra], names, ends, ours)
     for g in ghidra:
         va = g["va"]
         unit = units.get(va, "")

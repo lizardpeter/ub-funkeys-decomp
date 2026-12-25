@@ -1856,9 +1856,7 @@ va	name	namespace	type	source	block	datatype	length
 00462200	s_CoReleaseServerProcess_00462200	Global	Label	DEFAULT	.text	/string	23
 00462218	s_CoResumeClassObjects_00462218	Global	Label	DEFAULT	.text	/string	21
 00462230	s_CoSuspendClassObjects_00462230	Global	Label	DEFAULT	.text	/string	22
-00462248	LAB_00462248	Global	Label	DEFAULT	.text		
-00462250	LAB_00462250	Global	Label	DEFAULT	.text		
-00462280	LAB_00462280	Global	Label	DEFAULT	.text		
+00462248	DAT_00462248	Global	Label	DEFAULT	.text	/undefined	1
 004622C7	LAB_004622c7	Global	Label	DEFAULT	.text		
 0046233F	LAB_0046233f	Global	Label	DEFAULT	.text		
 004626D8	LAB_004626d8	Global	Label	DEFAULT	.text		
@@ -2428,11 +2426,20 @@ va	name	namespace	type	source	block	datatype	length
 004715C8	LAB_004715c8	Global	Label	DEFAULT	.text		
 004715CF	LAB_004715cf	Global	Label	DEFAULT	.text		
 00471730	LAB_00471730	Global	Label	DEFAULT	.text		
-00471AEF	switchdataD_00471aef	switchD_00471ae8	Label	ANALYSIS	.text	/pointer	4
+00471AEF	DAT_00471aef	Global	Label	DEFAULT	.text	/undefined	1
 00471CC5	LAB_00471cc5	Global	Label	DEFAULT	.text		
 00471CFD	LAB_00471cfd	Global	Label	DEFAULT	.text		
 00471D04	LAB_00471d04	Global	Label	DEFAULT	.text		
-00471E3C	switchdataD_00471e3c	switchD_00471e35	Label	ANALYSIS	.text	/pointer	4
+00471E3C	DAT_00471e3c	Global	Label	DEFAULT	.text	/undefined	1
+00471EB8	LAB_00471eb8	Global	Label	DEFAULT	.text		
+00471EC8	LAB_00471ec8	Global	Label	DEFAULT	.text		
+00471ED7	LAB_00471ed7	Global	Label	DEFAULT	.text		
+00471EE7	LAB_00471ee7	Global	Label	DEFAULT	.text		
+00471EF7	LAB_00471ef7	Global	Label	DEFAULT	.text		
+00471F07	LAB_00471f07	Global	Label	DEFAULT	.text		
+00471F17	LAB_00471f17	Global	Label	DEFAULT	.text		
+00471F26	LAB_00471f26	Global	Label	DEFAULT	.text		
+00471F32	LAB_00471f32	Global	Label	DEFAULT	.text		
 00471FDE	LAB_00471fde	Global	Label	DEFAULT	.text		
 00471FE5	LAB_00471fe5	Global	Label	DEFAULT	.text		
 0047200E	LAB_0047200e	Global	Label	DEFAULT	.text		

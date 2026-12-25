@@ -33,7 +33,7 @@ records/units.tsv           names of units that the program itself does not tell
 records/scripts.tsv         status of each reconstructed ActionScript file
 records/bugs.tsv            everything in the original worth fixing, for the enhanced build
 src/native/                 faithful reconstruction of the native programs, in Object Pascal; lib/ has parts of Delphi and
-                            Windows they need
+                            Windows they need; megabyte/ is the hub program, in C++
 src/actionscript/           faithful reconstruction of the Flash code, as <movie>/<script> (docs/as2c.md)
 tests/native/, tests/swf/   the tests behind every `matches` (docs/verification.md)
 enhanced/                   (once needed) the Rust build
@@ -72,6 +72,7 @@ GHIDRA=<ghidra 12.2 folder> tools/ghidra/run.sh UBFunkeys_v5        needs JDK 25
 FFDEC=<ffdec.jar> python3 tools/swf/export.py v5
 python3 tools/status.py
 python3 tests/native/test_crypt.py; python3 tests/native/test_program.py    need fpc and the unicorn package
+python3 tests/native/test_hub.py                                    needs g++ and the unicorn package
 FFDEC=<ffdec.jar> python3 tests/swf/match.py check                   or promote, to decompile the rest and move matches to src/
 ```
 

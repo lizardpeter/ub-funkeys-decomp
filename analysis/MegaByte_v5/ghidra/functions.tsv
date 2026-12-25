@@ -20,7 +20,7 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 00402004	88	TfMain.virtual_2C	Global	undefined TfMain.virtual_2C(int * param_1, undefined4 param_2, undefined4 param_3)	__fastcall		IMPORTED	27	bc464bce6bb851caff781c8bf4468b43a220cd02d229dd976f8b3298398e59ac
 0040205C	88	FUN_0040205c	Global	undefined FUN_0040205c(int * param_1, undefined4 param_2, undefined4 param_3)	__fastcall		DEFAULT	27	fbeee72c3fd8bb30e8c86f2af62b3c61ad138e3845033854c3c986e522776a4f
 004020CC	1224	TfMain.FormCreate	Global	undefined TfMain.FormCreate(int param_1, undefined4 param_2, undefined4 param_3)	__fastcall		IMPORTED	328	bfd7dd7b27e4862299736cb503498068beb19f5acf2ea7e809af7e047c7a5cb7
-00402594	172	FUN_00402594	Global	undefined FUN_00402594(int * param_1, undefined4 param_2, int param_3)	__fastcall		DEFAULT	47	66c379ba3761cdc1f5ddf95beb26cd5693217d042024a482b18f8c4c520f5053
+00402594	172	TIniFile_Create	Global	undefined TIniFile_Create(int * param_1, undefined4 param_2, int param_3)	__fastcall		USER_DEFINED	47	66c379ba3761cdc1f5ddf95beb26cd5693217d042024a482b18f8c4c520f5053
 00402660	335	TfMain.tChkGameTimer	Global	undefined TfMain.tChkGameTimer(int param_1, undefined4 param_2, undefined4 param_3)	__fastcall		IMPORTED	87	f71f6b2f021d5f9f2e77fd9d70bab18a211dc3fe06ef709e5892af158ac6550c
 004027B0	27	TfMain.FormClose	Global	undefined TfMain.FormClose(undefined4 param_1, undefined4 param_2, undefined4 param_3)	__fastcall		IMPORTED	12	ced95984df6c510057a3c4fb84f4a941d6465531b644c65456890ad97aa4317a
 004027CC	57	TfMain.FormDestroy	Global	undefined TfMain.FormDestroy(undefined4 param_1, undefined4 param_2, undefined4 param_3)	__fastcall		IMPORTED	19	6fa123395e8b96e61f0cd0cefc89b300e52514554f08c8e775533744444f545e
@@ -37,28 +37,28 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 00403124	33	FUN_00403124	Global	undefined4 FUN_00403124(int * param_1)	__cdecl		DEFAULT	16	3be0759cc8ee66427d36b69b520d1f07ad65ee1354592958e407ec20a27b1421
 00403324	21	@@Main@Initialize	Global	undefined @@Main@Initialize(undefined4 param_1, undefined4 param_2, undefined4 param_3)	__fastcall		IMPORTED	9	afd772b1b65fd02fd694665409939632b176f886ceca4f2d59cde94c5c9a5185
 0040333C	21	@@Main@Finalize	Global	undefined @@Main@Finalize(undefined4 param_1, undefined4 param_2, undefined4 param_3)	__fastcall		IMPORTED	9	819317e3b9379addd09f6f1819365c7015c8e6ecb1e2d914ef73dc8fed522f7b
-00403354	406	FUN_00403354	Global	undefined4 FUN_00403354(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, int param_5, int param_6)	__fastcall		DEFAULT	120	76c9d234c566866ecc1941e636df0a48090686f302b80e05650d9537e8e5d520
-004034EC	373	FUN_004034ec	Global	undefined FUN_004034ec(undefined4 param_1, undefined4 param_2, undefined4 param_3, int param_4, int param_5)	__fastcall		DEFAULT	105	d549b61faee995203d7f59f0a66d4dd8bd950b618714b93e1db42d1a36a3bcf8
-00403664	505	FUN_00403664	Global	undefined FUN_00403664(undefined4 param_1, undefined4 param_2, undefined4 param_3, int param_4)	__fastcall		DEFAULT	140	65dbdda0535a48ea7fef0d6ae5dace7cf594202bad180ea060227f4a5033b914
-00403860	39	FUN_00403860	Global	undefined FUN_00403860(int param_1)	__cdecl		DEFAULT	15	4e7735fa84f73f8eee8bc6de79169c84583026dbf131a74199358604b347add3
-00403888	61	FUN_00403888	Global	undefined FUN_00403888(int param_1)	__cdecl		DEFAULT	21	715544950eff360cf12e1d74a68b4a1bba22e0639547f08cf8465204c51b36a3
-004038C8	391	FUN_004038c8	Global	undefined FUN_004038c8(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, int param_5)	__fastcall		DEFAULT	107	9b91f4fc460a088d1976a0c3b2f3610e883a1f4b20dede2f0ff38cc067ba0325
-00403A54	306	FUN_00403a54	Global	int FUN_00403a54(undefined4 param_1, undefined4 param_2, undefined4 param_3, int param_4)	__fastcall		DEFAULT	84	84dea2f29f5e701669fe47c49e52a18b1247b995f1a32881a1eadff4c273e880
-00403B88	598	FUN_00403b88	Global	int FUN_00403b88(undefined4 param_1, undefined4 param_2, undefined4 param_3)	__fastcall		DEFAULT	150	f21b80ec3729ef1817202e62eb11f66b613369ec305860c71d9c0811af083749
+00403354	406	OnDeviceAttach	Global	undefined4 OnDeviceAttach(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, int param_5, int param_6)	__fastcall		USER_DEFINED	120	76c9d234c566866ecc1941e636df0a48090686f302b80e05650d9537e8e5d520
+004034EC	373	OnDeviceDetach	Global	undefined OnDeviceDetach(undefined4 param_1, undefined4 param_2, undefined4 param_3, int param_4, int param_5)	__fastcall		USER_DEFINED	105	d549b61faee995203d7f59f0a66d4dd8bd950b618714b93e1db42d1a36a3bcf8
+00403664	505	ReadThread	Global	undefined ReadThread(undefined4 param_1, undefined4 param_2, undefined4 param_3, int param_4)	__fastcall		USER_DEFINED	140	65dbdda0535a48ea7fef0d6ae5dace7cf594202bad180ea060227f4a5033b914
+00403860	39	StartReading	Global	undefined StartReading(int param_1)	__cdecl		USER_DEFINED	15	4e7735fa84f73f8eee8bc6de79169c84583026dbf131a74199358604b347add3
+00403888	61	StopReading	Global	undefined StopReading(int param_1)	__cdecl		USER_DEFINED	21	715544950eff360cf12e1d74a68b4a1bba22e0639547f08cf8465204c51b36a3
+004038C8	391	ReadWritePipes	Global	undefined ReadWritePipes(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, int param_5)	__fastcall		USER_DEFINED	107	9b91f4fc460a088d1976a0c3b2f3610e883a1f4b20dede2f0ff38cc067ba0325
+00403A54	306	SelectDevice	Global	int SelectDevice(undefined4 param_1, undefined4 param_2, undefined4 param_3, int param_4)	__fastcall		USER_DEFINED	84	84dea2f29f5e701669fe47c49e52a18b1247b995f1a32881a1eadff4c273e880
+00403B88	598	InitDevice	Global	int InitDevice(undefined4 param_1, undefined4 param_2, undefined4 param_3)	__fastcall		USER_DEFINED	150	f21b80ec3729ef1817202e62eb11f66b613369ec305860c71d9c0811af083749
 00403DE0	16	@@Windriverctrl@Initialize	Global	undefined @@Windriverctrl@Initialize(void)	__stdcall		IMPORTED	8	0b38137318bcc9d2166ddc62cb96a8e6fd4a002fb3ad0a7e33d7dbde2d6f2e39
 00403DF0	16	@@Windriverctrl@Finalize	Global	undefined @@Windriverctrl@Finalize(void)	__stdcall		IMPORTED	8	19a5bad02a08d262ddecef6b835226430324947c0d023425ba1808dd33344cf7
-00403E00	202	FUN_00403e00	Global	undefined1 FUN_00403e00(GUID param_1, HDEVINFO param_2, DWORD param_3)	__cdecl		DEFAULT	71	d313ff271b26c4aef65e00809fffd243d2e5526672eefe00d56cdcff369f504e
-00403ECC	381	FUN_00403ecc	Global	undefined4 FUN_00403ecc(undefined4 param_1, undefined4 param_2, undefined4 param_3, ushort param_4, ushort param_5)	__fastcall		DEFAULT	112	62d4f3c2cd247aa8cc0423f8ca66f59c8979df46756645f0bc467e6b9d4eb6fe
-0040404C	294	FUN_0040404c	Global	undefined4 FUN_0040404c(undefined4 param_1, undefined4 param_2, undefined4 param_3, short param_4, short param_5)	__fastcall		DEFAULT	87	561e03f82a4a38c4aee1bc22b771ddf0e0b897fc8bf225ede87f0a3a86d9caa1
-00404174	489	FUN_00404174	Global	undefined4 FUN_00404174(undefined4 param_1, undefined4 param_2, undefined4 param_3)	__fastcall		DEFAULT	127	454544a707db50f6fc42e78c09121591c6d3b0ea4e558fa74a25603de9e5398b
-00404360	266	FUN_00404360	Global	undefined FUN_00404360(undefined4 param_1, undefined4 param_2, undefined4 param_3)	__fastcall		DEFAULT	66	b1190604f42047274ebf45ef186b78dcf5c983511a853aeb8fc03cfdb1a1379f
+00403E00	202	GetHidPath	Global	undefined1 GetHidPath(GUID param_1, HDEVINFO param_2, DWORD param_3)	__cdecl		USER_DEFINED	71	d313ff271b26c4aef65e00809fffd243d2e5526672eefe00d56cdcff369f504e
+00403ECC	381	FindHid	Global	undefined4 FindHid(undefined4 param_1, undefined4 param_2, undefined4 param_3, ushort param_4, ushort param_5)	__fastcall		USER_DEFINED	112	62d4f3c2cd247aa8cc0423f8ca66f59c8979df46756645f0bc467e6b9d4eb6fe
+0040404C	294	OpenHid	Global	undefined4 OpenHid(undefined4 param_1, undefined4 param_2, undefined4 param_3, short param_4, short param_5)	__fastcall		USER_DEFINED	87	561e03f82a4a38c4aee1bc22b771ddf0e0b897fc8bf225ede87f0a3a86d9caa1
+00404174	489	ReadHid	Global	undefined4 ReadHid(undefined4 param_1, undefined4 param_2, undefined4 param_3)	__fastcall		USER_DEFINED	127	454544a707db50f6fc42e78c09121591c6d3b0ea4e558fa74a25603de9e5398b
+00404360	266	CheckHid	Global	undefined CheckHid(undefined4 param_1, undefined4 param_2, undefined4 param_3)	__fastcall		USER_DEFINED	66	b1190604f42047274ebf45ef186b78dcf5c983511a853aeb8fc03cfdb1a1379f
 0040446C	16	@@Hidctrl@Initialize	Global	undefined @@Hidctrl@Initialize(void)	__stdcall		IMPORTED	8	8588ce3f053c1cd84ec5f080cb66c338e66552feb04ac6d1d0f2934471088558
 0040447C	16	@@Hidctrl@Finalize	Global	undefined @@Hidctrl@Finalize(void)	__stdcall		IMPORTED	8	1a6f1fb92e4235fbce30f63a3f997df1d6f5dc54c5717ed274301093f66f2a9a
-0040448C	205	FUN_0040448c	Global	undefined FUN_0040448c(void)	__stdcall		DEFAULT	24	25fad1f0ddf771d29bf0ec5e651766c6b8ecf5306a211003c11703d8c07a88df
-0040455C	512	FUN_0040455c	Global	undefined4 FUN_0040455c(byte * param_1)	__cdecl		DEFAULT	146	99ac46a31aeb934e717cae6a8d43a93d32bb6aa0f478f408a2c932807aabbb5d
+0040448C	205	InitBands	Global	undefined InitBands(void)	__stdcall		USER_DEFINED	24	25fad1f0ddf771d29bf0ec5e651766c6b8ecf5306a211003c11703d8c07a88df
+0040455C	512	ReadFigure	Global	undefined4 ReadFigure(byte * param_1)	__cdecl		USER_DEFINED	146	99ac46a31aeb934e717cae6a8d43a93d32bb6aa0f478f408a2c932807aabbb5d
 0040475C	16	@@Calcid@Initialize	Global	undefined @@Calcid@Initialize(void)	__stdcall		IMPORTED	8	5fa7b634ac4ae2d248c933f5dc7f22222b3e0a2d6623c21ecf67b369da5d0a15
 0040476C	16	@@Calcid@Finalize	Global	undefined @@Calcid@Finalize(void)	__stdcall		IMPORTED	8	39c9a99ffe7f861466de5eb401d34c5c7c9d1e1570c6b64b06ae547694faa7ea
-0040477C	731	FUN_0040477c	Global	undefined4 FUN_0040477c(undefined4 param_1, undefined4 param_2, undefined4 param_3, int param_4)	__fastcall		DEFAULT	184	d979c9f03072a4f8f78626ec7e5a5d3b72295bb74c08c344d8cb691cf0712ddd
+0040477C	731	SendMessageToGame	Global	undefined4 SendMessageToGame(undefined4 param_1, undefined4 param_2, undefined4 param_3, int param_4)	__fastcall		USER_DEFINED	184	d979c9f03072a4f8f78626ec7e5a5d3b72295bb74c08c344d8cb691cf0712ddd
 00404A58	16	@@Sendmsg@Initialize	Global	undefined @@Sendmsg@Initialize(void)	__stdcall		IMPORTED	8	9ebdc266f96ef1f08fd0d5a1e6082be6478d37823b4f6c6ce6ac6fa5d6795fb4
 00404A68	16	@@Sendmsg@Finalize	Global	undefined @@Sendmsg@Finalize(void)	__stdcall		IMPORTED	8	d086c0a0e18eed20d67daa8502e305551c14223e34435122395c69fc6fd4d69a
 00404CA0	42	FUN_00404ca0	Global	int FUN_00404ca0(void)	__stdcall		DEFAULT	15	1066cf35a00a6e65f6b50a372d64de63d9ff4e6ce4b70b33879ecf779e00e72b
@@ -2768,7 +2768,7 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 004694FC	87	FUN_004694fc	Global	char * FUN_004694fc(byte * param_1, char param_2)	__fastcall		DEFAULT	31	216db87960d90cd2d1dc6033c604d7e4c9edc69d5b47945157f8d3290c449cff
 00469554	117	FUN_00469554	Global	undefined FUN_00469554(int param_1)	__cdecl		DEFAULT	42	da2827e7cf71b1ccec9c3122104db738c403d7f5b7298609a913be96626091a5
 004695CC	203	FUN_004695cc	Global	undefined FUN_004695cc(void)	__stdcall		DEFAULT	55	ac0f1cfa8115669fec42c6a623082816b385ca27de1a25981974269a09614ca7
-004696B8	745	FUN_004696b8	Global	undefined FUN_004696b8(void)	__stdcall		DEFAULT	204	c12e456941fed89f729dbc857dd18d74d445edc40a27d5ef8f2f234b60a7d6bd
+004696B8	745	FUN_004696b8	Global	undefined FUN_004696b8(void)	__stdcall		DEFAULT	205	a788011bd9275ca8635a43120b3a924df25ed18ba3057952359328b55c60b742
 00469A4C	363	FUN_00469a4c	Global	undefined FUN_00469a4c(undefined * param_1, undefined * param_2, undefined4 param_3, int * param_4, byte param_5)	__fastcall		DEFAULT	114	24807a3a7fcb143a91d6c5d845e26e4b6816ccea3e344ffac42927dbfbe3ddfe
 00469C1C	592	FUN_00469c1c	Global	undefined FUN_00469c1c(int param_1)	__fastcall		DEFAULT	184	b8a5f7cfc342f9887d8e059dffb2a53fa89f70a4be924ce4b835a3d910ebd874
 00469E6C	15	FUN_00469e6c	Global	undefined FUN_00469e6c(void)	__stdcall		DEFAULT	6	f028daa59c15c5f87f043156ddad3d95ee1d8e4e8cb2d521996fc2b3cadab485
@@ -2824,7 +2824,7 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 0046C038	74	FUN_0046c038	Global	undefined FUN_0046c038(void)	__stdcall		DEFAULT	25	3aa4963b05d1493ce3c013073ff70fa05fc4e3c1a36d3ff5c1398050616170ea
 0046C08C	143	FUN_0046c08c	Global	undefined FUN_0046c08c(ushort param_1, ushort param_2)	__fastcall		DEFAULT	49	7ad4e11badc614e63fa054e2bf6c53db0a5b2a8ddcb39e5eb41a5f423dd02ed5
 0046C128	74	FUN_0046c128	Global	undefined FUN_0046c128(void)	__stdcall		DEFAULT	25	51503baf043788e333fa74fe446c733a5fc3632172b76065bb227ad359a7679b
-0046C17C	581	FUN_0046c17c	Global	undefined FUN_0046c17c(DWORD param_1)	__fastcall		DEFAULT	152	5955a4376ae051cebce8e41060060f6fe8fdc196835eb20f490a90819ccf2dc8
+0046C17C	581	FUN_0046c17c	Global	undefined FUN_0046c17c(DWORD param_1)	__fastcall		DEFAULT	153	edcfd4fa3afdad3494c3f1b2eb4b3684eea7428816d8e1b422884a33b12f3fff
 0046C3D0	10	FUN_0046c3d0	Global	undefined FUN_0046c3d0(DWORD param_1)	__fastcall		DEFAULT	4	d4da30df0e7987c8fcf366ce2bf633cc4cbc56c559895b9db874c5bb444cff69
 0046C3DC	51	FUN_0046c3dc	Global	undefined FUN_0046c3dc(DWORD param_1, ushort param_2, ushort param_3)	__fastcall		DEFAULT	20	4d8eda391b14f282798c5df52a9eecf5088e9c5d5c74854c84ccc4955abac3c0
 0046C410	132	FUN_0046c410	Global	undefined FUN_0046c410(ushort param_1, ushort param_2)	__fastcall		DEFAULT	43	f7c001a0a343725bf3854e9cc96cf68218c2194c75d4f46ec3e1ccc90a945998
@@ -2902,11 +2902,11 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 0046FB6C	157	FUN_0046fb6c	Global	undefined FUN_0046fb6c(ushort * param_1, int * param_2)	__fastcall		DEFAULT	56	2f2cc2316f5ee721acf47b144161e42ae1ea3b057e2404207883c94c41387dd2
 0046FC38	86	FUN_0046fc38	Global	undefined FUN_0046fc38(ushort * param_1, undefined4 param_2)	__fastcall		DEFAULT	32	a10fe3e9b910c9ceb4994d95eb6283ef8508bbb8a4e5fcf79b7920febfabec29
 0046FC9C	126	FUN_0046fc9c	Global	uint FUN_0046fc9c(ushort * param_1, int * param_2)	__fastcall		DEFAULT	48	6bc103758fb0cc923dc2562e63efffbaede07acd63c7fb6249f1dfec7890a0fe
-0046FD24	1156	FUN_0046fd24	Global	undefined FUN_0046fd24(int * param_1, ushort * param_2)	__fastcall		DEFAULT	336	b17807f54a7a71b83a3a6ebc65e77e73e26644f4d7084d9328a5cea0f3792ef2
+0046FD24	1156	FUN_0046fd24	Global	undefined FUN_0046fd24(int * param_1, ushort * param_2)	__fastcall		DEFAULT	337	9160d05047adc258bcbe63ded55b7e1c093b83ae6ee34d25664a338f20bef66c
 00470260	141	FUN_00470260	Global	undefined FUN_00470260(ushort * param_1, undefined4 * param_2)	__fastcall		DEFAULT	51	01d74fcb6a97cf47f499dd18d1d12700bfb597fa4800acbf8e2340406b097498
 00470318	86	FUN_00470318	Global	undefined FUN_00470318(ushort * param_1, undefined4 param_2)	__fastcall		DEFAULT	32	fc2e29cc9fd94aa5b50f755dc377d334048602d2d342e216cb65ed130cef0e6e
 0047037C	177	FUN_0047037c	Global	undefined FUN_0047037c(ushort * param_1, undefined4 * param_2)	__fastcall		DEFAULT	65	11ad06f491c738b2fd77176e620c3841da73e5c6a199fb8155e83551bf0c64a7
-00470444	1181	FUN_00470444	Global	undefined FUN_00470444(int * param_1, ushort * param_2)	__fastcall		DEFAULT	340	f1eaea3782bcbcbff92e27149095a41d41db0d30b1e6edb0fbc1528e41b3d8b0
+00470444	1181	FUN_00470444	Global	undefined FUN_00470444(int * param_1, ushort * param_2)	__fastcall		DEFAULT	341	b5d4eff7179475e64dc5b0ed6cc4aa841cc988ec538e2878dd46250229ab7cd2
 00470998	106	FUN_00470998	Global	undefined FUN_00470998(int * param_1, ushort * param_2)	__fastcall		DEFAULT	37	99c841b7c79c71a0794f1dd11b9800739902508d9e2ae925fc60ff2933884eff
 00470A10	185	FUN_00470a10	Global	undefined FUN_00470a10(int * param_1, ushort * param_2, int * param_3)	__fastcall		DEFAULT	66	ffdc3fca0298f19ec40074c4bf9b9c8ac014d81e270f96fc8d1715fb9b9024f9
 00470ADC	154	FUN_00470adc	Global	undefined FUN_00470adc(int * param_1, ushort * param_2, int * param_3)	__fastcall		DEFAULT	54	3a141fca6b4b9aaeb823d4f6eba3b8950ecfbad9afa2ebbcb8afebfe412f3451
@@ -2967,8 +2967,8 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 004718A8	102	FUN_004718a8	Global	char FUN_004718a8(int * param_1, int param_2)	__fastcall		DEFAULT	48	6d9335a0fe757aa41152a80c9b3fd2f023da831381f9f1b008a0ce69a5b179ee
 00471914	99	FUN_00471914	Global	undefined FUN_00471914(undefined4 * param_1, char * param_2, int * param_3)	__fastcall		DEFAULT	44	c30ccffea4cee2485450fdd80361567519b76e96e803c52fc7ffb2f6395c8260
 00471978	71	FUN_00471978	Global	int FUN_00471978(char * param_1)	__fastcall		DEFAULT	26	881864c7327bed2f72413be8a0d2fa80a5fd7d3894ad883ad45c631cb2496221
-004719C0	778	FUN_004719c0	Global	undefined FUN_004719c0(undefined4 param_1, int * param_2)	__fastcall		DEFAULT	236	746bbecb16ce37390aeb614191b5b641b8bf78eeaa3c0e0a153a99a8761ecebc
-00471D0C	678	FUN_00471d0c	Global	undefined FUN_00471d0c(int * param_1)	__fastcall		DEFAULT	217	f08d66d1bd41bf02ce925988c6cd5621133113efd394151bbaebf2b630d066a2
+004719C0	636	FUN_004719c0	Global	undefined FUN_004719c0(ushort * param_1, int * param_2, char * param_3)	__fastcall		DEFAULT	198	ed36be743c4552130d4336fd71163d5b12d97413e52ace9e92113e941e372587
+00471D0C	544	FUN_00471d0c	Global	undefined FUN_00471d0c(int * param_1, short * param_2, char * param_3)	__fastcall		DEFAULT	178	f3fdf1559769b6b0ca686fd57fb50411952841ee8b57a20c53810bfdc168aa0a
 00472040	97	FUN_00472040	Global	undefined FUN_00472040(void)	__stdcall		DEFAULT	35	70ec7220980d60cbad50e73ef0ec689640b0c3b9c6c0f8f06913f514d1e6a8b7
 004720AC	12	TCustomVariantType.virtual_2C	Global	undefined TCustomVariantType.virtual_2C(void)	__stdcall		IMPORTED	5	eb76aa6dc8a37fd70e4fa6cdb8ae634f31fdae659d3e638348baa8214465153b
 004720B8	56	TCustomVariantType.virtual_18	Global	undefined TCustomVariantType.virtual_18(int param_1, undefined4 param_2, ushort * param_3)	__fastcall		IMPORTED	27	2abee0744073c59664c1adec47df1a3804c9736fd7d675b4559aa8c768f8e76b
@@ -3859,13 +3859,13 @@ va	size	name	namespace	signature	calling_convention	thunk	name_source	instructio
 0049930C	559	FUN_0049930c	Global	undefined FUN_0049930c(longlong * param_1, char * param_2, int * param_3)	__fastcall		DEFAULT	175	a891d5fbf3a0510acec7232fd57a216304c3777f66bf715584b2d17665f791c6
 00499560	566	FUN_00499560	Global	undefined FUN_00499560(longlong * param_1, longlong * param_2, int * param_3)	__fastcall		DEFAULT	184	0aafd8f83df90f6a2bf2dddf1af5cb2a52d4c2534150ade394f64c3f36999b65
 004997A8	242	FUN_004997a8	Global	undefined FUN_004997a8(int * param_1, char param_2, int param_3)	__cdecl		DEFAULT	80	927308378c1af69e05b600e6ee9012027a3c244d7cbdf7b36de86364077fd0b0
-004998A8	734	FUN_004998a8	Global	undefined FUN_004998a8(longlong * param_1, longlong * param_2)	__fastcall		DEFAULT	234	cf48437f87d2678dd84758f404d09c1ce1ec42660039259200d4f040bfc5f48c
+004998A8	734	FUN_004998a8	Global	undefined FUN_004998a8(longlong * param_1, longlong * param_2, int * param_3)	__fastcall		DEFAULT	235	1671221ee4c8589ca35cdadbe3d33bf3b11dccdc5f5758854b1681e84eefc05c
 00499BA4	389	FUN_00499ba4	Global	undefined FUN_00499ba4(int param_1, int param_2, char param_3)	__fastcall		DEFAULT	127	1b060db9fad466c20e83c089448f8f822df7f207ad8ceeb1bb0bb7cb3dc09476
 00499D38	136	FUN_00499d38	Global	undefined1 FUN_00499d38(int param_1)	__fastcall		DEFAULT	47	25b6d6558d50ab08b3dc1284361c3dc32091a59405b70616e343888c1067e364
 00499DE0	105	FUN_00499de0	Global	undefined FUN_00499de0(longlong * param_1, longlong * param_2, int * param_3)	__fastcall		DEFAULT	36	78169c9ab742a909e568e5a193da5428ffdae911eb23dd773ed5c8ced7b9e654
 00499E58	179	FUN_00499e58	Global	undefined FUN_00499e58(longlong * param_1, char * param_2, int * param_3, int * param_4)	__fastcall		DEFAULT	59	0d62fe2a9bbdc7b232bbb0641b32ffc1d7d1193d52fe62731214766f7c030bd8
 00499F28	618	FUN_00499f28	Global	undefined FUN_00499f28(longlong * param_1, short param_2, uint * param_3)	__fastcall		DEFAULT	201	96849ac10557867f0437411fd893c53754d138af41deebfe5575b510be2485fa
-0049A1A4	734	FUN_0049a1a4	Global	undefined FUN_0049a1a4(uint * param_1, int * param_2)	__fastcall		DEFAULT	226	153e31fa39b9f828b65183ececba981c2b2dec2bdef7b81af8de56f748897d90
+0049A1A4	734	FUN_0049a1a4	Global	undefined FUN_0049a1a4(uint * param_1, int * param_2)	__fastcall		DEFAULT	227	9fb953ab030869d31578eaaba37f5727c10898e5dbd6b70337bedb331945f57e
 0049A4B8	708	FUN_0049a4b8	Global	undefined FUN_0049a4b8(uint * param_1, uint * param_2, int * param_3)	__fastcall		DEFAULT	234	700199956f7c0000a6aa45a250266eea3f98852a9caf61facac059a18a4abe27
 0049A7A0	248	FUN_0049a7a0	Global	undefined FUN_0049a7a0(uint * param_1, uint * param_2, int * param_3)	__fastcall		DEFAULT	77	73097c6bd45076fe4e53e62e328dbfda47fa5d1142e48135ca64b70c9fcf164d
 0049A8D4	264	FUN_0049a8d4	Global	undefined FUN_0049a8d4(int param_1)	__fastcall		DEFAULT	90	0093e8d406a1ac39e488bdcfb3cd6b754ac395662b8e3289e59b78f1eb134ce3

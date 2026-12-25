@@ -4082,7 +4082,7 @@ void FUN_0045e000(int *param_1,undefined4 *param_2,char param_3,ushort *param_4)
     break;
   case 0x11:
     local_14 = (int *)FUN_0045fb98(local_8,(int)local_c);
-    FUN_004719c0(param_4,local_14);
+    FUN_004719c0(param_4,local_14,*(char **)*local_c);
   }
   *in_FS_OFFSET = in_stack_ffffffbc;
   puStack_3c = &LAB_0045e26d;
@@ -4354,7 +4354,7 @@ void FUN_0045e468(int *param_1,undefined4 *param_2,ushort *param_3)
     break;
   case 0x11:
     local_18 = 0;
-    FUN_00471d0c(&local_18);
+    FUN_00471d0c(&local_18,(short *)local_8,*(char **)*local_10);
     FUN_0045fc40(local_c,local_10,local_18);
   }
   *in_FS_OFFSET = in_stack_ffffffb8;

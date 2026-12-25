@@ -11818,12 +11818,12 @@ LAB_00469691:
 ; 004696B8  FUN_004696b8
   004696B8  55                   PUSH EBP
   004696B9  8BEC                 MOV EBP,ESP
-  004696BB  B908000000           MOV ECX,0x8
-LAB_004696c0:
-  004696C0  6A00                 PUSH 0x0
-  004696C2  6A00                 PUSH 0x0
-  004696C4  49                   DEC ECX
-  004696C5  75F9                 JNZ 0x004696c0
+  004696BB  81EC40000000         SUB ESP,0x40
+  004696C1  31C9                 XOR ECX,ECX
+  004696C3  90                   NOP
+  004696C4  90                   NOP
+  004696C5  90                   NOP
+  004696C6  90                   NOP
   004696C7  51                   PUSH ECX
   004696C8  33C0                 XOR EAX,EAX
   004696CA  55                   PUSH EBP
@@ -14034,12 +14034,12 @@ LAB_0046b7f9:
 ; 0046C17C  FUN_0046c17c
   0046C17C  55                   PUSH EBP
   0046C17D  8BEC                 MOV EBP,ESP
-  0046C17F  B908000000           MOV ECX,0x8
-LAB_0046c184:
-  0046C184  6A00                 PUSH 0x0
-  0046C186  6A00                 PUSH 0x0
-  0046C188  49                   DEC ECX
-  0046C189  75F9                 JNZ 0x0046c184
+  0046C17F  81EC40000000         SUB ESP,0x40
+  0046C185  31C9                 XOR ECX,ECX
+  0046C187  90                   NOP
+  0046C188  90                   NOP
+  0046C189  90                   NOP
+  0046C18A  90                   NOP
   0046C18B  53                   PUSH EBX
   0046C18C  8BD8                 MOV EBX,EAX
   0046C18E  33C0                 XOR EAX,EAX
@@ -19071,12 +19071,12 @@ LAB_0046fd18:
 ; 0046FD24  FUN_0046fd24
   0046FD24  55                   PUSH EBP
   0046FD25  8BEC                 MOV EBP,ESP
-  0046FD27  B90E000000           MOV ECX,0xe
-LAB_0046fd2c:
-  0046FD2C  6A00                 PUSH 0x0
-  0046FD2E  6A00                 PUSH 0x0
-  0046FD30  49                   DEC ECX
-  0046FD31  75F9                 JNZ 0x0046fd2c
+  0046FD27  81EC70000000         SUB ESP,0x70
+  0046FD2D  31C9                 XOR ECX,ECX
+  0046FD2F  90                   NOP
+  0046FD30  90                   NOP
+  0046FD31  90                   NOP
+  0046FD32  90                   NOP
   0046FD33  51                   PUSH ECX
   0046FD34  53                   PUSH EBX
   0046FD35  56                   PUSH ESI

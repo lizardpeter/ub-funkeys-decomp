@@ -34,12 +34,12 @@ All functions, libraries included.
 
 | status | count | reached |
 |---|---:|---:|
-| located | 3,806 | 100.0% |
-| named | 485 | 11.3% |
-| typed | 0 | 0.0% |
-| decompiled | 0 | 0.0% |
-| compiles | 0 | 0.0% |
-| matches | 0 | 0.0% |
+| located | 3,789 | 100.0% |
+| named | 499 | 11.7% |
+| typed | 0 | 0.1% |
+| decompiled | 0 | 0.1% |
+| compiles | 1 | 0.1% |
+| matches | 2 | 0.0% |
 | integrated | 0 | 0.0% |
 
 ## ActionScript (v5)
@@ -60,4 +60,4 @@ In lines of code, 341,741 of 438,063 (78.0%) match. What is left is mostly Actio
 
 ## Bug ledger
 
-1 high, 6 medium, 8 low.
+1 high, 7 medium, 8 low.

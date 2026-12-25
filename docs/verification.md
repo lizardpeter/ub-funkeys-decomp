@@ -22,6 +22,9 @@ including exceptions, so the original's own error handling runs. Three things ar
 - Timers and Flash Player: `src/native/lib/Timers.pas`; the test decides when time is up.
 - The texts of Delphi's own error messages, which are only compared up to the colon.
 
+`tests/native/test_hub.py` gives `MegaByte.exe` and our C++ code the same reports from the hub: one for each of the 1,000
+possible figures and about 40,000 others.
+
 ## Flash code: `src/actionscript/`
 
 `tests/swf/match.py` compiles every file and compares the result byte for byte with every movie that has the script. A

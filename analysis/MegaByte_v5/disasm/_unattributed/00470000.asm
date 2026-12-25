@@ -159,12 +159,12 @@ LAB_0047041e:
 ; 00470444  FUN_00470444
   00470444  55                   PUSH EBP
   00470445  8BEC                 MOV EBP,ESP
-  00470447  B90E000000           MOV ECX,0xe
-LAB_0047044c:
-  0047044C  6A00                 PUSH 0x0
-  0047044E  6A00                 PUSH 0x0
-  00470450  49                   DEC ECX
-  00470451  75F9                 JNZ 0x0047044c
+  00470447  81EC70000000         SUB ESP,0x70
+  0047044D  31C9                 XOR ECX,ECX
+  0047044F  90                   NOP
+  00470450  90                   NOP
+  00470451  90                   NOP
+  00470452  90                   NOP
   00470453  53                   PUSH EBX
   00470454  56                   PUSH ESI
   00470455  8BDA                 MOV EBX,EDX
@@ -2155,12 +2155,12 @@ LAB_004719bb:
   004719C0  55                   PUSH EBP
   004719C1  8BEC                 MOV EBP,ESP
   004719C3  51                   PUSH ECX
-  004719C4  B907000000           MOV ECX,0x7
-LAB_004719c9:
-  004719C9  6A00                 PUSH 0x0
-  004719CB  6A00                 PUSH 0x0
-  004719CD  49                   DEC ECX
-  004719CE  75F9                 JNZ 0x004719c9
+  004719C4  81EC38000000         SUB ESP,0x38
+  004719CA  31C9                 XOR ECX,ECX
+  004719CC  90                   NOP
+  004719CD  90                   NOP
+  004719CE  90                   NOP
+  004719CF  90                   NOP
   004719D0  874DFC               XCHG dword ptr [EBP + -0x4],ECX
   004719D3  53                   PUSH EBX
   004719D4  56                   PUSH ESI
@@ -2250,7 +2250,6 @@ LAB_00471ab2:
   00471AD9  0F841A010000         JZ 0x00471bf9
   00471ADF  83F80A               CMP EAX,0xa
   00471AE2  0F8795010000         JA 0x00471c7d
-switchD:
   00471AE8  FF2485EF1A4700       JMP dword ptr [EAX*0x4 + 0x471aef]
 LAB_00471b1b:
   00471B1B  83F812               CMP EAX,0x12
@@ -2273,54 +2272,6 @@ LAB_00471b4b:
   00471B5B  2DEC000000           SUB EAX,0xec
   00471B60  0F840B010000         JZ 0x00471c71
   00471B66  E912010000           JMP 0x00471c7d
-caseD_2:
-  00471B6B  8D45E0               LEA EAX,[EBP + -0x20]
-  00471B6E  0FBF13               MOVSX EDX,word ptr [EBX]
-  00471B71  B1FE                 MOV CL,0xfe
-  00471B73  E810F0FFFF           CALL 0x00470b88
-  00471B78  E908010000           JMP 0x00471c85
-caseD_3:
-  00471B7D  8D45E0               LEA EAX,[EBP + -0x20]
-  00471B80  8B13                 MOV EDX,dword ptr [EBX]
-  00471B82  B1FC                 MOV CL,0xfc
-  00471B84  E8FFEFFFFF           CALL 0x00470b88
-  00471B89  E9F7000000           JMP 0x00471c85
-caseD_4:
-  00471B8E  D903                 FLD float ptr [EBX]
-  00471B90  8D45E0               LEA EAX,[EBP + -0x20]
-  00471B93  E8E8F1FFFF           CALL 0x00470d80
-  00471B98  E9E8000000           JMP 0x00471c85
-caseD_5:
-  00471B9D  DD03                 FLD double ptr [EBX]
-  00471B9F  8D45E0               LEA EAX,[EBP + -0x20]
-  00471BA2  E8D9F1FFFF           CALL 0x00470d80
-  00471BA7  E9D9000000           JMP 0x00471c85
-caseD_6:
-  00471BAC  DF2B                 FILD qword ptr [EBX]
-  00471BAE  8D45E0               LEA EAX,[EBP + -0x20]
-  00471BB1  E8F2F1FFFF           CALL 0x00470da8
-  00471BB6  E9CA000000           JMP 0x00471c85
-caseD_7:
-  00471BBB  DD03                 FLD double ptr [EBX]
-  00471BBD  8D45E0               LEA EAX,[EBP + -0x20]
-  00471BC0  E8BBF1FFFF           CALL 0x00470d80
-  00471BC5  E9BB000000           JMP 0x00471c85
-caseD_8:
-  00471BCA  8D45E0               LEA EAX,[EBP + -0x20]
-  00471BCD  8B13                 MOV EDX,dword ptr [EBX]
-  00471BCF  E864F2FFFF           CALL 0x00470e38
-  00471BD4  E9AC000000           JMP 0x00471c85
-caseD_9:
-  00471BD9  8D45E0               LEA EAX,[EBP + -0x20]
-  00471BDC  8B13                 MOV EDX,dword ptr [EBX]
-  00471BDE  E8B9F2FFFF           CALL 0x00470e9c
-  00471BE3  E99D000000           JMP 0x00471c85
-caseD_a:
-  00471BE8  8D45E0               LEA EAX,[EBP + -0x20]
-  00471BEB  8B13                 MOV EDX,dword ptr [EBX]
-  00471BED  B1FC                 MOV CL,0xfc
-  00471BEF  E894EFFFFF           CALL 0x00470b88
-  00471BF4  E98C000000           JMP 0x00471c85
 LAB_00471bf9:
   00471BF9  8D45E0               LEA EAX,[EBP + -0x20]
   00471BFC  0FB713               MOVZX EDX,word ptr [EBX]
@@ -2376,7 +2327,7 @@ LAB_00471c71:
   00471C74  8B13                 MOV EDX,dword ptr [EBX]
   00471C76  E841F1FFFF           CALL 0x00470dbc
   00471C7B  EB08                 JMP 0x00471c85
-caseD_0:
+LAB_00471c7d:
   00471C7D  8D45E0               LEA EAX,[EBP + -0x20]
   00471C80  E8FBAAFFFF           CALL 0x0046c780
 LAB_00471c85:
@@ -2423,12 +2374,12 @@ LAB_00471ccc:
   00471D0C  55                   PUSH EBP
   00471D0D  8BEC                 MOV EBP,ESP
   00471D0F  51                   PUSH ECX
-  00471D10  B904000000           MOV ECX,0x4
-LAB_00471d15:
-  00471D15  6A00                 PUSH 0x0
-  00471D17  6A00                 PUSH 0x0
-  00471D19  49                   DEC ECX
-  00471D1A  75F9                 JNZ 0x00471d15
+  00471D10  81EC20000000         SUB ESP,0x20
+  00471D16  31C9                 XOR ECX,ECX
+  00471D18  90                   NOP
+  00471D19  90                   NOP
+  00471D1A  90                   NOP
+  00471D1B  90                   NOP
   00471D1C  51                   PUSH ECX
   00471D1D  874DFC               XCHG dword ptr [EBP + -0x4],ECX
   00471D20  53                   PUSH EBX
@@ -2530,7 +2481,6 @@ LAB_00471dec:
   00471E26  0F8412010000         JZ 0x00471f3e
   00471E2C  83F80A               CMP EAX,0xa
   00471E2F  0F8778010000         JA 0x00471fad
-switchD:
   00471E35  FF24853C1E4700       JMP dword ptr [EAX*0x4 + 0x471e3c]
 LAB_00471e68:
   00471E68  83F812               CMP EAX,0x12
@@ -2553,55 +2503,6 @@ LAB_00471e98:
   00471EA8  2DEC000000           SUB EAX,0xec
   00471EAD  0F84F0000000         JZ 0x00471fa3
   00471EB3  E9F5000000           JMP 0x00471fad
-caseD_2:
-  00471EB8  8D45E8               LEA EAX,[EBP + -0x18]
-  00471EBB  E8F0B4FFFF           CALL 0x0046d3b0
-  00471EC0  668903               MOV word ptr [EBX],AX
-  00471EC3  E9E5000000           JMP 0x00471fad
-caseD_3:
-  00471EC8  8D45E8               LEA EAX,[EBP + -0x18]
-  00471ECB  E8E0B4FFFF           CALL 0x0046d3b0
-  00471ED0  8903                 MOV dword ptr [EBX],EAX
-  00471ED2  E9D6000000           JMP 0x00471fad
-caseD_4:
-  00471ED7  8D45E8               LEA EAX,[EBP + -0x18]
-  00471EDA  E831CEFFFF           CALL 0x0046ed10
-  00471EDF  D91B                 FSTP float ptr [EBX]
-  00471EE1  9B                   WAIT
-  00471EE2  E9C6000000           JMP 0x00471fad
-caseD_5:
-  00471EE7  8D45E8               LEA EAX,[EBP + -0x18]
-  00471EEA  E821CEFFFF           CALL 0x0046ed10
-  00471EEF  DD1B                 FSTP double ptr [EBX]
-  00471EF1  9B                   WAIT
-  00471EF2  E9B6000000           JMP 0x00471fad
-caseD_6:
-  00471EF7  8D45E8               LEA EAX,[EBP + -0x18]
-  00471EFA  E86DD7FFFF           CALL 0x0046f66c
-  00471EFF  DF3B                 FISTP qword ptr [EBX]
-  00471F01  9B                   WAIT
-  00471F02  E9A6000000           JMP 0x00471fad
-caseD_7:
-  00471F07  8D45E8               LEA EAX,[EBP + -0x18]
-  00471F0A  E801CEFFFF           CALL 0x0046ed10
-  00471F0F  DD1B                 FSTP double ptr [EBX]
-  00471F11  9B                   WAIT
-  00471F12  E996000000           JMP 0x00471fad
-caseD_8:
-  00471F17  8BC3                 MOV EAX,EBX
-  00471F19  8D55E8               LEA EDX,[EBP + -0x18]
-  00471F1C  E823E5FFFF           CALL 0x00470444
-  00471F21  E987000000           JMP 0x00471fad
-caseD_9:
-  00471F26  8BC3                 MOV EAX,EBX
-  00471F28  8D55E8               LEA EDX,[EBP + -0x18]
-  00471F2B  E8ACEBFFFF           CALL 0x00470adc
-  00471F30  EB7B                 JMP 0x00471fad
-caseD_a:
-  00471F32  8D45E8               LEA EAX,[EBP + -0x18]
-  00471F35  E846BFFFFF           CALL 0x0046de80
-  00471F3A  8903                 MOV dword ptr [EBX],EAX
-  00471F3C  EB6F                 JMP 0x00471fad
 LAB_00471f3e:
   00471F3E  8D45E8               LEA EAX,[EBP + -0x18]
   00471F41  E886C8FFFF           CALL 0x0046e7cc
@@ -2647,7 +2548,7 @@ LAB_00471fa3:
   00471FA3  8BC3                 MOV EAX,EBX
   00471FA5  8D55E8               LEA EDX,[EBP + -0x18]
   00471FA8  E877DDFFFF           CALL 0x0046fd24
-caseD_0:
+LAB_00471fad:
   00471FAD  8D45F8               LEA EAX,[EBP + -0x8]
   00471FB0  8B55FC               MOV EDX,dword ptr [EBP + -0x4]
   00471FB3  E8F0F8FFFF           CALL 0x004718a8

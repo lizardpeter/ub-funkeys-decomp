@@ -158,8 +158,8 @@ void TfMain_FormCreate(int param_1,undefined4 param_2,undefined4 param_3)
   piVar1 = FUN_004018ec(&local_20,extraout_EDX_04,extraout_ECX_03);
   FUN_00496574(&local_1c,s____Config_ini_0049e2df,extraout_ECX_04);
   FUN_0049662c(&local_8,&local_1c,piVar1);
-  piVar1 = (int *)FUN_00402594((int *)&VMT_TIniFile,CONCAT31((int3)((uint)extraout_EDX_05 >> 8),1),
-                               local_20);
+  piVar1 = (int *)TIniFile_Create((int *)&VMT_TIniFile,
+                                  CONCAT31((int3)((uint)extraout_EDX_05 >> 8),1),local_20);
   FUN_004965e8(&local_20,2);
   FUN_004965e8(&local_1c,2);
   piVar4 = FUN_00496574(&local_2c,s_RadicaGame_0049e2ff,extraout_ECX_05);
@@ -197,14 +197,14 @@ void TfMain_FormCreate(int param_1,undefined4 param_2,undefined4 param_3)
     local_4c = *piVar1;
     (**(code **)(*piVar1 + -4))(piVar1,3);
   }
-  FUN_0040448c();
+  InitBands();
   uVar12 = FUN_00401e74();
   uVar12 = FUN_00401ca0(uVar12,extraout_EDX_09,extraout_ECX_15);
-  uVar6 = FUN_00403ecc(uVar12,extraout_EDX_10,extraout_ECX_16,0xe4c,4);
+  uVar6 = FindHid(uVar12,extraout_EDX_10,extraout_ECX_16,0xe4c,4);
   uVar12 = extraout_ECX_17;
   uVar8 = extraout_EDX_11;
   if (DAT_0049ee94 == '\x01') {
-    uVar6 = FUN_0040404c(uVar6,extraout_EDX_11,extraout_ECX_17,0xe4c,4);
+    uVar6 = OpenHid(uVar6,extraout_EDX_11,extraout_ECX_17,0xe4c,4);
     uVar12 = extraout_ECX_18;
     uVar8 = extraout_EDX_12;
   }
@@ -215,7 +215,7 @@ void TfMain_FormCreate(int param_1,undefined4 param_2,undefined4 param_3)
     DAT_004a70a4 = 0;
   }
   else {
-    FUN_00403b88(uVar6,uVar8,uVar12);
+    InitDevice(uVar6,uVar8,uVar12);
   }
   lpWindowName = FUN_0040191c((int *)&DAT_004a7088);
   lpClassName = FUN_0040191c((int *)&DAT_004a7084);
@@ -248,9 +248,9 @@ void TfMain_FormCreate(int param_1,undefined4 param_2,undefined4 param_3)
 }
 
 
-// 00402594  FUN_00402594
+// 00402594  TIniFile_Create
 
-void FUN_00402594(int *param_1,undefined4 param_2,int param_3)
+void TIniFile_Create(int *param_1,undefined4 param_2,int param_3)
 
 {
   int *piVar1;
@@ -324,18 +324,18 @@ void TfMain_tChkGameTimer(int param_1,undefined4 param_2,undefined4 param_3)
     FUN_0043ab3c(*(int *)(param_1 + 0x380),(uint *)*piVar2);
     uVar3 = FUN_004965e8(&local_c,2);
     if ((DAT_0049ee90 == 0) && (DAT_004a70a4 == 0)) {
-      FUN_0040477c(uVar3,extraout_EDX,extraout_ECX_00,1);
+      SendMessageToGame(uVar3,extraout_EDX,extraout_ECX_00,1);
     }
     else if (DAT_0049f024 == '\0') {
       if (DAT_004a72f4 == 0xfff0) {
-        FUN_0040477c(uVar3,extraout_EDX,extraout_ECX_00,5);
+        SendMessageToGame(uVar3,extraout_EDX,extraout_ECX_00,5);
         DAT_0049f020 = DAT_004a72f4;
       }
       else if (DAT_004a72f4 == 0xffff) {
-        FUN_0040477c(uVar3,extraout_EDX,extraout_ECX_00,3);
+        SendMessageToGame(uVar3,extraout_EDX,extraout_ECX_00,3);
       }
       else {
-        FUN_0040477c(uVar3,extraout_EDX,extraout_ECX_00,4);
+        SendMessageToGame(uVar3,extraout_EDX,extraout_ECX_00,4);
         DAT_0049f020 = DAT_004a72f4;
       }
     }
@@ -351,7 +351,7 @@ void TfMain_tChkGameTimer(int param_1,undefined4 param_2,undefined4 param_3)
 void TfMain_FormClose(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  FUN_0040477c(param_1,param_2,param_3,6);
+  SendMessageToGame(param_1,param_2,param_3,6);
   return;
 }
 
@@ -366,8 +366,8 @@ void TfMain_FormDestroy(undefined4 param_1,undefined4 param_2,undefined4 param_3
   undefined4 extraout_EDX;
   
   if (DAT_004a70a4 != 0) {
-    uVar1 = FUN_004038c8(param_1,param_2,param_3,DAT_004a70ac,4);
-    FUN_004038c8(uVar1,extraout_EDX,extraout_ECX,DAT_004a70ac,2);
+    uVar1 = ReadWritePipes(param_1,param_2,param_3,DAT_004a70ac,4);
+    ReadWritePipes(uVar1,extraout_EDX,extraout_ECX,DAT_004a70ac,2);
   }
   return;
 }
@@ -379,16 +379,16 @@ void TfMain_tDebounceTimer(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
   if (DAT_004a72f4 == 0xfff0) {
-    FUN_0040477c(param_1,param_2,param_3,5);
+    SendMessageToGame(param_1,param_2,param_3,5);
     DAT_0049f020 = DAT_004a72f4;
   }
   else if (DAT_004a72f4 == DAT_0049f020) {
     if (DAT_004a72f4 == 0xffff) {
-      FUN_0040477c(param_1,0xffff,param_3,3);
+      SendMessageToGame(param_1,0xffff,param_3,3);
     }
   }
   else {
-    FUN_0040477c(param_1,DAT_004a72f4,param_3,4);
+    SendMessageToGame(param_1,DAT_004a72f4,param_3,4);
     DAT_0049f020 = DAT_004a72f4;
   }
   FUN_004329bc(*(int *)(param_1 + 0x370),'\0');
@@ -408,7 +408,7 @@ void TfMain_tChkHIDTimer(int param_1)
   FUN_004329bc(*(int *)(param_1 + 0x38c),'\0');
   uVar1 = FUN_004329e8(*(int *)(param_1 + 0x38c),10);
   if (DAT_004a70a4 == 0) {
-    FUN_00404360(uVar1,extraout_EDX,extraout_ECX);
+    CheckHid(uVar1,extraout_EDX,extraout_ECX);
     FUN_004329bc(*(int *)(param_1 + 0x38c),'\x01');
   }
   return;

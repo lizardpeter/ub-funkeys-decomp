@@ -59,9 +59,10 @@ class Original:
         self._segments()
         self.names = {}
         self._imports(struct.unpack_from("<I", data, at + 24 + 96 + 8)[0])
-        for wanted, slot in FILLED_IN[build].items():
+        for wanted, slot in FILLED_IN.get(build, {}).items():
             uc.mem_write(slot, struct.pack("<I", next(va for va, name in self.names.items() if name == wanted)))
-        uc.mem_write(TLS_INDEX[build], bytes(4))
+        if build in TLS_INDEX:
+            uc.mem_write(TLS_INDEX[build], bytes(4))
         uc.reg_write(UC_X86_REG_FPCW, 0x1332)  # Delphi's setting for floating point: 64-bit mantissa
         self.sizes = {}
         self.files, self.folders, self.handles, self.error, self.failure = {}, set(), {}, 0, None

@@ -1,4 +1,21 @@
 build	va	name	prototype	kind
+MegaByte_v5	00402594	TIniFile_Create		ours
+MegaByte_v5	00403354	OnDeviceAttach		ours
+MegaByte_v5	004034EC	OnDeviceDetach		ours
+MegaByte_v5	00403664	ReadThread		ours
+MegaByte_v5	00403860	StartReading		ours
+MegaByte_v5	00403888	StopReading		ours
+MegaByte_v5	004038C8	ReadWritePipes		ours
+MegaByte_v5	00403A54	SelectDevice		ours
+MegaByte_v5	00403B88	InitDevice		ours
+MegaByte_v5	00403E00	GetHidPath		ours
+MegaByte_v5	00403ECC	FindHid		ours
+MegaByte_v5	0040404C	OpenHid		ours
+MegaByte_v5	00404174	ReadHid		ours
+MegaByte_v5	00404360	CheckHid		ours
+MegaByte_v5	0040448C	InitBands		ours
+MegaByte_v5	0040455C	ReadFigure		ours
+MegaByte_v5	0040477C	SendMessageToGame		ours
 UBFunkeys_v5	00402844	GetMem	void *(int size)	library
 UBFunkeys_v5	00402864	FreeMem	void(void *p)	library
 UBFunkeys_v5	004029AC	IOCheck	void(void)	library

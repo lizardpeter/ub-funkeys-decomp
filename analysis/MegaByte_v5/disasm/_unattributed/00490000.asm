@@ -12725,12 +12725,12 @@ LAB_0049987f:
   004998A8  55                   PUSH EBP
   004998A9  8BEC                 MOV EBP,ESP
   004998AB  51                   PUSH ECX
-  004998AC  B90F000000           MOV ECX,0xf
-LAB_004998b1:
-  004998B1  6A00                 PUSH 0x0
-  004998B3  6A00                 PUSH 0x0
-  004998B5  49                   DEC ECX
-  004998B6  75F9                 JNZ 0x004998b1
+  004998AC  81EC78000000         SUB ESP,0x78
+  004998B2  31C9                 XOR ECX,ECX
+  004998B4  90                   NOP
+  004998B5  90                   NOP
+  004998B6  90                   NOP
+  004998B7  90                   NOP
   004998B8  874DFC               XCHG dword ptr [EBP + -0x4],ECX
   004998BB  53                   PUSH EBX
   004998BC  894DF4               MOV dword ptr [EBP + -0xc],ECX
@@ -13488,12 +13488,12 @@ LAB_0049a16f:
 ; 0049A1A4  FUN_0049a1a4
   0049A1A4  55                   PUSH EBP
   0049A1A5  8BEC                 MOV EBP,ESP
-  0049A1A7  B90A000000           MOV ECX,0xa
-LAB_0049a1ac:
-  0049A1AC  6A00                 PUSH 0x0
-  0049A1AE  6A00                 PUSH 0x0
-  0049A1B0  49                   DEC ECX
-  0049A1B1  75F9                 JNZ 0x0049a1ac
+  0049A1A7  81EC50000000         SUB ESP,0x50
+  0049A1AD  31C9                 XOR ECX,ECX
+  0049A1AF  90                   NOP
+  0049A1B0  90                   NOP
+  0049A1B1  90                   NOP
+  0049A1B2  90                   NOP
   0049A1B3  51                   PUSH ECX
   0049A1B4  8955F8               MOV dword ptr [EBP + -0x8],EDX
   0049A1B7  8945FC               MOV dword ptr [EBP + -0x4],EAX

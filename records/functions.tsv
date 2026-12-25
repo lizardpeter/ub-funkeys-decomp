@@ -1,4 +1,7 @@
 build	va	status	src	note
+MegaByte_v5	0040448C	matches	src/native/megabyte/Calcid.cpp	
+MegaByte_v5	0040455C	matches	src/native/megabyte/Calcid.cpp	
+MegaByte_v5	0040477C	compiles	src/native/megabyte/Sendmsg.cpp	The texts are tested; finding the window and sending is missing
 UBFunkeys_v5	004069DC	matches	src/native/lib/DelphiText.pas	Tested through TCrypt.LoadFromFile and SaveToFile
 UBFunkeys_v5	00406A88	matches	src/native/lib/DelphiText.pas	Tested through TCrypt.LoadFromFile and SaveToFile
 UBFunkeys_v5	0047C104	compiles	src/native/lib/DelphiText.pas	Only the UTF-8 case with a byte order mark, which is all TCrypt uses; that case is tested

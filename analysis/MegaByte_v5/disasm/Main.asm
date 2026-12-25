@@ -401,7 +401,7 @@ LAB_00402565:
   00402592  5D                   POP EBP
   00402593  C3                   RET
 
-; 00402594  FUN_00402594
+; 00402594  TIniFile_Create
   00402594  55                   PUSH EBP
   00402595  8BEC                 MOV EBP,ESP
   00402597  83C4CC               ADD ESP,-0x34
