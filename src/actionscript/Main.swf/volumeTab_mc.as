@@ -1,1 +1,1 @@
-Object.registerClass("volumeTab_mc",eval("controls.volumeTab.CVolumeTab"));
+#linkage "volumeTab_mc" controls.volumeTab.CVolumeTab

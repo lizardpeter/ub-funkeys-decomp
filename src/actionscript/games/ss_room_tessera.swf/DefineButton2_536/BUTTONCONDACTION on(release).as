@@ -1,4 +1,2 @@
-on(release){
-   _parent.changeState("Music",false);
-   nextFrame();
-}
+_parent.changeState("Music", false);
+nextFrame();

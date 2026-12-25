@@ -1,2 +1,1 @@
-gotoAndStop("explode");
-play();
+gotoAndPlay("explode");

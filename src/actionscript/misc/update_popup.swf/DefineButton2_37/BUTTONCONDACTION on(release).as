@@ -1,3 +1,1 @@
-on(release){
-   this._parent.playGame("4");
-}
+this._parent.playGame("4");

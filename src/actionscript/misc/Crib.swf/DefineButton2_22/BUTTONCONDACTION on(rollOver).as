@@ -1,3 +1,1 @@
-on(rollOver){
-   this.useHandCursor = false;
-}
+this.useHandCursor = false;

@@ -1,7 +1,5 @@
-on(release){
-   if(_root.helpRadicaIsShown)
-   {
-      return undefined;
-   }
-   _root.chooseCharacter("1",this);
+if(_root.helpRadicaIsShown)
+{
+   return;
 }
+_root.chooseCharacter("1", this);

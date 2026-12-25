@@ -1,4 +1,2 @@
-on(release){
-   _parent.g_fClickOfferDrawYes();
-   this.gotoAndStop("waitanswer");
-}
+_parent.g_fClickOfferDrawYes();
+this.gotoAndStop("waitanswer");

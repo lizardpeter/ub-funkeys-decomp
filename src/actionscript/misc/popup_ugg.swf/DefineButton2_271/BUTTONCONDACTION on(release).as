@@ -1,3 +1,1 @@
-on(release){
-   this.code_mc.clickOnMyWorkshop();
-}
+this.code_mc.clickOnMyWorkshop();

@@ -1,3 +1,1 @@
-on(press){
-   this.cannon.gotoAndPlay("ready");
-}
+this.cannon.gotoAndPlay("ready");

@@ -1,1 +1,1 @@
-Object.registerClass("cursor_mc",CCursor);
+#linkage "cursor_mc" CCursor

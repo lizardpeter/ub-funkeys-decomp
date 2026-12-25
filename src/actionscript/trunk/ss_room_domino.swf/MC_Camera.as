@@ -1,1 +1,1 @@
-Object.registerClass("MC_Camera",eval("game.SequenceCamera"));
+#linkage "MC_Camera" game.SequenceCamera

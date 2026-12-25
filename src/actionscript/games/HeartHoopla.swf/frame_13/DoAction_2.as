@@ -1,7 +1,7 @@
 function createSound(soundName)
 {
-   sndCont.createEmptyMovieClip(soundName,numSounds);
-   set(soundName,new Sound(eval("sndCont." + soundName)));
+   sndCont.createEmptyMovieClip(soundName, numSounds);
+   set(soundName, new Sound(eval("sndCont." + soundName)));
    eval(soundName).attachSound(soundName);
    numSounds++;
 }

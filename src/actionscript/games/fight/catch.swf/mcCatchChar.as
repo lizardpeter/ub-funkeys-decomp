@@ -1,1 +1,1 @@
-Object.registerClass("mcCatchChar",MovieChar);
+#linkage "mcCatchChar" MovieChar

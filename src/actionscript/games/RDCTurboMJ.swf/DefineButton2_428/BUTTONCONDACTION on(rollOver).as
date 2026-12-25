@@ -1,3 +1,1 @@
-on(rollOver){
-   _root.sndRollover.start();
-}
+_root.sndRollover.start();

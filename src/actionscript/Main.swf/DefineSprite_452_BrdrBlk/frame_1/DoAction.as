@@ -1,1 +1,1 @@
-mx.skins.ColoredSkinElement.setColorStyle(this,"borderColor");
+mx.skins.ColoredSkinElement.setColorStyle(this, "borderColor");

@@ -1,1 +1,1 @@
-Object.registerClass("MRampTopR",CObstacle);
+#linkage "MRampTopR" CObstacle

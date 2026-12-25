@@ -1,10 +1,8 @@
 stop();
 _parent._btn.enabled = false;
-var i = 1;
-while(i <= 3)
+for(var i = 1; i <= 3; i++)
 {
    this["mc" + i].gotoAndPlay(2);
-   i++;
 }
 mc3.mcPeak.play();
 mc1.mc.mc.play();

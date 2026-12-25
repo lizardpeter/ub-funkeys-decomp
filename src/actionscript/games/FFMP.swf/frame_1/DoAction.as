@@ -4,11 +4,9 @@ trace("_smcStage._url = " + _smcStage._url);
 var aURL = new Array();
 var sMyURL = "";
 aURL = _smcStage._url.split("/");
-var count = 0;
-while(count < aURL.length - 1)
+for(var count = 0; count < aURL.length - 1; count++)
 {
    sMyURL += aURL[count] + "/";
-   count++;
 }
 this._lockroot = true;
 _global.baseURL = sMyURL;

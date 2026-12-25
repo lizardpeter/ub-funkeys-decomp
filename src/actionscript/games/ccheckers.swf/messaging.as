@@ -1,1 +1,1 @@
-Object.registerClass("messaging",eval("arkadium.ArkMc"));
+#linkage "messaging" arkadium.ArkMc

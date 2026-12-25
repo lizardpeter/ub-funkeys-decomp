@@ -9,4 +9,4 @@ _fmt.font = "DefFont_bi";
 this.label_txt.setTextFormat(_fmt);
 this.label_txt.setNewTextFormat(_fmt);
 this.label_txt.embedFonts = true;
-this.label_txt.text = MovieClip(utils.storages.CStaticStorage.getData("APP_ROOT")).MsgMng.getMsgById("label_wait");
+this.label_txt.text = <MovieClip>(utils.storages.CStaticStorage.getData("APP_ROOT")).MsgMng.getMsgById("label_wait");

@@ -1,3 +1,1 @@
-on(rollOver){
-   this.cannon.gotoAndPlay("upy");
-}
+this.cannon.gotoAndPlay("upy");

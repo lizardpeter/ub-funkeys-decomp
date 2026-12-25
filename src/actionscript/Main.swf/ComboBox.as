@@ -1,1 +1,1 @@
-Object.registerClass("ComboBox",eval("mx.controls.ComboBox"));
+#linkage "ComboBox" mx.controls.ComboBox

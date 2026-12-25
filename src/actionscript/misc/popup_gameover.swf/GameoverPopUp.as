@@ -1,1 +1,1 @@
-Object.registerClass("GameoverPopUp",eval("controls.popup.CGameoverPopUp"));
+#linkage "GameoverPopUp" controls.popup.CGameoverPopUp

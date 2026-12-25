@@ -11,9 +11,9 @@ function playIt()
 {
    if(intId == null)
    {
-      intId = setInterval(playSnake,15000);
+      intId = setInterval(playSnake, 15000);
    }
-   setTimeout(this,"playSnake",4000);
+   setTimeout(this, "playSnake", 4000);
 }
 function playSnake()
 {

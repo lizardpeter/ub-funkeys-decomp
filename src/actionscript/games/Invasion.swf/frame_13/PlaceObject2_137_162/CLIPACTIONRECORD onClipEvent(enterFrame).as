@@ -1,3 +1,1 @@
-onClipEvent(enterFrame){
-   ammoleft = _global.myMissleGame.rammo;
-}
+ammoleft = _global.myMissleGame.rammo;

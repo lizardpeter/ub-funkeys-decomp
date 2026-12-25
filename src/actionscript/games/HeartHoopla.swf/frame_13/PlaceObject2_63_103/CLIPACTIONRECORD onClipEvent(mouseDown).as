@@ -1,3 +1,1 @@
-onClipEvent(mouseDown){
-   _global.myPandaGame.mouseOnDuwn();
-}
+_global.myPandaGame.mouseOnDuwn();

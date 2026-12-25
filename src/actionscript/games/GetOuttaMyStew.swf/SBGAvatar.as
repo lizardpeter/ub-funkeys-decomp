@@ -19,7 +19,7 @@ SBGAvatar.prototype.init = function()
 SBGAvatar.prototype.loadAvatar = function(a_url)
 {
    this.strAvatarURL = a_url;
-   loadMovie(this.strAvatarURL,this.mcAvatar);
+   loadMovie(this.strAvatarURL, this.mcAvatar);
 };
 SBGAvatar.prototype.setLeft = function()
 {
@@ -27,7 +27,7 @@ SBGAvatar.prototype.setLeft = function()
    {
       this.mcAvatar._height = 81;
       this.mcAvatar._xscale = 100;
-      this.mcAvatar._x = (- this.mcAvatar._width) / 2;
+      this.mcAvatar._x = -this.mcAvatar._width / 2;
    }
    this.strSide = "left";
 };
@@ -99,4 +99,4 @@ SBGAvatar.prototype.getNameTextFormat = function()
 {
    return this.nameTextFormat;
 };
-Object.registerClass("SBGAvatar",SBGAvatar);
+Object.registerClass("SBGAvatar", SBGAvatar);

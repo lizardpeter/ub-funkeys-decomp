@@ -1,4 +1,2 @@
-on(press){
-   username = user.text;
-   play();
-}
+username = user.text;
+play();

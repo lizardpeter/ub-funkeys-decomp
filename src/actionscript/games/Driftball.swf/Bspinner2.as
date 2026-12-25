@@ -1,1 +1,1 @@
-Object.registerClass("Bspinner2",CSpinner);
+#linkage "Bspinner2" CSpinner

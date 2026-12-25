@@ -1,1 +1,1 @@
-Object.registerClass("F00000103",MovieChar);
+#linkage "F00000103" MovieChar

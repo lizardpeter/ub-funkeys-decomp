@@ -1,1 +1,1 @@
-Object.registerClass("Background 3 button",eval("game.ModeButton"));
+#linkage "Background 3 button" game.ModeButton

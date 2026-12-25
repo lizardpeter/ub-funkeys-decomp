@@ -1,1 +1,1 @@
-Object.registerClass("DataSelector",eval("mx.controls.listclasses.DataSelector"));
+#linkage "DataSelector" mx.controls.listclasses.DataSelector

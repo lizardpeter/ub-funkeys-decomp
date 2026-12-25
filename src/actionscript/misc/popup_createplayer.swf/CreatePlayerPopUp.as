@@ -1,1 +1,1 @@
-Object.registerClass("CreatePlayerPopUp",eval("controls.popup.CCreatePlayerPopUp"));
+#linkage "CreatePlayerPopUp" controls.popup.CCreatePlayerPopUp

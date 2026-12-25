@@ -1,1 +1,1 @@
-Object.registerClass("itemCell_mc",eval("controls.cellRenderer.CLeaderboardItemCell"));
+#linkage "itemCell_mc" controls.cellRenderer.CLeaderboardItemCell

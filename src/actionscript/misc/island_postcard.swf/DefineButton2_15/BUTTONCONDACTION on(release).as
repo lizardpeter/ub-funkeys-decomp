@@ -1,3 +1,1 @@
-on(release){
-   this._parent.onSendClick();
-}
+this._parent.onSendClick();

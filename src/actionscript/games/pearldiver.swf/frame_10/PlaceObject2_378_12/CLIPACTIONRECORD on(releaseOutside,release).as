@@ -1,3 +1,1 @@
-on(releaseOutside,release){
-   _parent.blnBtnDown = false;
-}
+_parent.blnBtnDown = false;

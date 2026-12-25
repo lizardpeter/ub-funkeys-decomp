@@ -1,3 +1,1 @@
-on(rollOver){
-   commet.play();
-}
+commet.play();

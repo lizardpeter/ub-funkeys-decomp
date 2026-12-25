@@ -1,3 +1,1 @@
-onClipEvent(enterFrame){
-   _global.myDarts.moveDart();
-}
+_global.myDarts.moveDart();

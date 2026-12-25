@@ -1,1 +1,1 @@
-Object.registerClass("chatMenu_mc",eval("controls.chat.CChatMenu"));
+#linkage "chatMenu_mc" controls.chat.CChatMenu

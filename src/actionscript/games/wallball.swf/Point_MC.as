@@ -1,1 +1,1 @@
-Object.registerClass("Point_MC",eval("wallball.Point"));
+#linkage "Point_MC" wallball.Point

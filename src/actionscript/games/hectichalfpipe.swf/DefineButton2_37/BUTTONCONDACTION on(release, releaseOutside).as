@@ -1,3 +1,1 @@
-on(release, releaseOutside){
-   this.pressDown = false;
-}
+this.pressDown = false;

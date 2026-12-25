@@ -1,1 +1,1 @@
-Object.registerClass("RoundTimer_MC",eval("wallball.TimeMeter"));
+#linkage "RoundTimer_MC" wallball.TimeMeter

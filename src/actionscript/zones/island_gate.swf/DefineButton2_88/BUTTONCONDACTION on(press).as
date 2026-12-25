@@ -1,3 +1,1 @@
-on(press){
-   this.clickOnHole(btn4,4);
-}
+this.clickOnHole(btn4, 4);

@@ -1,3 +1,1 @@
-on(rollOver){
-   _parent.MyApp.rSoundManager.playRollOverSnd();
-}
+_parent.MyApp.rSoundManager.playRollOverSnd();

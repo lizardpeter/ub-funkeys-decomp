@@ -1,1 +1,1 @@
-Object.registerClass("post_mc",eval("controls.popup.postcard.CPostcardPopUpWindow"));
+#linkage "post_mc" controls.popup.postcard.CPostcardPopUpWindow

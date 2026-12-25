@@ -1,2 +1,1 @@
-gotoAndStop("step2");
-play();
+gotoAndPlay("step2");

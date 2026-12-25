@@ -1,1 +1,1 @@
-Object.registerClass("top_mc",eval("controls.popup.ugg.CTopGameBookmark"));
+#linkage "top_mc" controls.popup.ugg.CTopGameBookmark

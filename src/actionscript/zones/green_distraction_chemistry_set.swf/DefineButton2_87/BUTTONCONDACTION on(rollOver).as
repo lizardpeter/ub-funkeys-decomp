@@ -1,3 +1,1 @@
-on(rollOver){
-   this.rollOverObject();
-}
+this.rollOverObject();

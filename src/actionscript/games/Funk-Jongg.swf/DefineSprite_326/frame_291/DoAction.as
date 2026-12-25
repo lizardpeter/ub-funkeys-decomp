@@ -7,6 +7,5 @@ if(myRandomNum2 < 30)
 }
 else
 {
-   gotoAndStop("away");
-   play();
+   gotoAndPlay("away");
 }

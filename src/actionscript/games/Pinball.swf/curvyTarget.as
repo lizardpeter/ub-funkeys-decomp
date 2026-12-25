@@ -1,1 +1,1 @@
-Object.registerClass("curvyTarget",CObstacle);
+#linkage "curvyTarget" CObstacle

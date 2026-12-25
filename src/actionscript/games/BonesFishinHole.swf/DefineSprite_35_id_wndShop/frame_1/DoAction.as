@@ -1,2 +1,1 @@
-gotoAndStop("mc_wndRound");
-play();
+gotoAndPlay("mc_wndRound");

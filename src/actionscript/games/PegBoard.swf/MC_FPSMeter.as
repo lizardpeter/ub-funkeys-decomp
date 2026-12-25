@@ -1,1 +1,1 @@
-Object.registerClass("MC_FPSMeter",eval("arkadium.FPSMeter"));
+#linkage "MC_FPSMeter" arkadium.FPSMeter

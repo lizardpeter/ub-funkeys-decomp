@@ -1,3 +1,1 @@
-on(release){
-   clickOnIt();
-}
+clickOnIt();

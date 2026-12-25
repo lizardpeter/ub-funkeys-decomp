@@ -1,1 +1,1 @@
-Object.registerClass("mcSuccessMessage",eval("com.arkadium.pch.objects.messages.CSuccessMessage"));
+#linkage "mcSuccessMessage" com.arkadium.pch.objects.messages.CSuccessMessage

@@ -1,1 +1,1 @@
-_parent._parent.enemyHitCheck(400,375,3);
+_parent._parent.enemyHitCheck(400, 375, 3);

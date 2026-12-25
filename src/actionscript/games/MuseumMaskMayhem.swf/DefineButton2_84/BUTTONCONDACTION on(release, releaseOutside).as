@@ -1,4 +1,2 @@
-on(release, releaseOutside){
-   _parent.pressButton();
-   play();
-}
+_parent.pressButton();
+play();

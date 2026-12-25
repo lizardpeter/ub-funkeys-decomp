@@ -1,3 +1,1 @@
-on(release){
-   this._parent.closeLoadCrib();
-}
+this._parent.closeLoadCrib();

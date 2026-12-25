@@ -1,3 +1,1 @@
-on(rollOver){
-   ufo.play();
-}
+ufo.play();

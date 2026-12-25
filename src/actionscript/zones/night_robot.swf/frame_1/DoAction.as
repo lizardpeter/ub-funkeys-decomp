@@ -15,7 +15,7 @@ function playIt()
    mc_robot.mc_head.mc_light.gotoAndPlay(1);
 }
 stop();
-var loop_sfx = this.attachMovie("soundfx_mc","fteller_electricity_loop_sfx",this.getNextHighestDepth());
+var loop_sfx = this.attachMovie("soundfx_mc", "fteller_electricity_loop_sfx", this.getNextHighestDepth());
 this.loop_sfx.init("fteller_electricity_loop");
 this._parent._parent.addSFXSound(this.loop_sfx);
 stopIt();

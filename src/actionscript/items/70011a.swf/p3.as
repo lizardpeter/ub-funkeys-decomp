@@ -1,1 +1,1 @@
-Object.registerClass("p3",eval("controls.converting.ModeButton"));
+#linkage "p3" controls.converting.ModeButton

@@ -1,3 +1,1 @@
-on(release){
-   this._parent.onLobbyRelease();
-}
+this._parent.onLobbyRelease();

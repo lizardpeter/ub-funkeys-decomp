@@ -1,1 +1,1 @@
-Object.registerClass("native_mc",CNative);
+#linkage "native_mc" CNative

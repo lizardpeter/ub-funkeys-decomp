@@ -1,7 +1,6 @@
 if(getTimer() - numStartInterval < 1000)
 {
-   gotoAndStop("loop");
-   play();
+   gotoAndPlay("loop");
 }
 else
 {
@@ -12,7 +11,7 @@ else
    }
    else
    {
-      var numType = Number(_parent.g_strGameType.substr(1,1));
+      var numType = Number(_parent.g_strGameType.substr(1, 1));
       if(numType == 2 || numType == 3)
       {
          _parent.g_fSendStep("<scoreboard><gameranswer answer=\"0\"/></scoreboard>");

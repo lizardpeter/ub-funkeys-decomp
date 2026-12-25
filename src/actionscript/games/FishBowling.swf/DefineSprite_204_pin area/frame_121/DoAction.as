@@ -1,4 +1,4 @@
 if(wx2)
 {
-   _parent.loud(i,false,"knock6",12);
+   _parent.loud(i, false, "knock6", 12);
 }

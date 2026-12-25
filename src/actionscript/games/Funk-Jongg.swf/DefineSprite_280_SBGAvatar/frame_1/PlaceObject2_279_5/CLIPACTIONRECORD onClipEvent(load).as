@@ -1,3 +1,1 @@
-onClipEvent(load){
-   _parent.onLoadAvatar(this);
-}
+_parent.onLoadAvatar(this);

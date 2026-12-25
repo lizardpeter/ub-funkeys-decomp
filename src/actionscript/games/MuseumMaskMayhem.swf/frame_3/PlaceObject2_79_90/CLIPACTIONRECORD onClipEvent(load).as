@@ -1,3 +1,1 @@
-onClipEvent(load){
-   this.swapDepths(9999);
-}
+this.swapDepths(9999);

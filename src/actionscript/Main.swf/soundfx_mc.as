@@ -1,1 +1,1 @@
-Object.registerClass("soundfx_mc",CSoundFX);
+#linkage "soundfx_mc" CSoundFX

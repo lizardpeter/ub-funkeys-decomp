@@ -1,1 +1,1 @@
-Object.registerClass("mcHelp",eval("grid.HelpView"));
+#linkage "mcHelp" grid.HelpView

@@ -1,19 +1,17 @@
-onClipEvent(enterFrame){
-   numTotal = _parent.getBytesTotal();
-   numLoaded = _parent.getBytesLoaded();
-   numPercent = Math.floor(numLoaded * 100 / numTotal);
-   this.gotoAndStop(numPercent);
-   if(numPercent < 10)
-   {
-      strL = "0" + numPercent;
-   }
-   else
-   {
-      strL = numPercent;
-   }
-   _parent.strLoaded = strL + "%";
-   if(numPercent >= 100)
-   {
-      _parent.play();
-   }
+numTotal = _parent.getBytesTotal();
+numLoaded = _parent.getBytesLoaded();
+numPercent = Math.floor(numLoaded * 100 / numTotal);
+this.gotoAndStop(numPercent);
+if(numPercent < 10)
+{
+   strL = "0" + numPercent;
+}
+else
+{
+   strL = numPercent;
+}
+_parent.strLoaded = strL + "%";
+if(numPercent >= 100)
+{
+   _parent.play();
 }

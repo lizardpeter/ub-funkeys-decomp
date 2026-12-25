@@ -1,0 +1,46 @@
+class data.CGame extends data.CDataObject
+{
+   function CGame(dataMng, xml)
+   {
+      super(dataMng);
+      this.id = "";
+      this.url = "";
+      this.name = "";
+      this.iconurl = "";
+      this.help = "";
+      this.as3 = "";
+      this.mp = "0";
+      this.a1plugin_url = "";
+      this.pid = "";
+      this.sPID = "";
+      this.zone = "";
+      this.series = "1";
+      this.chat = false;
+      this.setData(xml);
+   }
+   function setData(xml)
+   {
+      this.xmlData = xml;
+      this.id = utils.xml.CXMLUtils.getAttributeAsString(xml, "id", this.id);
+      this.url = utils.xml.CXMLUtils.getAttributeAsString(xml, "url", this.url);
+      this.name = utils.xml.CXMLUtils.getAttributeAsString(xml, "name", this.name).toUpperCase();
+      this.iconurl = utils.xml.CXMLUtils.getAttributeAsString(xml, "iconurl", this.iconurl);
+      this.as3 = utils.xml.CXMLUtils.getAttributeAsString(xml, "iconurl", this.as3);
+      this.mp = utils.xml.CXMLUtils.getAttributeAsString(xml, "mp", this.mp);
+      this.a1plugin_url = utils.xml.CXMLUtils.getAttributeAsString(xml, "a1p", this.a1plugin_url);
+      this.pid = utils.xml.CXMLUtils.getAttributeAsString(xml, "pid", this.pid);
+      if(this.mp == "1" && this.pid != "")
+      {
+         this.sPID = String(utils.storages.CStaticStorage.getData(this.pid));
+      }
+      this.zone = utils.xml.CXMLUtils.getAttributeAsString(xml, "zone", this.zone);
+      this.series = utils.xml.CXMLUtils.getAttributeAsString(xml, "series", this.series);
+      var _loc3_ = utils.xml.CXMLUtils.findChildByName(xml, "access", true);
+      if(_loc3_ != null)
+      {
+         this.setAccess(_loc3_);
+      }
+      var _loc4_ = utils.xml.CXMLUtils.findChildByName(xml, "txt", true);
+      this.help = _loc4_ == null ? this.help : _loc4_.firstChild.nodeValue.toString().toUpperCase();
+   }
+}

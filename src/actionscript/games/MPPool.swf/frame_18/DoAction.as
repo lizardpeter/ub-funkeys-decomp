@@ -5,6 +5,6 @@ if(_bFirstGame)
 }
 if(waitingForOpponent == undefined)
 {
-   attachMovie("waitingForOpponent","waitingForOpponent",UtilsClasses.CDepthManager.nWaitingForOpponentDepth);
+   attachMovie("waitingForOpponent", "waitingForOpponent", UtilsClasses.CDepthManager.nWaitingForOpponentDepth);
 }
 play();

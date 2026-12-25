@@ -1,3 +1,1 @@
-on(release){
-   this.cannon.gotoAndPlay("shoty");
-}
+this.cannon.gotoAndPlay("shoty");

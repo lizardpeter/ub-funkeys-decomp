@@ -1,3 +1,1 @@
-on(release){
-   _root.gotoAndStop("game");
-}
+_root.gotoAndStop("game");

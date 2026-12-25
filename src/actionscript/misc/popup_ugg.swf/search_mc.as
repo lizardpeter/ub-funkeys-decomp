@@ -1,1 +1,1 @@
-Object.registerClass("search_mc",eval("controls.popup.ugg.CSearchGameBookmark"));
+#linkage "search_mc" controls.popup.ugg.CSearchGameBookmark

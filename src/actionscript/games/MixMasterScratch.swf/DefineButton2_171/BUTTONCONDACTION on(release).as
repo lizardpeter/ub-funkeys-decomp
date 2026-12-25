@@ -1,5 +1,2 @@
-on(release){
-   gotoAndStop("IntroFrame");
-   play();
-   _root.sndBtn.start();
-}
+gotoAndPlay("IntroFrame");
+_root.sndBtn.start();

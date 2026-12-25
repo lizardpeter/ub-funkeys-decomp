@@ -1,1 +1,1 @@
-Object.registerClass("mcSpinMessage",eval("com.arkadium.pch.objects.messages.CSpinAgainMessage"));
+#linkage "mcSpinMessage" com.arkadium.pch.objects.messages.CSpinAgainMessage

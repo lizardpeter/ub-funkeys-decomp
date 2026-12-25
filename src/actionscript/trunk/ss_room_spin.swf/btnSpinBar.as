@@ -1,1 +1,1 @@
-Object.registerClass("btnSpinBar",eval("com.arkadium.pch.objects.CSpinBar"));
+#linkage "btnSpinBar" com.arkadium.pch.objects.CSpinBar

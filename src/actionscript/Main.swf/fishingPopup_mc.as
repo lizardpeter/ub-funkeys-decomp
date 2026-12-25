@@ -1,1 +1,1 @@
-Object.registerClass("fishingPopup_mc",eval("controls.popup.fishing.CFishingPopUp"));
+#linkage "fishingPopup_mc" controls.popup.fishing.CFishingPopUp

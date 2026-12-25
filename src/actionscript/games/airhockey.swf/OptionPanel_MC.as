@@ -1,1 +1,1 @@
-Object.registerClass("OptionPanel_MC",eval("airhockey.OptionsPanel"));
+#linkage "OptionPanel_MC" airhockey.OptionsPanel

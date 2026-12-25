@@ -1,1 +1,1 @@
-Object.registerClass("imagepreloader",eval("mummy_3d_match.game.PreloaderPanel"));
+#linkage "imagepreloader" mummy_3d_match.game.PreloaderPanel

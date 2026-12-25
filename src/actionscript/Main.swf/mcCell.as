@@ -1,1 +1,1 @@
-Object.registerClass("mcCell",eval("controls.cellRenderer.CTableListCell"));
+#linkage "mcCell" controls.cellRenderer.CTableListCell

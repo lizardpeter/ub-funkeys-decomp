@@ -1,3 +1,1 @@
-on(rollOver){
-   trace(this);
-}
+trace(this);

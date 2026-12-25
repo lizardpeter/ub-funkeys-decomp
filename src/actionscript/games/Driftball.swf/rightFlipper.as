@@ -1,1 +1,1 @@
-Object.registerClass("rightFlipper",CFlipper);
+#linkage "rightFlipper" CFlipper

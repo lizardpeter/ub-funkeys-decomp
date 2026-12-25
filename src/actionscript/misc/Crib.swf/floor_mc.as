@@ -1,1 +1,1 @@
-Object.registerClass("floor_mc",eval("crib.CFloor"));
+#linkage "floor_mc" crib.CFloor

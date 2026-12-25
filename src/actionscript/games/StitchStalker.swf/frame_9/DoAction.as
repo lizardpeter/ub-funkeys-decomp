@@ -1,2 +1,1 @@
-gotoAndStop("game");
-play();
+gotoAndPlay("game");

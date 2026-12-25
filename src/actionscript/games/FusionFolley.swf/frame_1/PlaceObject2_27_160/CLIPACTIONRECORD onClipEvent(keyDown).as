@@ -1,3 +1,1 @@
-onClipEvent(keyDown){
-   _global.myVolleyBall.pressKey(Key.getCode());
-}
+_global.myVolleyBall.pressKey(Key.getCode());

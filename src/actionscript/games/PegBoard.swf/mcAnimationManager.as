@@ -1,1 +1,1 @@
-Object.registerClass("mcAnimationManager",eval("game.AnimationManager"));
+#linkage "mcAnimationManager" game.AnimationManager

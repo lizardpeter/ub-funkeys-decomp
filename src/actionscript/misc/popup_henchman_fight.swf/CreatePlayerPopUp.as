@@ -1,1 +1,1 @@
-Object.registerClass("CreatePlayerPopUp",eval("controls.popup.fight.CHenchmanPopUp"));
+#linkage "CreatePlayerPopUp" controls.popup.fight.CHenchmanPopUp

@@ -1,3 +1,1 @@
-on(release){
-   _parent.g_fXMLGameFinished();
-}
+_parent.g_fXMLGameFinished();

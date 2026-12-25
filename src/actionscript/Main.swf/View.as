@@ -1,1 +1,1 @@
-Object.registerClass("View",eval("mx.core.View"));
+#linkage "View" mx.core.View

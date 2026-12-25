@@ -1,1 +1,1 @@
-Object.registerClass("milestonePopUp_mc",eval("controls.popup.milestone.CMilestonePopUp"));
+#linkage "milestonePopUp_mc" controls.popup.milestone.CMilestonePopUp

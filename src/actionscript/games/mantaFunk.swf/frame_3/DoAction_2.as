@@ -1,1 +1,1 @@
-g_fSetGameSize(800,600);
+g_fSetGameSize(800, 600);

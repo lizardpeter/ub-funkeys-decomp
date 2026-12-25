@@ -1,2 +1,1 @@
-gotoAndStop("lit lantern loop state");
-play();
+gotoAndPlay("lit lantern loop state");

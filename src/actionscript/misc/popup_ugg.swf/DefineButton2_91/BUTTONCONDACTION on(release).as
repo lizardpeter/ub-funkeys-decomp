@@ -1,3 +1,1 @@
-on(release){
-   this._parent.onCbSelect(1);
-}
+this._parent.onCbSelect(1);

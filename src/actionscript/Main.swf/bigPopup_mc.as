@@ -1,1 +1,1 @@
-Object.registerClass("bigPopup_mc",CPopup);
+#linkage "bigPopup_mc" CPopup

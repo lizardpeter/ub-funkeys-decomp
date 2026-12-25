@@ -1,1 +1,1 @@
-Object.registerClass("MC_EndPanel",eval("ChineseCheckers.EndPanel"));
+#linkage "MC_EndPanel" ChineseCheckers.EndPanel

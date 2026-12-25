@@ -1,1 +1,1 @@
-mx.skins.ColoredSkinElement.setColorStyle(this,"buttonColor");
+mx.skins.ColoredSkinElement.setColorStyle(this, "buttonColor");

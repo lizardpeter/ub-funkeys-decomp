@@ -1,3 +1,1 @@
-on(press){
-   _root.scoreboard._x = -1200;
-}
+_root.scoreboard._x = -1200;

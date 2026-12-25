@@ -1,1 +1,1 @@
-Object.registerClass("MC_MoviePanel",MoviePanel);
+#linkage "MC_MoviePanel" MoviePanel

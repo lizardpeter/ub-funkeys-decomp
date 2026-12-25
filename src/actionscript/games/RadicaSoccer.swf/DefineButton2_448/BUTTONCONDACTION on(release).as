@@ -1,3 +1,1 @@
-on(release){
-   _root._parent.showHelp();
-}
+_root._parent.showHelp();

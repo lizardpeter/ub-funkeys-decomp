@@ -1,3 +1,1 @@
-on(release){
-   grape.play();
-}
+grape.play();

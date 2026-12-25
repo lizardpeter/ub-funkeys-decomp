@@ -1,1 +1,1 @@
-Object.registerClass("WinPanel_MC",eval("whackmouse.WinPanel"));
+#linkage "WinPanel_MC" whackmouse.WinPanel

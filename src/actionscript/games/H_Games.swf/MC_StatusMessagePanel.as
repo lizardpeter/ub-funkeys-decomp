@@ -1,1 +1,1 @@
-Object.registerClass("MC_StatusMessagePanel",eval("game.StatusMessagePanel"));
+#linkage "MC_StatusMessagePanel" game.StatusMessagePanel

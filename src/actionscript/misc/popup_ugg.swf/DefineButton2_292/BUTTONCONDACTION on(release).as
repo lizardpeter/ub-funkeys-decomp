@@ -1,3 +1,1 @@
-on(release){
-   this.code_mc.clickOnEditGame();
-}
+this.code_mc.clickOnEditGame();

@@ -1,3 +1,1 @@
-on(release){
-   this._parent._parent.clickOnClose();
-}
+this._parent._parent.clickOnClose();

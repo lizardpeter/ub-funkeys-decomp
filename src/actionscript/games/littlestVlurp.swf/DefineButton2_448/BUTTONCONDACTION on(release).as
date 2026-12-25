@@ -1,3 +1,1 @@
-on(release){
-   _root.helpMessageOk();
-}
+_root.helpMessageOk();

@@ -1,1 +1,1 @@
-Object.registerClass("UIObject",eval("mx.core.UIObject"));
+#linkage "UIObject" mx.core.UIObject

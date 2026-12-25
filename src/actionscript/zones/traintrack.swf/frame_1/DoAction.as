@@ -3,8 +3,8 @@ function runTrain()
    clearInterval(this.init);
    if(this._parent.isVisible != null && this._parent.isVisible == false)
    {
-      this.init = setInterval(this,"runTrain",this.startMove);
-      return undefined;
+      this.init = setInterval(this, "runTrain", this.startMove);
+      return;
    }
    if(this.flag == false)
    {
@@ -36,4 +36,4 @@ var flag;
 var init;
 var startMove;
 this.startMove = Number(random(60000) + 120000);
-this.init = setInterval(this,"runTrain",this.startMove);
+this.init = setInterval(this, "runTrain", this.startMove);

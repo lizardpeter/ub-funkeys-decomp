@@ -1,3 +1,1 @@
-on(release){
-   lemon.play();
-}
+lemon.play();

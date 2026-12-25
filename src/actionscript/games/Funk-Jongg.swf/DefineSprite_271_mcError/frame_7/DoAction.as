@@ -1,7 +1,6 @@
 if(getTimer() - numStartInterval < 3000)
 {
-   gotoAndStop("loop");
-   play();
+   gotoAndPlay("loop");
 }
 else
 {

@@ -1,1 +1,1 @@
-Object.registerClass("mcGarageRoom",eval("crib.CGarageRoom"));
+#linkage "mcGarageRoom" crib.CGarageRoom

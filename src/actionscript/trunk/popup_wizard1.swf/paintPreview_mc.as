@@ -1,1 +1,1 @@
-Object.registerClass("paintPreview_mc",eval("controls.popup.trunk.CPaintPreview"));
+#linkage "paintPreview_mc" controls.popup.trunk.CPaintPreview

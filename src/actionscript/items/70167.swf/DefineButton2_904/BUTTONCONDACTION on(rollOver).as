@@ -1,3 +1,1 @@
-on(rollOver){
-   rocket.play();
-}
+rocket.play();

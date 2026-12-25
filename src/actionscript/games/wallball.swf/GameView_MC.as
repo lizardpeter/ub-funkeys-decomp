@@ -1,1 +1,1 @@
-Object.registerClass("GameView_MC",eval("wallball.GameView"));
+#linkage "GameView_MC" wallball.GameView

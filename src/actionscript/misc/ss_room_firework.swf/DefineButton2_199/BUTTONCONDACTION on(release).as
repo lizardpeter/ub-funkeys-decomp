@@ -1,3 +1,1 @@
-on(release){
-   this.f04.play();
-}
+this.f04.play();

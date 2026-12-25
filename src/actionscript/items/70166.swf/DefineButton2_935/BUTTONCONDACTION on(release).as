@@ -1,3 +1,1 @@
-on(release){
-   orange.play();
-}
+orange.play();

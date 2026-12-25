@@ -1,3 +1,1 @@
-on(rollOut){
-   _root.bHelpRollOver = false;
-}
+_root.bHelpRollOver = false;

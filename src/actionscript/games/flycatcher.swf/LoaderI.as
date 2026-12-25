@@ -1,1 +1,1 @@
-Object.registerClass("LoaderI",eval("UtilsClasses.LoaderI"));
+#linkage "LoaderI" UtilsClasses.LoaderI

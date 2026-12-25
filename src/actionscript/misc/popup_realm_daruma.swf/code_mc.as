@@ -1,1 +1,1 @@
-Object.registerClass("code_mc",eval("controls.popup.distractions.CDarumaPopUpWindow"));
+#linkage "code_mc" controls.popup.distractions.CDarumaPopUpWindow

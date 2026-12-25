@@ -1,6 +1,6 @@
 var scr = this._parent._parent;
-trans_lb.setStyle("borderStyle","solid");
-trans_lb.setStyle("borderColor",0);
+trans_lb.setStyle("borderStyle", "solid");
+trans_lb.setStyle("borderColor", 0);
 trans_lb.cellRenderer = "transactionCell_mc";
 trans_lb.hScrollPolicy = "off";
 trans_lb.vScrollPolicy = "off";

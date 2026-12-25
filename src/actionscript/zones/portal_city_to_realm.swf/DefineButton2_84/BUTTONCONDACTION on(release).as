@@ -1,3 +1,1 @@
-on(release){
-   this._parent.clickOnPortal();
-}
+this._parent.clickOnPortal();

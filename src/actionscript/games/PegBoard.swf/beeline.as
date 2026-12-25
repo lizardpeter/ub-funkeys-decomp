@@ -1,1 +1,1 @@
-Object.registerClass("beeline",eval("game.Bee"));
+#linkage "beeline" game.Bee

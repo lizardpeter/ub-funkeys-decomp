@@ -1,3 +1,1 @@
-on(release){
-   _parent._parent.fReleaseWastePile();
-}
+_parent._parent.fReleaseWastePile();

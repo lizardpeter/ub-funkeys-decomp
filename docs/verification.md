@@ -14,21 +14,11 @@ files, files cut at every length, and random keys. Files whose last byte makes t
 
 ## Flash code: `src/actionscript/`
 
-Compiled again and compared byte for byte with every movie that has the script: `tests/swf/match.py`. FFDec does the
-compiling. The comparison reads the byte code itself, because FFDec returns cached code after a change.
+`tests/swf/match.py` compiles every file and compares the result byte for byte with every movie that has the script. A
+script counts only if all its copies are identical. FFDec just takes the byte code out of the movies; the compiler is ours
+(`docs/as2c.md`).
 
-FFDec compiles some things unlike Macromedia's compiler. `Recompile.java` corrects these, found by comparing:
-
-- Zero is written as a double, not as an integer.
-- The table of strings contains all strings of a script if any is used twice; otherwise there is no table.
-
-Still to do, and the reason most large classes do not match yet:
-
-- `x++` and `x--` have instructions of their own.
-- `var x;` without a value produces no code.
-- A parameter that is never used gets no register, and a function that needs none is written the old way.
-- Registers are given out in another order.
-- Two negations in a row in a condition are left out.
-- A class in a package is reached by its package name, without `_global`.
+The source comes from our decompiler, so a match proves that it says the same as the original, not that Mattel's own source
+looked like it: names of local variables, types and comments are gone.
 
 ActionScript 3 (the Paradox Green games) needs another compiler and is not covered.

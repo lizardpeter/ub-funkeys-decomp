@@ -1,3 +1,1 @@
-on(press){
-   _parent.GameWorld.Instance.ShutDown();
-}
+_parent.GameWorld.Instance.ShutDown();

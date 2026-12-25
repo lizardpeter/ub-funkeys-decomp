@@ -1,3 +1,1 @@
-on(release){
-   this._parent.closeRadica();
-}
+this._parent.closeRadica();

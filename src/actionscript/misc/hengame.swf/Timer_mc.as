@@ -1,1 +1,1 @@
-Object.registerClass("Timer_mc",TimerClass);
+#linkage "Timer_mc" TimerClass

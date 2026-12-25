@@ -1,3 +1,1 @@
-on(release){
-   _parent._parent.gamePause(false);
-}
+_parent._parent.gamePause(false);

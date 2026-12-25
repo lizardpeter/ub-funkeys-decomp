@@ -1,1 +1,1 @@
-Object.registerClass("driveinPopup_mc",eval("controls.popup.CDriveinPopUp"));
+#linkage "driveinPopup_mc" controls.popup.CDriveinPopUp

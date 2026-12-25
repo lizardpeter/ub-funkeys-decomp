@@ -1,4 +1,2 @@
-on(rollOver){
-   _root.sndMouseover.start();
-   this.gotoAndStop(2);
-}
+_root.sndMouseover.start();
+this.gotoAndStop(2);

@@ -1,3 +1,1 @@
-on(release){
-   this.code_mc.clickOnClose();
-}
+this.code_mc.clickOnClose();

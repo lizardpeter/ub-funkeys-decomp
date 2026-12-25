@@ -1,1 +1,1 @@
-Object.registerClass("Cookie_MC",eval("wallball.CookieClip"));
+#linkage "Cookie_MC" wallball.CookieClip

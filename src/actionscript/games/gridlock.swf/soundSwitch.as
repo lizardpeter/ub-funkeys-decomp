@@ -1,1 +1,1 @@
-Object.registerClass("soundSwitch",eval("arkadium.SoundBtn"));
+#linkage "soundSwitch" arkadium.SoundBtn

@@ -34,8 +34,7 @@ if(_nGameMode == 0)
 }
 mcWaitingForResponse._x = 1000;
 initClickBackground();
-var i = 0;
-while(i < _aIdFaces.length)
+for(var i = 0; i < _aIdFaces.length; i++)
 {
    if(_sUserAvatar == _aIdFaces[i])
    {
@@ -45,5 +44,4 @@ while(i < _aIdFaces.length)
    {
       enemyFace.gotoAndStop(_sOpponentAvatar);
    }
-   i++;
 }

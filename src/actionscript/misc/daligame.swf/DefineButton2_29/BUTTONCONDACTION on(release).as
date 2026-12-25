@@ -1,3 +1,1 @@
-on(release){
-   this._parent._parent._parent.closeHelp();
-}
+this._parent._parent._parent.closeHelp();

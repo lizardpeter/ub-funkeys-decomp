@@ -1,9 +1,7 @@
-onClipEvent(mouseMove){
-   if(this._parent.blnActive)
+if(this._parent.blnActive)
+{
+   if(!this.hitTest(_root._xmouse, _root._ymouse) && !this._parent._parent.hitTest(_root._xmouse, _root._ymouse))
    {
-      if(!this.hitTest(_root._xmouse,_root._ymouse) && !this._parent._parent.hitTest(_root._xmouse,_root._ymouse))
-      {
-         this._parent.onCloseMenu();
-      }
+      this._parent.onCloseMenu();
    }
 }

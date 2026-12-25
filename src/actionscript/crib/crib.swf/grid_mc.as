@@ -1,1 +1,1 @@
-Object.registerClass("grid_mc",eval("grid.CGrid"));
+#linkage "grid_mc" grid.CGrid

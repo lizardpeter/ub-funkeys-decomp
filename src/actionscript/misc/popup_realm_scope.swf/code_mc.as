@@ -1,1 +1,1 @@
-Object.registerClass("code_mc",eval("controls.popup.distractions.telescope.CTelescopePopUpWindow"));
+#linkage "code_mc" controls.popup.distractions.telescope.CTelescopePopUpWindow

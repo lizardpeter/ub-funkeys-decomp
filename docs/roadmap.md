@@ -3,8 +3,8 @@
 1. **Done:** version 5.0 verified file by file, version 1 discs unpacked and compared ([builds](builds.md)); native programs through Ghidra with their
    original class, method and unit names; all Flash code decompiled; the interface between them
    ([native-interface](native-interface.md)); the data file format ([rdf](rdf.md)).
-2. **Compile like Macromedia's compiler** so that the large classes match too ([verification](verification.md) has the
-   list), starting with the shared ones in `Main.swf`.
+2. **Done, except 24 scripts:** all ActionScript 1 and 2 code compiles back to the original bytes ([as2c](as2c.md) has our
+   compiler and what is left).
 3. **Trace what 5.0 added** to the interface: ActionScript 3 window, multiplayer (`Arkone` server), Funkey Trunk, updater.
 4. **Native side:** attribute the remaining game units (`analysis/UBFunkeys_v5/delphi/units.txt`, names starting with `u`), then reconstruct them as was done for `TCrypt`. Read
    the hub protocol in `MegaByte.exe`.

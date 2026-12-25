@@ -4,6 +4,5 @@ if(_parent.blnEnemyBytesLoaded != true)
 }
 else
 {
-   gotoAndStop("fight");
-   play();
+   gotoAndPlay("fight");
 }

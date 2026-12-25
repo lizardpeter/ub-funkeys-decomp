@@ -1,2 +1,2 @@
 stop();
-this.getMessage("end",this.msg_txt);
+this.getMessage("end", this.msg_txt);

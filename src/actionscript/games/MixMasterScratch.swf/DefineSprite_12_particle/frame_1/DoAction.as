@@ -1,21 +1,17 @@
 temp = random(3) + 1;
 if(temp == 1)
 {
-   gotoAndStop("1");
-   play();
+   gotoAndPlay("1");
 }
 else if(temp == 2)
 {
-   gotoAndStop("2");
-   play();
+   gotoAndPlay("2");
 }
 else if(temp == 3)
 {
-   gotoAndStop("3");
-   play();
+   gotoAndPlay("3");
 }
 else if(temp == 4)
 {
-   gotoAndStop("4");
-   play();
+   gotoAndPlay("4");
 }

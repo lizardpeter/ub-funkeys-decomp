@@ -1,13 +1,11 @@
-on(release){
-   _root.sndBtn.start();
-   sndBtn.setVolume(0);
-   _parent.soundMC.setVolume(0);
-   _parent.sndWrong.setVolume(0);
-   _parent.sndMouseover.setVolume(0);
-   _parent.sndIntro.setVolume(0);
-   _parent.myAwsomeness.setVolume(0);
-   _parent.myMiss.setVolume(0);
-   _parent.musicName.setVolume(0);
-   _parent.setScore(points);
-   _parent.gameOver(points);
-}
+_root.sndBtn.start();
+sndBtn.setVolume(0);
+_parent.soundMC.setVolume(0);
+_parent.sndWrong.setVolume(0);
+_parent.sndMouseover.setVolume(0);
+_parent.sndIntro.setVolume(0);
+_parent.myAwsomeness.setVolume(0);
+_parent.myMiss.setVolume(0);
+_parent.musicName.setVolume(0);
+_parent.setScore(points);
+_parent.gameOver(points);

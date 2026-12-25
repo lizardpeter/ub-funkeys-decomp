@@ -1,1 +1,1 @@
-Object.registerClass("mcHelpWindow",eval("game.HelpView"));
+#linkage "mcHelpWindow" game.HelpView

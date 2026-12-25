@@ -1,3 +1,1 @@
-on(release){
-   this.nextScreen();
-}
+this.nextScreen();

@@ -6,22 +6,22 @@ class Trace
    }
    static function info($message)
    {
-      out("[ info ]  " + $message);
+      Trace.out("[ info ]  " + $message);
    }
    static function wrapper($message)
    {
-      out("[ wrapper ]  " + $message);
+      Trace.out("[ wrapper ]  " + $message);
    }
    static function toWrapper($message)
    {
-      out("[ to wrapper ]  " + $message);
+      Trace.out("[ to wrapper ]  " + $message);
    }
    static function error($message)
    {
-      out("[ error ]  " + $message);
+      Trace.out("[ error ]  " + $message);
    }
    static function out($message)
    {
-      lcOut.send("_FlashLogger","writeLog",$message.toString());
+      Trace.lcOut.send("_FlashLogger", "writeLog", $message.toString());
    }
 }

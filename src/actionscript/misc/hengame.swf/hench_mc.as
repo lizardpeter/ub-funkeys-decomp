@@ -1,1 +1,1 @@
-Object.registerClass("hench_mc",Hench);
+#linkage "hench_mc" Hench

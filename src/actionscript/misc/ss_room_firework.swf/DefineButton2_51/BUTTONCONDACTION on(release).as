@@ -1,3 +1,1 @@
-on(release){
-   this.gotoAndStop(6);
-}
+this.gotoAndStop(6);

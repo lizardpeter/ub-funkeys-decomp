@@ -1,1 +1,1 @@
-Object.registerClass("funkey1",People);
+#linkage "funkey1" People

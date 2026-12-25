@@ -1,5 +1,4 @@
 if(this.isHit == false)
 {
-   gotoAndStop("hide");
-   play();
+   gotoAndPlay("hide");
 }

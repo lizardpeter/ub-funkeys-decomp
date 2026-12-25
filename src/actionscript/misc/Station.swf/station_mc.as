@@ -1,1 +1,1 @@
-Object.registerClass("station_mc",eval("rooms.CStation"));
+#linkage "station_mc" rooms.CStation

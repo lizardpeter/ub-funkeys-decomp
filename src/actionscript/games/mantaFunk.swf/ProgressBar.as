@@ -1,1 +1,1 @@
-Object.registerClass("ProgressBar",eval("mx.controls.ProgressBar"));
+#linkage "ProgressBar" mx.controls.ProgressBar

@@ -1,1 +1,1 @@
-Object.registerClass("UIComponent",eval("mx.core.UIComponent"));
+#linkage "UIComponent" mx.core.UIComponent

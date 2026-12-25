@@ -1,1 +1,1 @@
-Object.registerClass("buddyCell_mc",eval("controls.cellRenderer.CBuddyListCell"));
+#linkage "buddyCell_mc" controls.cellRenderer.CBuddyListCell

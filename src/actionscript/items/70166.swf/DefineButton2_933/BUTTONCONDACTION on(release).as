@@ -1,3 +1,1 @@
-on(release){
-   mango.play();
-}
+mango.play();

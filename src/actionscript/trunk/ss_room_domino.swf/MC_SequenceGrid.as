@@ -1,1 +1,1 @@
-Object.registerClass("MC_SequenceGrid",eval("game.SequenceGrid"));
+#linkage "MC_SequenceGrid" game.SequenceGrid

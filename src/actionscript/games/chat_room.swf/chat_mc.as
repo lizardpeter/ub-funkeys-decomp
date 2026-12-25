@@ -1,1 +1,1 @@
-Object.registerClass("chat_mc",eval("rooms.CChatRoom"));
+#linkage "chat_mc" rooms.CChatRoom

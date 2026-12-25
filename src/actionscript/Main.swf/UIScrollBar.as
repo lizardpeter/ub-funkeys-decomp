@@ -1,1 +1,1 @@
-Object.registerClass("UIScrollBar",eval("mx.controls.UIScrollBar"));
+#linkage "UIScrollBar" mx.controls.UIScrollBar

@@ -1,3 +1,1 @@
-onClipEvent(load){
-   this.isPlaying = false;
-}
+this.isPlaying = false;

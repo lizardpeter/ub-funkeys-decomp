@@ -1,1 +1,1 @@
-Object.registerClass("hoodwinkPopup_mc",eval("controls.popup.artifakts.CArtifaktsPopUp"));
+#linkage "hoodwinkPopup_mc" controls.popup.artifakts.CArtifaktsPopUp

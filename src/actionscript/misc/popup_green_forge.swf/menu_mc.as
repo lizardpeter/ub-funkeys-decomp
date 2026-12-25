@@ -1,1 +1,1 @@
-Object.registerClass("menu_mc",eval("controls.popup.distractions.forge.CForgeMenuContainer"));
+#linkage "menu_mc" controls.popup.distractions.forge.CForgeMenuContainer

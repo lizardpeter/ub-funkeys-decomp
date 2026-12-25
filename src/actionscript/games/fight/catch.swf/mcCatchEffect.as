@@ -1,1 +1,1 @@
-Object.registerClass("mcCatchEffect",MovieEffects);
+#linkage "mcCatchEffect" MovieEffects

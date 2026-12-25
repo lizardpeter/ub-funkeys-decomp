@@ -1,1 +1,1 @@
-Object.registerClass("ComboDownArrowDisabled",eval("mx.controls.SimpleButton"));
+#linkage "ComboDownArrowDisabled" mx.controls.SimpleButton

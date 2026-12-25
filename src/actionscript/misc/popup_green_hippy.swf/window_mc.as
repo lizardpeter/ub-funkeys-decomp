@@ -1,1 +1,1 @@
-Object.registerClass("window_mc",eval("controls.popup.distractions.CTriviaPopUpWindow"));
+#linkage "window_mc" controls.popup.distractions.CTriviaPopUpWindow

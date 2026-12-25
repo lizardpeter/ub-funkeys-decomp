@@ -1,1 +1,1 @@
-Object.registerClass("livingRoom_id",eval("crib.CLivingRoom"));
+#linkage "livingRoom_id" crib.CLivingRoom

@@ -1,1 +1,1 @@
-Object.registerClass("Border",eval("mx.skins.Border"));
+#linkage "Border" mx.skins.Border

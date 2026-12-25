@@ -1,3 +1,1 @@
-on(release, releaseOutside){
-   _parent.onBtnOk_click(this);
-}
+_parent.onBtnOk_click(this);

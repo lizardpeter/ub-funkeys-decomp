@@ -1,4 +1,2 @@
-on(release){
-   _parent._parent._parent.MyApp.rSoundManager.playClickSnd();
-   prevFrame();
-}
+_parent._parent._parent.MyApp.rSoundManager.playClickSnd();
+prevFrame();

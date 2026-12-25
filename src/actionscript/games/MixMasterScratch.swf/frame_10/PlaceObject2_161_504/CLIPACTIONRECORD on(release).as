@@ -1,7 +1,5 @@
-on(release){
-   _root.sndBtn.start();
-   blnChallenge = false;
-   points = 0;
-   _root.skillLevel = 2;
-   _parent.gotoAndPlay("ChooseKeysFrame");
-}
+_root.sndBtn.start();
+blnChallenge = false;
+points = 0;
+_root.skillLevel = 2;
+_parent.gotoAndPlay("ChooseKeysFrame");

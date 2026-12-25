@@ -1,3 +1,1 @@
-on(release){
-   greenapple.play();
-}
+greenapple.play();

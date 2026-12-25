@@ -1,3 +1,1 @@
-onClipEvent(load){
-   this.pearlShow_mc._visible = false;
-}
+this.pearlShow_mc._visible = false;

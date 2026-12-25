@@ -1,4 +1,2 @@
-on(release){
-   this.play();
-   this.fireball.play();
-}
+this.play();
+this.fireball.play();

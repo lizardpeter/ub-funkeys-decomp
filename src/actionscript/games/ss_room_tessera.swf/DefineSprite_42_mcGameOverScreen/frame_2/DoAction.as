@@ -10,7 +10,7 @@ endContainer.g_numScore = g_numScore;
 if(_parent.crypto == 2 || _parent.crypto == 0)
 {
    _parent.endContainerHolder = endContainer;
-   _parent.xmlGameEnd.load(_parent.gameEndSubmitUrl + "?params=" + _parent.TEAEncrypt("freePlayID=" + _parent.freeplayid + "&score=" + endContainer.g_numScore + "&timeStamp=" + _parent.timeStamp,_parent.tKey));
+   _parent.xmlGameEnd.load(_parent.gameEndSubmitUrl + "?params=" + _parent.TEAEncrypt("freePlayID=" + _parent.freeplayid + "&score=" + endContainer.g_numScore + "&timeStamp=" + _parent.timeStamp, _parent.tKey));
 }
 else
 {

@@ -1,1 +1,1 @@
-Object.registerClass("ballEmitter",CBallEmitter);
+#linkage "ballEmitter" CBallEmitter

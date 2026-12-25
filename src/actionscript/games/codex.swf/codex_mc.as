@@ -1,1 +1,1 @@
-Object.registerClass("codex_mc",eval("controls.popup.library.CLibraryPopUp"));
+#linkage "codex_mc" controls.popup.library.CLibraryPopUp

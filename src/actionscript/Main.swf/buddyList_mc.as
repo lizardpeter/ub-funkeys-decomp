@@ -1,1 +1,1 @@
-Object.registerClass("buddyList_mc",eval("controls.chat.CChatBuddyListTab"));
+#linkage "buddyList_mc" controls.chat.CChatBuddyListTab

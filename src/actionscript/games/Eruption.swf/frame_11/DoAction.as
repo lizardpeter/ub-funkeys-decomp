@@ -14,7 +14,7 @@ function show()
    cur++;
    if(cur <= save.length - 1)
    {
-      tID = setInterval(down,a);
+      tID = setInterval(down, a);
       a = 200;
    }
    else
@@ -30,7 +30,7 @@ function down()
    trace("b" + save[cur]);
    eval("b" + save[cur]).volcan.gotoAndPlay(2);
    eval("mel" + save[cur]).start();
-   tID = setInterval(up,200);
+   tID = setInterval(up, 200);
 }
 function up()
 {
@@ -85,7 +85,7 @@ b0.btVolcan.onPress = function()
 {
    if(flag || flag1)
    {
-      return undefined;
+      return;
    }
    this._parent.volcan.gotoAndPlay(2);
    a = 1200;
@@ -93,7 +93,7 @@ b0.btVolcan.onPress = function()
    if(save[cur] != 0)
    {
       gameOver();
-      return undefined;
+      return;
    }
    mel0.start();
    cur++;
@@ -108,7 +108,7 @@ b1.btVolcan.onPress = function()
    trace(this);
    if(flag || flag1)
    {
-      return undefined;
+      return;
    }
    this._parent.volcan.gotoAndPlay(2);
    a = 1200;
@@ -116,7 +116,7 @@ b1.btVolcan.onPress = function()
    if(save[cur] != 1)
    {
       gameOver();
-      return undefined;
+      return;
    }
    cur++;
    mel1.start();
@@ -130,7 +130,7 @@ b2.btVolcan.onPress = function()
 {
    if(flag || flag1)
    {
-      return undefined;
+      return;
    }
    this._parent.volcan.gotoAndPlay(2);
    a = 1200;
@@ -138,7 +138,7 @@ b2.btVolcan.onPress = function()
    if(save[cur] != 2)
    {
       gameOver();
-      return undefined;
+      return;
    }
    cur++;
    mel2.start();
@@ -152,7 +152,7 @@ b3.btVolcan.onPress = function()
 {
    if(flag || flag1)
    {
-      return undefined;
+      return;
    }
    this._parent.volcan.gotoAndPlay(2);
    a = 1200;
@@ -160,7 +160,7 @@ b3.btVolcan.onPress = function()
    if(save[cur] != 3)
    {
       gameOver();
-      return undefined;
+      return;
    }
    cur++;
    mel3.start();
@@ -174,7 +174,7 @@ b4.btVolcan.onPress = function()
 {
    if(flag || flag1)
    {
-      return undefined;
+      return;
    }
    this._parent.volcan.gotoAndPlay(2);
    a = 1200;
@@ -182,7 +182,7 @@ b4.btVolcan.onPress = function()
    if(save[cur] != 4)
    {
       gameOver();
-      return undefined;
+      return;
    }
    cur++;
    mel4.start();
@@ -196,7 +196,7 @@ b5.btVolcan.onPress = function()
 {
    if(flag || flag1)
    {
-      return undefined;
+      return;
    }
    this._parent.volcan.gotoAndPlay(2);
    a = 1200;
@@ -204,7 +204,7 @@ b5.btVolcan.onPress = function()
    if(save[cur] != 5)
    {
       gameOver();
-      return undefined;
+      return;
    }
    cur++;
    mel5.start();
@@ -218,7 +218,7 @@ b6.btVolcan.onPress = function()
 {
    if(flag || flag1)
    {
-      return undefined;
+      return;
    }
    this._parent.volcan.gotoAndPlay(2);
    a = 1200;
@@ -226,7 +226,7 @@ b6.btVolcan.onPress = function()
    if(save[cur] != 6)
    {
       gameOver();
-      return undefined;
+      return;
    }
    cur++;
    mel6.start();
@@ -240,7 +240,7 @@ b7.btVolcan.onPress = function()
 {
    if(flag || flag1)
    {
-      return undefined;
+      return;
    }
    this._parent.volcan.gotoAndPlay(2);
    a = 1200;
@@ -248,7 +248,7 @@ b7.btVolcan.onPress = function()
    if(save[cur] != 7)
    {
       gameOver();
-      return undefined;
+      return;
    }
    cur++;
    mel7.start();

@@ -1,1 +1,1 @@
-Object.registerClass("MC_IntroPanel",eval("grid.IntroPanel"));
+#linkage "MC_IntroPanel" grid.IntroPanel

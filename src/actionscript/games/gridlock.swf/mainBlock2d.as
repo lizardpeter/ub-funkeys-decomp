@@ -1,1 +1,1 @@
-Object.registerClass("mainBlock2d",eval("grid.CMovedObject"));
+#linkage "mainBlock2d" grid.CMovedObject

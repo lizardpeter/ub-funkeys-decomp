@@ -1,1 +1,1 @@
-Object.registerClass("Puck",eval("airhockey.Puck"));
+#linkage "Puck" airhockey.Puck

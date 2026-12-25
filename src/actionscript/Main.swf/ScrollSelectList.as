@@ -1,1 +1,1 @@
-Object.registerClass("ScrollSelectList",eval("mx.controls.listclasses.ScrollSelectList"));
+#linkage "ScrollSelectList" mx.controls.listclasses.ScrollSelectList

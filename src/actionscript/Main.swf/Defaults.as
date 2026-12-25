@@ -1,1 +1,1 @@
-Object.registerClass("Defaults",eval("mx.skins.halo.Defaults"));
+#linkage "Defaults" mx.skins.halo.Defaults

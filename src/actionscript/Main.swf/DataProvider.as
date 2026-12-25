@@ -1,1 +1,1 @@
-Object.registerClass("DataProvider",eval("mx.controls.listclasses.DataProvider"));
+#linkage "DataProvider" mx.controls.listclasses.DataProvider

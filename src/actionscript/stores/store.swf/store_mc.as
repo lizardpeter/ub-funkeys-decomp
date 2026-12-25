@@ -1,1 +1,1 @@
-Object.registerClass("store_mc",CStore);
+#linkage "store_mc" CStore

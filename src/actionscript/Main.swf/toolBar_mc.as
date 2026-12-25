@@ -1,1 +1,1 @@
-Object.registerClass("toolBar_mc",CToolBar);
+#linkage "toolBar_mc" CToolBar

@@ -1,1 +1,1 @@
-Object.registerClass("TextArea",eval("mx.controls.TextArea"));
+#linkage "TextArea" mx.controls.TextArea

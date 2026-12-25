@@ -1,1 +1,1 @@
-Object.registerClass("Rotate button",eval("game.ModeButton"));
+#linkage "Rotate button" game.ModeButton

@@ -1,1 +1,1 @@
-Object.registerClass("centerRampTopL",CObstacle);
+#linkage "centerRampTopL" CObstacle

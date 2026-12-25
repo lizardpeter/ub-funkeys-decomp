@@ -1,1 +1,1 @@
-Object.registerClass("enemyEdge",eval("ScissorsClasses.EnemyEdge"));
+#linkage "enemyEdge" ScissorsClasses.EnemyEdge

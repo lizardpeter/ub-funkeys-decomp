@@ -1,3 +1,2 @@
 _parent._parent.addHangPoints();
-gotoAndStop("midDWFrame");
-play();
+gotoAndPlay("midDWFrame");

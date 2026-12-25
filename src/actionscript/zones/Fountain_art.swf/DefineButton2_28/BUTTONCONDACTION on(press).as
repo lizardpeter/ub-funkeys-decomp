@@ -1,4 +1,2 @@
-on(press){
-   _parent.clickOnBtn("brown");
-   this.gotoAndPlay("on");
-}
+_parent.clickOnBtn("brown");
+this.gotoAndPlay("on");

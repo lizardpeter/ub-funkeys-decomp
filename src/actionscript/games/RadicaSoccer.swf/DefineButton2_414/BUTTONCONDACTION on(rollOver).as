@@ -1,3 +1,1 @@
-on(rollOver){
-   _root.rolloverSound1.start();
-}
+_root.rolloverSound1.start();

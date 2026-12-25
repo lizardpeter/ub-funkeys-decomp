@@ -1,3 +1,1 @@
-on(release){
-   this._parent.owner.clickOnTalisman(this);
-}
+this._parent.owner.clickOnTalisman(this);

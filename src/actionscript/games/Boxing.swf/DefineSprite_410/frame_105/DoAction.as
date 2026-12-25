@@ -1,1 +1,1 @@
-strikeMc._visible = _parent.heroHitCheck(390,350,3);
+strikeMc._visible = _parent.heroHitCheck(390, 350, 3);

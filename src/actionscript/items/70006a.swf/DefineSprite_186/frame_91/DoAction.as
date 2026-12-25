@@ -1,8 +1,7 @@
 if(this._parent.nRepeat != null && this._parent.nRepeat > 0)
 {
    this._parent.nRepeat--;
-   gotoAndStop("idle3");
-   play();
+   gotoAndPlay("idle3");
 }
 else
 {

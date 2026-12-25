@@ -1,7 +1,6 @@
 if(this._parent.isPlaying == true)
 {
-   gotoAndStop("play");
-   play();
+   gotoAndPlay("play");
 }
 else
 {

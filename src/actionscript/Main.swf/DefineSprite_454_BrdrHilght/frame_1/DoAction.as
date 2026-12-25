@@ -1,1 +1,1 @@
-mx.skins.ColoredSkinElement.setColorStyle(this,"highlightColor");
+mx.skins.ColoredSkinElement.setColorStyle(this, "highlightColor");

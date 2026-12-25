@@ -1,3 +1,1 @@
-on(release){
-   this._parent.clickOnLeaveGame();
-}
+this._parent.clickOnLeaveGame();

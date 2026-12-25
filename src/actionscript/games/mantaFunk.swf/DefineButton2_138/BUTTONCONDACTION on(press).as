@@ -1,3 +1,1 @@
-on(press){
-   _root.instructions._x = -1200;
-}
+_root.instructions._x = -1200;

@@ -1,4 +1,2 @@
-on(release){
-   play();
-   trace("PRESS");
-}
+play();
+trace("PRESS");

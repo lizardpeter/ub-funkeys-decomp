@@ -1,1 +1,1 @@
-Object.registerClass("mcCheckBox",eval("com.arkadium.pch.components.checkBox.CCheckBox"));
+#linkage "mcCheckBox" com.arkadium.pch.components.checkBox.CCheckBox

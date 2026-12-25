@@ -1,1 +1,1 @@
-Object.registerClass("mcWheel",eval("com.arkadium.pch.objects.CTokenField"));
+#linkage "mcWheel" com.arkadium.pch.objects.CTokenField

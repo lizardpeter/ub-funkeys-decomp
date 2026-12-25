@@ -1,1 +1,1 @@
-Object.registerClass("item_mc",CItem);
+#linkage "item_mc" CItem

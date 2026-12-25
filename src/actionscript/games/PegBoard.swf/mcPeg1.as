@@ -1,1 +1,1 @@
-Object.registerClass("mcPeg1",eval("game.Peg"));
+#linkage "mcPeg1" game.Peg

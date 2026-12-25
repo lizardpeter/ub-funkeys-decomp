@@ -1,3 +1,1 @@
-on(press){
-   _parent.clickOnKey("csharp");
-}
+_parent.clickOnKey("csharp");

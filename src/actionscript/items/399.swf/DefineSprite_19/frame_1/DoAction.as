@@ -1,10 +1,8 @@
 stop();
 _parent._btn.enabled = true;
-var i = 1;
-while(i <= 3)
+for(var i = 1; i <= 3; i++)
 {
    this["mc" + i].stop();
-   i++;
 }
 mc3.mcPeak.stop();
 mc1.mc.mc.stop();

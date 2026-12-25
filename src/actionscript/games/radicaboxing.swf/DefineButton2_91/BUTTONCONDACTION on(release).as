@@ -1,3 +1,1 @@
-on(release){
-   _parent._parent.startButton();
-}
+_parent._parent.startButton();

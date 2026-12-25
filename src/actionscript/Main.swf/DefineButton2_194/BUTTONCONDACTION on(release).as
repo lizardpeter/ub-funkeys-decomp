@@ -1,3 +1,1 @@
-on(release){
-   this.onSaveProfileClick();
-}
+this.onSaveProfileClick();

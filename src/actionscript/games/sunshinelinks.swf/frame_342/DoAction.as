@@ -1,12 +1,10 @@
 _root.clearField();
 _root.mcBall._visible = false;
-_root.createText(_root.numKick,_root.numDone);
+_root.createText(_root.numKick, _root.numDone);
 var count = 0;
-var i = 0;
-while(i < 18)
+for(var i = 0; i < 18; i++)
 {
    count += _root.arrPoint[i];
-   i++;
 }
 _root.setTable();
 _root.mcPresent._visible = true;
@@ -26,4 +24,4 @@ var i = 0;
 stop();
 var testXML = new XML();
 trace("points" + _root.finalScore);
-testXML.load(gameEndSubmitUrl + "?params=" + TEAEncrypt("freePlayID=" + freeplayid + "&score=" + _root.finalScore + "&timeStamp=" + timeStamp,tKey));
+testXML.load(gameEndSubmitUrl + "?params=" + TEAEncrypt("freePlayID=" + freeplayid + "&score=" + _root.finalScore + "&timeStamp=" + timeStamp, tKey));

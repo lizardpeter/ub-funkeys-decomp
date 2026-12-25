@@ -1,7 +1,7 @@
 function playIt()
 {
    clearInterval(checkInt);
-   checkInt = setInterval(checkBittyPos,1000);
+   checkInt = setInterval(checkBittyPos, 1000);
 }
 function stopIt()
 {
@@ -28,6 +28,6 @@ var blnAllowPlay = true;
 var zone = this._parent._parent;
 var grid = zone.grid_mc;
 var bitty = zone.bitty_mc;
-var crd = {x:360,y:322};
+var crd = {x: 360, y: 322};
 this.localToGlobal(crd);
 var baseNode = grid.getNodeAtCrd(crd);

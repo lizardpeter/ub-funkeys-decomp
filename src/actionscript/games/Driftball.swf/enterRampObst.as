@@ -1,1 +1,1 @@
-Object.registerClass("enterRampObst",CObstacle);
+#linkage "enterRampObst" CObstacle

@@ -1,6 +1,6 @@
 function initialized()
 {
-   setTimeout(this,"ready",3000);
+   setTimeout(this, "ready", 3000);
 }
 function ready()
 {
@@ -8,7 +8,7 @@ function ready()
    this.loading_mc._visible = false;
 }
 stop();
-this._parent.showLoadMessage(this.loading_mc.load_txt,"ssl_elevator_load");
+this._parent.showLoadMessage(this.loading_mc.load_txt, "ssl_elevator_load");
 if(this.oParams == null)
 {
    this.onEnterFrame = function()

@@ -1,3 +1,1 @@
-on(release){
-   this.code_mc.clickOnChallFriends();
-}
+this.code_mc.clickOnChallFriends();

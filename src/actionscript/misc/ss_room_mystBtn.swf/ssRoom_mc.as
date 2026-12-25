@@ -1,1 +1,1 @@
-Object.registerClass("ssRoom_mc",eval("rooms.CSSMystBtnRoom"));
+#linkage "ssRoom_mc" rooms.CSSMystBtnRoom

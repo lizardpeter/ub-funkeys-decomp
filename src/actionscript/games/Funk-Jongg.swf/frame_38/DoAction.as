@@ -1,4 +1,4 @@
-numCountDown = - Math.floor((getTimer() - numStartCountDown) / 1000);
+numCountDown = -Math.floor((getTimer() - numStartCountDown) / 1000);
 if(numCountDown > 0)
 {
    strCountDown = "0" + String(numCountDown);

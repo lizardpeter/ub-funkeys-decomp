@@ -1,3 +1,1 @@
-on(release){
-   this.clickOnLogin();
-}
+this.clickOnLogin();

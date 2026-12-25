@@ -1,1 +1,1 @@
-Object.registerClass("MC_GameView",eval("grid.GameView"));
+#linkage "MC_GameView" grid.GameView

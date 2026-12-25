@@ -1,1 +1,1 @@
-Object.registerClass("leftKickerAux",CObstacle);
+#linkage "leftKickerAux" CObstacle

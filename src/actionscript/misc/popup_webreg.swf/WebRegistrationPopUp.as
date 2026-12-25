@@ -1,1 +1,1 @@
-Object.registerClass("WebRegistrationPopUp",eval("controls.popup.CWebRegistrationPopUp"));
+#linkage "WebRegistrationPopUp" controls.popup.CWebRegistrationPopUp

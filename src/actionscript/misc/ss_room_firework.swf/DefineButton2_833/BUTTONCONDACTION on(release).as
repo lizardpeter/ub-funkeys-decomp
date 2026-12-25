@@ -1,3 +1,1 @@
-on(release){
-   this.firsty1.play();
-}
+this.firsty1.play();

@@ -1,3 +1,1 @@
-on(release){
-   gotoAndStop("leaderBoardFrame");
-}
+gotoAndStop("leaderBoardFrame");

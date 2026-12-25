@@ -1,1 +1,1 @@
-Object.registerClass("tn_mc",eval("controls.popup.ugg.CUGGPreview"));
+#linkage "tn_mc" controls.popup.ugg.CUGGPreview

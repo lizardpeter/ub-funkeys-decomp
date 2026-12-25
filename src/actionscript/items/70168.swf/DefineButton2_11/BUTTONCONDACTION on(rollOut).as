@@ -1,6 +1,4 @@
-on(rollOut){
-   if(_root._bFlag == false)
-   {
-      gotoAndStop("upy");
-   }
+if(_root._bFlag == false)
+{
+   gotoAndStop("upy");
 }

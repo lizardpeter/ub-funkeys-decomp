@@ -1,3 +1,1 @@
-on(release, releaseOutside){
-   this.gotoAndPlay("release");
-}
+this.gotoAndPlay("release");

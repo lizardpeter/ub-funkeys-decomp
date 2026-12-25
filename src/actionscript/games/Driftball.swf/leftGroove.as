@@ -1,1 +1,1 @@
-Object.registerClass("leftGroove",CObstacle);
+#linkage "leftGroove" CObstacle

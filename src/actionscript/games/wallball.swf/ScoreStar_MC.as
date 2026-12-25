@@ -1,1 +1,1 @@
-Object.registerClass("ScoreStar_MC",eval("wallball.ScoreStar"));
+#linkage "ScoreStar_MC" wallball.ScoreStar

@@ -1,3 +1,1 @@
-on(release){
-   this._parent.initHero(true);
-}
+this._parent.initHero(true);

@@ -1,1 +1,1 @@
-Object.registerClass("code_mc",eval("controls.popup.trunk.CJammerPopUp"));
+#linkage "code_mc" controls.popup.trunk.CJammerPopUp

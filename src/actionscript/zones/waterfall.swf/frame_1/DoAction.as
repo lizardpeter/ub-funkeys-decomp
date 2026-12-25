@@ -9,6 +9,6 @@ function stopIt()
    this.gotoAndStop(1);
 }
 stop();
-var waterfall_mc = this.attachMovie("soundfx_mc","waterfall_mc",this.getNextHighestDepth());
-this.waterfall_mc.init("waterfall",false);
+var waterfall_mc = this.attachMovie("soundfx_mc", "waterfall_mc", this.getNextHighestDepth());
+this.waterfall_mc.init("waterfall", false);
 this._parent._parent.addSFXSound(this.waterfall_mc);

@@ -1,2 +1,2 @@
 stop();
-setTimeout(this,"play",2000);
+setTimeout(this, "play", 2000);

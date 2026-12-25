@@ -1,3 +1,1 @@
-on(press){
-   _parent.blnBtnDown = true;
-}
+_parent.blnBtnDown = true;

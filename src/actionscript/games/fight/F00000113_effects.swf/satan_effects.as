@@ -1,1 +1,1 @@
-Object.registerClass("satan_effects",MovieEffects);
+#linkage "satan_effects" MovieEffects

@@ -1,1 +1,1 @@
-Object.registerClass("tailFunckey_mc",TailFunckey);
+#linkage "tailFunckey_mc" TailFunckey

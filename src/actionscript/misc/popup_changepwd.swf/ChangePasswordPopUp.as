@@ -1,1 +1,1 @@
-Object.registerClass("ChangePasswordPopUp",eval("controls.popup.CChangePasswordPopUp"));
+#linkage "ChangePasswordPopUp" controls.popup.CChangePasswordPopUp

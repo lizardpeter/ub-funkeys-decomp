@@ -1,1 +1,1 @@
-Object.registerClass("Bridge",eval("game.SequenceClip"));
+#linkage "Bridge" game.SequenceClip

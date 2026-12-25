@@ -1,3 +1,1 @@
-onClipEvent(load){
-   this.stop();
-}
+this.stop();

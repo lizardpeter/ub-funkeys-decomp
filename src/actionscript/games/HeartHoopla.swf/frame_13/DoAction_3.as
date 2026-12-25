@@ -1,0 +1,198 @@
+function u_fStartGame()
+{
+   var _loc3_ = _global;
+   g_fSetSoundOn();
+   gameOff = false;
+   dishFrame = 6;
+   mcTimer.timerWarning = fTimerWarning;
+   mcTimer.timesRunOut = GameOver;
+   mcTimer.timeBonus = fTimeBonus;
+   mcTimer.startTimer();
+   g_blnGameStarted = true;
+   g_blnPlayEnable = true;
+   tail = new Vector2d(_loc3_.myPandaGame.arw._x, _loc3_.myPandaGame.arw._y);
+   _loc3_.myPandaGame.parent_b1._visible = false;
+   _loc3_.myPandaGame.parent_b2._visible = false;
+   _loc3_.myPandaGame.parent_b3._visible = false;
+   _loc3_.myPandaGame.parent_b4._visible = false;
+   _loc3_.myPandaGame.parent_b5._visible = false;
+   _loc3_.myPandaGame.parent_b6._visible = false;
+   _loc3_.myPandaGame.parent_b7._visible = false;
+   _loc3_.myPandaGame.fld.globalToLocal(tail);
+   for(var _loc2_ = 0; _loc2_ < n_rows + 2; _loc2_++)
+   {
+      a[_loc2_] = new Array(n_columns);
+   }
+   for(_loc2_ = 0; _loc2_ < n_rows + 2; _loc2_++)
+   {
+      for(_loc1_ = 0; _loc1_ < n_columns + 2; _loc1_++)
+      {
+         a[_loc2_][_loc1_] = new Object();
+         a[_loc2_][_loc1_].sel = new Boolean(false);
+         a[_loc2_][_loc1_].free = new Boolean(true);
+      }
+   }
+   arw.g_b.gotoAndStop(1);
+   var arr_ball = new Array();
+   bb1 = false;
+   bb2 = false;
+   bb3 = false;
+   bomb1.theBomb._visible = true;
+   bomb2.theBomb._visible = true;
+   bomb3.theBomb._visible = true;
+   restart_init(current_level);
+   state = false;
+   _loc3_.myPandaGame.attachMovie("shotWallWindow", "shtWllWnd", 110000);
+   _loc3_.myPandaGame.shtWllWnd._x = 175;
+   _loc3_.myPandaGame.shtWllWnd._y = 150;
+   _loc3_.myPandaGame.colorWall.body.play();
+   initBomb = function()
+   {
+      bombLoaded = true;
+      removeMovieClip("_global.myPandaGame.ball" + ready_col + ready_id);
+      ready_col = 7;
+      arw.g_b.g_b2.nextBall.gotoAndStop(ready_col + 1);
+      cur_frm = ready_col + 1;
+      var _loc1_ = ready_col;
+      duplicateMovieClip("_global.myPandaGame.parent_b" + _loc1_, "ball" + _loc1_ + id, id);
+      setProperty("ball" + _loc1_ + id, _x, v.x);
+      setProperty("ball" + _loc1_ + id, _y, v.y);
+      setProperty("ball" + _loc1_ + id, _visible, false);
+      ready_id = id;
+      id++;
+      setProperty("_global.myPandaGame.ball" + ready_col + ready_id, _x, _global.myPandaGame.arw._x);
+      setProperty("_global.myPandaGame.ball" + ready_col + ready_id, _y, _global.myPandaGame.arw._y);
+      arr_ball.push("ball" + _loc1_ + id);
+   };
+}
+function u_fInitGame()
+{
+   blnGameStart = true;
+   numOriginalSeed = g_numRandomSeed;
+   _global.myPandaGame._nextLevel = function()
+   {
+      removeMovieClip("shtWllWnd");
+      state = true;
+      _global.myPandaGame._nextLevel = function()
+      {
+         removeMovieClip("nxtLev");
+         restart_init(current_level + 1);
+         state = true;
+      };
+   };
+   numGameWidth = 490;
+   numGameHeight = 450;
+   messageDepth = 50000;
+   numOriginalSeed = g_numRandomSeed;
+   record_table_script_url = "rt.jsp";
+   currentPreview = "";
+   dt = 0.03333333333333333;
+   blnGameStart;
+   numColors = 6;
+   ball_speed = 300;
+   one_pnts = 10;
+   pointsPerEgg = 0;
+   diameter = 30;
+   q_diameter = diameter * diameter;
+   square = 32;
+   n_rows = 20;
+   n_columns = 10;
+   c_n_rows = 8;
+   pnts = 0;
+   cur_frm = 0;
+   ready_id = null;
+   ready_col = null;
+   next_id = null;
+   next_col = null;
+   max_try = 5;
+   cur_try = 0;
+   pnts = 0;
+   current_level = 1;
+   gameover_v = false;
+   playSound = true;
+   bb1 = false;
+   bb2 = false;
+   bb3 = false;
+   bombLoaded = false;
+   u_fInitSounds();
+}
+function u_fInitSounds()
+{
+}
+function u_fPreopenOptions()
+{
+   mcOptions.setBoard2d(blnLayout2d);
+   mcOptions.setAnimation(blnAnimation);
+}
+function u_fChangeOptions()
+{
+   blnAnimation = mcOptions.blnAnimation;
+   if(blnLayout2d != mcOptions.blnLayout2d)
+   {
+      blnLayout2d = mcOptions.blnLayout2d;
+      fChangeLayout();
+   }
+}
+function u_fGameOver(a_winnerid, a_reason)
+{
+   g_fSetSoundOff();
+   gameOff = true;
+   sndRoller.stop();
+   sndGameOver.start();
+   pointsPerEgg = 0;
+   for(var i = 1; i <= n_rows; i++)
+   {
+      for(var j = 1; j <= n_columns; j++)
+      {
+         if(!a[i][j].free)
+         {
+            eval("_global.myPandaGame.ball" + a[i][j].col + a[i][j].cid).gotoAndPlay(16);
+            a[i][j].free = true;
+         }
+      }
+   }
+   if(ready_id != null)
+   {
+      eval("ball" + ready_col + ready_id).gotoAndPlay(16);
+      eval("ball" + next_col + next_id).gotoAndPlay(16);
+   }
+   removeMovieClip(arw);
+   gameover_v = true;
+   mcAvatar.setScore(_global.myPandaGame.pnts);
+   _parent.gameOver(_global.myPandaGame.pnts);
+}
+function u_fInitPracticeGame()
+{
+   if(g_blnStandAloneGame)
+   {
+      g_objUser.blnActive = true;
+      g_numRandomSeed = Math.floor(Math.random() * 1000) + 1;
+      numTotalTime = 600;
+      mcTimer.setTimer(numTotalTime);
+      u_fInitGame();
+      mcAvatar.setScore(0);
+   }
+   else
+   {
+      g_objSAOptions.addItem("Time Limit", "1", "integernumeric", "normal", new Array({name: "MinValue", value: 1}, {name: "MaxValue", value: 10}));
+      g_objSAOptions.addItem("Game Number", "1", "randomseed", "hidden", new Array({name: "MinValue", value: 1}, {name: "MaxValue", value: 256000}));
+   }
+}
+function u_fXMLPracticeOptions(a_xmlPacket)
+{
+   numTotalTime = g_numGameTime;
+}
+function u_fRemoveGameClips()
+{
+   mcError.removeMovieClip();
+   mcGameOver.removeMovieClip();
+   mcResign.removeMovieClip();
+   mcHelp.removeMovieClip();
+   mcGameEndBack.removeMovieClip();
+   if(mcGameEnd != undefined)
+   {
+      unloadMovie(mcGameEnd);
+      mcGameEnd.removeMovieClip();
+   }
+   removeMovieClip(arw);
+}

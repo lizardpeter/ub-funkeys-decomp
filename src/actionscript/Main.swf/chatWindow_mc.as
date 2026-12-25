@@ -1,1 +1,1 @@
-Object.registerClass("chatWindow_mc",CChatMng);
+#linkage "chatWindow_mc" CChatMng

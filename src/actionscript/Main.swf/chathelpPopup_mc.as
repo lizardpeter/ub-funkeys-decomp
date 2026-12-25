@@ -1,1 +1,1 @@
-Object.registerClass("chathelpPopup_mc",eval("controls.popup.chat.CChatHelpPopUp"));
+#linkage "chathelpPopup_mc" controls.popup.chat.CChatHelpPopUp

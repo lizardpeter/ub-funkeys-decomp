@@ -1,13 +1,5 @@
 class TimerClass extends MovieClip
 {
-   var _bTimerOn;
-   var _bWarned;
-   var _nOldTime;
-   var _nStartingTime;
-   var _nTickTime;
-   var _nTimer;
-   var _sdtTimer;
-   var onEnterFrame;
    function TimerClass()
    {
       super();

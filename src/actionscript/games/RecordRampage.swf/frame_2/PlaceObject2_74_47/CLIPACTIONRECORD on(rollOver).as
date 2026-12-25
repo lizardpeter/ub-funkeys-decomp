@@ -1,3 +1,1 @@
-on(rollOver){
-   _parent.myMouseBack = true;
-}
+_parent.myMouseBack = true;

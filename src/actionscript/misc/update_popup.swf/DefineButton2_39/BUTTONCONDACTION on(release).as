@@ -1,3 +1,1 @@
-on(release){
-   this._parent.onCloseDownloadClick();
-}
+this._parent.onCloseDownloadClick();

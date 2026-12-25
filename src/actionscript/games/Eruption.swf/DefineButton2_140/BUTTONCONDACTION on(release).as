@@ -1,3 +1,1 @@
-on(release){
-   gotoAndPlay(1);
-}
+gotoAndPlay(1);

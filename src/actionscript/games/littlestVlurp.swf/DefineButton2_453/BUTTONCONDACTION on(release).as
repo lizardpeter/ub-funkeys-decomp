@@ -1,3 +1,1 @@
-on(release){
-   _root.pauseMessageOk();
-}
+_root.pauseMessageOk();

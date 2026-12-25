@@ -1,47 +1,45 @@
-onClipEvent(enterFrame){
-   if(this._name == "mcSkeet")
+if(this._name == "mcSkeet")
+{
+   return;
+}
+if(_root.PlayGame)
+{
+   if(left)
    {
-      return undefined;
+      _x += Math.cos(Math.Pi / 180 * angle) * speed;
+      _y += Math.sin(Math.Pi / 180 * angle) * speed2;
    }
-   if(_root.PlayGame)
+   if(right)
    {
-      if(left)
-      {
-         _X = _X + Math.cos(Math.Pi / 180 * angle) * speed;
-         _Y = _Y + Math.sin(Math.Pi / 180 * angle) * speed2;
-      }
-      if(right)
-      {
-         _X = _X - Math.cos(Math.Pi / 180 * angle) * speed;
-         _Y = _Y + Math.sin(Math.Pi / 180 * angle) * speed2;
-      }
-      if(center)
-      {
-         _X = _X - Math.cos(Math.Pi / 180 * angle) * speed;
-         _Y = _Y + Math.sin(Math.Pi / 180 * angle) * speed2;
-      }
-      if(_xscale > 5)
-      {
-         _xscale = _xscale - 0.75;
-         _yscale = _yscale - 0.75;
-      }
-      else
-      {
-         _root.Plates -= 1;
-         _root.removeMe(this._name);
-      }
-      if(speed > 8)
-      {
-         speed -= 0.3;
-         speed2 -= 0.4;
-      }
+      _x -= Math.cos(Math.Pi / 180 * angle) * speed;
+      _y += Math.sin(Math.Pi / 180 * angle) * speed2;
    }
-   if(_root.Plates == 0)
+   if(center)
    {
-      _visible = false;
+      _x -= Math.cos(Math.Pi / 180 * angle) * speed;
+      _y += Math.sin(Math.Pi / 180 * angle) * speed2;
    }
-   if(_root._currentframe == 9)
+   if(_xscale > 5)
    {
-      _visible = false;
+      _xscale -= 0.75;
+      _yscale -= 0.75;
    }
+   else
+   {
+      _root.Plates -= 1;
+      _root.removeMe(this._name);
+   }
+   if(speed > 8)
+   {
+      speed -= 0.3;
+      speed2 -= 0.4;
+   }
+}
+if(_root.Plates == 0)
+{
+   _visible = false;
+}
+if(_root._currentframe == 9)
+{
+   _visible = false;
 }

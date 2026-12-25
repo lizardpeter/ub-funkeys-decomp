@@ -1,3 +1,1 @@
-on(release){
-   _root.sndBtn.start();
-}
+_root.sndBtn.start();

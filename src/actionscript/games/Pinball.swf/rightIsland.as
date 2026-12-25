@@ -1,1 +1,1 @@
-Object.registerClass("rightIsland",CObstacle);
+#linkage "rightIsland" CObstacle

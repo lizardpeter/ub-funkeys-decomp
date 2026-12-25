@@ -1,2 +1,1 @@
-gotoAndStop("CheckStart");
-play();
+gotoAndPlay("CheckStart");

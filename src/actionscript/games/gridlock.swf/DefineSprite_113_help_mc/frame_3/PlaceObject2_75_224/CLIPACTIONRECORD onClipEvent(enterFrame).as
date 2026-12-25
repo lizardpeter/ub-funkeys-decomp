@@ -1,3 +1,1 @@
-onClipEvent(enterFrame){
-   play();
-}
+play();

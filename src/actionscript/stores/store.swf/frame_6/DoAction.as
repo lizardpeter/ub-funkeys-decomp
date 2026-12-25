@@ -1,7 +1,7 @@
 function initialized()
 {
    this._parent.ready();
-   setTimeout(this,"gotoAndStop",1000,"ready");
+   setTimeout(this, "gotoAndStop", 1000, "ready");
 }
 stop();
 if(this.xmlData == undefined || this.xmlData.toString().length == 0)
@@ -18,7 +18,7 @@ if(this.xmlData == undefined || this.xmlData.toString().length == 0)
 }
 else
 {
-   this.store_mc.setData(this.xmlData,this.xmlAccess);
+   this.store_mc.setData(this.xmlData, this.xmlAccess);
 }
 this.container = this.store_mc;
 var __yes_label = this.store_mc.root.MsgMng.getMsgById("label_yes");

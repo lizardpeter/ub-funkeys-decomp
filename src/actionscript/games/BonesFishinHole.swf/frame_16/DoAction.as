@@ -11,7 +11,7 @@ if(crypto == 2 || crypto == 0)
 {
    trace("inWrong");
    postGameLog();
-   _global.myFishingGame.xmlGameEnd.load(gameEndSubmitUrl + "?params=" + TEAEncrypt("freePlayID=" + freeplayid + "&score=" + endContainer.g_numScore + "&timeStamp=" + timeStamp,tKey));
+   _global.myFishingGame.xmlGameEnd.load(gameEndSubmitUrl + "?params=" + TEAEncrypt("freePlayID=" + freeplayid + "&score=" + endContainer.g_numScore + "&timeStamp=" + timeStamp, tKey));
 }
 else
 {

@@ -1,4 +1,2 @@
-on(release){
-   this.apple.play();
-   this._parent._parent.clickOnKey("h");
-}
+this.apple.play();
+this._parent._parent.clickOnKey("h");

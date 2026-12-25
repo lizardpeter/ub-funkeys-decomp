@@ -1,15 +1,13 @@
 stop();
-countST = 0;
-while(countST < numStacks)
+for(countST = 0; countST < numStacks; countST++)
 {
    var beatName = "beatStop" + countST;
-   topBar2.attachMovie("beat",beatName,countST);
+   topBar2.attachMovie("beat", beatName, countST);
    eval("topBar2." + beatName)._y = targetY;
    eval("topBar2." + beatName)._x = gameFieldStartX + eval("beat" + (1 + countST) + "OffsetX");
    eval("topBar2." + beatName).gotoAndStop(3);
    eval("keyChooser" + (countST + 1))._x = gameFieldStartX + eval("beat" + (1 + countST) + "OffsetX");
    eval("keyChooser" + (countST + 1))._y = 210;
-   countST++;
 }
 blnChooseKeys = true;
 numChosenKeys = 5;

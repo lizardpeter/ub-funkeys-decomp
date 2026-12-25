@@ -1,3 +1,1 @@
-on(release){
-   _parent.clickOnKey(9);
-}
+_parent.clickOnKey(9);

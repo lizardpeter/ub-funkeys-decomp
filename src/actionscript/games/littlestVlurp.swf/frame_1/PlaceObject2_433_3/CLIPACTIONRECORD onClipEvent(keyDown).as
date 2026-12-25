@@ -1,4 +1,2 @@
-onClipEvent(keyDown){
-   tKey = Key.getCode();
-   _parent.pressKey(tKey);
-}
+tKey = Key.getCode();
+_parent.pressKey(tKey);

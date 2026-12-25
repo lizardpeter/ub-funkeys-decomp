@@ -1,4 +1,2 @@
-on(construct){
-   multipleSelection = false;
-   rowHeight = 19;
-}
+multipleSelection = false;
+rowHeight = 19;

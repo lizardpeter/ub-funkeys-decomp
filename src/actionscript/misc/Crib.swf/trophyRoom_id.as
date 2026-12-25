@@ -1,1 +1,1 @@
-Object.registerClass("trophyRoom_id",eval("crib.CTrophyRoom"));
+#linkage "trophyRoom_id" crib.CTrophyRoom

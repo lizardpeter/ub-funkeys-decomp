@@ -1,1 +1,1 @@
-Object.registerClass("helicopter",Helicopter);
+#linkage "helicopter" Helicopter

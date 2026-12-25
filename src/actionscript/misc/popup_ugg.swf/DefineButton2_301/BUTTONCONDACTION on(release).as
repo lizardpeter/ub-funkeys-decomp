@@ -1,3 +1,1 @@
-on(release){
-   this.code_mc.clickOnGetCoins();
-}
+this.code_mc.clickOnGetCoins();

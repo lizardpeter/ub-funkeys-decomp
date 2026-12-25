@@ -1,3 +1,1 @@
-on(release){
-   _parent.gotoAndPlay(5);
-}
+_parent.gotoAndPlay(5);

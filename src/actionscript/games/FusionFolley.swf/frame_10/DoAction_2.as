@@ -7,7 +7,7 @@ function playAgain()
 {
    gotoAndStop("settings");
 }
-g_fSetGameSize(800,600);
+g_fSetGameSize(800, 600);
 endContainer.playAgain = function()
 {
    _global.myVolleyBall.playAgain();

@@ -1,6 +1,4 @@
-onClipEvent(enterFrame){
-   if(_root.holdEnd)
-   {
-      _root.Pause();
-   }
+if(_root.holdEnd)
+{
+   _root.Pause();
 }

@@ -1,3 +1,1 @@
-on(release){
-   this.onCreditsClick();
-}
+this.onCreditsClick();

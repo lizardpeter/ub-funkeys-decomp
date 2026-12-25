@@ -1,3 +1,1 @@
-on(press){
-   _root.rulesMC._y = 70;
-}
+_root.rulesMC._y = 70;

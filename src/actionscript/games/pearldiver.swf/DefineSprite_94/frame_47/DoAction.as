@@ -1,2 +1,1 @@
-gotoAndStop("scared");
-play();
+gotoAndPlay("scared");

@@ -1,3 +1,1 @@
-on(release){
-   _root.showMenuFunction();
-}
+_root.showMenuFunction();

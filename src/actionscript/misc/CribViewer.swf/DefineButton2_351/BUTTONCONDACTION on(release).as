@@ -1,3 +1,1 @@
-on(release){
-   this._parent.clickOnNo();
-}
+this._parent.clickOnNo();

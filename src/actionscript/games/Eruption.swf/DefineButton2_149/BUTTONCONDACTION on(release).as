@@ -1,3 +1,1 @@
-on(release){
-   _root.doPlayAgain();
-}
+_root.doPlayAgain();

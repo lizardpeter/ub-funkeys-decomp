@@ -2,7 +2,7 @@ function gamePause(flag)
 {
    if(windowOpen)
    {
-      return undefined;
+      return;
    }
    if(flag == true)
    {

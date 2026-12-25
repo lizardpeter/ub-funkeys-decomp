@@ -1,3 +1,1 @@
-on(rollOver){
-   satellite.play();
-}
+satellite.play();

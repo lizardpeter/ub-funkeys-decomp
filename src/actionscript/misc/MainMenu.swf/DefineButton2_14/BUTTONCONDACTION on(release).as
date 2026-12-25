@@ -1,3 +1,1 @@
-on(release){
-   this.clickOnWebsite();
-}
+this.clickOnWebsite();

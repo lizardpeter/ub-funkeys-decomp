@@ -1,1 +1,1 @@
-Object.registerClass("cribToolBar_mc",eval("controls.menu.CCribToolBar"));
+#linkage "cribToolBar_mc" controls.menu.CCribToolBar

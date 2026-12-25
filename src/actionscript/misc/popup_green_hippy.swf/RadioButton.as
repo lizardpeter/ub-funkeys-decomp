@@ -1,1 +1,1 @@
-Object.registerClass("RadioButton",eval("mx.controls.RadioButton"));
+#linkage "RadioButton" mx.controls.RadioButton

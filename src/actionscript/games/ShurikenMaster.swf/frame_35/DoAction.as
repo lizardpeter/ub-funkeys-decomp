@@ -13,7 +13,7 @@ mcGameEnd.removeMovieClip();
 if(crypto == 2 || crypto == 0)
 {
    postGameLog();
-   _global.myDarts.xmlGameEnd.load(gameEndSubmitUrl + "?params=" + TEAEncrypt("freePlayID=" + freeplayid + "&score=" + endContainer.g_numScore + "&timeStamp=" + timeStamp,tKey));
+   _global.myDarts.xmlGameEnd.load(gameEndSubmitUrl + "?params=" + TEAEncrypt("freePlayID=" + freeplayid + "&score=" + endContainer.g_numScore + "&timeStamp=" + timeStamp, tKey));
 }
 else
 {

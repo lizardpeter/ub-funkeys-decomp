@@ -1,3 +1,1 @@
-on(release){
-   this.code_mc.clickOnShareGame();
-}
+this.code_mc.clickOnShareGame();

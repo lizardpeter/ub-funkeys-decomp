@@ -1,3 +1,1 @@
-on(release){
-   trace_txt.text = "";
-}
+trace_txt.text = "";

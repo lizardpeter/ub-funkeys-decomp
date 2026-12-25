@@ -1,1 +1,1 @@
-Object.registerClass("Delete button",eval("game.ModeButton"));
+#linkage "Delete button" game.ModeButton

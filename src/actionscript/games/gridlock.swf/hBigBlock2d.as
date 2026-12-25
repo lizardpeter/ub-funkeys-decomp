@@ -1,1 +1,1 @@
-Object.registerClass("hBigBlock2d",eval("grid.CMovedObject"));
+#linkage "hBigBlock2d" grid.CMovedObject

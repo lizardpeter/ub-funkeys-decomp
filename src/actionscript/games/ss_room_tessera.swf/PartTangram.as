@@ -1,1 +1,1 @@
-Object.registerClass("PartTangram",PartTangram);
+Object.registerClass("PartTangram", PartTangram);

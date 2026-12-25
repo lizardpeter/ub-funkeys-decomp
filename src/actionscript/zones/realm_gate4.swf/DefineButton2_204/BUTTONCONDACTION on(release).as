@@ -1,3 +1,1 @@
-on(release){
-   this.clickOnObject({x:34,y:20},1);
-}
+this.clickOnObject({x: 34, y: 20}, 1);

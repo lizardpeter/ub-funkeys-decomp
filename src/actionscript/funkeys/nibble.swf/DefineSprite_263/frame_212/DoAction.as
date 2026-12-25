@@ -1,2 +1,1 @@
-gotoAndStop("swinging");
-play();
+gotoAndPlay("swinging");

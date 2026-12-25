@@ -8,7 +8,7 @@ function playAgain()
    Game.ROOT.gotoAndStop("intro");
    trace("tryplayagain");
 }
-g_fSetGameSize(640,480);
+g_fSetGameSize(640, 480);
 endContainer.playAgain = function()
 {
    Game.ROOT.gotoAndStop("intro");

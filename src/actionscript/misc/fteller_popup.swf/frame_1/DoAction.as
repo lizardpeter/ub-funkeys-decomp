@@ -4,7 +4,7 @@ function init()
    this._y = 180;
    this._parent.close_btn._x = 640.5;
    this._parent.close_btn._y = 201.5;
-   this._parent._parent._parent.Comm.loadData("system","fteller");
+   this._parent._parent._parent.Comm.loadData("system", "fteller");
 }
 function setData(__xml)
 {
@@ -15,7 +15,7 @@ function startPrediction(__mc)
 {
    this.main_mc = __mc;
    this.screen_mc.play();
-   _global.setTimeout(this,"onCloseClick",15000);
+   _global.setTimeout(this, "onCloseClick", 15000);
 }
 function onCloseClick()
 {

@@ -1,3 +1,1 @@
-on(release){
-   getURL("http://www.piu4home.com/", "_blank");
-}
+getURL("http://www.piu4home.com/", "_blank");

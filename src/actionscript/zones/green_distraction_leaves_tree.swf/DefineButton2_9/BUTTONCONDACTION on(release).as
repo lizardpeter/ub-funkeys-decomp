@@ -1,3 +1,1 @@
-on(release){
-   this._parent.clickOnObject();
-}
+this._parent.clickOnObject();

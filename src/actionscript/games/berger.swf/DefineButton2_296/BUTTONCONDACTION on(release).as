@@ -1,4 +1,2 @@
-on(release){
-   _parent.fReleaseWastePile();
-   play();
-}
+_parent.fReleaseWastePile();
+play();

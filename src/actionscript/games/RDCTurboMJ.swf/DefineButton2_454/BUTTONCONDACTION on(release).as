@@ -1,4 +1,2 @@
-on(release){
-   _root.g_fSetSoundOn();
-   gotoAndStop("on");
-}
+_root.g_fSetSoundOn();
+gotoAndStop("on");

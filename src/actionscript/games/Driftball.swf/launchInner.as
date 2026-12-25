@@ -1,1 +1,1 @@
-Object.registerClass("launchInner",CObstacle);
+#linkage "launchInner" CObstacle

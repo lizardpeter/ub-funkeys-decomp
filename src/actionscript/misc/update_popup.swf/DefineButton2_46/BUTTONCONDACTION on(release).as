@@ -1,3 +1,1 @@
-on(release){
-   this._parent.onOkClick();
-}
+this._parent.onOkClick();

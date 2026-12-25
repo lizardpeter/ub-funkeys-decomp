@@ -1,3 +1,1 @@
-on(release){
-   _parent._parent.clickOnBottle("yellow");
-}
+_parent._parent.clickOnBottle("yellow");

@@ -1,1 +1,1 @@
-Object.registerClass("fossilPopup_mc",CPopup);
+#linkage "fossilPopup_mc" CPopup

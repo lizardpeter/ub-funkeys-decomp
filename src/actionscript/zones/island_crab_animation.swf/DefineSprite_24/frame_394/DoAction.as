@@ -1,3 +1,3 @@
 stop();
 mcCrab.stop();
-setTimeout(this,"playCrab",3000);
+setTimeout(this, "playCrab", 3000);

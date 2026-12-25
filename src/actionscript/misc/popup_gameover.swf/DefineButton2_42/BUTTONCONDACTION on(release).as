@@ -1,3 +1,1 @@
-on(release){
-   this.game_cl.leaveGame();
-}
+this.game_cl.leaveGame();

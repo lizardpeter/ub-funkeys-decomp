@@ -1,3 +1,1 @@
-on(release){
-   this._parent.laodLayout(0);
-}
+this._parent.laodLayout(0);

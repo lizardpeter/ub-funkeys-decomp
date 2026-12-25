@@ -1,0 +1,52 @@
+class arkadium.MusicBtn extends MovieClip
+{
+   function MusicBtn()
+   {
+      super();
+   }
+   function onInitialize(cSoundManager)
+   {
+      this._cSoundManager = cSoundManager;
+      if(this._cSoundManager.getMusicState() == false)
+      {
+         this.setBtnStateOff();
+      }
+      else
+      {
+         this.setBtnStateOn();
+      }
+   }
+   function pressSoundBtn()
+   {
+      this._cSoundManager.toggleMusicOn();
+      this._cSoundManager.playSoundName("clickSound");
+   }
+   function setBtnStateOff()
+   {
+      this.gotoAndStop("off");
+      if(this._fCurrentWaitingEvent != null)
+      {
+         this._cSoundManager._cEventManager.removeEventListener("TURN_MUSIC_OFF", this._fCurrentWaitingEvent);
+      }
+      this._cSoundManager._cEventManager.addEventListener("TURN_MUSIC_ON", (this._fCurrentWaitingEvent = mx.utils.Delegate.create(this, this.setBtnStateOn)));
+      this._sbtMusic.onRelease = mx.utils.Delegate.create(this, this.pressSoundBtn);
+      this._sbtMusic.onRollOver = function()
+      {
+         this._cSoundManager.rolloverSoundStart();
+      };
+   }
+   function setBtnStateOn()
+   {
+      this.gotoAndStop("on");
+      if(this._fCurrentWaitingEvent != null)
+      {
+         this._cSoundManager._cEventManager.removeEventListener("TURN_MUSIC_ON", this._fCurrentWaitingEvent);
+      }
+      this._cSoundManager._cEventManager.addEventListener("TURN_MUSIC_OFF", (this._fCurrentWaitingEvent = mx.utils.Delegate.create(this, this.setBtnStateOff)));
+      this._sbtMusic.onRelease = mx.utils.Delegate.create(this, this.pressSoundBtn);
+      this._sbtMusic.onRollOver = function()
+      {
+         this._cSoundManager.rolloverSoundStart();
+      };
+   }
+}

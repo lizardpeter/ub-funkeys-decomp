@@ -1,9 +1,9 @@
 function initialized()
 {
    this._parent.ready();
-   _global.setTimeout(this,"gotoAndStop",1000,"ready");
+   _global.setTimeout(this, "gotoAndStop", 1000, "ready");
 }
-this.root = MovieClip(utils.storages.CStaticStorage.getData("APP_ROOT"));
+this.root = <MovieClip>(utils.storages.CStaticStorage.getData("APP_ROOT"));
 stop();
 if(this.xmlData == undefined || this.xmlData.toString().length == 0)
 {
@@ -21,6 +21,6 @@ if(this.xmlData == undefined || this.xmlData.toString().length == 0)
 else
 {
    CLogger.trace("xmlData OK= " + xmlData);
-   this.gameroom_mc.setData(this.xmlData,this.xmlAccess);
+   this.gameroom_mc.setData(this.xmlData, this.xmlAccess);
 }
 this.container = this.gameroom_mc;

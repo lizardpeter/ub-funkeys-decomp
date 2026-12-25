@@ -1,1 +1,1 @@
-Object.registerClass("henchman_mc",CHenchman);
+#linkage "henchman_mc" CHenchman

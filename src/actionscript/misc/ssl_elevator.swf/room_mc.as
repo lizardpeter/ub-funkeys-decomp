@@ -1,1 +1,1 @@
-Object.registerClass("room_mc",eval("rooms.CElevatorRoom"));
+#linkage "room_mc" rooms.CElevatorRoom

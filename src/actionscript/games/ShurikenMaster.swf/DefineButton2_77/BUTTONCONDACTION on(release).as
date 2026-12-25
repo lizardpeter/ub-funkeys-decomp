@@ -1,3 +1,1 @@
-on(release){
-   _global.myDarts.startGame("301");
-}
+_global.myDarts.startGame("301");

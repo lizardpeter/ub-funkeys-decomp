@@ -1,1 +1,1 @@
-Object.registerClass("help_mc",eval("whackmouse.HelpPanel"));
+#linkage "help_mc" whackmouse.HelpPanel

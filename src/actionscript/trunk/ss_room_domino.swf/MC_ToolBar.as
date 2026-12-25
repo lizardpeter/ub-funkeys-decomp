@@ -1,1 +1,1 @@
-Object.registerClass("MC_ToolBar",eval("game.ToolBar"));
+#linkage "MC_ToolBar" game.ToolBar

@@ -7,10 +7,10 @@ if(_parent.arrFalling[10] == 0)
       fObj._xscale *= -1;
    }
    fObj.gotoAndPlay("forwardT");
-   _parent.loud(10,false,"knock5",28);
+   _parent.loud(10, false, "knock5", 28);
    fObj.setMask(eval("_parent.maskHole10"));
 }
 if(wx)
 {
-   _parent.loud(i,false,"knock5",14);
+   _parent.loud(i, false, "knock5", 14);
 }

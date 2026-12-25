@@ -1,10 +1,8 @@
 if(getTimer() - numStartInterval < this.numDelay)
 {
-   gotoAndStop("loop");
-   play();
+   gotoAndPlay("loop");
 }
 else
 {
-   gotoAndStop("hide");
-   play();
+   gotoAndPlay("hide");
 }

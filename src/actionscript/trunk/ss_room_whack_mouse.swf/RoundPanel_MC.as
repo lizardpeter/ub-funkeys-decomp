@@ -1,1 +1,1 @@
-Object.registerClass("RoundPanel_MC",eval("whackmouse.RoundPanel"));
+#linkage "RoundPanel_MC" whackmouse.RoundPanel

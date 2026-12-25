@@ -10,6 +10,6 @@ else
 }
 if(poppedHelp2)
 {
-   pop(helpText1,10,100,5);
+   pop(helpText1, 10, 100, 5);
    poppedHelp2 = false;
 }

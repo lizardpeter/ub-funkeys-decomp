@@ -1,1 +1,1 @@
-Object.registerClass("HScrollBar",eval("mx.controls.HScrollBar"));
+#linkage "HScrollBar" mx.controls.HScrollBar

@@ -1,1 +1,1 @@
-Object.registerClass("smallYesNoPopUp_mc",eval("controls.popup.ugg.CUggQuestionPopUp"));
+#linkage "smallYesNoPopUp_mc" controls.popup.ugg.CUggQuestionPopUp

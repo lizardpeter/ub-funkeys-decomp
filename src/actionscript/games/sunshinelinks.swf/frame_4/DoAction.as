@@ -1,11 +1,11 @@
 _root.mcBall._visible = false;
-_root.createText(_root.numKick,_root.numDone);
+_root.createText(_root.numKick, _root.numDone);
 _root.mcPresent._visible = true;
 _root.setTable();
 _root.blnGame = false;
 _root.clearField();
 stop();
 _root.ind = 0;
-_root.Timer.SetInterval(_root.delay,100);
+_root.Timer.SetInterval(_root.delay, 100);
 _root.mcPresent._visible = true;
 _root.mcBackGround.btn.btn.useHandCursor = false;

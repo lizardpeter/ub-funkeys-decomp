@@ -1,1 +1,1 @@
-Object.registerClass("yeldTarget",CObstacle);
+#linkage "yeldTarget" CObstacle

@@ -1,1 +1,1 @@
-Object.registerClass("object_mc",eval("zone.CObject"));
+#linkage "object_mc" zone.CObject

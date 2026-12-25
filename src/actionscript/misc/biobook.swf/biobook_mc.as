@@ -1,1 +1,1 @@
-Object.registerClass("biobook_mc",eval("controls.popup.CBioBookPopUp"));
+#linkage "biobook_mc" controls.popup.CBioBookPopUp

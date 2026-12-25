@@ -1,1 +1,1 @@
-Object.registerClass("CheckBox",eval("mx.controls.CheckBox"));
+#linkage "CheckBox" mx.controls.CheckBox

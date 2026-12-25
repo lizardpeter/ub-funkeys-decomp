@@ -1,3 +1,1 @@
-on(release){
-   banana.play();
-}
+banana.play();

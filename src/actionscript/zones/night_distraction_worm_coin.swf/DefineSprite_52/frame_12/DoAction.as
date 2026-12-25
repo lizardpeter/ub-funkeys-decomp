@@ -1,1 +1,1 @@
-this._parent._parent._parent.changeMoney(1,"coins");
+this._parent._parent._parent.changeMoney(1, "coins");

@@ -1,1 +1,1 @@
-Object.registerClass("MC_GamePanel",eval("game.GamePanel"));
+#linkage "MC_GamePanel" game.GamePanel

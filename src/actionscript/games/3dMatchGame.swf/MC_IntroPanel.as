@@ -1,1 +1,1 @@
-Object.registerClass("MC_IntroPanel",eval("mummy_3d_match.game.IntroPanel"));
+#linkage "MC_IntroPanel" mummy_3d_match.game.IntroPanel

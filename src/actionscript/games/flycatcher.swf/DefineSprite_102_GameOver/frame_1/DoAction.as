@@ -1,4 +1,4 @@
-var timeoutId = setTimeout(nextButton,"onRelease",2000);
+var timeoutId = setTimeout(nextButton, "onRelease", 2000);
 btn.useHandCursor = false;
 var Listener = {};
 var parent = this;

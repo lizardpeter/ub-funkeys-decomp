@@ -1,1 +1,1 @@
-Object.registerClass("Qix",eval("ScissorsClasses.QixWalker"));
+#linkage "Qix" ScissorsClasses.QixWalker

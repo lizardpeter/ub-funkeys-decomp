@@ -1,1 +1,1 @@
-Object.registerClass("music_mc",CMusic);
+#linkage "music_mc" CMusic

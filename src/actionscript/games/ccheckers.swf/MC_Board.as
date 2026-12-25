@@ -1,1 +1,1 @@
-Object.registerClass("MC_Board",eval("ChineseCheckers.Board"));
+#linkage "MC_Board" ChineseCheckers.Board

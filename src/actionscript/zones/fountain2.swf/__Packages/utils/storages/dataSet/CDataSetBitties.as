@@ -1,0 +1,27 @@
+class utils.storages.dataSet.CDataSetBitties
+{
+   function CDataSetBitties(xml)
+   {
+      this.parseXML(xml);
+   }
+   function parseXML(xml)
+   {
+      this.xmlData = xml;
+      this.id = utils.xml.CXMLUtils.getAttributeAsString(xml, "id", "");
+      this.url = utils.xml.CXMLUtils.getAttributeAsString(xml, "url", "");
+      this.name = utils.xml.CXMLUtils.getAttributeAsString(xml, "name", "");
+      this.mega = utils.xml.CXMLUtils.getAttributeAsBoolean(xml, "mega", false);
+      this.series = utils.xml.CXMLUtils.getAttributeAsString(xml, "series", "1");
+      this.rarity = utils.xml.CXMLUtils.getAttributeAsString(xml, "rarity", "0");
+      var _loc3_ = utils.xml.CXMLUtils.findChildByName(xml, "txt", true);
+      this.description = _loc3_.firstChild == null ? "" : _loc3_.firstChild.nodeValue.toString().toUpperCase();
+   }
+   function updateXML(__name, __txt)
+   {
+      this.name = __name;
+      this.description = __txt;
+      this.xmlData.attributes.name = __name;
+      var _loc2_ = utils.xml.CXMLUtils.findChildByName(this.xmlData, "txt", true);
+      _loc2_.firstChild.nodeValue = _loc2_.firstChild == null ? "" : __txt;
+   }
+}

@@ -1,2 +1,1 @@
-gotoAndStop("foot_tapping");
-play();
+gotoAndPlay("foot_tapping");

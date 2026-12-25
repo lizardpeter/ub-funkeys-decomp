@@ -1,1 +1,1 @@
-Object.registerClass("code_mc",eval("controls.popup.HUD.CMagicBoxPopUp"));
+#linkage "code_mc" controls.popup.HUD.CMagicBoxPopUp

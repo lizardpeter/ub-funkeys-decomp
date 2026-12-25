@@ -1,1 +1,1 @@
-Object.registerClass("ScrollPane",eval("mx.containers.ScrollPane"));
+#linkage "ScrollPane" mx.containers.ScrollPane

@@ -1,3 +1,1 @@
-onClipEvent(mouseDown){
-   _global.myVolleyBall.myMouseUp();
-}
+_global.myVolleyBall.myMouseUp();

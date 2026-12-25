@@ -1,3 +1,1 @@
-on(release){
-   this._parent.clickMenu("random");
-}
+this._parent.clickMenu("random");

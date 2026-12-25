@@ -1,3 +1,1 @@
-on(release){
-   _parent.clickOnHelp();
-}
+_parent.clickOnHelp();

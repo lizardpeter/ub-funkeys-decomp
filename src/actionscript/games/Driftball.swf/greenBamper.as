@@ -1,1 +1,1 @@
-Object.registerClass("greenBamper",CObstacle);
+#linkage "greenBamper" CObstacle

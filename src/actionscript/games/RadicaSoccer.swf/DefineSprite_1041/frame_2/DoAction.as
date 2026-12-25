@@ -1,5 +1,5 @@
 stop();
-_root.createEmptyMovieClip("powerMover",701);
+_root.createEmptyMovieClip("powerMover", 701);
 _root.powerMover.startTime = 0;
 _root.powerMover.endTime = 0;
 _root.powerMover.startY = 0;
@@ -26,7 +26,7 @@ _root.powerMover.onEnterFrame = function()
    }
    if(_root.helpRadicaIsShown)
    {
-      return undefined;
+      return;
    }
    nextFrameToPlay += frameToAdd;
    if(nextFrameToPlay > 30)
@@ -42,25 +42,25 @@ _root.powerMover.onEnterFrame = function()
 _root.powerMover.onMouseDown = function()
 {
    trace("onMouseDown");
-   if(_root.frameMc.mc_sound.hitTest(_root._xmouse,_root._ymouse,true))
+   if(_root.frameMc.mc_sound.hitTest(_root._xmouse, _root._ymouse, true))
    {
-      return undefined;
+      return;
    }
-   if(_root.frameMc.btn_help.hitTest(_root._xmouse,_root._ymouse,true))
+   if(_root.frameMc.btn_help.hitTest(_root._xmouse, _root._ymouse, true))
    {
-      return undefined;
+      return;
    }
    if(_root._xmouse > 195 && _root._xmouse < 255 && _root._ymouse > 12 && _root._ymouse < 72)
    {
-      return undefined;
+      return;
    }
    if(_root._xmouse > 719 && _root._ymouse < 94)
    {
-      return undefined;
+      return;
    }
    if(_root.helpRadicaIsShown)
    {
-      return undefined;
+      return;
    }
    this.yPosition = _root._ymouse;
    this.mouseIsDown = true;
@@ -72,7 +72,7 @@ _root.powerMover.onMouseUp = function()
 {
    if(!this.mouseIsDown || _root.helpRadicaIsShown)
    {
-      return undefined;
+      return;
    }
    trace("onMouseUp");
    this.mouseup = true;

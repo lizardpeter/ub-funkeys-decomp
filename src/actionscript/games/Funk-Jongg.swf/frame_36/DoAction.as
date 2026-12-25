@@ -4,11 +4,9 @@ if(g_arrGameSteps.length > 0)
    {
       g_fStartGameStepExecute();
    }
-   gotoAndStop("restoreGame");
-   play();
+   gotoAndPlay("restoreGame");
 }
 else
 {
-   gotoAndStop("startGame");
-   play();
+   gotoAndPlay("startGame");
 }

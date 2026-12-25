@@ -5,11 +5,9 @@ function stopIt()
 function playIt()
 {
    bStop = false;
-   var i = 1;
-   while(i < 3)
+   for(var i = 1; i < 3; i++)
    {
       eval("mcFlag" + i).play();
-      i++;
    }
    mcNeon1.play();
 }

@@ -1,3 +1,1 @@
-on(rollOut){
-   _parent.movementBlocker = false;
-}
+_parent.movementBlocker = false;

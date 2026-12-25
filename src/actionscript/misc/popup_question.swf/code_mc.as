@@ -1,1 +1,1 @@
-Object.registerClass("code_mc",eval("controls.popup.CQuestionPopUp"));
+#linkage "code_mc" controls.popup.CQuestionPopUp

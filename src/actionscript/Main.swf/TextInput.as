@@ -1,1 +1,1 @@
-Object.registerClass("TextInput",eval("mx.controls.TextInput"));
+#linkage "TextInput" mx.controls.TextInput

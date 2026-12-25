@@ -1,1 +1,1 @@
-Object.registerClass("screenMng_mc",CScreenMng);
+#linkage "screenMng_mc" CScreenMng

@@ -1,3 +1,1 @@
-on(rollOut){
-   this.cannon.gotoAndPlay("downy");
-}
+this.cannon.gotoAndPlay("downy");

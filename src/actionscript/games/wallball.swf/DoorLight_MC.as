@@ -1,1 +1,1 @@
-Object.registerClass("DoorLight_MC",eval("wallball.DoorLight"));
+#linkage "DoorLight_MC" wallball.DoorLight

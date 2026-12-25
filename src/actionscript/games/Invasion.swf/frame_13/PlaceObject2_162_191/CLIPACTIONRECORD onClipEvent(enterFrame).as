@@ -1,3 +1,1 @@
-onClipEvent(enterFrame){
-   this.swapDepths(11246);
-}
+this.swapDepths(11246);

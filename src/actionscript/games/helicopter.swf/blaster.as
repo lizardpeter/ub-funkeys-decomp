@@ -1,1 +1,1 @@
-Object.registerClass("blaster",Blaster);
+#linkage "blaster" Blaster

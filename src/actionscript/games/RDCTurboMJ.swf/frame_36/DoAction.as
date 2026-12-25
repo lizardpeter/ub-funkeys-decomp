@@ -4,11 +4,9 @@ if(mahjongg.isSingle)
 }
 else if(g_arrGameSteps.length > 0)
 {
-   gotoAndStop("restoreGame");
-   play();
+   gotoAndPlay("restoreGame");
 }
 else
 {
-   gotoAndStop("startGame");
-   play();
+   gotoAndPlay("startGame");
 }

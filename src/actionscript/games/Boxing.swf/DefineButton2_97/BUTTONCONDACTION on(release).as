@@ -1,4 +1,2 @@
-on(release){
-   _parent.level = 0;
-   play();
-}
+_parent.level = 0;
+play();

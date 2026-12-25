@@ -1,3 +1,1 @@
-on(rollOut,releaseOutside){
-   _parent.myMouseBack = false;
-}
+_parent.myMouseBack = false;

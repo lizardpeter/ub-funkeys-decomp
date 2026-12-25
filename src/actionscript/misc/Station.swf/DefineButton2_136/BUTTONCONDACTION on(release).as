@@ -1,3 +1,1 @@
-on(release){
-   this._parent.clickMenu("crib");
-}
+this._parent.clickMenu("crib");

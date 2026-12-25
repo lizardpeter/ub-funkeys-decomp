@@ -1,1 +1,1 @@
-Object.registerClass("mcTimer",PCTimer);
+#linkage "mcTimer" PCTimer

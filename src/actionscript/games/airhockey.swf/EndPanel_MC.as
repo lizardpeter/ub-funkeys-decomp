@@ -1,1 +1,1 @@
-Object.registerClass("EndPanel_MC",eval("airhockey.EndPanel"));
+#linkage "EndPanel_MC" airhockey.EndPanel

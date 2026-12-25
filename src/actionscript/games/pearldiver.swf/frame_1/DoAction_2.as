@@ -3,7 +3,7 @@ onEnterFrame = function()
    if(_parent == undefined)
    {
       this.gotoAndStop(2);
-      return undefined;
+      return;
    }
    trace("blnGameOn :" + blnGameOn + "blnGameOnCall" + blnGameOnCall);
    if(blnGameOn and blnGameOnCall)

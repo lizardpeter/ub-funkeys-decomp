@@ -1,3 +1,1 @@
-on(release){
-   _global.myPandaGame.bomba1_press();
-}
+_global.myPandaGame.bomba1_press();

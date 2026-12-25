@@ -1,1 +1,1 @@
-Object.registerClass("previewVIDEO",eval("com.arkadium.pch.objects.CPreviewVideo"));
+#linkage "previewVIDEO" com.arkadium.pch.objects.CPreviewVideo

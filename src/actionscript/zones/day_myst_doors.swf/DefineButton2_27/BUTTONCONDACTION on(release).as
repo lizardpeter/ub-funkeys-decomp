@@ -1,3 +1,1 @@
-on(release){
-   this.clickOnDoor("leftDoor");
-}
+this.clickOnDoor("leftDoor");

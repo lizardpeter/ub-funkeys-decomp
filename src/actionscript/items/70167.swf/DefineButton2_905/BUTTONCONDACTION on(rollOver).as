@@ -1,3 +1,1 @@
-on(rollOver){
-   asteroid.play();
-}
+asteroid.play();

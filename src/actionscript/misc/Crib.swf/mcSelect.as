@@ -1,1 +1,1 @@
-Object.registerClass("mcSelect",eval("controls.select.CSelectLayout"));
+#linkage "mcSelect" controls.select.CSelectLayout

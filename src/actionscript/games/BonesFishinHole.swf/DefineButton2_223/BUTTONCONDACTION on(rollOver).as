@@ -1,3 +1,1 @@
-on(rollOver){
-   _root.smallSplashSound.start();
-}
+_root.smallSplashSound.start();

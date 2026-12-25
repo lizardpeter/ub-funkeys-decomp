@@ -1,1 +1,1 @@
-Object.registerClass("rightBrd3",CObstacle);
+#linkage "rightBrd3" CObstacle

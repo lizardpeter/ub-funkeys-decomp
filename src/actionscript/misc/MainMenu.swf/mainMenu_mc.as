@@ -1,1 +1,1 @@
-Object.registerClass("mainMenu_mc",CMainMenu);
+#linkage "mainMenu_mc" CMainMenu

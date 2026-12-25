@@ -1,3 +1,1 @@
-on(release){
-   this._parent.openLoadCrib("friends");
-}
+this._parent.openLoadCrib("friends");

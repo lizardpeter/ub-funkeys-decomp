@@ -9,6 +9,6 @@ stop();
 if(this._parent.target_str == "playBottom")
 {
    this._parent.bitty_mc.setGuided(false);
-   this._parent.bitty_mc.walkToNodeAsGhost({x:83,y:49});
-   this._parent.bitty_mc.addEvent({node:{x:83,y:49},owner:this,method:"playElevator"});
+   this._parent.bitty_mc.walkToNodeAsGhost({x: 83, y: 49});
+   this._parent.bitty_mc.addEvent({node: {x: 83, y: 49}, owner: this, method: "playElevator"});
 }

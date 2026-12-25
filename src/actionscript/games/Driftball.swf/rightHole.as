@@ -1,1 +1,1 @@
-Object.registerClass("rightHole",CHole);
+#linkage "rightHole" CHole

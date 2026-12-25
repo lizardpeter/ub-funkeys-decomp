@@ -1,3 +1,1 @@
-on(release){
-   this._parent.closeMenu();
-}
+this._parent.closeMenu();

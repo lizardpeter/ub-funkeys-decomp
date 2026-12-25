@@ -48,8 +48,8 @@ def main():
             size.setdefault(r["sha256"], path)
     size = {sha: path.read_bytes().count(b"\n") for sha, path in size.items()}
     done = sum(size[sha] for sha, s in ours.items() if LADDER.index(s) >= LADDER.index("matches"))
-    out += [f"In lines of code, {done:,} of {sum(size.values()):,} ({done / sum(size.values()):.1%}) match: the small scripts "
-            "come first.", ""]
+    out += [f"In lines of code, {done:,} of {sum(size.values()):,} ({done / sum(size.values()):.1%}) match. What is "
+            "left is mostly ActionScript 3 (`docs/as2c.md`).", ""]
     bugs = read_tsv(ROOT / "records" / "bugs.tsv")
     if bugs:
         by = Counter(b["priority"] for b in bugs)

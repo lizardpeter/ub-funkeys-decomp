@@ -1,3 +1,1 @@
-on(press){
-   toggleHighQuality();
-}
+toggleHighQuality();

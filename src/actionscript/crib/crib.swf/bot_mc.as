@@ -1,1 +1,1 @@
-Object.registerClass("bot_mc",CBot);
+#linkage "bot_mc" CBot

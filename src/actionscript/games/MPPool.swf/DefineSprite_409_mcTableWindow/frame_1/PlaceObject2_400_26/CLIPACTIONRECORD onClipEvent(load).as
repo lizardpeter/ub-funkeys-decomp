@@ -1,3 +1,1 @@
-onClipEvent(load){
-   this.data = 6;
-}
+this.data = 6;

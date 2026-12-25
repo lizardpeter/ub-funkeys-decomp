@@ -1,3 +1,1 @@
-on(release){
-   _root.g_fClickOptionsBtn();
-}
+_root.g_fClickOptionsBtn();

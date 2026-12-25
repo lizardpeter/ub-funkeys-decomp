@@ -1,4 +1,2 @@
-on(release){
-   this.swapDepths(35000);
-   mcTableSettingsSubMenu.gotoAndPlay(2);
-}
+this.swapDepths(35000);
+mcTableSettingsSubMenu.gotoAndPlay(2);

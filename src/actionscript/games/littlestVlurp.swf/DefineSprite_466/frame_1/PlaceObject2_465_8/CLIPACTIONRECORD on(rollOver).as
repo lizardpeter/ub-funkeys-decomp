@@ -1,3 +1,1 @@
-on(rollOver){
-   gotoAndStop(2);
-}
+gotoAndStop(2);

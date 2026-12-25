@@ -7,7 +7,7 @@ function playAgain()
 {
    gotoAndStop("select");
 }
-g_fSetGameSize(800,600);
+g_fSetGameSize(800, 600);
 endContainer.playAgain = function()
 {
    gotoAndStop("select");

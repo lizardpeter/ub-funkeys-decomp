@@ -1,3 +1,1 @@
-on(release){
-   this._parent._parent.gameroom_mc.clickOnBuyNo();
-}
+this._parent._parent.gameroom_mc.clickOnBuyNo();

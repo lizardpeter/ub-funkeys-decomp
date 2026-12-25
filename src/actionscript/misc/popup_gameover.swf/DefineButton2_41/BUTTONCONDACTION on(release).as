@@ -1,3 +1,1 @@
-on(release){
-   this.game_cl.playAgain();
-}
+this.game_cl.playAgain();

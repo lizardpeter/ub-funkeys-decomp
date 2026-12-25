@@ -1,4 +1,2 @@
-on(release, releaseOutside){
-   _root.onSettingsChange("icons");
-   gotoAndPlay(7);
-}
+_root.onSettingsChange("icons");
+gotoAndPlay(7);

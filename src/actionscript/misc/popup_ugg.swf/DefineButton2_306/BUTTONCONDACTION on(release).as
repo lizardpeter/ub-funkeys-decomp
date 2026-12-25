@@ -1,3 +1,1 @@
-on(release){
-   this.code_mc.clickOnDeleteGame();
-}
+this.code_mc.clickOnDeleteGame();

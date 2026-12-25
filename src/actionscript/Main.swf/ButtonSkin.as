@@ -1,1 +1,1 @@
-Object.registerClass("ButtonSkin",eval("mx.skins.halo.ButtonSkin"));
+#linkage "ButtonSkin" mx.skins.halo.ButtonSkin

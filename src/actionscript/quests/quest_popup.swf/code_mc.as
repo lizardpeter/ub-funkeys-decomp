@@ -1,1 +1,1 @@
-Object.registerClass("code_mc",eval("quests.CQuestPopUp"));
+#linkage "code_mc" quests.CQuestPopUp

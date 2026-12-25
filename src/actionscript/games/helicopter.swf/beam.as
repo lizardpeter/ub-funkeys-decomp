@@ -1,1 +1,1 @@
-Object.registerClass("beam",Beam);
+#linkage "beam" Beam

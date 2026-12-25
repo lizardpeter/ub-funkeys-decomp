@@ -1,1 +1,1 @@
-Object.registerClass("Candy_MC",eval("wallball.CandyClip"));
+#linkage "Candy_MC" wallball.CandyClip

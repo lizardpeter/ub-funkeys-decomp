@@ -1,3 +1,1 @@
-on(press){
-   this._x += 900;
-}
+this._x += 900;

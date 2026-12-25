@@ -1,1 +1,1 @@
-Object.registerClass("game over",eval("wallball.GameOverPanel"));
+#linkage "game over" wallball.GameOverPanel

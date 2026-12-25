@@ -1,4 +1,2 @@
-on(release){
-   trace("help");
-   _parent.showHelp();
-}
+trace("help");
+_parent.showHelp();

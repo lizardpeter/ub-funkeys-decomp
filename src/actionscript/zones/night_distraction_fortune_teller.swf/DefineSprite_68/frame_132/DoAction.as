@@ -1,1 +1,1 @@
-this._parent.playsound("add_sfx",1);
+this._parent.playsound("add_sfx", 1);

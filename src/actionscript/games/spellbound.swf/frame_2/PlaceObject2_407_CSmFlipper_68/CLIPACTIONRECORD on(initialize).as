@@ -1,4 +1,2 @@
-on(initialize){
-   strLetter = "U";
-   hColor = 16777215;
-}
+strLetter = "U";
+hColor = 16777215;

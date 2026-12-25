@@ -1,1 +1,1 @@
-Object.registerClass("Ninja_MC",eval("wallball.NinjaClip"));
+#linkage "Ninja_MC" wallball.NinjaClip

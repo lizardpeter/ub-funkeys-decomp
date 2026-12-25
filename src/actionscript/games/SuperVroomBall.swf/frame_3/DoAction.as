@@ -15,17 +15,17 @@ this.onEnterFrame = function()
       play();
    }
 };
-var lvl1Text = _parent.getMessage("mg_rr1",["1"]);
+var lvl1Text = _parent.getMessage("mg_rr1", ["1"]);
 if(lvl1Text == undefined || lvl1Text == "")
 {
    lvl1Text = "ROUND 1";
 }
-var lvl2Text = _parent.getMessage("mg_rr1",["2"]);
+var lvl2Text = _parent.getMessage("mg_rr1", ["2"]);
 if(lvl2Text == undefined || lvl2Text == "")
 {
    lvl2Text = "ROUND 2";
 }
-var lvl3Text = _parent.getMessage("mg_rr1",["3"]);
+var lvl3Text = _parent.getMessage("mg_rr1", ["3"]);
 if(lvl3Text == undefined || lvl3Text == "")
 {
    lvl3Text = "ROUND 3";

@@ -1,3 +1,1 @@
-onClipEvent(mouseMove){
-   _global.myPandaGame.moveMouse();
-}
+_global.myPandaGame.moveMouse();

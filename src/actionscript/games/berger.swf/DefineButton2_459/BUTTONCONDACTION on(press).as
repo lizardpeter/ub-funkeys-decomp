@@ -1,3 +1,1 @@
-on(press){
-   _parent.showHelp();
-}
+_parent.showHelp();

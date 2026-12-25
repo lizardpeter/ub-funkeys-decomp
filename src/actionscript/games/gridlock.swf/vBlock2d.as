@@ -1,1 +1,1 @@
-Object.registerClass("vBlock2d",eval("grid.CMovedObject"));
+#linkage "vBlock2d" grid.CMovedObject

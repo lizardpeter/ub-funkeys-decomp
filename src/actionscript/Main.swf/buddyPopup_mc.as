@@ -1,1 +1,1 @@
-Object.registerClass("buddyPopup_mc",eval("controls.popup.buddyList.CBuddyListPopUp"));
+#linkage "buddyPopup_mc" controls.popup.buddyList.CBuddyListPopUp

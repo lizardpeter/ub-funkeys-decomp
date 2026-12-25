@@ -1,2 +1,1 @@
-onClipEvent(load){
-}
+

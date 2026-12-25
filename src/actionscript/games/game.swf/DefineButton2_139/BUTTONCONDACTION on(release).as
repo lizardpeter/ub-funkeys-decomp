@@ -1,3 +1,1 @@
-on(release){
-   this._parent.container.clickOnYes();
-}
+this._parent.container.clickOnYes();

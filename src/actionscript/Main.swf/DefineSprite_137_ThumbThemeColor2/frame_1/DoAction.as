@@ -1,1 +1,1 @@
-mx.skins.ColoredSkinElement.setColorStyle(this,"themeColor");
+mx.skins.ColoredSkinElement.setColorStyle(this, "themeColor");

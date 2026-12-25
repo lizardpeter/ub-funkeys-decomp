@@ -1,1 +1,1 @@
-Object.registerClass("mid4",CObstacle);
+#linkage "mid4" CObstacle

@@ -1,3 +1,1 @@
-on(release){
-   this.code_mc.clickOnBM(0);
-}
+this.code_mc.clickOnBM(0);

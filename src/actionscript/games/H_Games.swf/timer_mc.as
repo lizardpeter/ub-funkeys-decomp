@@ -1,1 +1,1 @@
-Object.registerClass("timer_mc",eval("game.TimerClass"));
+#linkage "timer_mc" game.TimerClass

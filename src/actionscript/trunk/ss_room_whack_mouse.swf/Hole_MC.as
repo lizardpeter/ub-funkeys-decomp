@@ -1,1 +1,1 @@
-Object.registerClass("Hole_MC",eval("whackmouse.HoleClip"));
+#linkage "Hole_MC" whackmouse.HoleClip

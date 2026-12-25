@@ -1,1 +1,1 @@
-Object.registerClass("Piece",eval("ChineseCheckers.Piece"));
+#linkage "Piece" ChineseCheckers.Piece

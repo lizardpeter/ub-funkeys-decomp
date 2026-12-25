@@ -1,3 +1,1 @@
-on(rollOut){
-   Mouse.show();
-}
+Mouse.show();

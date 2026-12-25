@@ -1,8 +1,5 @@
 class CRollOver extends CComponent
 {
-   var _name;
-   var _parent;
-   var mcCheckArea;
    var blnOnLeaving = false;
    var blnCheck = true;
    var blnHitCheck = true;

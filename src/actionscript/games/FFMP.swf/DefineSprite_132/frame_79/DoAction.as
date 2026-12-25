@@ -1,2 +1,1 @@
-gotoAndStop("fight");
-play();
+gotoAndPlay("fight");

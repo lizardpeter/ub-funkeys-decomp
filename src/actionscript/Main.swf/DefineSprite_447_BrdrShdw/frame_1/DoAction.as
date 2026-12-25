@@ -1,1 +1,1 @@
-mx.skins.ColoredSkinElement.setColorStyle(this,"shadowColor");
+mx.skins.ColoredSkinElement.setColorStyle(this, "shadowColor");

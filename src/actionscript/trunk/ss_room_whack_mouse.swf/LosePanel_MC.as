@@ -1,1 +1,1 @@
-Object.registerClass("LosePanel_MC",eval("whackmouse.LosePanel"));
+#linkage "LosePanel_MC" whackmouse.LosePanel

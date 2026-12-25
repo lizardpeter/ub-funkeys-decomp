@@ -1,3 +1,1 @@
-on(release){
-   this.clickOnQuit();
-}
+this.clickOnQuit();

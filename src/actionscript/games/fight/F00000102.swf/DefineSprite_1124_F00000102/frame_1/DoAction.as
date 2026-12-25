@@ -2,7 +2,7 @@ function play_fx(id)
 {
    sound_lev++;
    sound_lev %= 10;
-   createEmptyMovieClip("fx_" + id,1000000 + sound_lev);
+   createEmptyMovieClip("fx_" + id, 1000000 + sound_lev);
    root["fx_" + id] = new Sound(this["fx_" + id]);
    root["fx_" + id].attachSound(id);
    root["fx_" + id].start();

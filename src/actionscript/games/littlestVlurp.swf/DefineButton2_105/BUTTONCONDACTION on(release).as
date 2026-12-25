@@ -1,3 +1,1 @@
-on(release){
-   _root.doButtonPressed(myColumn,myRow);
-}
+_root.doButtonPressed(myColumn, myRow);

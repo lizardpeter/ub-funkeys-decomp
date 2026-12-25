@@ -1,4 +1,2 @@
-on(initialize){
-   multipleSelection = false;
-   rowHeight = 20;
-}
+multipleSelection = false;
+rowHeight = 20;

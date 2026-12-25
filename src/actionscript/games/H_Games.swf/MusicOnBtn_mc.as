@@ -1,1 +1,1 @@
-Object.registerClass("MusicOnBtn_mc",eval("arkadium.MusicBtn"));
+#linkage "MusicOnBtn_mc" arkadium.MusicBtn

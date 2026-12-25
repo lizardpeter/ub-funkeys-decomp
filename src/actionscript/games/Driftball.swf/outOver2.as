@@ -1,1 +1,1 @@
-Object.registerClass("outOver2",CRollOver);
+#linkage "outOver2" CRollOver

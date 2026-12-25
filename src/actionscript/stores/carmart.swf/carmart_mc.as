@@ -1,1 +1,1 @@
-Object.registerClass("carmart_mc",eval("rooms.CCarMart"));
+#linkage "carmart_mc" rooms.CCarMart

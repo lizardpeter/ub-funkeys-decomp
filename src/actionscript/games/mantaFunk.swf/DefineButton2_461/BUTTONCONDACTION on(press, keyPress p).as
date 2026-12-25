@@ -1,3 +1,1 @@
-on(press, keyPress "p"){
-   _root.pauser = true;
-}
+_root.pauser = true;

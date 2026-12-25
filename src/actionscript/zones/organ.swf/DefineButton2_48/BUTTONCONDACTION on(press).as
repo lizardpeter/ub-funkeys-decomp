@@ -1,3 +1,1 @@
-on(press){
-   _parent.clickOnKey("eflat");
-}
+_parent.clickOnKey("eflat");

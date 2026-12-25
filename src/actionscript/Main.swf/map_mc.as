@@ -1,1 +1,1 @@
-Object.registerClass("map_mc",eval("controls.map.CMap"));
+#linkage "map_mc" controls.map.CMap

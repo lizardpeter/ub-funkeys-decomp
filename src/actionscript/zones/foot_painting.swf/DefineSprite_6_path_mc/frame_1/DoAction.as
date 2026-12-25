@@ -11,4 +11,4 @@ function removePath()
    time--;
 }
 var time = 100;
-setInterval(this,"removePath",7100);
+setInterval(this, "removePath", 7100);

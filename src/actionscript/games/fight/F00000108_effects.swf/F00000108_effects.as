@@ -1,1 +1,1 @@
-Object.registerClass("F00000108_effects",MovieEffects);
+#linkage "F00000108_effects" MovieEffects

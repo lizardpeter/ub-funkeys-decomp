@@ -1,1 +1,1 @@
-Object.registerClass("MC_GamePlugin",CMJPlugin);
+#linkage "MC_GamePlugin" CMJPlugin

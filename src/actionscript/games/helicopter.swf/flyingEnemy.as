@@ -1,1 +1,1 @@
-Object.registerClass("flyingEnemy",FlyingEnemy);
+#linkage "flyingEnemy" FlyingEnemy

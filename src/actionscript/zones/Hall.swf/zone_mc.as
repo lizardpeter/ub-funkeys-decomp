@@ -1,1 +1,1 @@
-Object.registerClass("zone_mc",eval("zone.CHall"));
+#linkage "zone_mc" zone.CHall

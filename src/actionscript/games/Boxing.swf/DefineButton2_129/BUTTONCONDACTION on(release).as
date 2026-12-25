@@ -1,4 +1,1 @@
-on(release){
-   gotoAndStop("closeFrame");
-   play();
-}
+gotoAndPlay("closeFrame");

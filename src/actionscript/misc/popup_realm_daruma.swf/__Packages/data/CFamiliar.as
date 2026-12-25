@@ -1,0 +1,23 @@
+class data.CFamiliar
+{
+   function CFamiliar(xml)
+   {
+      this.id = "";
+      this.name = "";
+      this.url = "";
+      this.iconurl = "";
+      this.funkID = "";
+      this.info = "";
+      this.setData(xml);
+   }
+   function setData(xml)
+   {
+      this.xmlData = xml;
+      this.id = utils.xml.CXMLUtils.getAttributeAsString(this.xmlData, "id", this.id);
+      this.name = utils.xml.CXMLUtils.getAttributeAsString(this.xmlData, "name", this.name).toUpperCase();
+      this.url = utils.xml.CXMLUtils.getAttributeAsString(this.xmlData, "f", this.url);
+      this.iconurl = utils.xml.CXMLUtils.getAttributeAsString(this.xmlData, "i", this.iconurl);
+      this.funkID = utils.xml.CXMLUtils.getAttributeAsString(this.xmlData, "fid", this.funkID);
+      this.info = String(utils.xml.CXMLUtils.findChildByName(this.xmlData, "info", true).firstChild.nodeValue).toUpperCase();
+   }
+}

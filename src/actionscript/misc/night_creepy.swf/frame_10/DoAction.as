@@ -8,7 +8,7 @@ if(prize != null)
 {
    this.container_mc._x = 412;
    this.container_mc._y = 269;
-   this.msg_txt.text = this._parent.message_cl.getMsgById("creepy_catch",[prize.name]);
+   this.msg_txt.text = this._parent.message_cl.getMsgById("creepy_catch", [prize.name]);
    this.container_mc.loadMovie(PATH_ITEMS + prize.fill);
    CLogger.trace("FISHING PRIZE!!  " + (PATH_ITEMS + prize.fill));
    this.onEnterFrame = function()
@@ -25,5 +25,5 @@ if(prize != null)
 }
 else
 {
-   this.msg_txt.text = "CONGRATULATIONS! YOU CAUGHT THE #" + prizeId + ".\nSORRY, IT\'S NOT FOUND IN THE DATABASE...";
+   this.msg_txt.text = "CONGRATULATIONS! YOU CAUGHT THE #" + prizeId + ".\nSORRY, IT'S NOT FOUND IN THE DATABASE...";
 }

@@ -1,3 +1,1 @@
-onClipEvent(enterFrame){
-   _global.myPandaGame.enter_frame();
-}
+_global.myPandaGame.enter_frame();

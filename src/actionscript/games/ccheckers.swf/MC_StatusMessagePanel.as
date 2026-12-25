@@ -1,1 +1,1 @@
-Object.registerClass("MC_StatusMessagePanel",eval("ChineseCheckers.StatusMessagePanel"));
+#linkage "MC_StatusMessagePanel" ChineseCheckers.StatusMessagePanel

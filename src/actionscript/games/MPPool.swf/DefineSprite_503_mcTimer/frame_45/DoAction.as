@@ -1,2 +1,1 @@
-gotoAndStop("blink");
-play();
+gotoAndPlay("blink");

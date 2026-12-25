@@ -1,3 +1,1 @@
-on(release){
-   optionsdialog.play();
-}
+optionsdialog.play();

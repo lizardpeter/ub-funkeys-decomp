@@ -1,1 +1,1 @@
-Object.registerClass("Button",eval("mx.controls.Button"));
+#linkage "Button" mx.controls.Button

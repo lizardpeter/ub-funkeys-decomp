@@ -1,1 +1,1 @@
-Object.registerClass("MC_StatusMessagePanel",eval("grid.StatusMessagePanel"));
+#linkage "MC_StatusMessagePanel" grid.StatusMessagePanel

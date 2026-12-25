@@ -1,1 +1,1 @@
-Object.registerClass("lasergunPopup_mc",CPopup);
+#linkage "lasergunPopup_mc" CPopup

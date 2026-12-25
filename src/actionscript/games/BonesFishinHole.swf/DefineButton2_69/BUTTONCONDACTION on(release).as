@@ -1,4 +1,2 @@
-on(release){
-   play();
-   _root.clickSound.start();
-}
+play();
+_root.clickSound.start();

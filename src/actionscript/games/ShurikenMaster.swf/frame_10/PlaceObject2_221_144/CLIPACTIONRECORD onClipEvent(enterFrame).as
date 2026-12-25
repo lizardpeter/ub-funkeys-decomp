@@ -1,15 +1,13 @@
-onClipEvent(enterFrame){
-   if(blnRotation)
+if(blnRotation)
+{
+   if(this._rotation == 0)
    {
-      if(this._rotation == 0)
-      {
-         numRotation++;
-      }
-      if(numRotation == 4)
-      {
-         blnRotation = false;
-         _global.myDarts.throwDart();
-      }
-      this._rotation += 4;
+      numRotation++;
    }
+   if(numRotation == 4)
+   {
+      blnRotation = false;
+      _global.myDarts.throwDart();
+   }
+   this._rotation += 4;
 }

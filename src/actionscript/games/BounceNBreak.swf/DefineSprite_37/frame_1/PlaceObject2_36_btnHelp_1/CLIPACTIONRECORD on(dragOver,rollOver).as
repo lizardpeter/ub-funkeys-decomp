@@ -1,3 +1,1 @@
-on(dragOver,rollOver){
-   this.gotoAndStop(2);
-}
+this.gotoAndStop(2);

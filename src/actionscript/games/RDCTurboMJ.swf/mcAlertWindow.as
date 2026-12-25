@@ -1,1 +1,1 @@
-Object.registerClass("mcAlertWindow",eval("ua.bodrichenko.AlertWindow"));
+#linkage "mcAlertWindow" ua.bodrichenko.AlertWindow

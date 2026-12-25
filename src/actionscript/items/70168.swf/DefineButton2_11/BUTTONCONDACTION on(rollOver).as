@@ -1,6 +1,4 @@
-on(rollOver){
-   if(_bAnimation == false)
-   {
-      gotoAndStop("ready");
-   }
+if(_bAnimation == false)
+{
+   gotoAndStop("ready");
 }

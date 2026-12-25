@@ -1,4 +1,2 @@
-on(rollOver){
-   rollOverSound.stop();
-   rollOverSound.start();
-}
+rollOverSound.stop();
+rollOverSound.start();

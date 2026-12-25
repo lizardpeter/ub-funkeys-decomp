@@ -1,3 +1,1 @@
-onClipEvent(load){
-   _visible = false;
-}
+_visible = false;

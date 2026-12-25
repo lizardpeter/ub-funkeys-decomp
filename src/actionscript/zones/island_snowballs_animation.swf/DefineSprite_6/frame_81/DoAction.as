@@ -1,1 +1,1 @@
-setTimeout(_parent,"setAllow",4000);
+setTimeout(_parent, "setAllow", 4000);

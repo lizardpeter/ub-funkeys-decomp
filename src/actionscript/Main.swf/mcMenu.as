@@ -1,1 +1,1 @@
-Object.registerClass("mcMenu",eval("controls.menu.CMenuContainer"));
+#linkage "mcMenu" controls.menu.CMenuContainer

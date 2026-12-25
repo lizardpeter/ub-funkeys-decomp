@@ -1,1 +1,1 @@
-Object.registerClass("GUIManager_MC",eval("arkadium.GUIManager"));
+#linkage "GUIManager_MC" arkadium.GUIManager

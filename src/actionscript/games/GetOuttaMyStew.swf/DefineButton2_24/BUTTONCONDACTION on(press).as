@@ -1,3 +1,1 @@
-on(press){
-   _root.doScratch(myNum);
-}
+_root.doScratch(myNum);

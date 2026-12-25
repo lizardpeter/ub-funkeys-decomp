@@ -1,1 +1,1 @@
-Object.registerClass("version_mc",CVersion);
+#linkage "version_mc" CVersion

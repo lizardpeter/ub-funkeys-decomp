@@ -1,0 +1,119 @@
+function clickOnYes(Void)
+{
+   this._parent.sfxClick.playSound(1);
+   if(this._parent.clikOnBuyYes(oParams, nOrder))
+   {
+      yes_btn._visible = false;
+      no_btn._visible = false;
+   }
+}
+function clickOnNo(Void)
+{
+   this._parent.sfxClick.playSound(1);
+   this._parent.openSplashPopup(nOrder);
+}
+function onChangeFunkey(oNewFunkey)
+{
+   if(oParams.catid == "familiars")
+   {
+      title_txt.text = "FEATURED SPECIAL \n" + oParams.data.name + " : " + this._parent.root.Format.triadFormatter(parseInt(oParams.cost)) + " LOOT";
+   }
+}
+function setLabelForMe(__btn, __txt)
+{
+   setDefaultFont(__txt);
+   var _loc1_ = String(__btn).split(".");
+   var _loc2_ = _loc1_[_loc1_.length - 1];
+   if(aLabels[_loc2_] != null)
+   {
+      __txt.text = aLabels[_loc2_];
+   }
+}
+function setDefaultFont(__txt)
+{
+   var _loc1_ = __txt.getTextFormat();
+   _loc1_.font = "DefFont_b";
+   __txt.setTextFormat(_loc1_);
+   __txt.setNewTextFormat(_loc1_);
+   __txt.embedFonts = true;
+   false;
+}
+var aLabels = new Array();
+aLabels.yes_btn = "PURCHASE";
+aLabels.no_btn = "NO THANKS";
+setDefaultFont(title_txt);
+title_txt.text = "FEATURED SPECIAL \n" + oParams.data.name + " : " + this._parent.root.Format.triadFormatter(parseInt(oParams.cost)) + " LOOT";
+img_mc._visible = false;
+if(oParams.catid == "items" && oParams.data.isPaint)
+{
+   if(oParams.data.loc == "floor")
+   {
+      img_mc.attachMovie("floorPreview_mc", "content_mc", 10, {itemData: oParams.data});
+   }
+   else
+   {
+      img_mc.attachMovie("paintPreview_mc", "content_mc", 10, {itemData: oParams.data});
+   }
+   img_mc._x = 313;
+   img_mc._y = 248;
+}
+else
+{
+   img_mc.createEmptyMovieClip("content_mc", 10);
+   img_mc.content_mc.createEmptyMovieClip("container_mc", 1);
+   img_mc.content_mc._visible = false;
+   img_mc.content_mc.data = oParams.data;
+   img_mc.content_mc.type = oParams.catid;
+   if(oParams.catid == "moods" || oParams.catid == "familiars" || oParams.catid == "jammers")
+   {
+      var nDepth = oParams.catid == "moods" ? 15 : 5;
+      img_mc.attachMovie("defaultFunkey_mc", "avatar_mc", nDepth);
+      img_mc.avatar_mc._visible = false;
+   }
+   var sURL = oParams.catid == "items" || oParams.catid == "cleanings" ? String(utils.storages.CStaticStorage.getData("PATH_ITEMS")) + oParams.data.fill : String(utils.storages.CStaticStorage.getData("PATH_TRUNK")) + oParams.data.url;
+   img_mc.content_mc.container_mc.loadMovie(sURL);
+   img_mc.content_mc.onEnterFrame = function()
+   {
+      if(this.container_mc.getBytesTotal() == this.container_mc.getBytesLoaded() && this.container_mc._width > 0)
+      {
+         this.container_mc._btn.onRelease = utils.delegate.DelegateX.create(this.container_mc, this.container_mc.clickOnIt);
+         if(this.data.frame != null)
+         {
+            this.container_mc.gotoAndStop(this.data.frame);
+         }
+         else
+         {
+            this.container_mc.gotoAndStop(1);
+         }
+         _loc2_ = this.container_mc._btn.getDepth();
+         _loc3_ = this.container_mc._mc.getDepth();
+         if(_loc2_ > _loc3_)
+         {
+            this.container_mc._mc.swapDepths(_loc2_);
+         }
+         if(this.type == "items" || this.type == "cleanings")
+         {
+            if(this.data.m_x == null || this.data.m_y == null)
+            {
+               this._parent._x = 220 + Math.round((360 - this.container_mc._width) * 0.5);
+               this._parent._y = 250 + Math.round((164 - this.container_mc._height) * 0.5);
+            }
+            else
+            {
+               this._parent._x = 400 + this.data.m_x;
+               this._parent._y = 350 + this.data.m_y;
+            }
+         }
+         else
+         {
+            this._parent._x = 400;
+            this._parent._y = 350;
+         }
+         this._visible = true;
+         this._parent.avatar_mc._visible = true;
+         this._parent._visible = true;
+         this.onEnterFrame = null;
+      }
+   };
+}
+back_btn.useHandCursor = false;

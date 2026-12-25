@@ -1,3 +1,1 @@
-on(release){
-   _root.g_fClickResign();
-}
+_root.g_fClickResign();

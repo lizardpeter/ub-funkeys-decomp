@@ -1,0 +1,14 @@
+stop();
+if(_root.blnPracticeSave)
+{
+   _root.gotoAndStop("CasPlayFrame");
+}
+else
+{
+   _root.gotoAndStop("HenryPlayFrame");
+}
+_root.init();
+if(!_root.blnSound)
+{
+   mc_sound.gotoAndStop(2);
+}

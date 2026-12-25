@@ -1,3 +1,1 @@
-on(release){
-   this._parent.onCloseMenuBtnClick();
-}
+this._parent.onCloseMenuBtnClick();

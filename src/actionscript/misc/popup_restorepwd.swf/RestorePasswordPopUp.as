@@ -1,1 +1,1 @@
-Object.registerClass("RestorePasswordPopUp",eval("controls.popup.CRestorePasswordPopUp"));
+#linkage "RestorePasswordPopUp" controls.popup.CRestorePasswordPopUp

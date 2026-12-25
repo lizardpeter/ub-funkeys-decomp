@@ -1,1 +1,1 @@
-Object.registerClass("MC_SequenceTile",eval("game.SequenceTile"));
+#linkage "MC_SequenceTile" game.SequenceTile

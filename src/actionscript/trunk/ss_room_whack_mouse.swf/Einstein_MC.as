@@ -1,1 +1,1 @@
-Object.registerClass("Einstein_MC",eval("whackmouse.MouseClip"));
+#linkage "Einstein_MC" whackmouse.MouseClip

@@ -1,3 +1,1 @@
-on(press){
-   this.onBtnClick();
-}
+this.onBtnClick();

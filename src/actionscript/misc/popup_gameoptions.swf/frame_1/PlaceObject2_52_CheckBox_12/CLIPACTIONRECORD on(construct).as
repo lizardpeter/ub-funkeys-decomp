@@ -1,5 +1,3 @@
-on(construct){
-   label = "";
-   labelPlacement = "left";
-   selected = false;
-}
+label = "";
+labelPlacement = "left";
+selected = false;

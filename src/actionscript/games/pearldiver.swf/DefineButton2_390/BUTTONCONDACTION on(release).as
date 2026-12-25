@@ -1,3 +1,1 @@
-on(release){
-   startButton();
-}
+startButton();

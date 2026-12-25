@@ -1,1 +1,1 @@
-Object.registerClass("MC_NextLevel",eval("game.NextLevel"));
+#linkage "MC_NextLevel" game.NextLevel

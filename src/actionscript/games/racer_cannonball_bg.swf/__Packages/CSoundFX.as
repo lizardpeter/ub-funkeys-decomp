@@ -1,0 +1,137 @@
+class CSoundFX extends MovieClip
+{
+   var sId = "";
+   var volume = 0;
+   var nVStep = 0;
+   var nVEnd = 0;
+   var nLoops = 1;
+   var isLoaded = false;
+   var bStartAfterLoading = false;
+   function CSoundFX()
+   {
+      super();
+      this.root = _root;
+      this.sound_snd = new Sound(this);
+      this.sound_snd.owner = this;
+      this.sound_snd.onLoad = this.loadedSound;
+      this.sound_snd.onSoundComplete = this.completeSound;
+      this.sound_snd.setVolume(this.volume);
+      this.PATH_SOUND = utils.storages.CStaticStorage == undefined ? "" : String(utils.storages.CStaticStorage.getData("PATH_SOUND", ""));
+   }
+   function init(__id, __ext)
+   {
+      if(__id == undefined)
+      {
+         return;
+      }
+      this.setVolume(0);
+      this.sId = __id;
+      if(__ext != null && __ext == false)
+      {
+         this.sound_snd.attachSound(__id);
+      }
+      else
+      {
+         this.objDataSet = <utils.storages.dataSet.CDataSet>(utils.storages.CStaticStorage.getData("GAME_DATA"));
+         _loc2_ = this.objDataSet.getSoundData(this.sId);
+         if(_loc2_ != null)
+         {
+            this.sound_snd.loadSound(this.PATH_SOUND + _loc2_.url);
+         }
+      }
+   }
+   function getSound(Void)
+   {
+      return this.sound_snd;
+   }
+   function getVolume(Void)
+   {
+      return this.volume;
+   }
+   function setVolume(__n)
+   {
+      if(__n == null)
+      {
+         return;
+      }
+      this.volume = __n > 100 ? 100 : __n < 0 ? 0 : Math.round(__n);
+      this.sound_snd.setVolume(this.volume);
+   }
+   function playSound(__loops)
+   {
+      this.nLoops = __loops != null ? __loops : 1;
+      if(utils.storages.CStaticStorage.getData("IS_EDITOR"))
+      {
+         this.sound_snd.setVolume(70);
+      }
+      else
+      {
+         _loc2_ = this.root.User.getSoundFXVolume();
+         if(_loc2_ > 0 && this.nLoops > 1)
+         {
+            this.fade(this.volume, _loc2_);
+         }
+         else
+         {
+            this.setVolume(_loc2_);
+         }
+      }
+      this.sound_snd.stop();
+      this.sound_snd.start(0, this.nLoops);
+   }
+   function stopSound(Void)
+   {
+      if(this.nLoops == 1 || this.volume == 0)
+      {
+         this.sound_snd.stop();
+      }
+      else
+      {
+         this.fade(this.volume, 0);
+      }
+   }
+   function loadedSound(success)
+   {
+      if(success == true)
+      {
+         this.owner.isLoaded = true;
+         if(this.owner.bStartAfterLoading == true)
+         {
+            this.owner.playSound(this.owner.nLoops);
+         }
+      }
+      else
+      {
+      }
+   }
+   function completeSound(Void)
+   {
+      if(this.owner != null && this.owner.nLoops > 1)
+      {
+         this.owner.playSound();
+      }
+   }
+   function fade(__start, __end) /*: 5 4 3 */
+   {
+      this.nVStep = Math.ceil((__start - __end) * 0.1);
+      this.nVEnd = __end;
+      this.onEnterFrame = function()
+      {
+         var _loc2_ = this.volume - this.nVStep;
+         if(Math.abs(_loc2_ - this.nVEnd) <= Math.abs(this.nVStep))
+         {
+            this.nVStep = 0;
+            this.setVolume(this.nVEnd);
+            if(this.nVEnd == 0)
+            {
+               this.sound_snd.stop();
+            }
+            this.onEnterFrame = null;
+         }
+         else
+         {
+            this.setVolume(_loc2_);
+         }
+      };
+   }
+}

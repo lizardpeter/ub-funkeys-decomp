@@ -1,2 +1,2 @@
 stop();
-this.attachMovie("mcCover","mcCover",this.getNextHighestDepth());
+this.attachMovie("mcCover", "mcCover", this.getNextHighestDepth());

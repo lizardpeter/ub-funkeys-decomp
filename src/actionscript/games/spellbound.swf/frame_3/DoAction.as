@@ -10,11 +10,11 @@ if(_parent != undefined)
    numTotalTime = 300;
    mcTimer.setTimer(numTotalTime);
    var globalSound = new Sound(this);
-   var gameSound = this.createEmptyMovieClip("gameSound",1);
+   var gameSound = this.createEmptyMovieClip("gameSound", 1);
    u_fInitGame();
    u_fStartGame();
 }
 else
 {
-   this.attachMovie("shield","shield",123321);
+   this.attachMovie("shield", "shield", 123321);
 }

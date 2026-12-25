@@ -1,1 +1,1 @@
-Object.registerClass("Monkey_MC",eval("wallball.MonkeyClip"));
+#linkage "Monkey_MC" wallball.MonkeyClip

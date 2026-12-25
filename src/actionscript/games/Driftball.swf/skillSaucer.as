@@ -1,1 +1,1 @@
-Object.registerClass("skillSaucer",CSaucer);
+#linkage "skillSaucer" CSaucer

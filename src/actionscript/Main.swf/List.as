@@ -1,1 +1,1 @@
-Object.registerClass("List",eval("mx.controls.List"));
+#linkage "List" mx.controls.List

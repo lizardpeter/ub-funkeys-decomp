@@ -1,2 +1,1 @@
-gotoAndStop("super");
-play();
+gotoAndPlay("super");

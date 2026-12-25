@@ -2,7 +2,7 @@ function clickOnPlayAgain()
 {
    if(waitingForOpponent == undefined)
    {
-      attachMovie("waitingForOpponent","waitingForOpponent",20);
+      attachMovie("waitingForOpponent", "waitingForOpponent", 20);
    }
    waitingForOpponent._visible = true;
    _nPlayerScore = 0;
@@ -26,4 +26,4 @@ if(radicaReason == undefined)
 {
    radicaReason = null;
 }
-_parent.gameOver(_nPlayerScore,_nOppScore,radicaReason);
+_parent.gameOver(_nPlayerScore, _nOppScore, radicaReason);

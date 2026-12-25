@@ -1,1 +1,1 @@
-Object.registerClass("gameCell_mc",eval("controls.cellRenderer.CLeaderboardGameCell"));
+#linkage "gameCell_mc" controls.cellRenderer.CLeaderboardGameCell

@@ -1,2 +1,1 @@
-gotoAndStop("loop here");
-play();
+gotoAndPlay("loop here");

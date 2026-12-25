@@ -1,2 +1,1 @@
-gotoAndStop("Running");
-play();
+gotoAndPlay("Running");

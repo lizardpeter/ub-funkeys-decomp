@@ -1,4 +1,2 @@
-on(release, releaseOutside){
-   _root.onSettingsChange("tables");
-   gotoAndPlay(7);
-}
+_root.onSettingsChange("tables");
+gotoAndPlay(7);

@@ -1,1 +1,1 @@
-Object.registerClass("MC_Board",eval("grid.Board"));
+#linkage "MC_Board" grid.Board

@@ -1,3 +1,1 @@
-on(release){
-   this._parent.hideHelp();
-}
+this._parent.hideHelp();

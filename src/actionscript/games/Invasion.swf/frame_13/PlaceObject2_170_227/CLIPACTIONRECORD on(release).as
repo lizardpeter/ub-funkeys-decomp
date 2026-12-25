@@ -1,3 +1,1 @@
-on(release){
-   _global.myMissleGame.shipIsFiring = false;
-}
+_global.myMissleGame.shipIsFiring = false;

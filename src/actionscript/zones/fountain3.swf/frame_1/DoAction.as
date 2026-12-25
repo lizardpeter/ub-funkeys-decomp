@@ -9,6 +9,6 @@ function stopIt()
    this.gotoAndStop(1);
 }
 stop();
-var fount_sfx = this.attachMovie("soundfx_mc","fount_sfx",this.getNextHighestDepth());
-this.fount_sfx.init("env_fountain",false);
+var fount_sfx = this.attachMovie("soundfx_mc", "fount_sfx", this.getNextHighestDepth());
+this.fount_sfx.init("env_fountain", false);
 this._parent._parent.addSFXSound(this.fount_sfx);

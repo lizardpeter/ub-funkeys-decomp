@@ -1,2 +1,1 @@
-gotoAndStop("ani");
-play();
+gotoAndPlay("ani");

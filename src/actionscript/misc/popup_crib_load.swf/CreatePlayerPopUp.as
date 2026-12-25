@@ -1,1 +1,1 @@
-Object.registerClass("CreatePlayerPopUp",eval("controls.popup.crib.CLoadCribPopUp"));
+#linkage "CreatePlayerPopUp" controls.popup.crib.CLoadCribPopUp

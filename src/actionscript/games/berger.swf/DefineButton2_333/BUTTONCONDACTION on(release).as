@@ -1,3 +1,1 @@
-on(release){
-   _parent.fReleaseColumn(this);
-}
+_parent.fReleaseColumn(this);

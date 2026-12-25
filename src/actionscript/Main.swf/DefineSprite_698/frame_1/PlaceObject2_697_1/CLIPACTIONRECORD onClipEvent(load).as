@@ -1,3 +1,1 @@
-onClipEvent(load){
-   gotoAndStop(1);
-}
+gotoAndStop(1);

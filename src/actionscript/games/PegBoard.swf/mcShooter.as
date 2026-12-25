@@ -1,1 +1,1 @@
-Object.registerClass("mcShooter",eval("game.Shooter"));
+#linkage "mcShooter" game.Shooter

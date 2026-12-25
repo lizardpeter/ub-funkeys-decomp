@@ -1,1 +1,1 @@
-Object.registerClass("wrapper_mc",eval("crib.CCribWrapper"));
+#linkage "wrapper_mc" crib.CCribWrapper

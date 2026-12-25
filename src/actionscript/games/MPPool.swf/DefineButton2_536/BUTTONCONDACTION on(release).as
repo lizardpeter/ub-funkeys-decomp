@@ -1,4 +1,1 @@
-on(release){
-   gotoAndStop("Game");
-   play();
-}
+gotoAndPlay("Game");

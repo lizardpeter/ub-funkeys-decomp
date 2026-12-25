@@ -1,1 +1,1 @@
-Object.registerClass("power meter",eval("game.PowerMeter"));
+#linkage "power meter" game.PowerMeter

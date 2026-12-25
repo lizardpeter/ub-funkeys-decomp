@@ -14,7 +14,7 @@ function GameOverServerSubmit(winID, LT)
    CueBallIsDown = false;
    if(LT == 1)
    {
-      GameOverMes = attachMovie("mcGameOverMessage","mcGameOverMessage",1000000);
+      GameOverMes = attachMovie("mcGameOverMessage", "mcGameOverMessage", 1000000);
       GameOverMes._x = 360;
       GameOverMes._y = 250;
       if(winID == 0)
@@ -36,7 +36,7 @@ function GameOverServerSubmit(winID, LT)
    }
    else
    {
-      GameOverMes = attachMovie("mcUserLeaveMessage","mcUserLeaveMessage",1000000);
+      GameOverMes = attachMovie("mcUserLeaveMessage", "mcUserLeaveMessage", 1000000);
       GameOverMes._x = 360;
       GameOverMes._y = 250;
    }

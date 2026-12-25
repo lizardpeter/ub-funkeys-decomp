@@ -5,7 +5,7 @@ up1.onRelease = function()
       _root.cGamePlugin.sendToServer("<pc bid=\"" + _root.cGamePlugin.getTableId() + "\" c=\"1\">");
    }
    _root.pocket_choose = _root.pocket1;
-   _root.pocket_choose.attachMovie("pocketch","pocketch",30);
+   _root.pocket_choose.attachMovie("pocketch", "pocketch", 30);
    _root.pocket_choose.pocketch.gotoAndStop(_root.pocket_choose.__num);
    trace(_root.pocket_choose);
    _root.vector._visible = true;
@@ -21,7 +21,7 @@ up2.onRelease = function()
       _root.cGamePlugin.sendToServer("<pc bid=\"" + _root.cGamePlugin.getTableId() + "\" c=\"2\">");
    }
    _root.pocket_choose = _root.pocket2;
-   _root.pocket_choose.attachMovie("pocketch","pocketch",30);
+   _root.pocket_choose.attachMovie("pocketch", "pocketch", 30);
    _root.pocket_choose.pocketch.gotoAndStop(_root.pocket_choose.__num);
    trace(_root.pocket_choose);
    _root.vector._visible = true;
@@ -37,7 +37,7 @@ up3.onRelease = function()
       _root.cGamePlugin.sendToServer("<pc bid=\"" + _root.cGamePlugin.getTableId() + "\" c=\"3\">");
    }
    _root.pocket_choose = _root.pocket3;
-   _root.pocket_choose.attachMovie("pocketch","pocketch",30);
+   _root.pocket_choose.attachMovie("pocketch", "pocketch", 30);
    _root.pocket_choose.pocketch.gotoAndStop(_root.pocket_choose.__num);
    trace(_root.pocket_choose);
    _root.vector._visible = true;
@@ -53,7 +53,7 @@ down1.onRelease = function()
       _root.cGamePlugin.sendToServer("<pc bid=\"" + _root.cGamePlugin.getTableId() + "\" c=\"4\">");
    }
    _root.pocket_choose = _root.pocket4;
-   _root.pocket_choose.attachMovie("pocketch","pocketch",30);
+   _root.pocket_choose.attachMovie("pocketch", "pocketch", 30);
    _root.pocket_choose.pocketch.gotoAndStop(_root.pocket_choose.__num);
    _root.vector._visible = true;
    _root.englishvector._visible = true;
@@ -68,7 +68,7 @@ down2.onRelease = function()
       _root.cGamePlugin.sendToServer("<pc bid=\"" + _root.cGamePlugin.getTableId() + "\" c=\"5\">");
    }
    _root.pocket_choose = _root.pocket5;
-   _root.pocket_choose.attachMovie("pocketch","pocketch",30);
+   _root.pocket_choose.attachMovie("pocketch", "pocketch", 30);
    _root.pocket_choose.pocketch.gotoAndStop(_root.pocket_choose.__num);
    _root.vector._visible = true;
    _root.englishvector._visible = true;
@@ -83,7 +83,7 @@ down3.onRelease = function()
       _root.cGamePlugin.sendToServer("<pc bid=\"" + _root.cGamePlugin.getTableId() + "\" c=\"6\">");
    }
    _root.pocket_choose = _root.pocket6;
-   _root.pocket_choose.attachMovie("pocketch","pocketch",30);
+   _root.pocket_choose.attachMovie("pocketch", "pocketch", 30);
    _root.pocket_choose.pocketch.gotoAndStop(_root.pocket_choose.__num);
    _root.vector._visible = true;
    _root.englishvector._visible = true;

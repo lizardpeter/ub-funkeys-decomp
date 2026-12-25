@@ -1,3 +1,1 @@
-on(release){
-   pressed = false;
-}
+pressed = false;

@@ -1,4 +1,2 @@
-on(release){
-   _parent.g_fSetSoundOff();
-   this.gotoAndStop("off");
-}
+_parent.g_fSetSoundOff();
+this.gotoAndStop("off");

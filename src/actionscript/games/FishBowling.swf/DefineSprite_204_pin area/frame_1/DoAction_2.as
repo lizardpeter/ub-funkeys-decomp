@@ -1,6 +1,4 @@
-i = 1;
-while(i < 11)
+for(i = 1; i < 11; i++)
 {
    trace(_parent.arrFalling[i]);
-   i++;
 }

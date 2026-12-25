@@ -1,1 +1,1 @@
-Object.registerClass("rightBLoopRampT",CObstacle);
+#linkage "rightBLoopRampT" CObstacle

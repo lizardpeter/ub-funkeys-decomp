@@ -1,1 +1,1 @@
-Object.registerClass("SelectableRow",eval("mx.controls.listclasses.SelectableRow"));
+#linkage "SelectableRow" mx.controls.listclasses.SelectableRow

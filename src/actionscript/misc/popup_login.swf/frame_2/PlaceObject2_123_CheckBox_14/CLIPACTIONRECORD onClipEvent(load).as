@@ -1,0 +1,5 @@
+function __f_click(eventObj)
+{
+   this._parent._parent.playClickSFX();
+}
+this.addEventListener("click", __f_click);

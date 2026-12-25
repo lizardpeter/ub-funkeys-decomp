@@ -1,2 +1,1 @@
-gotoAndStop("scaredLoop");
-play();
+gotoAndPlay("scaredLoop");

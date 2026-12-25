@@ -1,1 +1,1 @@
-Object.registerClass("Label",eval("mx.controls.Label"));
+#linkage "Label" mx.controls.Label

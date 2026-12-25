@@ -1,1 +1,1 @@
-Object.registerClass("VScrollBar",eval("mx.controls.VScrollBar"));
+#linkage "VScrollBar" mx.controls.VScrollBar

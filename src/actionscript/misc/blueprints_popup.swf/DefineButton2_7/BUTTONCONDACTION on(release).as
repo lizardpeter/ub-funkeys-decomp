@@ -1,3 +1,1 @@
-on(release){
-   this._parent.gameroom_mc.closeBlueprints();
-}
+this._parent.gameroom_mc.closeBlueprints();

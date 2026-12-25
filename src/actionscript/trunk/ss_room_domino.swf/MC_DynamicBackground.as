@@ -1,1 +1,1 @@
-Object.registerClass("MC_DynamicBackground",eval("game.DynamicBackground"));
+#linkage "MC_DynamicBackground" game.DynamicBackground

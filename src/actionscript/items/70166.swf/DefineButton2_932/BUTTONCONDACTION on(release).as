@@ -1,3 +1,1 @@
-on(release){
-   redapple.play();
-}
+redapple.play();

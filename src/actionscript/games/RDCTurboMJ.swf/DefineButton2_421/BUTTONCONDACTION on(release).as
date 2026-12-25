@@ -1,3 +1,1 @@
-on(release){
-   _root.HandleMessage("<jn />");
-}
+_root.HandleMessage("<jn />");

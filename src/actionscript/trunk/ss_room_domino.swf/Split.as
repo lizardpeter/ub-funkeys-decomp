@@ -1,1 +1,1 @@
-Object.registerClass("Split",eval("game.SequenceClip"));
+#linkage "Split" game.SequenceClip

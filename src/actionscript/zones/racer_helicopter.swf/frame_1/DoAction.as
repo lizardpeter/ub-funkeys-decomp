@@ -16,7 +16,7 @@ function showFly()
    mcHelicopter.gotoAndStop(3);
 }
 stop();
-var helicopter_sfx = this.attachMovie("soundfx_mc","helicopter_sfx",this.getNextHighestDepth());
-this.helicopter_sfx.init("helicopter",false);
+var helicopter_sfx = this.attachMovie("soundfx_mc", "helicopter_sfx", this.getNextHighestDepth());
+this.helicopter_sfx.init("helicopter", false);
 this._parent._parent.addSFXSound(this.helicopter_sfx);
 stopIt();

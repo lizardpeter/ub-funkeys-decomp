@@ -1,3 +1,1 @@
-on(release){
-   this._parent.onScreenTypeClick(1);
-}
+this._parent.onScreenTypeClick(1);

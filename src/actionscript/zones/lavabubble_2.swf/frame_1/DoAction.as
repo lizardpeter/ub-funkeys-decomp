@@ -9,6 +9,6 @@ function stopIt()
    this.gotoAndStop(1);
 }
 stop();
-var bubble_mc_2 = this.attachMovie("soundfx_mc","bubble_mc_2",this.getNextHighestDepth());
+var bubble_mc_2 = this.attachMovie("soundfx_mc", "bubble_mc_2", this.getNextHighestDepth());
 this.bubble_mc_2.init("bubble");
 this._parent._parent.addSFXSound(this.bubble_mc_2);

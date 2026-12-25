@@ -1,1 +1,1 @@
-Object.registerClass("UIComponentExtensions",eval("mx.core.ext.UIComponentExtensions"));
+#linkage "UIComponentExtensions" mx.core.ext.UIComponentExtensions

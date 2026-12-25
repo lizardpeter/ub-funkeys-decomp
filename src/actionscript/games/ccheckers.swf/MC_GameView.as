@@ -1,1 +1,1 @@
-Object.registerClass("MC_GameView",eval("ChineseCheckers.GameView"));
+#linkage "MC_GameView" ChineseCheckers.GameView

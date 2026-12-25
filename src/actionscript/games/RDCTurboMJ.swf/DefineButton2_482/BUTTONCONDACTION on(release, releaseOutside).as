@@ -1,6 +1,4 @@
-on(release, releaseOutside){
-   if(_currentframe == 1)
-   {
-      play();
-   }
+if(_currentframe == 1)
+{
+   play();
 }

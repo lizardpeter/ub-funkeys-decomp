@@ -1,1 +1,1 @@
-Object.registerClass("New timer",eval("airhockey.DigitalTimer"));
+#linkage "New timer" airhockey.DigitalTimer

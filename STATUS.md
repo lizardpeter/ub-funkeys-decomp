@@ -37,14 +37,14 @@ All functions, libraries included.
 | status | count | reached |
 |---|---:|---:|
 | located | 0 | 100.0% |
-| named | 2,351 | 100.0% |
-| typed | 0 | 54.9% |
-| decompiled | 0 | 54.9% |
-| compiles | 0 | 54.9% |
-| matches | 2,866 | 54.9% |
+| named | 947 | 100.0% |
+| typed | 0 | 81.8% |
+| decompiled | 0 | 81.8% |
+| compiles | 0 | 81.8% |
+| matches | 4,270 | 81.8% |
 | integrated | 0 | 0.0% |
 
-In lines of code, 15,941 of 438,063 (3.6%) match: the small scripts come first.
+In lines of code, 341,741 of 438,063 (78.0%) match. What is left is mostly ActionScript 3 (`docs/as2c.md`).
 
 ## Bug ledger
 

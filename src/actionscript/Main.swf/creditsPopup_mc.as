@@ -1,1 +1,1 @@
-Object.registerClass("creditsPopup_mc",eval("controls.popup.menu.CCreditsPopUp"));
+#linkage "creditsPopup_mc" controls.popup.menu.CCreditsPopUp

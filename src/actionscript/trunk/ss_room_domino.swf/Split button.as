@@ -1,1 +1,1 @@
-Object.registerClass("Split button",eval("game.ModeButton"));
+#linkage "Split button" game.ModeButton

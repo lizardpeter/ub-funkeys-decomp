@@ -1,3 +1,1 @@
-on(release){
-   this.removeMovieClip();
-}
+this.removeMovieClip();

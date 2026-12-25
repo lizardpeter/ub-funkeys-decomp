@@ -1,1 +1,1 @@
-Object.registerClass("car_mc",CCar);
+#linkage "car_mc" CCar

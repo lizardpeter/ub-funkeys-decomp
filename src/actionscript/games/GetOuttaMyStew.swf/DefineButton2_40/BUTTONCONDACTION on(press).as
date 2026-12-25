@@ -1,3 +1,1 @@
-on(press){
-   _root.clickedOnMosquito(myNum);
-}
+_root.clickedOnMosquito(myNum);

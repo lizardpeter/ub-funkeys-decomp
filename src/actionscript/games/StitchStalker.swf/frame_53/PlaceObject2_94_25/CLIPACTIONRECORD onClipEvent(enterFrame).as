@@ -1,3 +1,1 @@
-onClipEvent(enterFrame){
-   mKeyStroke();
-}
+mKeyStroke();

@@ -5,14 +5,13 @@ if(mahjongg.isSingle)
 else if(g_blnRestoreGame)
 {
    g_fStopGameStepExecute();
-   gotoAndStop("restoreGame");
-   play();
+   gotoAndPlay("restoreGame");
 }
 else
 {
    if(mcSynchronize == undefined)
    {
-      attachMovie("mcSynchronize","mcSynchronize",g_numMsgDepth);
+      attachMovie("mcSynchronize", "mcSynchronize", g_numMsgDepth);
    }
    g_fCenter(mcSynchronize);
    mcSynchronize.gotoAndStop("opponent");

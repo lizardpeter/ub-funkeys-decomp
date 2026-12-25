@@ -1,1 +1,1 @@
-Object.registerClass("update_mc",eval("controls.popup.update.CUpdatePopUp"));
+#linkage "update_mc" controls.popup.update.CUpdatePopUp

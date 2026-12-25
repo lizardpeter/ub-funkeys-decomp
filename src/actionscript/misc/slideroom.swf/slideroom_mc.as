@@ -1,1 +1,1 @@
-Object.registerClass("slideroom_mc",eval("rooms.CSlideRoom"));
+#linkage "slideroom_mc" rooms.CSlideRoom

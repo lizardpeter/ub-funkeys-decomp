@@ -1,5 +1,5 @@
 var nStartCount = 5;
-var objId = {c000000A1:"n",c000000AE:"r",c000000BE:"v"};
+var objId = {c000000A1: "n", c000000AE: "r", c000000BE: "v"};
 var objOpponent = _parent.getOpponentAvatar();
 var objUser = _parent.getUserAvatar();
 mcAvatar1.mcHead.gotoAndStop(objId["c" + objUser.id]);

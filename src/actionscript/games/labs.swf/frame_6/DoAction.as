@@ -1,7 +1,7 @@
 function initialized()
 {
    this._parent.ready();
-   _global.setTimeout(this,"gotoAndStop",500,"ready");
+   _global.setTimeout(this, "gotoAndStop", 500, "ready");
 }
 stop();
 if(this.xmlData == null || this.xmlData.toString().length == 0)
@@ -18,6 +18,6 @@ if(this.xmlData == null || this.xmlData.toString().length == 0)
 }
 else
 {
-   this.gameroom_mc.setData(this.xmlData,this.xmlAccess);
+   this.gameroom_mc.setData(this.xmlData, this.xmlAccess);
 }
 this.container = this.gameroom_mc;

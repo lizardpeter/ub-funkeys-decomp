@@ -1,1 +1,1 @@
-Object.registerClass("plunger",CPlunger);
+#linkage "plunger" CPlunger

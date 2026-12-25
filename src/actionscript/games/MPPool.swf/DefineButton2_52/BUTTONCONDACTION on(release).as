@@ -1,3 +1,1 @@
-on(release){
-   getURL("javascript:window.close()");
-}
+getURL("javascript:window.close()");

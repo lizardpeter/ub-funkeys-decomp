@@ -2,14 +2,12 @@ stop();
 trace(points);
 trace(maxCombos);
 myintro.start();
-sndIntro.start(0,999);
+sndIntro.start(0, 999);
 var totalBeats = 0;
-count = 0;
-while(count < skillNames.length)
+for(count = 0; count < skillNames.length; count++)
 {
    eval(skillNames[count] + "Text").text = numSkillSuccess[count];
    totalBeats += numSkillSuccess[count];
-   count++;
 }
 trace(Math.floor((numSkillSuccess[4] + numSkillSuccess[5]) * 7 / totalBeats));
 rankPresentor.gotoAndStop(Math.floor((numSkillSuccess[4] + numSkillSuccess[5]) * 7 / totalBeats));

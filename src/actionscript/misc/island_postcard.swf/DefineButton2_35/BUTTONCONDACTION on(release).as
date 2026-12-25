@@ -1,3 +1,1 @@
-on(release){
-   this.selectCard(-1);
-}
+this.selectCard(-1);

@@ -31,11 +31,11 @@ records/functions.tsv       status of each reconstructed native function
 records/scripts.tsv         status of each reconstructed ActionScript file
 records/bugs.tsv            everything in the original worth fixing, for the enhanced build
 src/native/                 faithful reconstruction of the native programs, in Object Pascal
-src/actionscript/           faithful reconstruction of the Flash code, as <movie>/<script>
+src/actionscript/           faithful reconstruction of the Flash code, as <movie>/<script> (docs/as2c.md)
 tests/native/, tests/swf/   the tests behind every `matches` (docs/verification.md)
 enhanced/                   (once needed) the Rust build
 docs/<topic>.md             method notes and findings: topic names, never dates
-tools/                      fetch_originals.py, inventory.py, delphi/, ghidra/, swf/, formats/, model.py, status.py
+tools/                      fetch_originals.py, inventory.py, delphi/, ghidra/, swf/ (with our ActionScript compiler), formats/, model.py, status.py
 ```
 
 `.work/` and `build/` are local scratch and ignored by git.
@@ -69,7 +69,7 @@ GHIDRA=<ghidra 12.2 folder> tools/ghidra/run.sh UBFunkeys_v5        needs JDK 25
 FFDEC=<ffdec.jar> python3 tools/swf/export.py v5
 python3 tools/status.py
 python3 tests/native/test_crypt.py                                  needs fpc and the unicorn package
-FFDEC=<ffdec.jar> python3 tests/swf/match.py check                   or promote, to move new matches to src/
+FFDEC=<ffdec.jar> python3 tests/swf/match.py check                   or promote, to decompile the rest and move matches to src/
 ```
 
 ## Rules

@@ -1,1 +1,1 @@
-Object.registerClass("menuPopup_mc",eval("controls.popup.menu.CMainMenuPopUp"));
+#linkage "menuPopup_mc" controls.popup.menu.CMainMenuPopUp

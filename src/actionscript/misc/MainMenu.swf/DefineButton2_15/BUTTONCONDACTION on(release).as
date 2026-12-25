@@ -1,3 +1,1 @@
-on(release){
-   this.clickOnStory();
-}
+this.clickOnStory();

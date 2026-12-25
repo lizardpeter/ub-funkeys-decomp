@@ -1,3 +1,1 @@
-onClipEvent(load){
-   this.useHandCursor = false;
-}
+this.useHandCursor = false;

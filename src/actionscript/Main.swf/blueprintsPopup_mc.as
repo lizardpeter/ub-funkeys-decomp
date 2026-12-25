@@ -1,1 +1,1 @@
-Object.registerClass("blueprintsPopup_mc",eval("controls.popup.CBlueprintsPopUp"));
+#linkage "blueprintsPopup_mc" controls.popup.CBlueprintsPopUp

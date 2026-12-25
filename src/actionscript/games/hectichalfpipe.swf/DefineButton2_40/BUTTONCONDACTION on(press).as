@@ -1,3 +1,1 @@
-on(press){
-   this.pressUp = true;
-}
+this.pressUp = true;

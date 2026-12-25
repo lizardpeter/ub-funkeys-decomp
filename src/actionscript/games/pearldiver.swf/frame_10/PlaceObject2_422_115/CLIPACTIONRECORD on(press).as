@@ -1,4 +1,2 @@
-on(press){
-   trace("press");
-   _parent._parent.showHelp();
-}
+trace("press");
+_parent._parent.showHelp();

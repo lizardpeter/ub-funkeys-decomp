@@ -12,5 +12,5 @@ function playSounds()
    }
 }
 var i;
-this.attachMovie("soundfx_mc","mc_sfx_1",this.getNextHighestDepth()).init("AIRBIKE");
-this.attachMovie("soundfx_mc","mc_sfx_2",this.getNextHighestDepth()).init("BELLTREE");
+this.attachMovie("soundfx_mc", "mc_sfx_1", this.getNextHighestDepth()).init("AIRBIKE");
+this.attachMovie("soundfx_mc", "mc_sfx_2", this.getNextHighestDepth()).init("BELLTREE");

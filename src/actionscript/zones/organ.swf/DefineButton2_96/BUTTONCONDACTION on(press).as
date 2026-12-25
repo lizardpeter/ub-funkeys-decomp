@@ -1,3 +1,1 @@
-on(press){
-   _parent.clickOnKey("g");
-}
+_parent.clickOnKey("g");

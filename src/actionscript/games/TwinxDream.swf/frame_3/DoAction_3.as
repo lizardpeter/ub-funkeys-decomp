@@ -9,7 +9,7 @@ function playAgain()
    restartGame();
    gotoAndStop(2);
 }
-g_fSetGameSize(800,600);
+g_fSetGameSize(800, 600);
 endContainer.playAgain = function()
 {
    initStartVars();

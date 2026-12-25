@@ -1,1 +1,1 @@
-Object.registerClass("LoginPopUp",eval("controls.popup.CLoginPopUp"));
+#linkage "LoginPopUp" controls.popup.CLoginPopUp

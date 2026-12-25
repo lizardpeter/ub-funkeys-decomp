@@ -1,1 +1,1 @@
-Object.registerClass("ScrollView",eval("mx.core.ScrollView"));
+#linkage "ScrollView" mx.core.ScrollView

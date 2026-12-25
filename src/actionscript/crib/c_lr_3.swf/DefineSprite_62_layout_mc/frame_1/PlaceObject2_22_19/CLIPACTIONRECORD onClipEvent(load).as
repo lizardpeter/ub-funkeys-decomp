@@ -1,3 +1,1 @@
-onClipEvent(load){
-   this.noPatern_bln = true;
-}
+this.noPatern_bln = true;

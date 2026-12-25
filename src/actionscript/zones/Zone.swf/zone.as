@@ -1,1 +1,1 @@
-Object.registerClass("zone",eval("zone.CZone"));
+#linkage "zone" zone.CZone

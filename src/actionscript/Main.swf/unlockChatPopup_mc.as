@@ -1,1 +1,1 @@
-Object.registerClass("unlockChatPopup_mc",CPopup);
+#linkage "unlockChatPopup_mc" CPopup

@@ -1,4 +1,2 @@
-on(release){
-   Mouse.show();
-   _parent.gotoAndStop("startFrame");
-}
+Mouse.show();
+_parent.gotoAndStop("startFrame");

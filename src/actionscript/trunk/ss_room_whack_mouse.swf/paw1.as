@@ -1,1 +1,1 @@
-Object.registerClass("paw1",eval("whackmouse.PawClip"));
+#linkage "paw1" whackmouse.PawClip

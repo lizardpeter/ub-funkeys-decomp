@@ -1,1 +1,1 @@
-Object.registerClass("triviaBot_mc",CTriviaBot);
+#linkage "triviaBot_mc" CTriviaBot

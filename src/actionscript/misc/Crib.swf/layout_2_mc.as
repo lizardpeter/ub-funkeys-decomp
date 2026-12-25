@@ -1,1 +1,1 @@
-Object.registerClass("layout_2_mc",eval("crib.layouts.CLayout6Wall"));
+#linkage "layout_2_mc" crib.layouts.CLayout6Wall

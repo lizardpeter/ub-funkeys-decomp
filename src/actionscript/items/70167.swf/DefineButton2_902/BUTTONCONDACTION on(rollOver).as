@@ -1,3 +1,1 @@
-on(rollOver){
-   astro.play();
-}
+astro.play();

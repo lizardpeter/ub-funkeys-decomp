@@ -1,3 +1,1 @@
-on(release){
-   gotoAndStop(1);
-}
+gotoAndStop(1);

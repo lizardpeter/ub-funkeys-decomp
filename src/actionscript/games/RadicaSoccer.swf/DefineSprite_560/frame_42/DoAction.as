@@ -16,4 +16,4 @@ else
    _root.Cas._x = _root.Cas.nXPos;
 }
 goalAnimate._visible = false;
-_root.moveInterval = setInterval(_root,"FonEnterFrame",_root.moveDuration);
+_root.moveInterval = setInterval(_root, "FonEnterFrame", _root.moveDuration);

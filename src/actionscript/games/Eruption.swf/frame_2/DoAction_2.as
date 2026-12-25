@@ -2,7 +2,7 @@ _parent.gameStart(true);
 this._lockroot = true;
 var globalSound = new Sound(this);
 _quality = "BEST";
-fscommand("showmenu","false");
+fscommand("showmenu", "false");
 System.security.allowDomain(domainToAllow);
 System.security.allowDomain("http://freeplay.gamedek.com/");
 stop();

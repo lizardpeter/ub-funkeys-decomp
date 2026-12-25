@@ -1,3 +1,1 @@
-on(release){
-   _root.g_fClickHelpBtn();
-}
+_root.g_fClickHelpBtn();

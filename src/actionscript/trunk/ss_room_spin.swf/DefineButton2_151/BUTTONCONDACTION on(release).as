@@ -1,3 +1,1 @@
-on(release){
-   Help.gotoAndPlay("AnimateIn");
-}
+Help.gotoAndPlay("AnimateIn");

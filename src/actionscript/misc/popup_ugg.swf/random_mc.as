@@ -1,1 +1,1 @@
-Object.registerClass("random_mc",eval("controls.popup.ugg.CRandomGameBookmark"));
+#linkage "random_mc" controls.popup.ugg.CRandomGameBookmark

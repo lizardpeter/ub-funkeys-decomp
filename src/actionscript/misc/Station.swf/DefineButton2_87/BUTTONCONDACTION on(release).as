@@ -1,3 +1,1 @@
-on(release){
-   _parent._parent._parent.station_mc.onTrainDoorClick();
-}
+_parent._parent._parent.station_mc.onTrainDoorClick();

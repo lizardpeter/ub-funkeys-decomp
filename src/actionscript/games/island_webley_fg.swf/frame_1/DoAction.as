@@ -1,21 +1,17 @@
 function stopIt()
 {
    spider.stop();
-   var i = 1;
-   while(i < 8)
+   for(var i = 1; i < 8; i++)
    {
       eval("mcGlow.glow" + i).stop();
-      i++;
    }
 }
 function playIt()
 {
    spider.play();
-   var i = 1;
-   while(i < 8)
+   for(var i = 1; i < 8; i++)
    {
       eval("mcGlow.glow" + i).play();
-      i++;
    }
 }
 with(mcGlow)

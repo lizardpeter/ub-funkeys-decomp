@@ -1,11 +1,11 @@
 function createSound(soundName)
 {
-   sndClip.createEmptyMovieClip(soundName,numSounds);
-   set(soundName,new Sound(eval("sndClip." + soundName)));
+   sndClip.createEmptyMovieClip(soundName, numSounds);
+   set(soundName, new Sound(eval("sndClip." + soundName)));
    eval(soundName).attachSound(soundName);
    numSounds++;
 }
-g_fSetGameSize(680,630);
+g_fSetGameSize(680, 630);
 g_fSetGameBackgroundColor("6E7797");
 mcAvatar.setRight();
 createSound("player_death");

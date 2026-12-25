@@ -1,3 +1,1 @@
-on(rollOver){
-   _root.sndMouseover.start();
-}
+_root.sndMouseover.start();

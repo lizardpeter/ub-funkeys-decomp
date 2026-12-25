@@ -1,1 +1,1 @@
-Object.registerClass("rampRollOver",CRollOver);
+#linkage "rampRollOver" CRollOver

@@ -1,1 +1,1 @@
-Object.registerClass("Piece0_3",eval("mummy_3d_match.game.Piece"));
+#linkage "Piece0_3" mummy_3d_match.game.Piece

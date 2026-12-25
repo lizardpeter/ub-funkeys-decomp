@@ -1,1 +1,1 @@
-Object.registerClass("bitty_mc",CBitty);
+#linkage "bitty_mc" CBitty

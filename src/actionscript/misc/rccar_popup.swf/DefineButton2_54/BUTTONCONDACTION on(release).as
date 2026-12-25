@@ -1,3 +1,1 @@
-on(release){
-   help_mc.play();
-}
+help_mc.play();

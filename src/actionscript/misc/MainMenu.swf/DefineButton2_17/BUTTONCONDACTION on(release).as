@@ -1,3 +1,1 @@
-on(release){
-   this.clickOnCreatePlayer();
-}
+this.clickOnCreatePlayer();

@@ -1,1 +1,1 @@
-Object.registerClass("ssRoom_mc",eval("rooms.CSSFireworkRoom"));
+#linkage "ssRoom_mc" rooms.CSSFireworkRoom

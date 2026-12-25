@@ -1,1 +1,1 @@
-Object.registerClass("BtnDownArrow",eval("mx.controls.SimpleButton"));
+#linkage "BtnDownArrow" mx.controls.SimpleButton

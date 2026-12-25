@@ -1,3 +1,1 @@
-on(release){
-   _parent._parent.play();
-}
+_parent._parent.play();

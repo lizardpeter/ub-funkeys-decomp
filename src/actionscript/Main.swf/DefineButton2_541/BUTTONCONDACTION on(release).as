@@ -1,3 +1,1 @@
-on(release){
-   this.onSelectChatCategory(2);
-}
+this.onSelectChatCategory(2);

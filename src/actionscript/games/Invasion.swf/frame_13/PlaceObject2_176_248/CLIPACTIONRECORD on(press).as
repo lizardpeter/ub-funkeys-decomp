@@ -1,3 +1,1 @@
-on(press){
-   _parent.gamePause(false);
-}
+_parent.gamePause(false);
