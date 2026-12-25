@@ -8,36 +8,40 @@ void TIdComponent_virtual_2C(int *param_1,char param_2,int *param_3)
   undefined1 *puVar1;
   undefined4 uVar2;
   int *extraout_ECX;
+  undefined1 extraout_DL;
   undefined4 *in_FS_OFFSET;
-  undefined4 uStackY_28;
-  undefined1 *puStackY_24;
-  undefined1 *puStackY_20;
-  undefined4 in_stack_ffffffe4;
-  undefined4 in_stack_ffffffe8;
+  undefined4 uStack_28;
+  undefined1 *puStack_24;
+  undefined1 *puStack_20;
+  undefined1 local_9;
+  undefined4 local_8;
   
+  local_9 = 0;
   if (param_2 != '\0') {
-    puStackY_20 = (undefined1 *)0x48b3d2;
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe4,in_stack_ffffffe8);
+    puStack_20 = (undefined1 *)0x48b3d2;
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
+    local_9 = extraout_DL;
   }
-  puStackY_20 = (undefined1 *)0x48b3e2;
+  puStack_20 = (undefined1 *)0x48b3e2;
+  local_8 = param_1;
   TComponent_virtual_2C(param_1,'\0',param_3);
-  puStackY_20 = (undefined1 *)0x48b3eb;
+  puStack_20 = (undefined1 *)0x48b3eb;
   (**(code **)*DAT_004ce0f4)();
-  puStackY_24 = &LAB_0048b432;
-  uStackY_28 = *in_FS_OFFSET;
-  *in_FS_OFFSET = &uStackY_28;
+  puStack_24 = &LAB_0048b432;
+  uStack_28 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_28;
   DAT_004caf24 = DAT_004caf24 + 1;
-  puStackY_20 = (undefined1 *)((int)register0x00000010 + -4);
+  puStack_20 = (undefined1 *)((int)register0x00000010 + -4);
   if (DAT_004caf24 == 1) {
-    puStackY_20 = (undefined1 *)((int)register0x00000010 + -4);
+    puStack_20 = (undefined1 *)((int)register0x00000010 + -4);
     uVar2 = FUN_0047eed4();
     *(undefined4 *)PTR_DAT_004cc374 = uVar2;
   }
-  puVar1 = puStackY_20;
-  *in_FS_OFFSET = uStackY_28;
-  puStackY_20 = &LAB_0048b439;
-  puStackY_24 = (undefined1 *)0x48b431;
+  puVar1 = puStack_20;
+  *in_FS_OFFSET = uStack_28;
+  puStack_20 = &LAB_0048b439;
+  puStack_24 = (undefined1 *)0x48b431;
   (**(code **)(*DAT_004ce0f4 + 4))(DAT_004ce0f4,*DAT_004ce0f4,puVar1);
   return;
 }
@@ -45,7 +49,7 @@ void TIdComponent_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 0048B458  TIdComponent.Destroy
 
-void TIdComponent_Destroy(int *param_1,char param_2)
+void TIdComponent_Destroy(void *param_1,char param_2)
 
 {
   undefined1 *puVar1;
@@ -57,7 +61,7 @@ void TIdComponent_Destroy(int *param_1,char param_2)
   undefined4 local_8;
   
   puStack_10 = (undefined1 *)0x48b463;
-  local_8 = FUN_00403cf0(param_1,param_2);
+  local_8 = BeforeDestruction(param_1,param_2);
   puStack_10 = (undefined1 *)0x48b477;
   TComponent_Destroy(local_8,extraout_DL & 0xfc);
   puStack_10 = (undefined1 *)0x48b480;
@@ -94,42 +98,43 @@ void FUN_0048b4d8(int param_1,uint param_2)
 
 // 0048B4E4  FUN_0048b4e4
 
-void FUN_0048b4e4(int param_1,uint param_2,undefined4 param_3,int param_4)
+void FUN_0048b4e4(int param_1,uint param_2,void *param_3,int param_4)
 
 {
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_2c;
   undefined1 *puStack_28;
   undefined1 *puStack_24;
-  int local_14 [2];
+  char *local_14;
+  undefined4 local_10;
   undefined1 local_c;
-  int local_8;
+  undefined4 local_8;
   
-  puStack_24 = (undefined1 *)(local_14 + 4);
-  local_14[0] = 0;
-  local_8 = 0;
+  puStack_24 = (undefined1 *)((int)register0x00000010 + -4);
+  local_14 = (char *)0x0;
+  local_8 = (char *)0x0;
   puStack_28 = &LAB_0048b58f;
   uStack_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_2c;
   if (*(short *)(param_1 + 0x32) != 0) {
     if (param_4 == -1) {
-      local_14[1] = 0;
+      local_10 = 0;
       local_c = 0xb;
-      puStack_24 = (undefined1 *)(local_14 + 4);
-      FUN_0040a6c0(*(byte **)(&DAT_004caf00 + (param_2 & 0xff) * 4),local_14 + 1,0,&local_8);
+      puStack_24 = (undefined1 *)((int)register0x00000010 + -4);
+      Format(*(char **)(&DAT_004caf00 + (param_2 & 0xff) * 4),&local_10,0,(char **)&local_8);
       (**(code **)(param_1 + 0x30))(*(undefined4 *)(param_1 + 0x34),param_1,param_2,local_8);
     }
     else {
-      FUN_0040a6c0(*(byte **)(&DAT_004caf00 + (param_2 & 0xff) * 4),param_3,param_4,local_14);
-      (**(code **)(param_1 + 0x30))(*(undefined4 *)(param_1 + 0x34),param_1,param_2,local_14[0]);
+      Format(*(char **)(&DAT_004caf00 + (param_2 & 0xff) * 4),param_3,param_4,&local_14);
+      (**(code **)(param_1 + 0x30))(*(undefined4 *)(param_1 + 0x34),param_1,param_2,local_14);
     }
   }
   *in_FS_OFFSET = uStack_2c;
   puStack_24 = &LAB_0048b596;
   puStack_28 = (undefined1 *)0x48b586;
-  FUN_00404838(local_14);
+  LStrClr(&local_14);
   puStack_28 = (undefined1 *)0x48b58e;
-  FUN_00404838(&local_8);
+  LStrClr((char **)&local_8);
   return;
 }
 

@@ -2,35 +2,30 @@
 
 // 004899A0  TIdEntityHeaderInfo.virtual_18
 
-int * TIdEntityHeaderInfo_virtual_18(int *param_1,char param_2,undefined4 param_3)
+int * TIdEntityHeaderInfo_virtual_18(int *param_1,char param_2)
 
 {
-  int *piVar1;
-  undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
-  undefined4 extraout_ECX_01;
+  void *pvVar1;
   char extraout_DL;
   char cVar2;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe4;
-  undefined4 in_stack_ffffffe8;
+  undefined4 uStack_1c;
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe4,in_stack_ffffffe8);
-    param_3 = extraout_ECX;
+    param_1 = ClassCreate(param_1,param_2);
     cVar2 = extraout_DL;
   }
-  FUN_00403934(param_1,'\0',param_3);
-  piVar1 = FUN_00488048((int *)&VMT_TIdHeaderList,'\x01',extraout_ECX_00);
-  param_1[2] = (int)piVar1;
-  piVar1[0xe] = 0x400;
-  piVar1 = FUN_00488048((int *)&VMT_TIdHeaderList,'\x01',extraout_ECX_01);
-  param_1[0xb] = (int)piVar1;
+  TObject_Create(param_1,'\0');
+  pvVar1 = FUN_00488048(&VMT_TIdHeaderList,'\x01');
+  param_1[2] = (int)pvVar1;
+  *(undefined4 *)((int)pvVar1 + 0x38) = 0x400;
+  pvVar1 = FUN_00488048(&VMT_TIdHeaderList,'\x01');
+  param_1[0xb] = (int)pvVar1;
   (**(code **)(*param_1 + 0x14))();
   if (cVar2 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe4;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_1c;
   }
   return param_1;
 }
@@ -38,18 +33,18 @@ int * TIdEntityHeaderInfo_virtual_18(int *param_1,char param_2,undefined4 param_
 
 // 00489A08  TIdEntityHeaderInfo.Destroy
 
-void TIdEntityHeaderInfo_Destroy(int *param_1,char param_2)
+void TIdEntityHeaderInfo_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  FUN_0040fe68(piVar1 + 2);
-  FUN_0040fe68(piVar1 + 0xb);
-  TPersistent_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  FUN_0040fe68((undefined4 *)((int)self + 8));
+  FUN_0040fe68((undefined4 *)((int)self + 0x2c));
+  TPersistent_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -70,13 +65,13 @@ void TIdEntityHeaderInfo_virtual_00(int *param_1,int *param_2)
   }
   iVar2 = FUN_00403b14(param_2,(int)&VMT_TIdEntityHeaderInfo);
   (**(code **)(**(int **)(iVar2 + 8) + 8))(*(int **)(iVar2 + 8),param_1[2]);
-  FUN_0040488c((int *)(iVar2 + 0x10),(undefined4 *)param_1[4]);
-  FUN_0040488c((int *)(iVar2 + 0x14),(undefined4 *)param_1[5]);
+  LStrAsg((char **)(iVar2 + 0x10),(char *)param_1[4]);
+  LStrAsg((char **)(iVar2 + 0x14),(char *)param_1[5]);
   *(int *)(iVar2 + 0x18) = param_1[6];
   *(int *)(iVar2 + 0x1c) = param_1[7];
   *(int *)(iVar2 + 0x20) = param_1[8];
-  FUN_0040488c((int *)(iVar2 + 0x24),(undefined4 *)param_1[9]);
-  FUN_0040488c((int *)(iVar2 + 0x28),(undefined4 *)param_1[10]);
+  LStrAsg((char **)(iVar2 + 0x24),(char *)param_1[9]);
+  LStrAsg((char **)(iVar2 + 0x28),(char *)param_1[10]);
   *(int *)(iVar2 + 0x30) = param_1[0xc];
   *(int *)(iVar2 + 0x34) = param_1[0xd];
   *(int *)(iVar2 + 0x38) = param_1[0xe];
@@ -92,11 +87,11 @@ void TIdEntityHeaderInfo_virtual_00(int *param_1,int *param_2)
 void TIdEntityHeaderInfo_virtual_14(int param_1)
 
 {
-  FUN_00404838((int *)(param_1 + 0xc));
-  FUN_00404838((int *)(param_1 + 0x28));
-  FUN_00404838((int *)(param_1 + 0x10));
-  FUN_00404838((int *)(param_1 + 0x14));
-  FUN_0040488c((int *)(param_1 + 0x24),(undefined4 *)"text/html");
+  LStrClr((char **)(param_1 + 0xc));
+  LStrClr((char **)(param_1 + 0x28));
+  LStrClr((char **)(param_1 + 0x10));
+  LStrClr((char **)(param_1 + 0x14));
+  LStrAsg((char **)(param_1 + 0x24),"text/html");
   *(undefined4 *)(param_1 + 0x18) = 0xffffffff;
   *(undefined4 *)(param_1 + 0x20) = 0;
   *(undefined4 *)(param_1 + 0x1c) = 0;
@@ -118,88 +113,86 @@ void TIdEntityHeaderInfo_virtual_0C(int param_1)
 {
   int *piVar1;
   uint uVar2;
+  int iVar3;
   int extraout_ECX;
   int extraout_ECX_00;
-  undefined4 *unaff_EBX;
-  undefined4 *unaff_ESI;
-  undefined4 *unaff_EDI;
-  int *in_FS_OFFSET;
+  undefined4 *in_FS_OFFSET;
   float10 in_ST0;
   float10 in_ST1;
   float10 in_ST2;
   float10 in_ST3;
-  undefined4 *local_48;
+  undefined4 uStack_60;
+  undefined1 *puStack_5c;
+  undefined1 *puStack_58;
+  char *local_48;
   char *local_44;
   double local_40;
-  byte *local_38;
+  char *local_38;
   byte *local_34;
   char *local_30;
-  char *pcVar3;
-  int local_28;
+  char *local_2c;
+  char *local_28;
   byte *local_24;
-  undefined4 *local_20;
-  undefined4 *local_10;
+  char *local_20;
+  char *local_1c;
+  char *local_18;
+  char *local_14;
+  char *local_10;
   int local_c;
-  int local_8;
+  undefined4 local_8;
   
-  local_20 = (undefined4 *)((int)register0x00000010 + -4);
-  local_10 = (undefined4 *)0x8;
-  do {
-    local_8 = 0;
-    local_10 = (undefined4 *)((int)local_10 + -1);
-  } while (local_10 != (undefined4 *)0x0);
-  local_24 = &LAB_00489d56;
-  local_28 = *in_FS_OFFSET;
-  *in_FS_OFFSET = (int)&local_28;
+  puStack_58 = (undefined1 *)((int)register0x00000010 + -4);
+  local_48 = (char *)0x0;
+  puStack_5c = &LAB_00489d56;
+  uStack_60 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_60;
   piVar1 = *(int **)(param_1 + 8);
-  FUN_0048847c(piVar1,"Connection",(int *)&local_10);
-  FUN_0040488c((int *)(param_1 + 0xc),local_10);
-  FUN_0048847c(piVar1,"Content-Version",(int *)((int)register0x00000010 + -0x14));
-  FUN_0040488c((int *)(param_1 + 0x28),unaff_EBX);
-  FUN_0048847c(piVar1,"Content-Encoding",(int *)((int)register0x00000010 + -0x18));
-  FUN_0040488c((int *)(param_1 + 0x10),unaff_ESI);
-  FUN_0048847c(piVar1,"Content-Language",(int *)((int)register0x00000010 + -0x1c));
-  FUN_0040488c((int *)(param_1 + 0x14),unaff_EDI);
-  FUN_0048847c(piVar1,"Content-Type",(int *)&local_20);
-  FUN_0040488c((int *)(param_1 + 0x24),local_20);
+  FUN_0048847c(piVar1,"Connection",&local_10);
+  LStrAsg((char **)(param_1 + 0xc),local_10);
+  FUN_0048847c(piVar1,"Content-Version",&local_14);
+  LStrAsg((char **)(param_1 + 0x28),local_14);
+  FUN_0048847c(piVar1,"Content-Encoding",&local_18);
+  LStrAsg((char **)(param_1 + 0x10),local_18);
+  FUN_0048847c(piVar1,"Content-Language",&local_1c);
+  LStrAsg((char **)(param_1 + 0x14),local_1c);
+  FUN_0048847c(piVar1,"Content-Type",&local_20);
+  LStrAsg((char **)(param_1 + 0x24),local_20);
   FUN_0048847c(piVar1,"Content-Length",&local_28);
-  FUN_004092e4(local_28,(int *)&local_24);
+  Trim(local_28,(char **)&local_24);
   uVar2 = FUN_00409890(local_24,0xffffffff,extraout_ECX);
   *(uint *)(param_1 + 0x18) = uVar2;
   *(bool *)(param_1 + 0x4c) = -1 < (int)uVar2;
-  pcVar3 = (char *)0x489c45;
-  FUN_0048847c(piVar1,&DAT_00489e00,(int *)((int)register0x00000010 + -0x2c));
-  FUN_00481f7c(pcVar3);
+  FUN_0048847c(piVar1,"Date",&local_2c);
+  FUN_00481f7c(local_2c);
   *(double *)(param_1 + 0x30) = (double)in_ST0;
-  FUN_0048847c(piVar1,"Last-Modified",(int *)&local_30);
+  FUN_0048847c(piVar1,"Last-Modified",&local_30);
   FUN_00481f7c(local_30);
   *(double *)(param_1 + 0x40) = (double)in_ST1;
-  FUN_0048847c(piVar1,"Expires",(int *)&local_34);
+  FUN_0048847c(piVar1,"Expires",(char **)&local_34);
   uVar2 = FUN_00409890(local_34,0xffffffff,extraout_ECX_00);
   if (uVar2 == 0xffffffff) {
-    FUN_0048847c(piVar1,"Expires",(int *)&local_44);
+    FUN_0048847c(piVar1,"Expires",&local_44);
     FUN_00481f7c(local_44);
     *(double *)(param_1 + 0x38) = (double)in_ST2;
   }
   else {
-    FUN_0048847c(piVar1,"Expires",(int *)&local_38);
-    uVar2 = FUN_00409854(local_38);
-    local_c = (int)uVar2 / 0xe10;
-    local_8 = ((int)uVar2 % 0xe10) / 0x3c;
-    local_30 = (char *)0x489ce7;
-    FUN_0040b508((ushort)local_c,(ushort)local_8,(ushort)(((int)uVar2 % 0xe10) % 0x3c),0);
+    FUN_0048847c(piVar1,"Expires",&local_38);
+    iVar3 = StrToInt(local_38);
+    local_c = iVar3 / 0xe10;
+    local_8 = (iVar3 % 0xe10) / 0x3c;
+    FUN_0040b508((ushort)local_c,(ushort)local_8,(ushort)((iVar3 % 0xe10) % 0x3c),0);
     local_40 = (double)in_ST2;
     FUN_0040b86c();
     *(double *)(param_1 + 0x38) = (double)(in_ST3 + (float10)local_40);
   }
-  FUN_0048847c(piVar1,"Pragma",(int *)&local_48);
-  FUN_0040488c((int *)(param_1 + 0x48),local_48);
-  *in_FS_OFFSET = local_28;
-  local_20 = (undefined4 *)&LAB_00489d5d;
-  local_24 = (byte *)0x489d48;
-  FUN_0040485c((int *)&local_48,2);
-  local_24 = (byte *)0x489d55;
-  FUN_0040485c((int *)&local_38,0xb);
+  FUN_0048847c(piVar1,"Pragma",&local_48);
+  LStrAsg((char **)(param_1 + 0x48),local_48);
+  *in_FS_OFFSET = uStack_60;
+  puStack_58 = &LAB_00489d5d;
+  puStack_5c = (undefined1 *)0x489d48;
+  LStrArrayClr(&local_48,2);
+  puStack_5c = (undefined1 *)0x489d55;
+  LStrArrayClr(&local_38,0xb);
   return;
 }
 
@@ -216,52 +209,52 @@ void TIdEntityHeaderInfo_virtual_10(int param_1)
   undefined4 extraout_ECX_01;
   undefined4 uVar3;
   undefined4 *in_FS_OFFSET;
-  int *piVar4;
+  char **to;
   undefined4 uStack_30;
   undefined1 *puStack_2c;
   undefined1 *puStack_28;
-  undefined4 *local_18;
-  int local_14;
-  int local_10;
-  int local_c;
+  char *local_18;
+  char *local_14;
+  char *local_10;
+  char *local_c;
   undefined4 local_8;
   
   puStack_28 = (undefined1 *)((int)register0x00000010 + -4);
-  local_8 = 0;
-  local_c = 0;
-  local_10 = 0;
-  local_14 = 0;
-  local_18 = (undefined4 *)0x0;
+  local_8 = (char *)0x0;
+  local_c = (char *)0x0;
+  local_10 = (char *)0x0;
+  local_14 = (char *)0x0;
+  local_18 = (char *)0x0;
   puStack_2c = &LAB_00489ff2;
   uStack_30 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_30;
   (**(code **)(**(int **)(param_1 + 8) + 0x44))();
   piVar1 = *(int **)(param_1 + 8);
-  iVar2 = FUN_00404af8(*(int *)(param_1 + 0xc));
+  iVar2 = LStrLen(*(char **)(param_1 + 0xc));
   if (0 < iVar2) {
     FUN_00488650(piVar1,"Connection",*(int *)(param_1 + 0xc));
   }
-  iVar2 = FUN_00404af8(*(int *)(param_1 + 0x28));
+  iVar2 = LStrLen(*(char **)(param_1 + 0x28));
   if (0 < iVar2) {
     FUN_00488650(piVar1,"Content-Version",*(int *)(param_1 + 0x28));
   }
-  iVar2 = FUN_00404af8(*(int *)(param_1 + 0x10));
+  iVar2 = LStrLen(*(char **)(param_1 + 0x10));
   if (0 < iVar2) {
     FUN_00488650(piVar1,"Content-Encoding",*(int *)(param_1 + 0x10));
   }
-  iVar2 = FUN_00404af8(*(int *)(param_1 + 0x14));
+  iVar2 = LStrLen(*(char **)(param_1 + 0x14));
   if (0 < iVar2) {
     FUN_00488650(piVar1,"Content-Language",*(int *)(param_1 + 0x14));
   }
-  iVar2 = FUN_00404af8(*(int *)(param_1 + 0x24));
+  iVar2 = LStrLen(*(char **)(param_1 + 0x24));
   if (0 < iVar2) {
     FUN_00488650(piVar1,"Content-Type",*(int *)(param_1 + 0x24));
   }
-  if (-1 < (int)*(uint *)(param_1 + 0x18)) {
-    FUN_00409634(*(uint *)(param_1 + 0x18),&local_8);
-    FUN_00488650(piVar1,"Content-Length",local_8);
+  if (-1 < *(int *)(param_1 + 0x18)) {
+    IntToStr(*(int *)(param_1 + 0x18),(char **)&local_8);
+    FUN_00488650(piVar1,"Content-Length",(int)local_8);
   }
-  iVar2 = FUN_00404af8(*(int *)(param_1 + 4));
+  iVar2 = LStrLen(*(char **)(param_1 + 4));
   uVar3 = extraout_ECX;
   if (0 < iVar2) {
     FUN_00488650(piVar1,"Cache-control",*(int *)(param_1 + 4));
@@ -269,56 +262,53 @@ void TIdEntityHeaderInfo_virtual_10(int param_1)
   }
   if (0.0 < *(double *)(param_1 + 0x30)) {
     FUN_004814a8(0,&local_c,uVar3,*(undefined4 *)(param_1 + 0x30),*(undefined4 *)(param_1 + 0x34));
-    FUN_00488650(piVar1,&DAT_0048a0b8,local_c);
+    FUN_00488650(piVar1,"Date",(int)local_c);
     uVar3 = extraout_ECX_01;
   }
   if (0.0 < *(double *)(param_1 + 0x38)) {
     FUN_004814a8(0,&local_10,uVar3,*(undefined4 *)(param_1 + 0x38),*(undefined4 *)(param_1 + 0x3c));
-    FUN_00488650(piVar1,"Expires",local_10);
+    FUN_00488650(piVar1,"Expires",(int)local_10);
   }
-  iVar2 = FUN_00404af8(*(int *)(param_1 + 0x48));
+  iVar2 = LStrLen(*(char **)(param_1 + 0x48));
   if (0 < iVar2) {
     FUN_00488650(piVar1,"Pragma",*(int *)(param_1 + 0x48));
   }
   iVar2 = (**(code **)(**(int **)(param_1 + 0x2c) + 0x14))();
   if (0 < iVar2) {
     (**(code **)(*piVar1 + 0x1c))(piVar1,&local_14);
-    piVar4 = &local_14;
+    to = &local_14;
     (**(code **)(**(int **)(param_1 + 0x2c) + 0x1c))(*(int **)(param_1 + 0x2c),&local_18);
-    FUN_00404b00(piVar4,local_18);
+    LStrCat(to,local_18);
     (**(code **)(*piVar1 + 0x2c))(piVar1,local_14);
   }
   *in_FS_OFFSET = uStack_30;
   puStack_28 = &LAB_00489ff9;
   puStack_2c = (undefined1 *)0x489ff1;
-  FUN_0040485c((int *)&local_18,5);
+  LStrArrayClr(&local_18,5);
   return;
 }
 
 
 // 0048A0E0  FUN_0048a0e0
 
-int * FUN_0048a0e0(int *param_1,char param_2,undefined4 param_3)
+void * FUN_0048a0e0(void *param_1,char param_2)
 
 {
-  undefined4 extraout_ECX;
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
-    param_3 = extraout_ECX;
+    param_1 = ClassCreate(param_1,param_2);
     cVar1 = extraout_DL;
   }
-  FUN_00403934(param_1,'\0',param_3);
+  TObject_Create(param_1,'\0');
   FUN_0048a1b4((int)param_1);
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -326,19 +316,19 @@ int * FUN_0048a0e0(int *param_1,char param_2,undefined4 param_3)
 
 // 0048A11C  TIdProxyConnectionInfo.Destroy
 
-void TIdProxyConnectionInfo_Destroy(int *param_1,char param_2)
+void TIdProxyConnectionInfo_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  if (piVar1[1] != 0) {
-    FUN_0040fe68(piVar1 + 1);
+  self = BeforeDestruction(param_1,param_2);
+  if (*(int *)((int)self + 4) != 0) {
+    FUN_0040fe68((undefined4 *)((int)self + 4));
   }
-  TPersistent_Destroy(piVar1,extraout_DL & 0xfc);
+  TPersistent_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -358,10 +348,10 @@ void TIdProxyConnectionInfo_virtual_00(int *param_1,int *param_2)
     return;
   }
   iVar2 = FUN_00403b14(param_2,(int)&VMT_TIdProxyConnectionInfo);
-  FUN_0040488c((int *)(iVar2 + 8),(undefined4 *)param_1[2]);
+  LStrAsg((char **)(iVar2 + 8),(char *)param_1[2]);
   *(int *)(iVar2 + 0xc) = param_1[3];
-  FUN_0040488c((int *)(iVar2 + 0x10),(undefined4 *)param_1[4]);
-  FUN_0040488c((int *)(iVar2 + 0x14),(undefined4 *)param_1[5]);
+  LStrAsg((char **)(iVar2 + 0x10),(char *)param_1[4]);
+  LStrAsg((char **)(iVar2 + 0x14),(char *)param_1[5]);
   *(char *)(iVar2 + 0x18) = (char)param_1[6];
   return;
 }
@@ -372,9 +362,9 @@ void TIdProxyConnectionInfo_virtual_00(int *param_1,int *param_2)
 void FUN_0048a1b4(int param_1)
 
 {
-  FUN_00404838((int *)(param_1 + 0x10));
-  FUN_00404838((int *)(param_1 + 0x14));
-  FUN_00404838((int *)(param_1 + 8));
+  LStrClr((char **)(param_1 + 0x10));
+  LStrClr((char **)(param_1 + 0x14));
+  LStrClr((char **)(param_1 + 8));
   *(undefined4 *)(param_1 + 0xc) = 0;
   return;
 }
@@ -382,7 +372,7 @@ void FUN_0048a1b4(int param_1)
 
 // 0048A1D8  FUN_0048a1d8
 
-void FUN_0048a1d8(int param_1,int *param_2,undefined4 param_3)
+void FUN_0048a1d8(int param_1,int *param_2)
 
 {
   int iVar1;
@@ -394,36 +384,36 @@ void FUN_0048a1d8(int param_1,int *param_2,undefined4 param_3)
   undefined4 local_8;
   
   puStack_18 = (undefined1 *)((int)register0x00000010 + -4);
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_1c = &LAB_0048a292;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   piVar2 = *(int **)(param_1 + 4);
   if (piVar2 == (int *)0x0) {
     if (*(char *)(param_1 + 0x18) != '\0') {
-      piVar2 = TIdBasicAuthentication_virtual_1C((int *)&VMT_TIdBasicAuthentication,'\x01',param_3);
+      piVar2 = TIdBasicAuthentication_virtual_1C(&VMT_TIdBasicAuthentication,'\x01');
       *(int **)(param_1 + 4) = piVar2;
       FUN_00488650((int *)piVar2[2],"Username",*(int *)(param_1 + 0x14));
       FUN_00488650((int *)piVar2[2],"Password",*(int *)(param_1 + 8));
       (**(code **)(*piVar2 + 0x24))(piVar2,&local_8);
-      iVar1 = FUN_00404af8(local_8);
+      iVar1 = LStrLen(local_8);
       if (0 < iVar1) {
-        FUN_00488650(param_2,"Proxy-Authorization",local_8);
+        FUN_00488650(param_2,"Proxy-Authorization",(int)local_8);
       }
     }
   }
   else {
     puStack_18 = (undefined1 *)((int)register0x00000010 + -4);
     (**(code **)(*piVar2 + 0x24))(piVar2,&local_8);
-    iVar1 = FUN_00404af8(local_8);
+    iVar1 = LStrLen(local_8);
     if (0 < iVar1) {
-      FUN_00488650(param_2,"Proxy-Authorization",local_8);
+      FUN_00488650(param_2,"Proxy-Authorization",(int)local_8);
     }
   }
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_0048a299;
   puStack_1c = (undefined1 *)0x48a291;
-  FUN_00404838(&local_8);
+  LStrClr((char **)&local_8);
   return;
 }
 
@@ -435,66 +425,61 @@ void TIdRequestHeaderInfo_virtual_0C(int param_1)
 {
   int *piVar1;
   uint uVar2;
-  int iVar3;
   int extraout_ECX;
   int extraout_ECX_00;
-  undefined4 *unaff_EBX;
-  undefined4 *unaff_ESI;
   undefined4 *in_FS_OFFSET;
+  undefined4 uStack_48;
+  undefined1 *puStack_44;
+  undefined1 *puStack_40;
   byte *local_34;
   byte *local_30;
-  int local_2c;
-  undefined4 *in_stack_ffffffd8;
-  undefined4 *local_20;
-  undefined4 *local_1c;
-  undefined4 *local_18;
-  undefined4 *local_c;
-  int local_8;
+  char *local_2c;
+  char *local_28;
+  char *local_24;
+  char *local_20;
+  char *local_1c;
+  char *local_18;
+  char *local_14;
+  char *local_10;
+  char *local_c;
+  undefined4 local_8;
   
-  local_18 = (undefined4 *)((int)register0x00000010 + -4);
-  iVar3 = 6;
-  do {
-    local_8 = 0;
-    iVar3 = iVar3 + -1;
-  } while (iVar3 != 0);
-  local_1c = (undefined4 *)&LAB_0048a4b0;
-  local_20 = (undefined4 *)*in_FS_OFFSET;
-  *in_FS_OFFSET = &local_20;
+  puStack_40 = (undefined1 *)((int)register0x00000010 + -4);
+  puStack_44 = &LAB_0048a4b0;
+  uStack_48 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_48;
   piVar1 = *(int **)(param_1 + 8);
-  FUN_0048847c(piVar1,"Accept",(int *)&local_c);
-  FUN_0040488c((int *)(param_1 + 0x50),local_c);
-  FUN_0048847c(piVar1,"Accept-Charset",(int *)((int)register0x00000010 + -0x10));
-  FUN_0040488c((int *)(param_1 + 0x54),unaff_EBX);
-  FUN_0048847c(piVar1,"Accept-Encoding",(int *)((int)register0x00000010 + -0x14));
-  FUN_0040488c((int *)(param_1 + 0x58),unaff_ESI);
-  FUN_0048847c(piVar1,"Accept-Language",(int *)&local_18);
-  FUN_0040488c((int *)(param_1 + 0x5c),local_18);
-  FUN_0048847c(piVar1,&DAT_0048a520,(int *)&local_1c);
-  FUN_0040488c((int *)(param_1 + 0x78),local_1c);
-  FUN_0048847c(piVar1,&DAT_0048a530,(int *)&local_20);
-  FUN_0040488c((int *)(param_1 + 100),local_20);
-  FUN_0048847c(piVar1,"Referer",(int *)((int)register0x00000010 + -0x24));
-  FUN_0040488c((int *)(param_1 + 0x6c),(undefined4 *)0x48a3fb);
-  FUN_0048847c(piVar1,"User-Agent",(int *)((int)register0x00000010 + -0x28));
-  FUN_0040488c((int *)(param_1 + 0x70),in_stack_ffffffd8);
-  FUN_0048847c(piVar1,"Range",&local_8);
-  if (local_8 != 0) {
-    local_2c = 0x48a44a;
-    FUN_004819e4(&local_8,(uint *)&DAT_0048a574,1,&local_2c,'\x01');
-    local_2c = 0x48a45f;
-    FUN_004819e4(&local_8,(uint *)&DAT_0048a580,1,(int *)&local_30,'\x01');
+  FUN_0048847c(piVar1,"Accept",&local_c);
+  LStrAsg((char **)(param_1 + 0x50),local_c);
+  FUN_0048847c(piVar1,"Accept-Charset",&local_10);
+  LStrAsg((char **)(param_1 + 0x54),local_10);
+  FUN_0048847c(piVar1,"Accept-Encoding",&local_14);
+  LStrAsg((char **)(param_1 + 0x58),local_14);
+  FUN_0048847c(piVar1,"Accept-Language",&local_18);
+  LStrAsg((char **)(param_1 + 0x5c),local_18);
+  FUN_0048847c(piVar1,"Host",&local_1c);
+  LStrAsg((char **)(param_1 + 0x78),local_1c);
+  FUN_0048847c(piVar1,"From",&local_20);
+  LStrAsg((char **)(param_1 + 100),local_20);
+  FUN_0048847c(piVar1,"Referer",&local_24);
+  LStrAsg((char **)(param_1 + 0x6c),local_24);
+  FUN_0048847c(piVar1,"User-Agent",&local_28);
+  LStrAsg((char **)(param_1 + 0x70),local_28);
+  FUN_0048847c(piVar1,"Range",(char **)&local_8);
+  if (local_8 != (char *)0x0) {
+    FUN_004819e4((char **)&local_8,&DAT_0048a574,1,&local_2c,'\x01');
+    FUN_004819e4((char **)&local_8,&DAT_0048a580,1,(char **)&local_30,'\x01');
     uVar2 = FUN_00409890(local_30,0,extraout_ECX);
     *(uint *)(param_1 + 0x20) = uVar2;
-    local_2c = 0x48a481;
-    FUN_004819e4(&local_8,(uint *)&DAT_0048a58c,1,(int *)&local_34,'\x01');
+    FUN_004819e4((char **)&local_8,&DAT_0048a58c,1,(char **)&local_34,'\x01');
     uVar2 = FUN_00409890(local_34,0,extraout_ECX_00);
     *(uint *)(param_1 + 0x1c) = uVar2;
   }
   TIdEntityHeaderInfo_virtual_0C(param_1);
-  *in_FS_OFFSET = local_20;
-  local_18 = (undefined4 *)&LAB_0048a4b7;
-  local_1c = (undefined4 *)0x48a4af;
-  FUN_0040485c((int *)&local_34,0xc);
+  *in_FS_OFFSET = uStack_48;
+  puStack_40 = &LAB_0048a4b7;
+  puStack_44 = (undefined1 *)0x48a4af;
+  LStrArrayClr((char **)&local_34,0xc);
   return;
 }
 
@@ -513,15 +498,15 @@ void TIdRequestHeaderInfo_virtual_00(int *param_1,int *param_2)
     return;
   }
   iVar2 = FUN_00403b14(param_2,(int)&VMT_TIdRequestHeaderInfo);
-  FUN_0040488c((int *)(iVar2 + 0x50),(undefined4 *)param_1[0x14]);
-  FUN_0040488c((int *)(iVar2 + 0x54),(undefined4 *)param_1[0x15]);
-  FUN_0040488c((int *)(iVar2 + 0x58),(undefined4 *)param_1[0x16]);
-  FUN_0040488c((int *)(iVar2 + 0x5c),(undefined4 *)param_1[0x17]);
-  FUN_0040488c((int *)(iVar2 + 100),(undefined4 *)param_1[0x19]);
-  FUN_0040488c((int *)(iVar2 + 0x68),(undefined4 *)param_1[0x1a]);
-  FUN_0040488c((int *)(iVar2 + 0x6c),(undefined4 *)param_1[0x1b]);
-  FUN_0040488c((int *)(iVar2 + 0x70),(undefined4 *)param_1[0x1c]);
-  FUN_0040488c((int *)(iVar2 + 0x74),(undefined4 *)param_1[0x1d]);
+  LStrAsg((char **)(iVar2 + 0x50),(char *)param_1[0x14]);
+  LStrAsg((char **)(iVar2 + 0x54),(char *)param_1[0x15]);
+  LStrAsg((char **)(iVar2 + 0x58),(char *)param_1[0x16]);
+  LStrAsg((char **)(iVar2 + 0x5c),(char *)param_1[0x17]);
+  LStrAsg((char **)(iVar2 + 100),(char *)param_1[0x19]);
+  LStrAsg((char **)(iVar2 + 0x68),(char *)param_1[0x1a]);
+  LStrAsg((char **)(iVar2 + 0x6c),(char *)param_1[0x1b]);
+  LStrAsg((char **)(iVar2 + 0x70),(char *)param_1[0x1c]);
+  LStrAsg((char **)(iVar2 + 0x74),(char *)param_1[0x1d]);
   *(char *)(iVar2 + 0x7c) = (char)param_1[0x1f];
   return;
 }
@@ -532,9 +517,9 @@ void TIdRequestHeaderInfo_virtual_00(int *param_1,int *param_2)
 void TIdRequestHeaderInfo_virtual_14(int param_1)
 
 {
-  FUN_0040488c((int *)(param_1 + 0x50),(undefined4 *)"text/html, */*");
-  FUN_00404838((int *)(param_1 + 0x54));
-  FUN_0040488c((int *)(param_1 + 0x70),(undefined4 *)"Mozilla/3.0 (compatible; Indy Library)");
+  LStrAsg((char **)(param_1 + 0x50),"text/html, */*");
+  LStrClr((char **)(param_1 + 0x54));
+  LStrAsg((char **)(param_1 + 0x70),"Mozilla/3.0 (compatible; Indy Library)");
   *(undefined1 *)(param_1 + 0x7c) = 0;
   TIdEntityHeaderInfo_virtual_14(param_1);
   return;
@@ -553,64 +538,67 @@ void TIdRequestHeaderInfo_virtual_10(int param_1)
   undefined4 extraout_ECX;
   undefined4 extraout_ECX_00;
   undefined4 extraout_ECX_01;
-  undefined4 extraout_ECX_02;
-  undefined4 extraout_ECX_03;
-  undefined4 extraout_ECX_04;
   undefined4 uVar5;
+  undefined4 extraout_ECX_02;
   undefined4 *in_FS_OFFSET;
   undefined4 in_stack_ffffffc0;
   undefined1 *puStack_38;
   undefined1 *puStack_34;
   undefined1 *puStack_30;
-  int local_20;
-  int local_1c [6];
+  char *local_20;
+  char *local_1c;
+  char *local_18;
+  char *local_14;
+  char *local_10;
+  char *local_c;
+  undefined4 local_8;
   
-  puStack_30 = (undefined1 *)(local_1c + 6);
-  local_1c[5] = 0;
-  local_1c[4] = 0;
-  local_1c[3] = 0;
-  local_1c[2] = 0;
-  local_1c[1] = 0;
-  local_1c[0] = 0;
-  local_20 = 0;
+  puStack_30 = (undefined1 *)((int)register0x00000010 + -4);
+  local_8 = (char *)0x0;
+  local_c = (char *)0x0;
+  local_10 = (char *)0x0;
+  local_14 = (char *)0x0;
+  local_18 = (char *)0x0;
+  local_1c = (char *)0x0;
+  local_20 = (char *)0x0;
   puStack_34 = &LAB_0048a93f;
   puStack_38 = (undefined1 *)*in_FS_OFFSET;
   *in_FS_OFFSET = &puStack_38;
   TIdEntityHeaderInfo_virtual_10(param_1);
   piVar1 = *(int **)(param_1 + 8);
-  iVar3 = FUN_00404af8(*(int *)(param_1 + 0x80));
+  iVar3 = LStrLen(*(char **)(param_1 + 0x80));
   if (0 < iVar3) {
     FUN_00488650(piVar1,"Proxy-Connection",*(int *)(param_1 + 0x80));
   }
-  iVar3 = FUN_00404af8(*(int *)(param_1 + 0x78));
+  iVar3 = LStrLen(*(char **)(param_1 + 0x78));
   if (0 < iVar3) {
-    FUN_00488650(piVar1,&DAT_0048a974,*(int *)(param_1 + 0x78));
+    FUN_00488650(piVar1,"Host",*(int *)(param_1 + 0x78));
   }
-  iVar3 = FUN_00404af8(*(int *)(param_1 + 0x50));
+  iVar3 = LStrLen(*(char **)(param_1 + 0x50));
   if (0 < iVar3) {
     FUN_00488650(piVar1,"Accept",*(int *)(param_1 + 0x50));
   }
-  iVar3 = FUN_00404af8(*(int *)(param_1 + 0x54));
+  iVar3 = LStrLen(*(char **)(param_1 + 0x54));
   if (0 < iVar3) {
     FUN_00488650(piVar1,"Accept-Charset",*(int *)(param_1 + 0x54));
   }
-  iVar3 = FUN_00404af8(*(int *)(param_1 + 0x58));
+  iVar3 = LStrLen(*(char **)(param_1 + 0x58));
   if (0 < iVar3) {
     FUN_00488650(piVar1,"Accept-Encoding",*(int *)(param_1 + 0x58));
   }
-  iVar3 = FUN_00404af8(*(int *)(param_1 + 0x5c));
+  iVar3 = LStrLen(*(char **)(param_1 + 0x5c));
   if (0 < iVar3) {
     FUN_00488650(piVar1,"Accept-Language",*(int *)(param_1 + 0x5c));
   }
-  iVar3 = FUN_00404af8(*(int *)(param_1 + 100));
+  iVar3 = LStrLen(*(char **)(param_1 + 100));
   if (0 < iVar3) {
-    FUN_00488650(piVar1,&DAT_0048a9dc,*(int *)(param_1 + 100));
+    FUN_00488650(piVar1,"From",*(int *)(param_1 + 100));
   }
-  iVar3 = FUN_00404af8(*(int *)(param_1 + 0x6c));
+  iVar3 = LStrLen(*(char **)(param_1 + 0x6c));
   if (0 < iVar3) {
     FUN_00488650(piVar1,"Referer",*(int *)(param_1 + 0x6c));
   }
-  iVar3 = FUN_00404af8(*(int *)(param_1 + 0x70));
+  iVar3 = LStrLen(*(char **)(param_1 + 0x70));
   uVar5 = extraout_ECX;
   if (0 < iVar3) {
     FUN_00488650(piVar1,"User-Agent",*(int *)(param_1 + 0x70));
@@ -618,83 +606,76 @@ void TIdRequestHeaderInfo_virtual_10(int param_1)
   }
   if (0.0 < *(double *)(param_1 + 0x40)) {
     in_stack_ffffffc0 = *(undefined4 *)(param_1 + 0x40);
-    FUN_004814a8(0,local_1c + 4,uVar5,in_stack_ffffffc0,*(undefined4 *)(param_1 + 0x44));
-    FUN_00488650(piVar1,"If-Modified-Since",local_1c[4]);
+    FUN_004814a8(0,&local_c,uVar5,in_stack_ffffffc0,*(undefined4 *)(param_1 + 0x44));
+    FUN_00488650(piVar1,"If-Modified-Since",(int)local_c);
     uVar5 = extraout_ECX_01;
   }
   uVar2 = *(uint *)(param_1 + 0x20);
   if ((uVar2 != 0) || (*(int *)(param_1 + 0x1c) != 0)) {
     if (*(int *)(param_1 + 0x1c) == 0) {
       FUN_00409804(&local_20,0,uVar5,(ulonglong)uVar2);
-      FUN_00404bb8(local_1c,3);
-      FUN_00488650(piVar1,"Range",local_1c[0]);
-      uVar5 = extraout_ECX_04;
+      LStrCatN(&local_1c,3);
+      FUN_00488650(piVar1,"Range",(int)local_1c);
     }
     else {
-      FUN_00409804(local_1c + 2,0,uVar5,(ulonglong)uVar2);
-      FUN_00409804(local_1c + 1,0,extraout_ECX_02,(ulonglong)*(uint *)(param_1 + 0x1c));
-      FUN_00404bb8(local_1c + 3,4);
-      FUN_00488650(piVar1,"Range",local_1c[3]);
-      uVar5 = extraout_ECX_03;
+      FUN_00409804(&local_14,0,uVar5,(ulonglong)uVar2);
+      FUN_00409804(&local_18,0,extraout_ECX_02,(ulonglong)*(uint *)(param_1 + 0x1c));
+      LStrCatN(&local_10,4);
+      FUN_00488650(piVar1,"Range",(int)local_10);
     }
   }
   piVar4 = *(int **)(param_1 + 0x84);
   if (piVar4 == (int *)0x0) {
     if (*(char *)(param_1 + 0x7c) != '\0') {
-      piVar4 = TIdBasicAuthentication_virtual_1C((int *)&VMT_TIdBasicAuthentication,'\x01',uVar5);
+      piVar4 = TIdBasicAuthentication_virtual_1C(&VMT_TIdBasicAuthentication,'\x01');
       *(int **)(param_1 + 0x84) = piVar4;
       FUN_00488650((int *)piVar4[2],"Username",*(int *)(param_1 + 0x74));
       FUN_00488650((int *)piVar4[2],"Password",*(int *)(param_1 + 0x68));
-      (**(code **)(*piVar4 + 0x24))(piVar4,local_1c + 5);
-      iVar3 = FUN_00404af8(local_1c[5]);
+      (**(code **)(*piVar4 + 0x24))(piVar4,&local_8);
+      iVar3 = LStrLen(local_8);
       if (0 < iVar3) {
-        FUN_00488650(piVar1,"Authorization",local_1c[5]);
+        FUN_00488650(piVar1,"Authorization",(int)local_8);
       }
     }
   }
   else {
-    (**(code **)(*piVar4 + 0x24))(piVar4,local_1c + 5);
-    iVar3 = FUN_00404af8(local_1c[5]);
+    (**(code **)(*piVar4 + 0x24))(piVar4,&local_8);
+    iVar3 = LStrLen(local_8);
     if (0 < iVar3) {
-      FUN_00488650(piVar1,"Authorization",local_1c[5]);
+      FUN_00488650(piVar1,"Authorization",(int)local_8);
     }
   }
   *in_FS_OFFSET = in_stack_ffffffc0;
   puStack_38 = &LAB_0048a946;
-  FUN_0040485c(&local_20,7);
+  LStrArrayClr(&local_20,7);
   return;
 }
 
 
 // 0048AA94  TIdResponseHeaderInfo.virtual_18
 
-int * TIdResponseHeaderInfo_virtual_18(int *param_1,char param_2,undefined4 param_3)
+int * TIdResponseHeaderInfo_virtual_18(int *param_1,char param_2)
 
 {
-  int *piVar1;
-  undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
-  undefined4 extraout_ECX_01;
+  void *pvVar1;
   char extraout_DL;
   char cVar2;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
-    param_3 = extraout_ECX;
+    param_1 = ClassCreate(param_1,param_2);
     cVar2 = extraout_DL;
   }
-  TIdEntityHeaderInfo_virtual_18(param_1,'\0',param_3);
-  piVar1 = FUN_00488048((int *)&VMT_TIdHeaderList,'\x01',extraout_ECX_00);
-  param_1[0x18] = (int)piVar1;
-  piVar1 = FUN_00488048((int *)&VMT_TIdHeaderList,'\x01',extraout_ECX_01);
-  param_1[0x17] = (int)piVar1;
+  TIdEntityHeaderInfo_virtual_18(param_1,'\0');
+  pvVar1 = FUN_00488048(&VMT_TIdHeaderList,'\x01');
+  param_1[0x18] = (int)pvVar1;
+  pvVar1 = FUN_00488048(&VMT_TIdHeaderList,'\x01');
+  param_1[0x17] = (int)pvVar1;
   if (cVar2 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -702,18 +683,18 @@ int * TIdResponseHeaderInfo_virtual_18(int *param_1,char param_2,undefined4 para
 
 // 0048AAE8  TIdResponseHeaderInfo.Destroy
 
-void TIdResponseHeaderInfo_Destroy(int *param_1,char param_2)
+void TIdResponseHeaderInfo_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  FUN_0040fe68(piVar1 + 0x18);
-  FUN_0040fe68(piVar1 + 0x17);
-  TIdEntityHeaderInfo_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  FUN_0040fe68((undefined4 *)((int)self + 0x60));
+  FUN_0040fe68((undefined4 *)((int)self + 0x5c));
+  TIdEntityHeaderInfo_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -725,46 +706,46 @@ void TIdResponseHeaderInfo_virtual_0C(int param_1)
 
 {
   int *piVar1;
-  uint uVar2;
+  int iVar2;
   undefined4 *in_FS_OFFSET;
   undefined4 uStack_34;
   undefined1 *puStack_30;
   undefined1 *puStack_2c;
-  byte *local_20;
-  byte *local_1c;
-  int local_18;
-  undefined4 *local_14;
-  undefined4 *local_10;
-  undefined4 *local_c;
+  char *local_20;
+  char *local_1c;
+  char *local_18;
+  char *local_14;
+  char *local_10;
+  char *local_c;
   undefined4 local_8;
   
   puStack_2c = (undefined1 *)((int)register0x00000010 + -4);
-  local_8 = 0;
-  local_c = (undefined4 *)0x0;
-  local_10 = (undefined4 *)0x0;
-  local_14 = (undefined4 *)0x0;
-  local_18 = 0;
-  local_1c = (byte *)0x0;
-  local_20 = (byte *)0x0;
+  local_8 = (char *)0x0;
+  local_c = (char *)0x0;
+  local_10 = (char *)0x0;
+  local_14 = (char *)0x0;
+  local_18 = (char *)0x0;
+  local_1c = (char *)0x0;
+  local_20 = (char *)0x0;
   puStack_30 = &LAB_0048ac69;
   uStack_34 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_34;
   piVar1 = *(int **)(param_1 + 8);
-  FUN_0048847c(piVar1,"Location",(int *)&local_c);
-  FUN_0040488c((int *)(param_1 + 0x50),local_c);
-  FUN_0048847c(piVar1,"Server",(int *)&local_10);
-  FUN_0040488c((int *)(param_1 + 0x54),local_10);
-  FUN_0048847c(piVar1,"Proxy-Connection",(int *)&local_14);
-  FUN_0040488c((int *)(param_1 + 0x58),local_14);
-  FUN_0048847c(piVar1,"Content-Range",&local_8);
-  if (local_8 != 0) {
-    FUN_004819e4(&local_8,(uint *)&DAT_0048acd8,1,&local_18,'\x01');
-    FUN_004819e4(&local_8,(uint *)&DAT_0048ace4,1,(int *)&local_1c,'\x01');
-    uVar2 = FUN_00409854(local_1c);
-    *(uint *)(param_1 + 0x20) = uVar2;
-    FUN_004819e4(&local_8,(uint *)&DAT_0048acf0,1,(int *)&local_20,'\x01');
-    uVar2 = FUN_00409854(local_20);
-    *(uint *)(param_1 + 0x1c) = uVar2;
+  FUN_0048847c(piVar1,"Location",&local_c);
+  LStrAsg((char **)(param_1 + 0x50),local_c);
+  FUN_0048847c(piVar1,"Server",&local_10);
+  LStrAsg((char **)(param_1 + 0x54),local_10);
+  FUN_0048847c(piVar1,"Proxy-Connection",&local_14);
+  LStrAsg((char **)(param_1 + 0x58),local_14);
+  FUN_0048847c(piVar1,"Content-Range",(char **)&local_8);
+  if (local_8 != (char *)0x0) {
+    FUN_004819e4((char **)&local_8,&DAT_0048acd8,1,&local_18,'\x01');
+    FUN_004819e4((char **)&local_8,&DAT_0048ace4,1,&local_1c,'\x01');
+    iVar2 = StrToInt(local_1c);
+    *(int *)(param_1 + 0x20) = iVar2;
+    FUN_004819e4((char **)&local_8,&DAT_0048acf0,1,&local_20,'\x01');
+    iVar2 = StrToInt(local_20);
+    *(int *)(param_1 + 0x1c) = iVar2;
   }
   (**(code **)(**(int **)(param_1 + 0x60) + 0x44))();
   FUN_0048814c(piVar1,"WWW-Authenticate",*(int **)(param_1 + 0x60));
@@ -774,7 +755,7 @@ void TIdResponseHeaderInfo_virtual_0C(int param_1)
   *in_FS_OFFSET = uStack_34;
   puStack_2c = &LAB_0048ac70;
   puStack_30 = (undefined1 *)0x48ac68;
-  FUN_0040485c((int *)&local_20,7);
+  LStrArrayClr(&local_20,7);
   return;
 }
 
@@ -785,14 +766,25 @@ void TIdResponseHeaderInfo_virtual_14(int param_1)
 
 {
   TIdEntityHeaderInfo_virtual_14(param_1);
-  FUN_00404838((int *)(param_1 + 0x50));
-  FUN_00404838((int *)(param_1 + 0x54));
+  LStrClr((char **)(param_1 + 0x50));
+  LStrClr((char **)(param_1 + 0x54));
   if (*(int **)(param_1 + 0x5c) != (int *)0x0) {
     (**(code **)(**(int **)(param_1 + 0x5c) + 0x44))();
   }
   if (*(int **)(param_1 + 0x60) != (int *)0x0) {
     (**(code **)(**(int **)(param_1 + 0x60) + 0x44))();
   }
+  return;
+}
+
+
+// 0048AD78  FUN_0048ad78
+
+void FUN_0048ad78(int param_1,int param_2)
+
+{
+  *(int *)(param_1 + 0x18) = param_2;
+  *(bool *)(param_1 + 0x4c) = -1 < param_2;
   return;
 }
 

@@ -5,37 +5,35 @@
 int * TImage_virtual_2C(int *param_1,char param_2,int *param_3)
 
 {
-  int *piVar1;
-  int iVar2;
+  void *pvVar1;
+  undefined4 uVar2;
   int *extraout_ECX;
-  undefined4 extraout_ECX_00;
   char extraout_DL;
   char cVar3;
   undefined2 extraout_var;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe0;
-  undefined4 in_stack_ffffffe4;
+  undefined4 uStack_20;
   
   cVar3 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe0,in_stack_ffffffe4);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar3 = extraout_DL;
   }
   TGraphicControl_virtual_2C(param_1,'\0',param_3);
   param_1[0x14] = param_1[0x14] | 0x800;
-  piVar1 = FUN_004298d4((int *)&VMT_TPicture,'\x01',extraout_ECX_00);
-  param_1[0x5a] = (int)piVar1;
-  piVar1[5] = (int)param_1;
-  piVar1[4] = (int)&LAB_004332f8;
-  piVar1[9] = (int)param_1;
-  iVar2 = FUN_00403b78(param_1,CONCAT22(extraout_var,0xffc7));
-  piVar1[8] = iVar2;
-  FUN_0043df74(param_1,0x69);
-  FUN_0043df50(param_1,0x69);
+  pvVar1 = FUN_004298d4(&VMT_TPicture,'\x01');
+  param_1[0x5a] = (int)pvVar1;
+  *(int **)((int)pvVar1 + 0x14) = param_1;
+  *(undefined1 **)((int)pvVar1 + 0x10) = &LAB_004332f8;
+  *(int **)((int)pvVar1 + 0x24) = param_1;
+  uVar2 = FUN_00403b78(param_1,CONCAT22(extraout_var,0xffc7));
+  *(undefined4 *)((int)pvVar1 + 0x20) = uVar2;
+  TControl_SetHeight(param_1,0x69);
+  TControl_SetWidth(param_1,0x69);
   if (cVar3 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe0;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_20;
   }
   return param_1;
 }
@@ -43,17 +41,17 @@ int * TImage_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 00432F4C  TImage.Destroy
 
-void TImage_Destroy(int *param_1,char param_2)
+void TImage_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  FUN_00403964((int *)piVar1[0x5a]);
-  TGraphicControl_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  TObject_Free(*(void **)((int)self + 0x168));
+  TGraphicControl_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -61,7 +59,7 @@ void TImage_Destroy(int *param_1,char param_2)
 
 // 00432F98  FUN_00432f98
 
-void FUN_00432f98(int *param_1,LPRECT param_2)
+void FUN_00432f98(void *param_1,LPRECT param_2)
 
 {
   int iVar1;
@@ -70,11 +68,11 @@ void FUN_00432f98(int *param_1,LPRECT param_2)
   int iVar4;
   int dy;
   
-  iVar1 = FUN_00429e3c(param_1[0x5a]);
-  iVar2 = FUN_00429e54(param_1[0x5a]);
-  iVar3 = FUN_0043e198(param_1);
-  iVar4 = FUN_0043e1dc(param_1);
-  if (((char)param_1[0x5e] != '\0') ||
+  iVar1 = FUN_00429e3c(*(int *)((int)param_1 + 0x168));
+  iVar2 = FUN_00429e54(*(int *)((int)param_1 + 0x168));
+  iVar3 = TControl_GetClientWidth(param_1);
+  iVar4 = TControl_GetClientHeight(param_1);
+  if ((*(char *)((int)param_1 + 0x178) != '\0') ||
      ((*(char *)((int)param_1 + 0x17d) != '\0' && ((iVar3 < iVar1 || (iVar4 < iVar2)))))) {
     if ((*(char *)((int)param_1 + 0x17d) == '\0') || ((iVar1 < 1 || (iVar2 < 1)))) {
       iVar1 = iVar3;
@@ -118,7 +116,7 @@ void FUN_00432f98(int *param_1,LPRECT param_2)
 
 // 004330C4  TImage.virtual_8C
 
-void TImage_virtual_8C(int *param_1)
+void TImage_virtual_8C(void *param_1)
 
 {
   int *piVar1;
@@ -126,25 +124,25 @@ void TImage_virtual_8C(int *param_1)
   undefined4 uStackY_2c;
   tagRECT local_1c;
   undefined1 local_9;
-  int *local_8;
+  void *local_8;
   
   local_8 = param_1;
-  if ((*(byte *)(param_1 + 7) & 0x10) != 0) {
-    piVar1 = (int *)param_1[0x58];
+  if ((*(byte *)((int)param_1 + 0x1c) & 0x10) != 0) {
+    piVar1 = *(int **)((int)param_1 + 0x160);
     FUN_004271b8((int *)piVar1[4],1);
     FUN_004274d8((int *)piVar1[5],'\x01');
     uStackY_2c = 0x43310d;
-    FUN_00427828(piVar1,0,0,local_8[0x13],local_8[0x12]);
+    FUN_00427828(piVar1,0,0,*(int *)((int)local_8 + 0x4c),*(int *)((int)local_8 + 0x48));
   }
-  local_9 = (undefined1)local_8[0x5f];
-  *(undefined1 *)(local_8 + 0x5f) = 1;
+  local_9 = *(undefined1 *)((int)local_8 + 0x17c);
+  *(undefined1 *)((int)local_8 + 0x17c) = 1;
   uStackY_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStackY_2c;
-  piVar1 = (int *)local_8[0x58];
+  piVar1 = *(int **)((int)local_8 + 0x160);
   FUN_00432f98(local_8,&local_1c);
-  FUN_00427870(piVar1,&local_1c,*(int **)(local_8[0x5a] + 0xc));
+  FUN_00427870(piVar1,&local_1c,*(int **)(*(int *)((int)local_8 + 0x168) + 0xc));
   *in_FS_OFFSET = uStackY_2c;
-  *(undefined1 *)(local_8 + 0x5f) = local_9;
+  *(undefined1 *)((int)local_8 + 0x17c) = local_9;
   return;
 }
 
@@ -157,14 +155,14 @@ undefined4 FUN_00433184(int *param_1)
   int *piVar1;
   bool bVar2;
   int iVar3;
-  int *piVar4;
+  int *self;
   HWND hWnd;
-  undefined4 uVar5;
+  undefined4 uVar4;
   UINT Msg;
   WPARAM wParam;
   LPARAM lParam;
   
-  uVar5 = 0;
+  uVar4 = 0;
   piVar1 = *(int **)(param_1[0x5a] + 0xc);
   if ((((*(char *)((int)param_1 + 0x57) != '\0') && ((*(byte *)(param_1 + 7) & 1) == 0)) &&
       (piVar1 != (int *)0x0)) && (*(char *)((int)piVar1 + 0x22) != '\0')) {
@@ -173,27 +171,27 @@ undefined4 FUN_00433184(int *param_1)
       *(undefined1 *)((int)piVar1 + 0x22) = 0;
     }
     else {
-      piVar4 = FUN_0045536c(param_1);
-      if ((piVar4 != (int *)0x0) && (*(char *)((int)piVar4 + 0x22e) != '\0')) {
-        bVar2 = FUN_0044527c((int)piVar4);
+      self = FUN_0045536c(param_1);
+      if ((self != (int *)0x0) && (*(char *)((int)self + 0x22e) != '\0')) {
+        bVar2 = FUN_0044527c((int)self);
         if (bVar2) {
           if ((char)param_1[0x5f] == '\0') {
             lParam = 0;
             wParam = 0;
             Msg = 0x30f;
-            hWnd = (HWND)FUN_00444fa4(piVar4);
+            hWnd = (HWND)TWinControl_GetHandle(self);
             PostMessageA(hWnd,Msg,wParam,lParam);
           }
           else {
-            FUN_0043f938((int)piVar4,0x30f,0,0);
+            FUN_0043f938((int)self,0x30f,0,0);
           }
-          uVar5 = 1;
+          uVar4 = 1;
           *(undefined1 *)((int)piVar1 + 0x22) = 0;
         }
       }
     }
   }
-  return uVar5;
+  return uVar4;
 }
 
 
@@ -271,12 +269,11 @@ int * TTimer_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar2;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar2 = extraout_DL;
   }
@@ -286,8 +283,8 @@ int * TTimer_virtual_2C(int *param_1,char param_2,int *param_3)
   pHVar1 = FUN_004248e8();
   param_1[0xd] = (int)pHVar1;
   if (cVar2 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -295,20 +292,119 @@ int * TTimer_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 004334D8  TTimer.Destroy
 
-void TTimer_Destroy(int *param_1,char param_2)
+void TTimer_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  *(undefined1 *)(piVar1 + 0x10) = 0;
-  FUN_00433584((int)piVar1);
-  FUN_0042499c((HWND)piVar1[0xd]);
-  TComponent_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  *(undefined1 *)((int)self + 0x40) = 0;
+  FUN_00433584((int)self);
+  FUN_0042499c(*(HWND *)((int)self + 0x34));
+  TComponent_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
+  return;
+}
+
+
+// 00433510  FUN_00433510
+
+void FUN_00433510(int *param_1,UINT *param_2,undefined4 param_3)
+
+{
+  UINT UVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined1 auStackY_a4 [128];
+  undefined4 uVar2;
+  
+  if (*param_2 == 0x113) {
+    uVar2 = *in_FS_OFFSET;
+    *in_FS_OFFSET = auStackY_a4 + 0x84;
+    FUN_00403b60(param_1,param_2,param_3);
+    *in_FS_OFFSET = uVar2;
+  }
+  else {
+    UVar1 = DefWindowProcA((HWND)param_1[0xd],*param_2,param_2[1],param_2[2]);
+    param_2[3] = UVar1;
+  }
+  return;
+}
+
+
+// 00433584  FUN_00433584
+
+void FUN_00433584(int param_1)
+
+{
+  UINT_PTR UVar1;
+  void *pvVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  undefined1 *puStack_18;
+  undefined1 *puStack_14;
+  undefined4 local_8;
+  
+  puStack_14 = (undefined1 *)((int)register0x00000010 + -4);
+  local_8 = (char *)0x0;
+  puStack_18 = &LAB_00433603;
+  uStack_1c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_1c;
+  KillTimer(*(HWND *)(param_1 + 0x34),1);
+  if (((*(UINT *)(param_1 + 0x30) != 0) && (*(char *)(param_1 + 0x40) != '\0')) &&
+     (*(short *)(param_1 + 0x3a) != 0)) {
+    UVar1 = SetTimer(*(HWND *)(param_1 + 0x34),1,*(UINT *)(param_1 + 0x30),(TIMERPROC)0x0);
+    if (UVar1 == 0) {
+      FUN_00406b7c((undefined4 *)PTR_PTR_004cc450,(char **)&local_8);
+      pvVar2 = FUN_0040e304(&VMT_EOutOfResources,'\x01',local_8);
+      FUN_004041b4((int)pvVar2);
+    }
+  }
+  *in_FS_OFFSET = uStack_1c;
+  puStack_14 = &LAB_0043360a;
+  puStack_18 = (undefined1 *)0x433602;
+  LStrClr((char **)&local_8);
+  return;
+}
+
+
+// 00433610  TTimer_SetEnabled
+
+void TTimer_SetEnabled(void *self,char enabled)
+
+{
+  if (enabled != *(char *)((int)self + 0x40)) {
+    *(char *)((int)self + 0x40) = enabled;
+    FUN_00433584((int)self);
+  }
+  return;
+}
+
+
+// 00433620  TTimer_SetInterval
+
+void TTimer_SetInterval(void *self,int ms)
+
+{
+  if (ms != *(int *)((int)self + 0x30)) {
+    *(int *)((int)self + 0x30) = ms;
+    FUN_00433584((int)self);
+  }
+  return;
+}
+
+
+// 00433630  FUN_00433630
+
+void FUN_00433630(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                 undefined4 param_5)
+
+{
+  *(undefined4 *)(param_1 + 0x38) = param_4;
+  *(undefined4 *)(param_1 + 0x3c) = param_5;
+  FUN_00433584(param_1);
   return;
 }
 

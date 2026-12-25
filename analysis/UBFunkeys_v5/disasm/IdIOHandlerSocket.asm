@@ -526,3 +526,45 @@ LAB_0048efcb:
   0048EFCC  5E                   POP ESI
   0048EFCD  5B                   POP EBX
   0048EFCE  C3                   RET
+
+; 0048EFD0  TIdConnectThread.virtual_04
+  0048EFD0  55                   PUSH EBP
+  0048EFD1  8BEC                 MOV EBP,ESP
+  0048EFD3  83C4F4               ADD ESP,-0xc
+  0048EFD6  53                   PUSH EBX
+  0048EFD7  56                   PUSH ESI
+  0048EFD8  57                   PUSH EDI
+  0048EFD9  8945FC               MOV dword ptr [EBP + -0x4],EAX
+  0048EFDC  33C0                 XOR EAX,EAX
+  0048EFDE  55                   PUSH EBP
+  0048EFDF  6825F04800           PUSH 0x48f025
+  0048EFE4  64FF30               PUSH dword ptr FS:[EAX]
+  0048EFE7  648920               MOV dword ptr FS:[EAX],ESP
+  0048EFEA  6A01                 PUSH 0x1
+  0048EFEC  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0048EFEF  8B4040               MOV EAX,dword ptr [EAX + 0x40]
+  0048EFF2  BA02000000           MOV EDX,0x2
+  0048EFF7  8B08                 MOV ECX,dword ptr [EAX]
+  0048EFF9  FF5124               CALL dword ptr [ECX + 0x24]
+  0048EFFC  8BD0                 MOV EDX,EAX
+  0048EFFE  C745F419270000       MOV dword ptr [EBP + -0xc],0x2719
+  0048F005  C745F836270000       MOV dword ptr [EBP + -0x8],0x2736
+  0048F00C  8D4DF4               LEA ECX,[EBP + -0xc]
+  0048F00F  A174C34C00           MOV EAX,[0x004cc374]
+  0048F014  8B00                 MOV EAX,dword ptr [EAX]
+  0048F016  E885FDFEFF           CALL 0x0047eda0
+  0048F01B  33C0                 XOR EAX,EAX
+  0048F01D  5A                   POP EDX
+  0048F01E  59                   POP ECX
+  0048F01F  59                   POP ECX
+  0048F020  648910               MOV dword ptr FS:[EAX],EDX
+  0048F023  EB26                 JMP 0x0048f04b
+LAB_0048f04b:
+  0048F04B  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0048F04E  E89D46F9FF           CALL 0x004236f0
+  0048F053  5F                   POP EDI
+  0048F054  5E                   POP ESI
+  0048F055  5B                   POP EBX
+  0048F056  8BE5                 MOV ESP,EBP
+  0048F058  5D                   POP EBP
+  0048F059  C3                   RET

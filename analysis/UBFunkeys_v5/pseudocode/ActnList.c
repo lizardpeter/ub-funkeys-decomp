@@ -2,19 +2,19 @@
 
 // 0044A454  TContainedAction.Destroy
 
-void TContainedAction_Destroy(int *param_1,char param_2)
+void TContainedAction_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  if (piVar1[0x17] != 0) {
-    FUN_0044a868(piVar1[0x17],(int)piVar1);
+  self = BeforeDestruction(param_1,param_2);
+  if (*(int *)((int)self + 0x5c) != 0) {
+    FUN_0044a868(*(int *)((int)self + 0x5c),(int)self);
   }
-  TBasicAction_Destroy(piVar1,extraout_DL & 0xfc);
+  TBasicAction_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -47,7 +47,7 @@ void TContainedAction_virtual_14(int *param_1,int *param_2,uint param_3)
   piVar1 = (int *)param_2[0xb];
   uVar2 = FUN_00403af0(piVar1,(int)&VMT_TCustomActionList);
   if ((char)uVar2 != '\0') {
-    FUN_0044a56c((int)param_1,(int)piVar1);
+    FUN_0044a56c(param_1,piVar1);
   }
   return;
 }
@@ -83,17 +83,17 @@ void FUN_0044a4f8(int param_1,int param_2)
 
 // 0044A56C  FUN_0044a56c
 
-void FUN_0044a56c(int param_1,int param_2)
+void FUN_0044a56c(void *param_1,void *param_2)
 
 {
-  int iVar1;
+  void *pvVar1;
   
-  iVar1 = *(int *)(param_1 + 0x5c);
-  if (param_2 != iVar1) {
-    if (iVar1 != 0) {
-      FUN_0044a868(iVar1,param_1);
+  pvVar1 = *(void **)((int)param_1 + 0x5c);
+  if (param_2 != pvVar1) {
+    if (pvVar1 != (void *)0x0) {
+      FUN_0044a868((int)pvVar1,(int)param_1);
     }
-    if (param_2 != 0) {
+    if (param_2 != (void *)0x0) {
       FUN_0044a848(param_2,param_1);
     }
   }
@@ -130,33 +130,30 @@ undefined4 TContainedAction_virtual_44(int param_1,undefined4 param_2,uint param
 int * TCustomActionList_virtual_2C(int *param_1,char param_2,int *param_3)
 
 {
-  int iVar1;
+  void *pvVar1;
   int *extraout_ECX;
-  undefined4 extraout_ECX_00;
-  undefined4 extraout_ECX_01;
   char extraout_DL;
   char cVar2;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe0;
-  undefined4 in_stack_ffffffe4;
+  undefined4 uStack_20;
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe0,in_stack_ffffffe4);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar2 = extraout_DL;
   }
   TComponent_virtual_2C(param_1,'\0',param_3);
-  iVar1 = FUN_00403934((int *)&VMT_TList,'\x01',extraout_ECX_00);
-  param_1[0xc] = iVar1;
-  iVar1 = FUN_00403934((int *)&VMT_TChangeLink,'\x01',extraout_ECX_01);
-  param_1[0xd] = iVar1;
-  *(int **)(iVar1 + 0xc) = param_1;
-  *(undefined1 **)(iVar1 + 8) = &LAB_0044a7f4;
+  pvVar1 = TObject_Create(&VMT_TList,'\x01');
+  param_1[0xc] = (int)pvVar1;
+  pvVar1 = TObject_Create(&VMT_TChangeLink,'\x01');
+  param_1[0xd] = (int)pvVar1;
+  *(int **)((int)pvVar1 + 0xc) = param_1;
+  *(undefined1 **)((int)pvVar1 + 8) = &LAB_0044a7f4;
   *(undefined1 *)(param_1 + 0x16) = 0;
   if (cVar2 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe0;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_20;
   }
   return param_1;
 }
@@ -164,23 +161,23 @@ int * TCustomActionList_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 0044A6DC  TCustomActionList.Destroy
 
-void TCustomActionList_Destroy(int *param_1,char param_2)
+void TCustomActionList_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
-  int *piVar2;
+  void *self;
+  void *self_00;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  FUN_00403964((int *)piVar1[0xd]);
-  while (0 < (int)((undefined4 *)piVar1[0xc])[2]) {
-    piVar2 = (int *)FUN_0041c598((undefined4 *)piVar1[0xc]);
-    FUN_00403964(piVar2);
+  self = BeforeDestruction(param_1,param_2);
+  TObject_Free(*(void **)((int)self + 0x34));
+  while (0 < *(int *)((int)*(void **)((int)self + 0x30) + 8)) {
+    self_00 = (void *)FUN_0041c598(*(void **)((int)self + 0x30));
+    TObject_Free(self_00);
   }
-  FUN_00403964((int *)piVar1[0xc]);
-  TComponent_Destroy(piVar1,extraout_DL & 0xfc);
+  TObject_Free(*(void **)((int)self + 0x30));
+  TComponent_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -207,7 +204,7 @@ void FUN_0044a774(int param_1,int *param_2,int param_3)
 void FUN_0044a7a4(int param_1,int param_2)
 
 {
-  FUN_0041c4b0(*(undefined4 **)(param_1 + 0x30),param_2);
+  TList_Get(*(void **)(param_1 + 0x30),param_2);
   return;
 }
 
@@ -223,18 +220,16 @@ undefined4 FUN_0044a7b8(int param_1)
 
 // 0044A7C0  TCustomActionList.virtual_34
 
-void TCustomActionList_virtual_34(int param_1,int param_2)
+void TCustomActionList_virtual_34(void *param_1,int param_2)
 
 {
-  undefined4 extraout_ECX;
-  
-  if (*(int *)(param_1 + 0x38) != 0) {
-    FUN_0044bfc4(*(int *)(param_1 + 0x38),*(int *)(param_1 + 0x34));
+  if (*(int *)((int)param_1 + 0x38) != 0) {
+    FUN_0044bfc4(*(int *)((int)param_1 + 0x38),*(void **)((int)param_1 + 0x34));
   }
-  *(int *)(param_1 + 0x38) = param_2;
+  *(int *)((int)param_1 + 0x38) = param_2;
   if (param_2 != 0) {
-    FUN_0044c008(param_2,*(int *)(param_1 + 0x34));
-    FUN_0042386c(*(int *)(param_1 + 0x38),param_1,extraout_ECX);
+    FUN_0044c008(param_2,*(void **)((int)param_1 + 0x34));
+    FUN_0042386c(*(int *)((int)param_1 + 0x38),param_1);
   }
   return;
 }
@@ -265,14 +260,12 @@ void TCustomActionList_virtual_10(int *param_1,int *param_2,char param_3)
 
 // 0044A848  FUN_0044a848
 
-void FUN_0044a848(int param_1,int param_2)
+void FUN_0044a848(void *param_1,void *param_2)
 
 {
-  undefined4 extraout_ECX;
-  
-  FUN_0041c304(*(int **)(param_1 + 0x30),param_2);
-  *(int *)(param_2 + 0x5c) = param_1;
-  FUN_0042386c(param_2,param_1,extraout_ECX);
+  TList_Add(*(void **)((int)param_1 + 0x30),param_2);
+  *(void **)((int)param_2 + 0x5c) = param_1;
+  FUN_0042386c((int)param_2,param_1);
   return;
 }
 
@@ -336,8 +329,6 @@ undefined4 FUN_0044a8ec(int param_1,int param_2)
   undefined4 uVar4;
   int *piVar5;
   int iVar6;
-  undefined4 extraout_ECX;
-  undefined4 extraout_EDX;
   int iVar7;
   int iVar8;
   
@@ -355,7 +346,7 @@ LAB_0044a963:
           return uVar4;
         }
         if (piVar1[0x24] != 0) {
-          piVar5 = (int *)FUN_0044b0f4((int)piVar1,extraout_EDX,extraout_ECX);
+          piVar5 = (int *)FUN_0044b0f4((int)piVar1);
           iVar6 = FUN_0044b154(piVar5,sVar3);
           if (iVar6 != -1) goto LAB_0044a963;
         }
@@ -585,12 +576,11 @@ int * TCustomAction_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
@@ -600,8 +590,8 @@ int * TCustomAction_virtual_2C(int *param_1,char param_2,int *param_3)
   *(undefined1 *)((int)param_1 + 0x86) = 1;
   param_1[0x24] = 0;
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -609,21 +599,21 @@ int * TCustomAction_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 0044AB04  TCustomAction.Destroy
 
-void TCustomAction_Destroy(int *param_1,char param_2)
+void TCustomAction_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  FUN_00403964((int *)piVar1[0x26]);
-  FUN_00403964((int *)piVar1[0x27]);
-  if (piVar1[0x24] != 0) {
-    FUN_0040fe68(piVar1 + 0x24);
+  self = BeforeDestruction(param_1,param_2);
+  TObject_Free(*(void **)((int)self + 0x98));
+  TObject_Free(*(void **)((int)self + 0x9c));
+  if (*(int *)((int)self + 0x90) != 0) {
+    FUN_0040fe68((undefined4 *)((int)self + 0x90));
   }
-  TContainedAction_Destroy(piVar1,extraout_DL & 0xfc);
+  TContainedAction_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -643,12 +633,12 @@ void TCustomAction_virtual_00(int *param_1,int *param_2)
     TPersistent_virtual_00(param_1,param_2);
   }
   else {
-    FUN_0044ac00(param_2,(uint *)param_1[0x19]);
+    FUN_0044ac00(param_2,(char *)param_1[0x19]);
     FUN_0044ac60(param_2,CONCAT31((int3)((uint)extraout_EDX >> 8),
                                   *(undefined1 *)((int)param_1 + 0x69)));
     FUN_0044ad68(param_2,*(char *)((int)param_1 + 0x6a));
     (**(code **)(*param_2 + 0x48))(param_2,param_1[0x1d]);
-    FUN_0044aea0(param_2,(uint *)param_1[0x1f]);
+    FUN_0044aea0(param_2,(char *)param_1[0x1f]);
     FUN_0044af00(param_2,param_1[0x20]);
     FUN_0044af5c(param_2,(short)param_1[0x21]);
     FUN_0044afc0(param_2,CONCAT31((int3)((uint)extraout_EDX_00 >> 8),
@@ -665,7 +655,7 @@ void TCustomAction_virtual_00(int *param_1,int *param_2)
 
 // 0044AC00  FUN_0044ac00
 
-void FUN_0044ac00(int *param_1,uint *param_2)
+void FUN_0044ac00(int *param_1,char *param_2)
 
 {
   int *piVar1;
@@ -673,7 +663,7 @@ void FUN_0044ac00(int *param_1,uint *param_2)
   int iVar3;
   undefined1 in_ZF;
   
-  FUN_00404c44(param_2,(uint *)param_1[0x19]);
+  LStrCmp(param_2,(char *)param_1[0x19]);
   if (!(bool)in_ZF) {
     iVar2 = *(int *)(param_1[0x14] + 8);
     if (-1 < iVar2 + -1) {
@@ -688,7 +678,7 @@ void FUN_0044ac00(int *param_1,uint *param_2)
         iVar2 = iVar2 + -1;
       } while (iVar2 != 0);
     }
-    FUN_0040488c(param_1 + 0x19,param_2);
+    LStrAsg((char **)(param_1 + 0x19),param_2);
     (**(code **)(*param_1 + 0x30))();
   }
   return;
@@ -801,32 +791,32 @@ void FUN_0044ad68(int *param_1,char param_2)
 
 // 0044ADE0  TCustomAction.virtual_4C
 
-void TCustomAction_virtual_4C(int *param_1,uint *param_2)
+void TCustomAction_virtual_4C(int *param_1,char *param_2)
 
 {
   int *piVar1;
   undefined4 uVar2;
+  int index;
   int iVar3;
-  int iVar4;
   undefined1 in_ZF;
   
-  FUN_00404c44(param_2,(uint *)param_1[0x1e]);
+  LStrCmp(param_2,(char *)param_1[0x1e]);
   if (!(bool)in_ZF) {
-    iVar4 = *(int *)(param_1[0x14] + 8);
-    if (-1 < iVar4 + -1) {
-      iVar3 = 0;
+    iVar3 = *(int *)(param_1[0x14] + 8);
+    if (-1 < iVar3 + -1) {
+      index = 0;
       do {
-        piVar1 = (int *)FUN_0041c4b0((undefined4 *)param_1[0x14],iVar3);
+        piVar1 = TList_Get((void *)param_1[0x14],index);
         uVar2 = FUN_00403af0(piVar1,(int)&VMT_TActionLink);
         if ((char)uVar2 != '\0') {
-          piVar1 = (int *)FUN_0041c4b0((undefined4 *)param_1[0x14],iVar3);
+          piVar1 = TList_Get((void *)param_1[0x14],index);
           (**(code **)(*piVar1 + 0x60))(piVar1,param_2);
         }
-        iVar3 = iVar3 + 1;
-        iVar4 = iVar4 + -1;
-      } while (iVar4 != 0);
+        index = index + 1;
+        iVar3 = iVar3 + -1;
+      } while (iVar3 != 0);
     }
-    FUN_0040488c(param_1 + 0x1e,param_2);
+    LStrAsg((char **)(param_1 + 0x1e),param_2);
     (**(code **)(*param_1 + 0x30))();
   }
   return;
@@ -865,7 +855,7 @@ void TCustomAction_virtual_48(int *param_1,int param_2)
 
 // 0044AEA0  FUN_0044aea0
 
-void FUN_0044aea0(int *param_1,uint *param_2)
+void FUN_0044aea0(int *param_1,char *param_2)
 
 {
   int *piVar1;
@@ -873,7 +863,7 @@ void FUN_0044aea0(int *param_1,uint *param_2)
   int iVar3;
   undefined1 in_ZF;
   
-  FUN_00404c44(param_2,(uint *)param_1[0x1f]);
+  LStrCmp(param_2,(char *)param_1[0x1f]);
   if (!(bool)in_ZF) {
     iVar2 = *(int *)(param_1[0x14] + 8);
     if (-1 < iVar2 + -1) {
@@ -888,7 +878,7 @@ void FUN_0044aea0(int *param_1,uint *param_2)
         iVar2 = iVar2 + -1;
       } while (iVar2 != 0);
     }
-    FUN_0040488c(param_1 + 0x1f,param_2);
+    LStrAsg((char **)(param_1 + 0x1f),param_2);
     (**(code **)(*param_1 + 0x30))();
   }
   return;
@@ -963,23 +953,23 @@ void FUN_0044afc0(int *param_1,undefined4 param_2)
 {
   int iVar1;
   int *piVar2;
+  int index;
   int iVar3;
-  int iVar4;
   
   if ((char)param_2 != *(char *)((int)param_1 + 0x86)) {
-    iVar4 = *(int *)(param_1[0x14] + 8);
-    if (-1 < iVar4 + -1) {
-      iVar3 = 0;
+    iVar3 = *(int *)(param_1[0x14] + 8);
+    if (-1 < iVar3 + -1) {
+      index = 0;
       do {
-        iVar1 = FUN_00403b14(*(int **)(*(int *)(param_1[0x14] + 4) + iVar3 * 4),
+        iVar1 = FUN_00403b14(*(int **)(*(int *)(param_1[0x14] + 4) + index * 4),
                              (int)&VMT_TActionLink);
         if (iVar1 != 0) {
-          piVar2 = (int *)FUN_0041c4b0((undefined4 *)param_1[0x14],iVar3);
+          piVar2 = TList_Get((void *)param_1[0x14],index);
           (**(code **)(*piVar2 + 0x74))(piVar2,param_2);
         }
-        iVar3 = iVar3 + 1;
-        iVar4 = iVar4 + -1;
-      } while (iVar4 != 0);
+        index = index + 1;
+        iVar3 = iVar3 + -1;
+      } while (iVar3 != 0);
     }
     *(char *)((int)param_1 + 0x86) = (char)param_2;
     (**(code **)(*param_1 + 0x30))();
@@ -990,13 +980,13 @@ void FUN_0044afc0(int *param_1,undefined4 param_2)
 
 // 0044B020  TCustomAction.virtual_18
 
-void TCustomAction_virtual_18(int *param_1,uint *param_2)
+void TCustomAction_virtual_18(int *param_1,char *param_2)
 
 {
   bool bVar1;
   undefined1 in_ZF;
   
-  FUN_00404c44((uint *)param_1[2],(uint *)param_1[0x19]);
+  LStrCmp((char *)param_1[2],(char *)param_1[0x19]);
   if (((bool)in_ZF) && ((param_1[1] == 0 || ((*(byte *)(param_1[1] + 0x1c) & 1) == 0)))) {
     bVar1 = true;
   }
@@ -1013,14 +1003,14 @@ void TCustomAction_virtual_18(int *param_1,uint *param_2)
 
 // 0044B0F4  FUN_0044b0f4
 
-undefined4 FUN_0044b0f4(int param_1,undefined4 param_2,undefined4 param_3)
+undefined4 FUN_0044b0f4(int param_1)
 
 {
-  undefined4 uVar1;
+  void *pvVar1;
   
   if (*(int *)(param_1 + 0x90) == 0) {
-    uVar1 = FUN_00403934((int *)&VMT_TShortCutList,'\x01',param_3);
-    *(undefined4 *)(param_1 + 0x90) = uVar1;
+    pvVar1 = TObject_Create(&VMT_TShortCutList,'\x01');
+    *(void **)(param_1 + 0x90) = pvVar1;
   }
   return *(undefined4 *)(param_1 + 0x90);
 }
@@ -1038,7 +1028,7 @@ void TCustomAction_virtual_50(int *param_1,undefined4 param_2,undefined4 param_3
 
 // 0044B128  TShortCutList.virtual_38
 
-undefined4 TShortCutList_virtual_38(int *param_1,undefined *param_2)
+undefined4 TShortCutList_virtual_38(int *param_1,char *param_2)
 
 {
   undefined2 uVar1;
@@ -1048,5 +1038,30 @@ undefined4 TShortCutList_virtual_38(int *param_1,undefined *param_2)
   uVar1 = FUN_0044db4c(param_2);
   (**(code **)(*param_1 + 0x24))(param_1,uVar2,uVar1);
   return uVar2;
+}
+
+
+// 0044B154  FUN_0044b154
+
+int FUN_0044b154(int *param_1,short param_2)
+
+{
+  short sVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar2 = (**(code **)(*param_1 + 0x14))();
+  if (-1 < iVar2 + -1) {
+    iVar3 = 0;
+    do {
+      sVar1 = (**(code **)(*param_1 + 0x18))(param_1,iVar3);
+      if (param_2 == sVar1) {
+        return iVar3;
+      }
+      iVar3 = iVar3 + 1;
+      iVar2 = iVar2 + -1;
+    } while (iVar2 != 0);
+  }
+  return -1;
 }
 

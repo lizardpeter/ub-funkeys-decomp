@@ -159,12 +159,12 @@ LAB_00489ad6:
 ; 00489B5C  TIdEntityHeaderInfo.virtual_0C
   00489B5C  55                   PUSH EBP
   00489B5D  8BEC                 MOV EBP,ESP
-  00489B5F  B908000000           MOV ECX,0x8
-LAB_00489b64:
-  00489B64  6A00                 PUSH 0x0
-  00489B66  6A00                 PUSH 0x0
-  00489B68  49                   DEC ECX
-  00489B69  75F9                 JNZ 0x00489b64
+  00489B5F  81EC40000000         SUB ESP,0x40
+  00489B65  31C9                 XOR ECX,ECX
+  00489B67  90                   NOP
+  00489B68  90                   NOP
+  00489B69  90                   NOP
+  00489B6A  90                   NOP
   00489B6B  51                   PUSH ECX
   00489B6C  53                   PUSH EBX
   00489B6D  56                   PUSH ESI
@@ -658,12 +658,12 @@ LAB_0048a27c:
 ; 0048A32C  TIdRequestHeaderInfo.virtual_0C
   0048A32C  55                   PUSH EBP
   0048A32D  8BEC                 MOV EBP,ESP
-  0048A32F  B906000000           MOV ECX,0x6
-LAB_0048a334:
-  0048A334  6A00                 PUSH 0x0
-  0048A336  6A00                 PUSH 0x0
-  0048A338  49                   DEC ECX
-  0048A339  75F9                 JNZ 0x0048a334
+  0048A32F  81EC30000000         SUB ESP,0x30
+  0048A335  31C9                 XOR ECX,ECX
+  0048A337  90                   NOP
+  0048A338  90                   NOP
+  0048A339  90                   NOP
+  0048A33A  90                   NOP
   0048A33B  53                   PUSH EBX
   0048A33C  56                   PUSH ESI
   0048A33D  8BD8                 MOV EBX,EAX
@@ -1259,3 +1259,11 @@ LAB_0048ad63:
   0048AD63  5E                   POP ESI
   0048AD64  5B                   POP EBX
   0048AD65  C3                   RET
+
+; 0048AD78  FUN_0048ad78
+  0048AD78  8BCA                 MOV ECX,EDX
+  0048AD7A  894818               MOV dword ptr [EAX + 0x18],ECX
+  0048AD7D  85C9                 TEST ECX,ECX
+  0048AD7F  0F9DC2               SETGE DL
+  0048AD82  88504C               MOV byte ptr [EAX + 0x4c],DL
+  0048AD85  C3                   RET

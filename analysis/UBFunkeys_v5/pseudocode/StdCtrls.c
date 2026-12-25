@@ -11,19 +11,18 @@ int * TCustomLabel_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar3;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar3 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar3 = extraout_DL;
   }
   TGraphicControl_virtual_2C(param_1,'\0',param_3);
   param_1[0x14] = param_1[0x14] | 0x800;
-  FUN_0043df50(param_1,0x41);
-  FUN_0043df74(param_1,0x11);
+  TControl_SetWidth(param_1,0x41);
+  TControl_SetHeight(param_1,0x11);
   *(undefined1 *)((int)param_1 + 0x16d) = 1;
   *(undefined1 *)(param_1 + 0x5c) = 1;
   iVar1 = FUN_004361f4();
@@ -35,8 +34,8 @@ int * TCustomLabel_virtual_2C(int *param_1,char param_2,int *param_3)
     param_1[0x14] = param_1[0x14] & 0xffffffbf;
   }
   if (cVar3 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -44,7 +43,7 @@ int * TCustomLabel_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 00437BA8  TCustomLabel.virtual_90
 
-void TCustomLabel_virtual_90(int param_1,int *param_2)
+void TCustomLabel_virtual_90(int param_1,char **param_2)
 
 {
   FUN_0043e784(param_1,param_2);
@@ -174,7 +173,6 @@ void FUN_00438074(int *param_1,int param_2)
 {
   int *piVar1;
   char cVar2;
-  undefined2 extraout_var;
   undefined4 extraout_ECX;
   undefined4 extraout_EDX;
   undefined4 *in_FS_OFFSET;
@@ -184,15 +182,15 @@ void FUN_00438074(int *param_1,int param_2)
   undefined4 local_8;
   
   puStack_18 = (undefined1 *)((int)register0x00000010 + -4);
-  local_8 = 0;
+  local_8 = (char *)0x0;
   puStack_1c = &LAB_00438101;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
   if (param_1[0x5a] != 0) {
     cVar2 = (**(code **)(*param_1 + 0x50))();
     if ((cVar2 != '\0') && ((char)param_1[0x5c] != '\0')) {
-      FUN_0043e784((int)param_1,&local_8);
-      cVar2 = FUN_004552fc(CONCAT22(extraout_var,*(undefined2 *)(param_2 + 4)),local_8);
+      FUN_0043e784((int)param_1,(char **)&local_8);
+      cVar2 = FUN_004552fc((char)*(undefined2 *)(param_2 + 4),local_8);
       if (cVar2 != '\0') {
         piVar1 = (int *)param_1[0x5a];
         cVar2 = FUN_00403b60(piVar1,extraout_EDX,extraout_ECX);
@@ -206,7 +204,7 @@ void FUN_00438074(int *param_1,int param_2)
   *in_FS_OFFSET = uStack_20;
   puStack_18 = &LAB_00438108;
   puStack_1c = (undefined1 *)0x438100;
-  FUN_00404838(&local_8);
+  LStrClr((char **)&local_8);
   return;
 }
 
@@ -297,12 +295,11 @@ int * TButtonControl_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
@@ -311,8 +308,8 @@ int * TButtonControl_virtual_2C(int *param_1,char param_2,int *param_3)
     *(undefined1 *)(param_1 + 0x61) = 0;
   }
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -354,7 +351,7 @@ void TButtonControl_virtual_74(int *param_1,uint *param_2,undefined4 param_3)
     if (((*(byte *)(param_1 + 7) & 0x10) == 0) &&
        (cVar2 = FUN_00403b60(param_1,param_2,param_3), param_3 = extraout_ECX, cVar2 == '\0')) {
       *(undefined1 *)(param_1 + 0x82) = 1;
-      hWnd = (HWND)FUN_00444fa4(param_1);
+      hWnd = (HWND)TWinControl_GetHandle(param_1);
       SetFocus(hWnd);
       *(undefined1 *)(param_1 + 0x82) = 0;
       cVar2 = FUN_00403b60(param_1,extraout_EDX,extraout_ECX_00);
@@ -394,23 +391,22 @@ int * TButton_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
   TButtonControl_virtual_2C(param_1,'\0',param_3);
   param_1[0x14] = 0xa0;
-  FUN_0043df50(param_1,0x4b);
-  FUN_0043df74(param_1,0x19);
+  TControl_SetWidth(param_1,0x4b);
+  TControl_SetHeight(param_1,0x19);
   FUN_004451ac((int)param_1,'\x01');
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -418,7 +414,7 @@ int * TButton_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 00438478  TButton.virtual_D0
 
-void TButton_virtual_D0(int *param_1,char param_2)
+void TButton_virtual_D0(void *param_1,char param_2)
 
 {
   bool bVar1;
@@ -433,12 +429,12 @@ void TButton_virtual_D0(int *param_1,char param_2)
   if (bVar1) {
     wParam = (uint)(param_2 != '\0');
     nIndex = -0x10;
-    pHVar2 = (HWND)FUN_00444fa4(param_1);
+    pHVar2 = (HWND)TWinControl_GetHandle(param_1);
     uVar3 = GetWindowLongA(pHVar2,nIndex);
     if ((uVar3 & 0xf) != wParam) {
       lParam = 1;
       Msg = 0xf4;
-      pHVar2 = (HWND)FUN_00444fa4(param_1);
+      pHVar2 = (HWND)TWinControl_GetHandle(param_1);
       SendMessageA(pHVar2,Msg,wParam,lParam);
     }
   }
@@ -485,6 +481,74 @@ void TButton_virtual_A0(int *param_1)
 {
   TWinControl_virtual_A0(param_1);
   *(char *)((int)param_1 + 0x212) = (char)param_1[0x84];
+  return;
+}
+
+
+// 00438568  FUN_00438568
+
+void FUN_00438568(int *param_1,int param_2)
+
+{
+  byte bVar1;
+  char cVar2;
+  undefined4 extraout_ECX;
+  undefined4 extraout_ECX_00;
+  uint extraout_EDX;
+  undefined4 extraout_EDX_00;
+  
+  if (((*(short *)(param_2 + 4) == 0xd) && (*(char *)((int)param_1 + 0x212) != '\0')) ||
+     ((*(short *)(param_2 + 4) == 0x1b && (*(char *)((int)param_1 + 0x211) != '\0')))) {
+    bVar1 = FUN_00455274(*(uint *)(param_2 + 8));
+    if ((bVar1 == 0) &&
+       (cVar2 = FUN_00403b60(param_1,extraout_EDX & 0xffffff00,extraout_ECX), cVar2 != '\0')) {
+      FUN_00403b60(param_1,extraout_EDX_00,extraout_ECX_00);
+      *(undefined4 *)(param_2 + 0xc) = 1;
+      return;
+    }
+  }
+  FUN_004443e8((int)param_1,param_2);
+  return;
+}
+
+
+// 0043865C  FUN_0043865c
+
+void FUN_0043865c(int *param_1,int param_2)
+
+{
+  int *piVar1;
+  undefined4 uVar2;
+  
+  piVar1 = *(int **)(param_2 + 8);
+  uVar2 = FUN_00403af0(piVar1,(int)&VMT_TButton);
+  if ((char)uVar2 == '\0') {
+    *(char *)((int)param_1 + 0x212) = (char)param_1[0x84];
+  }
+  else {
+    *(bool *)((int)param_1 + 0x212) = param_1 == piVar1;
+  }
+  (**(code **)(*param_1 + 0xd0))(param_1,*(undefined1 *)((int)param_1 + 0x212));
+  FUN_004443f8((int)param_1,param_2);
+  return;
+}
+
+
+// 00438728  FUN_00438728
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00438728(void)
+
+{
+  undefined4 uVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined1 auStack_10 [12];
+  
+  uVar1 = *in_FS_OFFSET;
+  *in_FS_OFFSET = auStack_10;
+  _DAT_004cdb28 = _DAT_004cdb28 + 1;
+  *in_FS_OFFSET = uVar1;
   return;
 }
 

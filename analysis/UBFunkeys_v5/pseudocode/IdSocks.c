@@ -13,10 +13,10 @@ void TIdSocksInfo_virtual_00(int *param_1,int *param_2)
   }
   else {
     *(char *)(param_2 + 0x1a) = (char)param_1[0x1a];
-    FUN_0040488c(param_2 + 0x1b,(undefined4 *)param_1[0x1b]);
-    FUN_0040488c(param_2 + 0x1c,(undefined4 *)param_1[0x1c]);
+    LStrAsg((char **)(param_2 + 0x1b),(char *)param_1[0x1b]);
+    LStrAsg((char **)(param_2 + 0x1c),(char *)param_1[0x1c]);
     param_2[0x1d] = param_1[0x1d];
-    FUN_0040488c(param_2 + 0x1e,(undefined4 *)param_1[0x1e]);
+    LStrAsg((char **)(param_2 + 0x1e),(char *)param_1[0x1e]);
     *(char *)(param_2 + 0x1f) = (char)param_1[0x1f];
   }
   return;
@@ -32,12 +32,11 @@ int * TIdSocksInfo_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
@@ -46,9 +45,391 @@ int * TIdSocksInfo_virtual_2C(int *param_1,char param_2,int *param_3)
   *(undefined1 *)(param_1 + 0x1f) = 0;
   param_1[0x1d] = 0x438;
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
+}
+
+
+// 0048DF50  FUN_0048df50
+
+void FUN_0048df50(int param_1,char *param_2,undefined4 param_3)
+
+{
+  int iVar1;
+  char *from;
+  uint uVar2;
+  void *pvVar3;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_140;
+  undefined1 *puStack_13c;
+  undefined1 *puStack_138;
+  char *local_128;
+  char *local_124;
+  char *local_120;
+  char *local_11c;
+  char *local_118;
+  undefined1 local_114;
+  undefined1 local_113;
+  undefined2 local_112;
+  undefined4 local_110;
+  byte local_10c;
+  undefined1 auStack_10b [255];
+  undefined1 local_c;
+  char local_b;
+  undefined1 auStack_a [6];
+  
+  puStack_138 = auStack_a + 6;
+  local_128 = (char *)0x0;
+  local_124 = (char *)0x0;
+  local_120 = (char *)0x0;
+  local_11c = (char *)0x0;
+  local_118 = (char *)0x0;
+  puStack_13c = &LAB_0048e159;
+  uStack_140 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_140;
+  local_114 = 4;
+  local_113 = 1;
+  local_112 = (**(code **)(**(int **)PTR_DAT_004cc374 + 0x34))(*(int **)PTR_DAT_004cc374,param_3);
+  if (*(char *)(param_1 + 0x7c) == '\x02') {
+    local_110 = FUN_0047f498(*(int **)PTR_DAT_004cc374,"0.0.0.1");
+  }
+  else {
+    FUN_0047eee0(*(int **)PTR_DAT_004cc374,param_2,&local_118);
+    local_110 = FUN_0047f498(*(int **)PTR_DAT_004cc374,local_118);
+  }
+  LStrToString((char *)&local_10c,*(char **)(param_1 + 0x78),0xff);
+  uVar2 = (uint)local_10c;
+  auStack_10b[uVar2] = 0;
+  if (*(char *)(param_1 + 0x7c) == '\x02') {
+    iVar1 = LStrLen(param_2);
+    from = LStrToPChar(param_2);
+    Move(from,auStack_10b + uVar2 + 1,iVar1);
+    iVar1 = LStrLen(param_2);
+    uVar2 = iVar1 + uVar2 + 1;
+    auStack_10b[uVar2] = 0;
+  }
+  (**(code **)(**(int **)(param_1 + 0x80) + 0x58))(*(int **)(param_1 + 0x80),&local_114,uVar2 + 9);
+  (**(code **)(**(int **)(param_1 + 0x80) + 0x54))(*(int **)(param_1 + 0x80),&local_c,8);
+  if (local_b != 'Z') {
+    if (local_b == '[') {
+      FUN_00406b7c((undefined4 *)PTR_PTR_004cc0d8,&local_11c);
+      pvVar3 = FUN_0040e304(&VMT_EIdSocksRequestFailed,'\x01',local_11c);
+      FUN_004041b4((int)pvVar3);
+    }
+    else if (local_b == '\\') {
+      FUN_00406b7c((undefined4 *)PTR_PTR_004cbdc8,&local_120);
+      pvVar3 = FUN_0040e304(&VMT_EIdSocksRequestServerFailed,'\x01',local_120);
+      FUN_004041b4((int)pvVar3);
+    }
+    else if (local_b == ']') {
+      FUN_00406b7c((undefined4 *)PTR_PTR_004cc1fc,&local_124);
+      pvVar3 = FUN_0040e304(&VMT_EIdSocksRequestIdentFailed,'\x01',local_124);
+      FUN_004041b4((int)pvVar3);
+    }
+    else {
+      FUN_00406b7c((undefined4 *)PTR_PTR_004cc1f8,&local_128);
+      pvVar3 = FUN_0040e304(&VMT_EIdSocksUnknownError,'\x01',local_128);
+      FUN_004041b4((int)pvVar3);
+    }
+  }
+  *in_FS_OFFSET = uStack_140;
+  puStack_138 = &LAB_0048e160;
+  puStack_13c = (undefined1 *)0x48e158;
+  LStrArrayClr(&local_128,5);
+  return;
+}
+
+
+// 0048E178  FUN_0048e178
+
+void FUN_0048e178(int param_1,char *param_2,undefined4 param_3)
+
+{
+  undefined1 *puVar1;
+  void *pvVar2;
+  int iVar3;
+  char *pcVar4;
+  int iVar5;
+  undefined2 extraout_var;
+  int *in_FS_OFFSET;
+  undefined1 *puStack_174;
+  undefined1 *puStack_170;
+  undefined1 *puStack_16c;
+  undefined1 *puStack_168;
+  undefined1 *puStack_164;
+  undefined1 *puStack_160;
+  char *local_150;
+  char *local_14c;
+  char *local_148;
+  char *local_144;
+  char *local_140;
+  char *local_13c;
+  char *local_138;
+  char *local_134;
+  char *local_130;
+  char *local_12c [2];
+  char *local_124 [2];
+  char *local_11c [2];
+  undefined1 local_114;
+  char local_113;
+  char local_112 [254];
+  undefined2 local_14;
+  char local_11;
+  int local_10;
+  undefined4 local_c;
+  undefined4 local_8;
+  
+  puStack_160 = local_112 + 0x10e;
+  LOCK();
+  UNLOCK();
+  puStack_164 = &LAB_0048e74b;
+  puStack_168 = (undefined1 *)*in_FS_OFFSET;
+  *in_FS_OFFSET = (int)&puStack_168;
+  if (*(char *)(param_1 + 0x68) == '\0') {
+    local_112[0] = '\0';
+  }
+  else {
+    local_112[0] = '\x02';
+  }
+  local_11 = local_112[0];
+  local_114 = 5;
+  local_113 = '\x01';
+  local_10 = 3;
+  puStack_16c = (undefined1 *)0x48e1f1;
+  local_c = param_3;
+  local_8 = param_2;
+  (**(code **)(**(int **)(param_1 + 0x80) + 0x58))(*(int **)(param_1 + 0x80),&local_114,3);
+  puStack_170 = &LAB_0048e21f;
+  puStack_174 = (undefined1 *)*in_FS_OFFSET;
+  *in_FS_OFFSET = (int)&puStack_174;
+  puStack_16c = local_112 + 0x10e;
+  (**(code **)(**(int **)(param_1 + 0x80) + 0x54))(*(int **)(param_1 + 0x80),&local_114,2);
+  *in_FS_OFFSET = (int)puStack_174;
+  if ((local_113 != local_11) || (local_113 == -1)) {
+    puStack_16c = (undefined1 *)0x48e27b;
+    FUN_00406b7c((undefined4 *)PTR_PTR_004cbd30,local_11c);
+    puStack_16c = (undefined1 *)0x48e28d;
+    pvVar2 = FUN_0040e304(&VMT_EIdSocksAuthMethodError,'\x01',local_11c[0]);
+    puStack_16c = (undefined1 *)0x48e292;
+    FUN_004041b4((int)pvVar2);
+  }
+  if (*(char *)(param_1 + 0x68) == '\x01') {
+    local_114 = 1;
+    puStack_16c = (undefined1 *)0x48e2ab;
+    iVar3 = LStrLen(*(char **)(param_1 + 0x78));
+    local_113 = (char)iVar3;
+    puStack_16c = (undefined1 *)0x48e2be;
+    iVar3 = LStrLen(*(char **)(param_1 + 0x78));
+    if (0 < iVar3) {
+      puStack_16c = (undefined1 *)0x48e2ca;
+      puStack_16c = (undefined1 *)LStrLen(*(char **)(param_1 + 0x78));
+      puStack_170 = (undefined1 *)0x48e2d3;
+      pcVar4 = LStrToPChar(*(char **)(param_1 + 0x78));
+      puVar1 = puStack_16c;
+      puStack_16c = (undefined1 *)0x48e2e0;
+      Move(pcVar4,local_112,(int)puVar1);
+    }
+    puStack_16c = (undefined1 *)0x48e2e8;
+    iVar3 = LStrLen(*(char **)(param_1 + 0x78));
+    puStack_16c = (undefined1 *)0x48e2f2;
+    iVar5 = LStrLen(*(char **)(param_1 + 0x70));
+    local_112[iVar3] = (char)iVar5;
+    puStack_16c = (undefined1 *)0x48e302;
+    iVar5 = LStrLen(*(char **)(param_1 + 0x70));
+    if (0 < iVar5) {
+      puStack_16c = (undefined1 *)0x48e30e;
+      puStack_16c = (undefined1 *)LStrLen(*(char **)(param_1 + 0x70));
+      puStack_170 = (undefined1 *)0x48e317;
+      pcVar4 = LStrToPChar(*(char **)(param_1 + 0x70));
+      puVar1 = puStack_16c;
+      puStack_16c = (undefined1 *)0x48e324;
+      Move(pcVar4,local_112 + iVar3 + 1,(int)puVar1);
+    }
+    puStack_16c = (undefined1 *)0x48e32c;
+    iVar5 = LStrLen(*(char **)(param_1 + 0x70));
+    puStack_16c = (undefined1 *)0x48e341;
+    (**(code **)(**(int **)(param_1 + 0x80) + 0x58))
+              (*(int **)(param_1 + 0x80),&local_114,iVar3 + 3 + iVar5);
+    puStack_170 = &LAB_0048e36f;
+    puStack_174 = (undefined1 *)*in_FS_OFFSET;
+    *in_FS_OFFSET = (int)&puStack_174;
+    puStack_16c = local_112 + 0x10e;
+    (**(code **)(**(int **)(param_1 + 0x80) + 0x54))(*(int **)(param_1 + 0x80),&local_114,2);
+    *in_FS_OFFSET = (int)puStack_174;
+    if (local_113 != '\0') {
+      puStack_16c = (undefined1 *)0x48e3c5;
+      FUN_00406b7c((undefined4 *)PTR_PTR_004cbda4,local_124);
+      puStack_16c = (undefined1 *)0x48e3d7;
+      pvVar2 = FUN_0040e304(&VMT_EIdSocksAuthError,'\x01',local_124[0]);
+      puStack_16c = (undefined1 *)0x48e3dc;
+      FUN_004041b4((int)pvVar2);
+    }
+  }
+  local_114 = 5;
+  local_113 = 1;
+  local_112[0] = '\0';
+  local_112[1] = '\x03';
+  puStack_16c = (undefined1 *)0x48e400;
+  iVar3 = LStrLen(local_8);
+  local_112[2] = (char)iVar3;
+  puStack_16c = (undefined1 *)0x48e413;
+  iVar3 = LStrLen(local_8);
+  if (0 < iVar3) {
+    puStack_16c = (undefined1 *)0x48e41f;
+    puStack_16c = (undefined1 *)LStrLen(local_8);
+    puStack_170 = (undefined1 *)0x48e428;
+    pcVar4 = LStrToPChar(local_8);
+    puVar1 = puStack_16c;
+    puStack_16c = (undefined1 *)0x48e435;
+    Move(pcVar4,local_112 + 3,(int)puVar1);
+  }
+  puStack_16c = (undefined1 *)0x48e43d;
+  iVar3 = LStrLen(local_8);
+  puStack_16c = (undefined1 *)0x48e44f;
+  local_14 = (**(code **)(**(int **)PTR_DAT_004cc374 + 0x34))
+                       (*(int **)PTR_DAT_004cc374,CONCAT22(extraout_var,(undefined2)local_c));
+  puStack_16c = (undefined1 *)0x48e467;
+  Move(&local_14,local_112 + iVar3 + 3,2);
+  puStack_16c = (undefined1 *)0x48e47d;
+  (**(code **)(**(int **)(param_1 + 0x80) + 0x58))(*(int **)(param_1 + 0x80),&local_114,iVar3 + 7);
+  puStack_170 = &LAB_0048e4ab;
+  puStack_174 = (undefined1 *)*in_FS_OFFSET;
+  *in_FS_OFFSET = (int)&puStack_174;
+  puStack_16c = local_112 + 0x10e;
+  (**(code **)(**(int **)(param_1 + 0x80) + 0x54))(*(int **)(param_1 + 0x80),&local_114,5);
+  *in_FS_OFFSET = (int)puStack_174;
+  switch(local_113) {
+  case '\0':
+    break;
+  case '\x01':
+    puStack_16c = (undefined1 *)0x48e52d;
+    FUN_00406b7c((undefined4 *)PTR_PTR_004cbf40,local_12c);
+    puStack_16c = (undefined1 *)0x48e53f;
+    pvVar2 = FUN_0040e304(&VMT_EIdSocksServerGeneralError,'\x01',local_12c[0]);
+    puStack_16c = (undefined1 *)0x48e544;
+    FUN_004041b4((int)pvVar2);
+    break;
+  case '\x02':
+    puStack_16c = (undefined1 *)0x48e559;
+    FUN_00406b7c((undefined4 *)PTR_PTR_004cbcf8,&local_130);
+    puStack_16c = (undefined1 *)0x48e56b;
+    pvVar2 = FUN_0040e304(&VMT_EIdSocksServerPermissionError,'\x01',local_130);
+    puStack_16c = (undefined1 *)0x48e570;
+    FUN_004041b4((int)pvVar2);
+    break;
+  case '\x03':
+    puStack_16c = (undefined1 *)0x48e585;
+    FUN_00406b7c((undefined4 *)PTR_PTR_004cbdac,&local_134);
+    puStack_16c = (undefined1 *)0x48e597;
+    pvVar2 = FUN_0040e304(&VMT_EIdSocksServerNetUnreachableError,'\x01',local_134);
+    puStack_16c = (undefined1 *)0x48e59c;
+    FUN_004041b4((int)pvVar2);
+    break;
+  case '\x04':
+    puStack_16c = (undefined1 *)0x48e5b1;
+    FUN_00406b7c((undefined4 *)PTR_PTR_004cc230,&local_138);
+    puStack_16c = (undefined1 *)0x48e5c3;
+    pvVar2 = FUN_0040e304(&VMT_EIdSocksServerHostUnreachableError,'\x01',local_138);
+    puStack_16c = (undefined1 *)0x48e5c8;
+    FUN_004041b4((int)pvVar2);
+    break;
+  case '\x05':
+    puStack_16c = (undefined1 *)0x48e5dd;
+    FUN_00406b7c((undefined4 *)PTR_PTR_004cbf68,&local_13c);
+    puStack_16c = (undefined1 *)0x48e5ef;
+    pvVar2 = FUN_0040e304(&VMT_EIdSocksServerConnectionRefusedError,'\x01',local_13c);
+    puStack_16c = (undefined1 *)0x48e5f4;
+    FUN_004041b4((int)pvVar2);
+    break;
+  case '\x06':
+    puStack_16c = (undefined1 *)0x48e609;
+    FUN_00406b7c((undefined4 *)PTR_PTR_004cbff0,&local_140);
+    puStack_16c = (undefined1 *)0x48e61b;
+    pvVar2 = FUN_0040e304(&VMT_EIdSocksServerTTLExpiredError,'\x01',local_140);
+    puStack_16c = (undefined1 *)0x48e620;
+    FUN_004041b4((int)pvVar2);
+    break;
+  case '\a':
+    puStack_16c = (undefined1 *)0x48e632;
+    FUN_00406b7c((undefined4 *)PTR_PTR_004cbe40,&local_144);
+    puStack_16c = (undefined1 *)0x48e644;
+    pvVar2 = FUN_0040e304(&VMT_EIdSocksServerCommandError,'\x01',local_144);
+    puStack_16c = (undefined1 *)0x48e649;
+    FUN_004041b4((int)pvVar2);
+    break;
+  case '\b':
+    puStack_16c = (undefined1 *)0x48e65b;
+    FUN_00406b7c((undefined4 *)PTR_PTR_004cc3b8,&local_148);
+    puStack_16c = (undefined1 *)0x48e66d;
+    pvVar2 = FUN_0040e304(&VMT_EIdSocksServerAddressError,'\x01',local_148);
+    puStack_16c = (undefined1 *)0x48e672;
+    FUN_004041b4((int)pvVar2);
+    break;
+  default:
+    puStack_16c = (undefined1 *)0x48e684;
+    FUN_00406b7c((undefined4 *)PTR_PTR_004cc1f8,&local_14c);
+    puStack_16c = (undefined1 *)0x48e696;
+    pvVar2 = FUN_0040e304(&VMT_EIdSocksUnknownError,'\x01',local_14c);
+    puStack_16c = (undefined1 *)0x48e69b;
+    FUN_004041b4((int)pvVar2);
+  }
+  if (local_112[1] == '\x01') {
+    local_10 = 6;
+  }
+  else if (local_112[1] == '\x03') {
+    local_10 = (byte)local_112[2] + 2;
+  }
+  else if (local_112[1] == '\x04') {
+    local_10 = 0x12;
+  }
+  puStack_170 = &LAB_0048e6fc;
+  puStack_174 = (undefined1 *)*in_FS_OFFSET;
+  *in_FS_OFFSET = (int)&puStack_174;
+  puStack_16c = local_112 + 0x10e;
+  (**(code **)(**(int **)(param_1 + 0x80) + 0x54))
+            (*(int **)(param_1 + 0x80),local_112 + 3,local_10 + -1);
+  *in_FS_OFFSET = (int)puStack_174;
+  *in_FS_OFFSET = (int)puStack_168;
+  puStack_160 = &LAB_0048e752;
+  puStack_164 = (undefined1 *)0x48e74a;
+  LStrArrayClr(&local_150,0xf);
+  return;
+}
+
+
+// 0048E75C  FUN_0048e75c
+
+void FUN_0048e75c(int param_1,char *param_2,undefined4 param_3)
+
+{
+  if ((byte)(*(char *)(param_1 + 0x7c) - 1U) < 2) {
+    FUN_0048df50(param_1,param_2,param_3);
+    return;
+  }
+  if (*(char *)(param_1 + 0x7c) == '\x03') {
+    FUN_0048e178(param_1,param_2,param_3);
+  }
+  return;
+}
+
+
+// 0048E778  FUN_0048e778
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0048e778(void)
+
+{
+  undefined4 uVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined1 auStack_10 [12];
+  
+  uVar1 = *in_FS_OFFSET;
+  *in_FS_OFFSET = auStack_10;
+  _DAT_004ce10c = _DAT_004ce10c + 1;
+  *in_FS_OFFSET = uVar1;
+  return;
 }
 

@@ -65,3 +65,535 @@ LAB_0048df4b:
   0048DF4D  5E                   POP ESI
   0048DF4E  5B                   POP EBX
   0048DF4F  C3                   RET
+
+; 0048DF50  FUN_0048df50
+  0048DF50  55                   PUSH EBP
+  0048DF51  8BEC                 MOV EBP,ESP
+  0048DF53  81C4DCFEFFFF         ADD ESP,0xfffffedc
+  0048DF59  53                   PUSH EBX
+  0048DF5A  56                   PUSH ESI
+  0048DF5B  57                   PUSH EDI
+  0048DF5C  33DB                 XOR EBX,EBX
+  0048DF5E  899DDCFEFFFF         MOV dword ptr [EBP + 0xfffffedc],EBX
+  0048DF64  899DE0FEFFFF         MOV dword ptr [EBP + 0xfffffee0],EBX
+  0048DF6A  899DE4FEFFFF         MOV dword ptr [EBP + 0xfffffee4],EBX
+  0048DF70  899DE8FEFFFF         MOV dword ptr [EBP + 0xfffffee8],EBX
+  0048DF76  899DECFEFFFF         MOV dword ptr [EBP + 0xfffffeec],EBX
+  0048DF7C  8BD9                 MOV EBX,ECX
+  0048DF7E  8BFA                 MOV EDI,EDX
+  0048DF80  8BF0                 MOV ESI,EAX
+  0048DF82  33C0                 XOR EAX,EAX
+  0048DF84  55                   PUSH EBP
+  0048DF85  6859E14800           PUSH 0x48e159
+  0048DF8A  64FF30               PUSH dword ptr FS:[EAX]
+  0048DF8D  648920               MOV dword ptr FS:[EAX],ESP
+  0048DF90  C685F0FEFFFF04       MOV byte ptr [EBP + 0xfffffef0],0x4
+  0048DF97  C685F1FEFFFF01       MOV byte ptr [EBP + 0xfffffef1],0x1
+  0048DF9E  A174C34C00           MOV EAX,[0x004cc374]
+  0048DFA3  8B00                 MOV EAX,dword ptr [EAX]
+  0048DFA5  8BD3                 MOV EDX,EBX
+  0048DFA7  8B08                 MOV ECX,dword ptr [EAX]
+  0048DFA9  FF5134               CALL dword ptr [ECX + 0x34]
+  0048DFAC  668985F2FEFFFF       MOV word ptr [EBP + 0xfffffef2],AX
+  0048DFB3  807E7C02             CMP byte ptr [ESI + 0x7c],0x2
+  0048DFB7  7519                 JNZ 0x0048dfd2
+  0048DFB9  A174C34C00           MOV EAX,[0x004cc374]
+  0048DFBE  8B00                 MOV EAX,dword ptr [EAX]
+  0048DFC0  BA70E14800           MOV EDX,0x48e170
+  0048DFC5  E8CE14FFFF           CALL 0x0047f498
+  0048DFCA  8985F4FEFFFF         MOV dword ptr [EBP + 0xfffffef4],EAX
+  0048DFD0  EB2C                 JMP 0x0048dffe
+LAB_0048dfd2:
+  0048DFD2  8D8DECFEFFFF         LEA ECX,[EBP + 0xfffffeec]
+  0048DFD8  A174C34C00           MOV EAX,[0x004cc374]
+  0048DFDD  8B00                 MOV EAX,dword ptr [EAX]
+  0048DFDF  8BD7                 MOV EDX,EDI
+  0048DFE1  E8FA0EFFFF           CALL 0x0047eee0
+  0048DFE6  8B95ECFEFFFF         MOV EDX,dword ptr [EBP + 0xfffffeec]
+  0048DFEC  A174C34C00           MOV EAX,[0x004cc374]
+  0048DFF1  8B00                 MOV EAX,dword ptr [EAX]
+  0048DFF3  E8A014FFFF           CALL 0x0047f498
+  0048DFF8  8985F4FEFFFF         MOV dword ptr [EBP + 0xfffffef4],EAX
+LAB_0048dffe:
+  0048DFFE  8D85F8FEFFFF         LEA EAX,[EBP + 0xfffffef8]
+  0048E004  8B5678               MOV EDX,dword ptr [ESI + 0x78]
+  0048E007  B9FF000000           MOV ECX,0xff
+  0048E00C  E8C36AF7FF           CALL 0x00404ad4
+  0048E011  33DB                 XOR EBX,EBX
+  0048E013  8A9DF8FEFFFF         MOV BL,byte ptr [EBP + 0xfffffef8]
+  0048E019  C6841DF9FEFFFF00     MOV byte ptr [EBP + EBX*0x1 + 0xfffffef9],0x0
+  0048E021  807E7C02             CMP byte ptr [ESI + 0x7c],0x2
+  0048E025  7530                 JNZ 0x0048e057
+  0048E027  8BC7                 MOV EAX,EDI
+  0048E029  E8CA6AF7FF           CALL 0x00404af8
+  0048E02E  50                   PUSH EAX
+  0048E02F  8BC7                 MOV EAX,EDI
+  0048E031  E8C26CF7FF           CALL 0x00404cf8
+  0048E036  8D941DFAFEFFFF       LEA EDX,[EBP + EBX*0x1 + 0xfffffefa]
+  0048E03D  59                   POP ECX
+  0048E03E  E8094AF7FF           CALL 0x00402a4c
+  0048E043  8BC7                 MOV EAX,EDI
+  0048E045  E8AE6AF7FF           CALL 0x00404af8
+  0048E04A  43                   INC EBX
+  0048E04B  03C3                 ADD EAX,EBX
+  0048E04D  8BD8                 MOV EBX,EAX
+  0048E04F  C6841DF9FEFFFF00     MOV byte ptr [EBP + EBX*0x1 + 0xfffffef9],0x0
+LAB_0048e057:
+  0048E057  83C309               ADD EBX,0x9
+  0048E05A  8D95F0FEFFFF         LEA EDX,[EBP + 0xfffffef0]
+  0048E060  8BCB                 MOV ECX,EBX
+  0048E062  8B8680000000         MOV EAX,dword ptr [ESI + 0x80]
+  0048E068  8B18                 MOV EBX,dword ptr [EAX]
+  0048E06A  FF5358               CALL dword ptr [EBX + 0x58]
+  0048E06D  8D55F8               LEA EDX,[EBP + -0x8]
+  0048E070  B908000000           MOV ECX,0x8
+  0048E075  8B8680000000         MOV EAX,dword ptr [ESI + 0x80]
+  0048E07B  8B18                 MOV EBX,dword ptr [EAX]
+  0048E07D  FF5354               CALL dword ptr [EBX + 0x54]
+  0048E080  8A45F9               MOV AL,byte ptr [EBP + -0x7]
+  0048E083  2C5A                 SUB AL,0x5a
+  0048E085  0F84B0000000         JZ 0x0048e13b
+  0048E08B  FEC8                 DEC AL
+  0048E08D  740A                 JZ 0x0048e099
+  0048E08F  FEC8                 DEC AL
+  0048E091  742F                 JZ 0x0048e0c2
+  0048E093  FEC8                 DEC AL
+  0048E095  7454                 JZ 0x0048e0eb
+  0048E097  EB7B                 JMP 0x0048e114
+LAB_0048e099:
+  0048E099  8D95E8FEFFFF         LEA EDX,[EBP + 0xfffffee8]
+  0048E09F  A1D8C04C00           MOV EAX,[0x004cc0d8]
+  0048E0A4  E8D38AF7FF           CALL 0x00406b7c
+  0048E0A9  8B8DE8FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffee8]
+  0048E0AF  B201                 MOV DL,0x1
+  0048E0B1  A1A8CE4700           MOV EAX,[0x0047cea8]
+  0048E0B6  E84902F8FF           CALL 0x0040e304
+  0048E0BB  E8F460F7FF           CALL 0x004041b4
+  0048E0C0  EB79                 JMP 0x0048e13b
+LAB_0048e0c2:
+  0048E0C2  8D95E4FEFFFF         LEA EDX,[EBP + 0xfffffee4]
+  0048E0C8  A1C8BD4C00           MOV EAX,[0x004cbdc8]
+  0048E0CD  E8AA8AF7FF           CALL 0x00406b7c
+  0048E0D2  8B8DE4FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffee4]
+  0048E0D8  B201                 MOV DL,0x1
+  0048E0DA  A10CCF4700           MOV EAX,[0x0047cf0c]
+  0048E0DF  E82002F8FF           CALL 0x0040e304
+  0048E0E4  E8CB60F7FF           CALL 0x004041b4
+  0048E0E9  EB50                 JMP 0x0048e13b
+LAB_0048e0eb:
+  0048E0EB  8D95E0FEFFFF         LEA EDX,[EBP + 0xfffffee0]
+  0048E0F1  A1FCC14C00           MOV EAX,[0x004cc1fc]
+  0048E0F6  E8818AF7FF           CALL 0x00406b7c
+  0048E0FB  8B8DE0FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffee0]
+  0048E101  B201                 MOV DL,0x1
+  0048E103  A174CF4700           MOV EAX,[0x0047cf74]
+  0048E108  E8F701F8FF           CALL 0x0040e304
+  0048E10D  E8A260F7FF           CALL 0x004041b4
+  0048E112  EB27                 JMP 0x0048e13b
+LAB_0048e114:
+  0048E114  8D95DCFEFFFF         LEA EDX,[EBP + 0xfffffedc]
+  0048E11A  A1F8C14C00           MOV EAX,[0x004cc1f8]
+  0048E11F  E8588AF7FF           CALL 0x00406b7c
+  0048E124  8B8DDCFEFFFF         MOV ECX,dword ptr [EBP + 0xfffffedc]
+  0048E12A  B201                 MOV DL,0x1
+  0048E12C  A1DCCF4700           MOV EAX,[0x0047cfdc]
+  0048E131  E8CE01F8FF           CALL 0x0040e304
+  0048E136  E87960F7FF           CALL 0x004041b4
+LAB_0048e13b:
+  0048E13B  33C0                 XOR EAX,EAX
+  0048E13D  5A                   POP EDX
+  0048E13E  59                   POP ECX
+  0048E13F  59                   POP ECX
+  0048E140  648910               MOV dword ptr FS:[EAX],EDX
+  0048E143  6860E14800           PUSH 0x48e160
+  0048E148  8D85DCFEFFFF         LEA EAX,[EBP + 0xfffffedc]
+  0048E14E  BA05000000           MOV EDX,0x5
+  0048E153  E80467F7FF           CALL 0x0040485c
+  0048E158  C3                   RET
+
+; 0048E178  FUN_0048e178
+  0048E178  55                   PUSH EBP
+  0048E179  8BEC                 MOV EBP,ESP
+  0048E17B  51                   PUSH ECX
+  0048E17C  81EC48010000         SUB ESP,0x148
+  0048E182  31C9                 XOR ECX,ECX
+  0048E184  90                   NOP
+  0048E185  90                   NOP
+  0048E186  90                   NOP
+  0048E187  90                   NOP
+  0048E188  874DFC               XCHG dword ptr [EBP + -0x4],ECX
+  0048E18B  53                   PUSH EBX
+  0048E18C  56                   PUSH ESI
+  0048E18D  57                   PUSH EDI
+  0048E18E  894DF8               MOV dword ptr [EBP + -0x8],ECX
+  0048E191  8955FC               MOV dword ptr [EBP + -0x4],EDX
+  0048E194  8BD8                 MOV EBX,EAX
+  0048E196  33C0                 XOR EAX,EAX
+  0048E198  55                   PUSH EBP
+  0048E199  684BE74800           PUSH 0x48e74b
+  0048E19E  64FF30               PUSH dword ptr FS:[EAX]
+  0048E1A1  648920               MOV dword ptr FS:[EAX],ESP
+  0048E1A4  807B6800             CMP byte ptr [EBX + 0x68],0x0
+  0048E1A8  7509                 JNZ 0x0048e1b3
+  0048E1AA  C685F2FEFFFF00       MOV byte ptr [EBP + 0xfffffef2],0x0
+  0048E1B1  EB07                 JMP 0x0048e1ba
+LAB_0048e1b3:
+  0048E1B3  C685F2FEFFFF02       MOV byte ptr [EBP + 0xfffffef2],0x2
+LAB_0048e1ba:
+  0048E1BA  8A85F2FEFFFF         MOV AL,byte ptr [EBP + 0xfffffef2]
+  0048E1C0  8845F3               MOV byte ptr [EBP + -0xd],AL
+  0048E1C3  C685F0FEFFFF05       MOV byte ptr [EBP + 0xfffffef0],0x5
+  0048E1CA  B001                 MOV AL,0x1
+  0048E1CC  8885F1FEFFFF         MOV byte ptr [EBP + 0xfffffef1],AL
+  0048E1D2  25FF000000           AND EAX,0xff
+  0048E1D7  83C002               ADD EAX,0x2
+  0048E1DA  8945F4               MOV dword ptr [EBP + -0xc],EAX
+  0048E1DD  8D95F0FEFFFF         LEA EDX,[EBP + 0xfffffef0]
+  0048E1E3  8B8380000000         MOV EAX,dword ptr [EBX + 0x80]
+  0048E1E9  8B4DF4               MOV ECX,dword ptr [EBP + -0xc]
+  0048E1EC  8B30                 MOV ESI,dword ptr [EAX]
+  0048E1EE  FF5658               CALL dword ptr [ESI + 0x58]
+  0048E1F1  33D2                 XOR EDX,EDX
+  0048E1F3  55                   PUSH EBP
+  0048E1F4  681FE24800           PUSH 0x48e21f
+  0048E1F9  64FF32               PUSH dword ptr FS:[EDX]
+  0048E1FC  648922               MOV dword ptr FS:[EDX],ESP
+  0048E1FF  8D95F0FEFFFF         LEA EDX,[EBP + 0xfffffef0]
+  0048E205  8B8380000000         MOV EAX,dword ptr [EBX + 0x80]
+  0048E20B  B902000000           MOV ECX,0x2
+  0048E210  8B30                 MOV ESI,dword ptr [EAX]
+  0048E212  FF5654               CALL dword ptr [ESI + 0x54]
+  0048E215  33C0                 XOR EAX,EAX
+  0048E217  5A                   POP EDX
+  0048E218  59                   POP ECX
+  0048E219  59                   POP ECX
+  0048E21A  648910               MOV dword ptr FS:[EAX],EDX
+  0048E21D  EB3D                 JMP 0x0048e25c
+LAB_0048e25c:
+  0048E25C  8A85F1FEFFFF         MOV AL,byte ptr [EBP + 0xfffffef1]
+  0048E262  3A45F3               CMP AL,byte ptr [EBP + -0xd]
+  0048E265  7504                 JNZ 0x0048e26b
+  0048E267  3CFF                 CMP AL,0xff
+  0048E269  7527                 JNZ 0x0048e292
+LAB_0048e26b:
+  0048E26B  8D95E8FEFFFF         LEA EDX,[EBP + 0xfffffee8]
+  0048E271  A130BD4C00           MOV EAX,[0x004cbd30]
+  0048E276  E80189F7FF           CALL 0x00406b7c
+  0048E27B  8B8DE8FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffee8]
+  0048E281  B201                 MOV DL,0x1
+  0048E283  A1A8D04700           MOV EAX,[0x0047d0a8]
+  0048E288  E87700F8FF           CALL 0x0040e304
+  0048E28D  E8225FF7FF           CALL 0x004041b4
+LAB_0048e292:
+  0048E292  807B6801             CMP byte ptr [EBX + 0x68],0x1
+  0048E296  0F8540010000         JNZ 0x0048e3dc
+  0048E29C  C685F0FEFFFF01       MOV byte ptr [EBP + 0xfffffef0],0x1
+  0048E2A3  8B4378               MOV EAX,dword ptr [EBX + 0x78]
+  0048E2A6  E84D68F7FF           CALL 0x00404af8
+  0048E2AB  8885F1FEFFFF         MOV byte ptr [EBP + 0xfffffef1],AL
+  0048E2B1  BE02000000           MOV ESI,0x2
+  0048E2B6  8B4378               MOV EAX,dword ptr [EBX + 0x78]
+  0048E2B9  E83A68F7FF           CALL 0x00404af8
+  0048E2BE  85C0                 TEST EAX,EAX
+  0048E2C0  7E1E                 JLE 0x0048e2e0
+  0048E2C2  8B4378               MOV EAX,dword ptr [EBX + 0x78]
+  0048E2C5  E82E68F7FF           CALL 0x00404af8
+  0048E2CA  50                   PUSH EAX
+  0048E2CB  8B4378               MOV EAX,dword ptr [EBX + 0x78]
+  0048E2CE  E8256AF7FF           CALL 0x00404cf8
+  0048E2D3  8D9435F0FEFFFF       LEA EDX,[EBP + ESI*0x1 + 0xfffffef0]
+  0048E2DA  59                   POP ECX
+  0048E2DB  E86C47F7FF           CALL 0x00402a4c
+LAB_0048e2e0:
+  0048E2E0  8B4378               MOV EAX,dword ptr [EBX + 0x78]
+  0048E2E3  E81068F7FF           CALL 0x00404af8
+  0048E2E8  03F0                 ADD ESI,EAX
+  0048E2EA  8B4370               MOV EAX,dword ptr [EBX + 0x70]
+  0048E2ED  E80668F7FF           CALL 0x00404af8
+  0048E2F2  888435F0FEFFFF       MOV byte ptr [EBP + ESI*0x1 + 0xfffffef0],AL
+  0048E2F9  46                   INC ESI
+  0048E2FA  8B4370               MOV EAX,dword ptr [EBX + 0x70]
+  0048E2FD  E8F667F7FF           CALL 0x00404af8
+  0048E302  85C0                 TEST EAX,EAX
+  0048E304  7E1E                 JLE 0x0048e324
+  0048E306  8B4370               MOV EAX,dword ptr [EBX + 0x70]
+  0048E309  E8EA67F7FF           CALL 0x00404af8
+  0048E30E  50                   PUSH EAX
+  0048E30F  8B4370               MOV EAX,dword ptr [EBX + 0x70]
+  0048E312  E8E169F7FF           CALL 0x00404cf8
+  0048E317  8D9435F0FEFFFF       LEA EDX,[EBP + ESI*0x1 + 0xfffffef0]
+  0048E31E  59                   POP ECX
+  0048E31F  E82847F7FF           CALL 0x00402a4c
+LAB_0048e324:
+  0048E324  8B4370               MOV EAX,dword ptr [EBX + 0x70]
+  0048E327  E8CC67F7FF           CALL 0x00404af8
+  0048E32C  03F0                 ADD ESI,EAX
+  0048E32E  8D95F0FEFFFF         LEA EDX,[EBP + 0xfffffef0]
+  0048E334  8B8380000000         MOV EAX,dword ptr [EBX + 0x80]
+  0048E33A  8BCE                 MOV ECX,ESI
+  0048E33C  8B30                 MOV ESI,dword ptr [EAX]
+  0048E33E  FF5658               CALL dword ptr [ESI + 0x58]
+  0048E341  33D2                 XOR EDX,EDX
+  0048E343  55                   PUSH EBP
+  0048E344  686FE34800           PUSH 0x48e36f
+  0048E349  64FF32               PUSH dword ptr FS:[EDX]
+  0048E34C  648922               MOV dword ptr FS:[EDX],ESP
+  0048E34F  8D95F0FEFFFF         LEA EDX,[EBP + 0xfffffef0]
+  0048E355  8B8380000000         MOV EAX,dword ptr [EBX + 0x80]
+  0048E35B  B902000000           MOV ECX,0x2
+  0048E360  8B30                 MOV ESI,dword ptr [EAX]
+  0048E362  FF5654               CALL dword ptr [ESI + 0x54]
+  0048E365  33C0                 XOR EAX,EAX
+  0048E367  5A                   POP EDX
+  0048E368  59                   POP ECX
+  0048E369  59                   POP ECX
+  0048E36A  648910               MOV dword ptr FS:[EAX],EDX
+  0048E36D  EB3D                 JMP 0x0048e3ac
+LAB_0048e3ac:
+  0048E3AC  80BDF1FEFFFF00       CMP byte ptr [EBP + 0xfffffef1],0x0
+  0048E3B3  7427                 JZ 0x0048e3dc
+  0048E3B5  8D95E0FEFFFF         LEA EDX,[EBP + 0xfffffee0]
+  0048E3BB  A1A4BD4C00           MOV EAX,[0x004cbda4]
+  0048E3C0  E8B787F7FF           CALL 0x00406b7c
+  0048E3C5  8B8DE0FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffee0]
+  0048E3CB  B201                 MOV DL,0x1
+  0048E3CD  A10CD14700           MOV EAX,[0x0047d10c]
+  0048E3D2  E82DFFF7FF           CALL 0x0040e304
+  0048E3D7  E8D85DF7FF           CALL 0x004041b4
+LAB_0048e3dc:
+  0048E3DC  C685F0FEFFFF05       MOV byte ptr [EBP + 0xfffffef0],0x5
+  0048E3E3  C685F1FEFFFF01       MOV byte ptr [EBP + 0xfffffef1],0x1
+  0048E3EA  C685F2FEFFFF00       MOV byte ptr [EBP + 0xfffffef2],0x0
+  0048E3F1  C685F3FEFFFF03       MOV byte ptr [EBP + 0xfffffef3],0x3
+  0048E3F8  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0048E3FB  E8F866F7FF           CALL 0x00404af8
+  0048E400  8885F4FEFFFF         MOV byte ptr [EBP + 0xfffffef4],AL
+  0048E406  BE05000000           MOV ESI,0x5
+  0048E40B  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0048E40E  E8E566F7FF           CALL 0x00404af8
+  0048E413  85C0                 TEST EAX,EAX
+  0048E415  7E1E                 JLE 0x0048e435
+  0048E417  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0048E41A  E8D966F7FF           CALL 0x00404af8
+  0048E41F  50                   PUSH EAX
+  0048E420  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0048E423  E8D068F7FF           CALL 0x00404cf8
+  0048E428  8D9435F0FEFFFF       LEA EDX,[EBP + ESI*0x1 + 0xfffffef0]
+  0048E42F  59                   POP ECX
+  0048E430  E81746F7FF           CALL 0x00402a4c
+LAB_0048e435:
+  0048E435  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0048E438  E8BB66F7FF           CALL 0x00404af8
+  0048E43D  03F0                 ADD ESI,EAX
+  0048E43F  A174C34C00           MOV EAX,[0x004cc374]
+  0048E444  8B00                 MOV EAX,dword ptr [EAX]
+  0048E446  668B55F8             MOV DX,word ptr [EBP + -0x8]
+  0048E44A  8B08                 MOV ECX,dword ptr [EAX]
+  0048E44C  FF5134               CALL dword ptr [ECX + 0x34]
+  0048E44F  668945F0             MOV word ptr [EBP + -0x10],AX
+  0048E453  8D9435F0FEFFFF       LEA EDX,[EBP + ESI*0x1 + 0xfffffef0]
+  0048E45A  8D45F0               LEA EAX,[EBP + -0x10]
+  0048E45D  B902000000           MOV ECX,0x2
+  0048E462  E8E545F7FF           CALL 0x00402a4c
+  0048E467  83C602               ADD ESI,0x2
+  0048E46A  8D95F0FEFFFF         LEA EDX,[EBP + 0xfffffef0]
+  0048E470  8B8380000000         MOV EAX,dword ptr [EBX + 0x80]
+  0048E476  8BCE                 MOV ECX,ESI
+  0048E478  8B30                 MOV ESI,dword ptr [EAX]
+  0048E47A  FF5658               CALL dword ptr [ESI + 0x58]
+  0048E47D  33C0                 XOR EAX,EAX
+  0048E47F  55                   PUSH EBP
+  0048E480  68ABE44800           PUSH 0x48e4ab
+  0048E485  64FF30               PUSH dword ptr FS:[EAX]
+  0048E488  648920               MOV dword ptr FS:[EAX],ESP
+  0048E48B  8D95F0FEFFFF         LEA EDX,[EBP + 0xfffffef0]
+  0048E491  8B8380000000         MOV EAX,dword ptr [EBX + 0x80]
+  0048E497  B905000000           MOV ECX,0x5
+  0048E49C  8B30                 MOV ESI,dword ptr [EAX]
+  0048E49E  FF5654               CALL dword ptr [ESI + 0x54]
+  0048E4A1  33C0                 XOR EAX,EAX
+  0048E4A3  5A                   POP EDX
+  0048E4A4  59                   POP ECX
+  0048E4A5  59                   POP ECX
+  0048E4A6  648910               MOV dword ptr FS:[EAX],EDX
+  0048E4A9  EB31                 JMP 0x0048e4dc
+LAB_0048e4dc:
+  0048E4DC  33C0                 XOR EAX,EAX
+  0048E4DE  8A85F1FEFFFF         MOV AL,byte ptr [EBP + 0xfffffef1]
+  0048E4E4  83F808               CMP EAX,0x8
+  0048E4E7  0F8787010000         JA 0x0048e674
+switchD:
+  0048E4ED  FF2485F4E44800       JMP dword ptr [EAX*0x4 + 0x48e4f4]
+caseD_1:
+  0048E51D  8D95D8FEFFFF         LEA EDX,[EBP + 0xfffffed8]
+  0048E523  A140BF4C00           MOV EAX,[0x004cbf40]
+  0048E528  E84F86F7FF           CALL 0x00406b7c
+  0048E52D  8B8DD8FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffed8]
+  0048E533  B201                 MOV DL,0x1
+  0048E535  A16CD14700           MOV EAX,[0x0047d16c]
+  0048E53A  E8C5FDF7FF           CALL 0x0040e304
+  0048E53F  E8705CF7FF           CALL 0x004041b4
+  0048E544  E952010000           JMP 0x0048e69b
+caseD_2:
+  0048E549  8D95D4FEFFFF         LEA EDX,[EBP + 0xfffffed4]
+  0048E54F  A1F8BC4C00           MOV EAX,[0x004cbcf8]
+  0048E554  E82386F7FF           CALL 0x00406b7c
+  0048E559  8B8DD4FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffed4]
+  0048E55F  B201                 MOV DL,0x1
+  0048E561  A1D4D14700           MOV EAX,[0x0047d1d4]
+  0048E566  E899FDF7FF           CALL 0x0040e304
+  0048E56B  E8445CF7FF           CALL 0x004041b4
+  0048E570  E926010000           JMP 0x0048e69b
+caseD_3:
+  0048E575  8D95D0FEFFFF         LEA EDX,[EBP + 0xfffffed0]
+  0048E57B  A1ACBD4C00           MOV EAX,[0x004cbdac]
+  0048E580  E8F785F7FF           CALL 0x00406b7c
+  0048E585  8B8DD0FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffed0]
+  0048E58B  B201                 MOV DL,0x1
+  0048E58D  A140D24700           MOV EAX,[0x0047d240]
+  0048E592  E86DFDF7FF           CALL 0x0040e304
+  0048E597  E8185CF7FF           CALL 0x004041b4
+  0048E59C  E9FA000000           JMP 0x0048e69b
+caseD_4:
+  0048E5A1  8D95CCFEFFFF         LEA EDX,[EBP + 0xfffffecc]
+  0048E5A7  A130C24C00           MOV EAX,[0x004cc230]
+  0048E5AC  E8CB85F7FF           CALL 0x00406b7c
+  0048E5B1  8B8DCCFEFFFF         MOV ECX,dword ptr [EBP + 0xfffffecc]
+  0048E5B7  B201                 MOV DL,0x1
+  0048E5B9  A1B0D24700           MOV EAX,[0x0047d2b0]
+  0048E5BE  E841FDF7FF           CALL 0x0040e304
+  0048E5C3  E8EC5BF7FF           CALL 0x004041b4
+  0048E5C8  E9CE000000           JMP 0x0048e69b
+caseD_5:
+  0048E5CD  8D95C8FEFFFF         LEA EDX,[EBP + 0xfffffec8]
+  0048E5D3  A168BF4C00           MOV EAX,[0x004cbf68]
+  0048E5D8  E89F85F7FF           CALL 0x00406b7c
+  0048E5DD  8B8DC8FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffec8]
+  0048E5E3  B201                 MOV DL,0x1
+  0048E5E5  A120D34700           MOV EAX,[0x0047d320]
+  0048E5EA  E815FDF7FF           CALL 0x0040e304
+  0048E5EF  E8C05BF7FF           CALL 0x004041b4
+  0048E5F4  E9A2000000           JMP 0x0048e69b
+caseD_6:
+  0048E5F9  8D95C4FEFFFF         LEA EDX,[EBP + 0xfffffec4]
+  0048E5FF  A1F0BF4C00           MOV EAX,[0x004cbff0]
+  0048E604  E87385F7FF           CALL 0x00406b7c
+  0048E609  8B8DC4FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffec4]
+  0048E60F  B201                 MOV DL,0x1
+  0048E611  A194D34700           MOV EAX,[0x0047d394]
+  0048E616  E8E9FCF7FF           CALL 0x0040e304
+  0048E61B  E8945BF7FF           CALL 0x004041b4
+  0048E620  EB79                 JMP 0x0048e69b
+caseD_7:
+  0048E622  8D95C0FEFFFF         LEA EDX,[EBP + 0xfffffec0]
+  0048E628  A140BE4C00           MOV EAX,[0x004cbe40]
+  0048E62D  E84A85F7FF           CALL 0x00406b7c
+  0048E632  8B8DC0FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffec0]
+  0048E638  B201                 MOV DL,0x1
+  0048E63A  A100D44700           MOV EAX,[0x0047d400]
+  0048E63F  E8C0FCF7FF           CALL 0x0040e304
+  0048E644  E86B5BF7FF           CALL 0x004041b4
+  0048E649  EB50                 JMP 0x0048e69b
+caseD_8:
+  0048E64B  8D95BCFEFFFF         LEA EDX,[EBP + 0xfffffebc]
+  0048E651  A1B8C34C00           MOV EAX,[0x004cc3b8]
+  0048E656  E82185F7FF           CALL 0x00406b7c
+  0048E65B  8B8DBCFEFFFF         MOV ECX,dword ptr [EBP + 0xfffffebc]
+  0048E661  B201                 MOV DL,0x1
+  0048E663  A168D44700           MOV EAX,[0x0047d468]
+  0048E668  E897FCF7FF           CALL 0x0040e304
+  0048E66D  E8425BF7FF           CALL 0x004041b4
+  0048E672  EB27                 JMP 0x0048e69b
+default:
+  0048E674  8D95B8FEFFFF         LEA EDX,[EBP + 0xfffffeb8]
+  0048E67A  A1F8C14C00           MOV EAX,[0x004cc1f8]
+  0048E67F  E8F884F7FF           CALL 0x00406b7c
+  0048E684  8B8DB8FEFFFF         MOV ECX,dword ptr [EBP + 0xfffffeb8]
+  0048E68A  B201                 MOV DL,0x1
+  0048E68C  A1DCCF4700           MOV EAX,[0x0047cfdc]
+  0048E691  E86EFCF7FF           CALL 0x0040e304
+  0048E696  E8195BF7FF           CALL 0x004041b4
+caseD_0:
+  0048E69B  8A85F3FEFFFF         MOV AL,byte ptr [EBP + 0xfffffef3]
+  0048E6A1  FEC8                 DEC AL
+  0048E6A3  740A                 JZ 0x0048e6af
+  0048E6A5  2C02                 SUB AL,0x2
+  0048E6A7  740F                 JZ 0x0048e6b8
+  0048E6A9  FEC8                 DEC AL
+  0048E6AB  741B                 JZ 0x0048e6c8
+  0048E6AD  EB20                 JMP 0x0048e6cf
+LAB_0048e6af:
+  0048E6AF  C745F406000000       MOV dword ptr [EBP + -0xc],0x6
+  0048E6B6  EB17                 JMP 0x0048e6cf
+LAB_0048e6b8:
+  0048E6B8  33C0                 XOR EAX,EAX
+  0048E6BA  8A85F4FEFFFF         MOV AL,byte ptr [EBP + 0xfffffef4]
+  0048E6C0  83C002               ADD EAX,0x2
+  0048E6C3  8945F4               MOV dword ptr [EBP + -0xc],EAX
+  0048E6C6  EB07                 JMP 0x0048e6cf
+LAB_0048e6c8:
+  0048E6C8  C745F412000000       MOV dword ptr [EBP + -0xc],0x12
+LAB_0048e6cf:
+  0048E6CF  33C0                 XOR EAX,EAX
+  0048E6D1  55                   PUSH EBP
+  0048E6D2  68FCE64800           PUSH 0x48e6fc
+  0048E6D7  64FF30               PUSH dword ptr FS:[EAX]
+  0048E6DA  648920               MOV dword ptr FS:[EAX],ESP
+  0048E6DD  8B4DF4               MOV ECX,dword ptr [EBP + -0xc]
+  0048E6E0  49                   DEC ECX
+  0048E6E1  8D95F5FEFFFF         LEA EDX,[EBP + 0xfffffef5]
+  0048E6E7  8B8380000000         MOV EAX,dword ptr [EBX + 0x80]
+  0048E6ED  8B18                 MOV EBX,dword ptr [EAX]
+  0048E6EF  FF5354               CALL dword ptr [EBX + 0x54]
+  0048E6F2  33C0                 XOR EAX,EAX
+  0048E6F4  5A                   POP EDX
+  0048E6F5  59                   POP ECX
+  0048E6F6  59                   POP ECX
+  0048E6F7  648910               MOV dword ptr FS:[EAX],EDX
+  0048E6FA  EB31                 JMP 0x0048e72d
+LAB_0048e72d:
+  0048E72D  33C0                 XOR EAX,EAX
+  0048E72F  5A                   POP EDX
+  0048E730  59                   POP ECX
+  0048E731  59                   POP ECX
+  0048E732  648910               MOV dword ptr FS:[EAX],EDX
+  0048E735  6852E74800           PUSH 0x48e752
+  0048E73A  8D85B4FEFFFF         LEA EAX,[EBP + 0xfffffeb4]
+  0048E740  BA0F000000           MOV EDX,0xf
+  0048E745  E81261F7FF           CALL 0x0040485c
+  0048E74A  C3                   RET
+
+; 0048E75C  FUN_0048e75c
+  0048E75C  53                   PUSH EBX
+  0048E75D  8A587C               MOV BL,byte ptr [EAX + 0x7c]
+  0048E760  4B                   DEC EBX
+  0048E761  80EB02               SUB BL,0x2
+  0048E764  7204                 JC 0x0048e76a
+  0048E766  7409                 JZ 0x0048e771
+  0048E768  EB0C                 JMP 0x0048e776
+LAB_0048e76a:
+  0048E76A  E8E1F7FFFF           CALL 0x0048df50
+  0048E76F  5B                   POP EBX
+  0048E770  C3                   RET
+LAB_0048e771:
+  0048E771  E802FAFFFF           CALL 0x0048e178
+LAB_0048e776:
+  0048E776  5B                   POP EBX
+  0048E777  C3                   RET
+
+; 0048E778  FUN_0048e778
+  0048E778  55                   PUSH EBP
+  0048E779  8BEC                 MOV EBP,ESP
+  0048E77B  33C0                 XOR EAX,EAX
+  0048E77D  55                   PUSH EBP
+  0048E77E  689DE74800           PUSH 0x48e79d
+  0048E783  64FF30               PUSH dword ptr FS:[EAX]
+  0048E786  648920               MOV dword ptr FS:[EAX],ESP
+  0048E789  FF050CE14C00         INC dword ptr [0x004ce10c]
+  0048E78F  33C0                 XOR EAX,EAX
+  0048E791  5A                   POP EDX
+  0048E792  59                   POP ECX
+  0048E793  59                   POP ECX
+  0048E794  648910               MOV dword ptr FS:[EAX],EDX
+  0048E797  68A4E74800           PUSH 0x48e7a4
+  0048E79C  C3                   RET

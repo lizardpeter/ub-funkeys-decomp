@@ -9,19 +9,18 @@ int * TLbCipher_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
   TComponent_virtual_2C(param_1,'\0',param_3);
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -29,16 +28,16 @@ int * TLbCipher_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 00486060  TLbCipher.Destroy
 
-void TLbCipher_Destroy(int *param_1,char param_2)
+void TLbCipher_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  TComponent_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  TComponent_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -53,19 +52,18 @@ int * TLbSymmetricCipher_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
   TLbCipher_virtual_2C(param_1,'\0',param_3);
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -73,16 +71,16 @@ int * TLbSymmetricCipher_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 004860C0  TLbSymmetricCipher.Destroy
 
-void TLbSymmetricCipher_Destroy(int *param_1,char param_2)
+void TLbSymmetricCipher_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  TLbCipher_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  TLbCipher_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -97,19 +95,18 @@ int * TLbBlowfish_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
   TLbSymmetricCipher_virtual_2C(param_1,'\0',param_3);
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -117,16 +114,16 @@ int * TLbBlowfish_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 00486120  TLbBlowfish.Destroy
 
-void TLbBlowfish_Destroy(int *param_1,char param_2)
+void TLbBlowfish_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  TLbSymmetricCipher_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  TLbSymmetricCipher_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -134,15 +131,15 @@ void TLbBlowfish_Destroy(int *param_1,char param_2)
 
 // 00486148  TLbBlowfish.virtual_30
 
-void TLbBlowfish_virtual_30(int param_1,undefined *param_2,undefined *param_3)
+void TLbBlowfish_virtual_30(int param_1,char *param_2,char *param_3)
 
 {
   if (*(char *)(param_1 + 0x30) == '\0') {
-    FUN_00484f44(param_2,param_3,(undefined4 *)(param_1 + 0x34),'\0');
+    FUN_00484f44(param_2,param_3,(void *)(param_1 + 0x34),'\0');
     return;
   }
   if (*(char *)(param_1 + 0x30) == '\x01') {
-    FUN_00484fe8(param_2,param_3,(undefined4 *)(param_1 + 0x34),'\0');
+    FUN_00484fe8(param_2,param_3,(void *)(param_1 + 0x34),'\0');
   }
   return;
 }
@@ -154,11 +151,11 @@ void TLbBlowfish_virtual_34(int param_1,int *param_2,int *param_3)
 
 {
   if (*(char *)(param_1 + 0x30) == '\0') {
-    FUN_0048508c(param_2,param_3,(undefined4 *)(param_1 + 0x34),'\0');
+    BFEncryptStream(param_2,param_3,(void *)(param_1 + 0x34),'\0');
     return;
   }
   if (*(char *)(param_1 + 0x30) == '\x01') {
-    FUN_00485268(param_2,param_3,(undefined4 *)(param_1 + 0x34),'\0');
+    FUN_00485268(param_2,param_3,(void *)(param_1 + 0x34),'\0');
   }
   return;
 }
@@ -166,14 +163,14 @@ void TLbBlowfish_virtual_34(int param_1,int *param_2,int *param_3)
 
 // 004861A0  TLbBlowfish.virtual_38
 
-void TLbBlowfish_virtual_38(int param_1,undefined *param_2,int *param_3)
+void TLbBlowfish_virtual_38(int param_1,char *param_2,char **param_3)
 
 {
   if (*(char *)(param_1 + 0x30) == '\0') {
-    FUN_00485874(param_2,(undefined4 *)(param_1 + 0x34),0,param_3);
+    FUN_00485874(param_2,(void *)(param_1 + 0x34),'\0',param_3);
   }
   else if (*(char *)(param_1 + 0x30) == '\x01') {
-    FUN_00485978(param_2,(undefined4 *)(param_1 + 0x34),0,param_3);
+    FUN_00485978(param_2,(void *)(param_1 + 0x34),'\0',param_3);
   }
   return;
 }
@@ -181,15 +178,15 @@ void TLbBlowfish_virtual_38(int param_1,undefined *param_2,int *param_3)
 
 // 004861D4  TLbBlowfish.virtual_3C
 
-void TLbBlowfish_virtual_3C(int param_1,undefined *param_2,undefined *param_3)
+void TLbBlowfish_virtual_3C(int param_1,char *param_2,char *param_3)
 
 {
   if (*(char *)(param_1 + 0x30) == '\0') {
-    FUN_00484f44(param_2,param_3,(undefined4 *)(param_1 + 0x34),'\x01');
+    FUN_00484f44(param_2,param_3,(void *)(param_1 + 0x34),'\x01');
     return;
   }
   if (*(char *)(param_1 + 0x30) == '\x01') {
-    FUN_00484fe8(param_2,param_3,(undefined4 *)(param_1 + 0x34),'\x01');
+    FUN_00484fe8(param_2,param_3,(void *)(param_1 + 0x34),'\x01');
   }
   return;
 }
@@ -201,11 +198,11 @@ void TLbBlowfish_virtual_40(int param_1,int *param_2,int *param_3)
 
 {
   if (*(char *)(param_1 + 0x30) == '\0') {
-    FUN_0048508c(param_2,param_3,(undefined4 *)(param_1 + 0x34),'\x01');
+    BFEncryptStream(param_2,param_3,(void *)(param_1 + 0x34),'\x01');
     return;
   }
   if (*(char *)(param_1 + 0x30) == '\x01') {
-    FUN_00485268(param_2,param_3,(undefined4 *)(param_1 + 0x34),'\x01');
+    FUN_00485268(param_2,param_3,(void *)(param_1 + 0x34),'\x01');
   }
   return;
 }
@@ -213,17 +210,14 @@ void TLbBlowfish_virtual_40(int param_1,int *param_2,int *param_3)
 
 // 0048622C  TLbBlowfish.virtual_44
 
-void TLbBlowfish_virtual_44(int param_1,undefined *param_2,int *param_3)
+void TLbBlowfish_virtual_44(int param_1,char *param_2,char **param_3)
 
 {
-  undefined3 uVar1;
-  
-  uVar1 = (undefined3)((uint)param_3 >> 8);
   if (*(char *)(param_1 + 0x30) == '\0') {
-    FUN_00485874(param_2,(undefined4 *)(param_1 + 0x34),CONCAT31(uVar1,1),param_3);
+    FUN_00485874(param_2,(void *)(param_1 + 0x34),'\x01',param_3);
   }
   else if (*(char *)(param_1 + 0x30) == '\x01') {
-    FUN_00485978(param_2,(undefined4 *)(param_1 + 0x34),CONCAT31(uVar1,1),param_3);
+    FUN_00485978(param_2,(void *)(param_1 + 0x34),'\x01',param_3);
   }
   return;
 }
@@ -231,10 +225,10 @@ void TLbBlowfish_virtual_44(int param_1,undefined *param_2,int *param_3)
 
 // 00486260  TLbBlowfish.virtual_4C
 
-void TLbBlowfish_virtual_4C(int param_1,undefined *param_2)
+void TLbBlowfish_virtual_4C(int param_1,char *param_2)
 
 {
-  FUN_0048409c((undefined4 *)(param_1 + 0x34),0x10,param_2);
+  FUN_0048409c((void *)(param_1 + 0x34),0x10,param_2);
   return;
 }
 
@@ -249,15 +243,15 @@ void TLbBlowfish_virtual_50(int param_1)
 }
 
 
-// 00486280  FUN_00486280
+// 00486280  TLbSymmetricCipher_SetKey
 
-void FUN_00486280(int param_1,undefined4 *param_2)
+void TLbSymmetricCipher_SetKey(void *self,void *key)
 
 {
-  *(undefined4 *)(param_1 + 0x34) = *param_2;
-  *(undefined4 *)(param_1 + 0x38) = param_2[1];
-  *(undefined4 *)(param_1 + 0x3c) = param_2[2];
-  *(undefined4 *)(param_1 + 0x40) = param_2[3];
+  *(undefined4 *)((int)self + 0x34) = *(undefined4 *)key;
+  *(undefined4 *)((int)self + 0x38) = *(undefined4 *)((int)key + 4);
+  *(undefined4 *)((int)self + 0x3c) = *(undefined4 *)((int)key + 8);
+  *(undefined4 *)((int)self + 0x40) = *(undefined4 *)((int)key + 0xc);
   return;
 }
 
@@ -280,19 +274,18 @@ int * TLbHash_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
   TComponent_virtual_2C(param_1,'\0',param_3);
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -300,16 +293,16 @@ int * TLbHash_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 004862DC  TLbHash.Destroy
 
-void TLbHash_Destroy(int *param_1,char param_2)
+void TLbHash_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  TComponent_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  TComponent_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -317,54 +310,53 @@ void TLbHash_Destroy(int *param_1,char param_2)
 
 // 00486304  TLbMD5.virtual_2C
 
-int * TLbMD5_virtual_2C(int *param_1,char param_2,int *param_3)
+void * TLbMD5_Create(void *cls,char alloc,void *owner)
 
 {
   int *extraout_ECX;
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
-  if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
-    param_3 = extraout_ECX;
+  if (alloc != '\0') {
+    cls = ClassCreate(cls,alloc);
+    owner = extraout_ECX;
     cVar1 = extraout_DL;
   }
-  TLbHash_virtual_2C(param_1,'\0',param_3);
+  TLbHash_virtual_2C(cls,'\0',owner);
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(cls);
+    *in_FS_OFFSET = uStack_18;
   }
-  return param_1;
+  return cls;
 }
 
 
 // 0048633C  TLbMD5.Destroy
 
-void TLbMD5_Destroy(int *param_1,char param_2)
+void TLbMD5_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  TLbHash_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  TLbHash_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
 
 
-// 00486364  FUN_00486364
+// 00486364  TLbMD5_GetDigest
 
-void FUN_00486364(int param_1,undefined4 *param_2)
+void TLbMD5_GetDigest(void *self,void *digest)
 
 {
-  FUN_00402a4c((undefined4 *)(param_1 + 0x430),param_2,0x10);
+  Move((void *)((int)self + 0x430),digest,0x10);
   return;
 }
 
@@ -381,23 +373,23 @@ void TLbMD5_virtual_30(int param_1,int param_2,uint param_3)
 
 // 00486380  TLbMD5.virtual_34
 
-void TLbMD5_virtual_34(int *param_1,undefined *param_2)
+void TLbMD5_virtual_34(int *param_1,char *param_2)
 
 {
-  int *piVar1;
+  void *self;
   undefined4 *in_FS_OFFSET;
   undefined4 uStackY_18;
   undefined1 *puStackY_14;
   
   puStackY_14 = (undefined1 *)0x486397;
-  piVar1 = FUN_0041f71c((int *)&VMT_TFileStream,'\x01',param_2,0x40);
+  self = TFileStream_Create(&VMT_TFileStream,'\x01',param_2,0x40);
   puStackY_14 = &LAB_004863c8;
   uStackY_18 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStackY_18;
-  (**(code **)(*param_1 + 0x38))(param_1,piVar1);
+  (**(code **)(*param_1 + 0x38))(param_1,self);
   *in_FS_OFFSET = uStackY_18;
   puStackY_14 = (undefined1 *)0x4863c7;
-  FUN_00403964(piVar1);
+  TObject_Free(self);
   return;
 }
 
@@ -410,7 +402,7 @@ void TLbMD5_virtual_38(int param_1,int *param_2)
   bool bVar1;
   uint uVar2;
   uint uVar3;
-  undefined4 auStack_64 [22];
+  undefined1 auStack_64 [88];
   
   FUN_004848a0(auStack_64);
   uVar2 = (**(code **)(*param_2 + 0xc))(param_2,param_1 + 0x30,0x400);
@@ -426,10 +418,29 @@ void TLbMD5_virtual_38(int param_1,int *param_2)
 
 // 0048642C  TLbMD5.virtual_3C
 
-void TLbMD5_virtual_3C(int param_1,undefined *param_2)
+void TLbMD5_virtual_3C(int param_1,char *param_2)
 
 {
   FUN_00484e14(param_1 + 0x430,param_2);
+  return;
+}
+
+
+// 00486438  FUN_00486438
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00486438(void)
+
+{
+  undefined4 uVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined1 auStack_10 [12];
+  
+  uVar1 = *in_FS_OFFSET;
+  *in_FS_OFFSET = auStack_10;
+  _DAT_004ce0c8 = _DAT_004ce0c8 + 1;
+  *in_FS_OFFSET = uVar1;
   return;
 }
 

@@ -71,3 +71,53 @@ LAB_0048b005:
   0048B005  5E                   POP ESI
   0048B006  5B                   POP EBX
   0048B007  C3                   RET
+
+; 0048B008  FUN_0048b008
+  0048B008  53                   PUSH EBX
+  0048B009  56                   PUSH ESI
+  0048B00A  51                   PUSH ECX
+  0048B00B  880C24               MOV byte ptr [ESP],CL
+  0048B00E  8BDA                 MOV EBX,EDX
+  0048B010  8BF0                 MOV ESI,EAX
+  0048B012  8BC6                 MOV EAX,ESI
+  0048B014  E833000000           CALL 0x0048b04c
+  0048B019  84C0                 TEST AL,AL
+  0048B01B  742B                 JZ 0x0048b048
+  0048B01D  A1FCAE4C00           MOV EAX,[0x004caefc]
+  0048B022  80783800             CMP byte ptr [EAX + 0x38],0x0
+  0048B026  0F94C0               SETZ AL
+  0048B029  0AD8                 OR BL,AL
+  0048B02B  7506                 JNZ 0x0048b033
+  0048B02D  803C2400             CMP byte ptr [ESP],0x0
+  0048B031  7415                 JZ 0x0048b048
+LAB_0048b033:
+  0048B033  A1FCAE4C00           MOV EAX,[0x004caefc]
+  0048B038  80783000             CMP byte ptr [EAX + 0x30],0x0
+  0048B03C  740A                 JZ 0x0048b048
+  0048B03E  A1FCAE4C00           MOV EAX,[0x004caefc]
+  0048B043  8B10                 MOV EDX,dword ptr [EAX]
+  0048B045  FF5230               CALL dword ptr [EDX + 0x30]
+LAB_0048b048:
+  0048B048  5A                   POP EDX
+  0048B049  5E                   POP ESI
+  0048B04A  5B                   POP EBX
+  0048B04B  C3                   RET
+
+; 0048B04C  FUN_0048b04c
+  0048B04C  833DFCAE4C0000       CMP dword ptr [0x004caefc],0x0
+  0048B053  7409                 JZ 0x0048b05e
+  0048B055  E8D26FFFFF           CALL 0x0048202c
+  0048B05A  84C0                 TEST AL,AL
+  0048B05C  7504                 JNZ 0x0048b062
+LAB_0048b05e:
+  0048B05E  33C0                 XOR EAX,EAX
+  0048B060  EB02                 JMP 0x0048b064
+LAB_0048b062:
+  0048B062  B001                 MOV AL,0x1
+LAB_0048b064:
+  0048B064  84C0                 TEST AL,AL
+  0048B066  7408                 JZ 0x0048b070
+  0048B068  A1FCAE4C00           MOV EAX,[0x004caefc]
+  0048B06D  8A4030               MOV AL,byte ptr [EAX + 0x30]
+LAB_0048b070:
+  0048B070  C3                   RET

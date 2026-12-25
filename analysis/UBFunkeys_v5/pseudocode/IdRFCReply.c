@@ -15,7 +15,7 @@ void TIdRFCReply_virtual_00(int *param_1,int *param_2)
     FUN_0048d9e8((int)param_2);
     param_2[3] = param_1[3];
     (**(code **)(*(int *)param_2[4] + 8))((int *)param_2[4],param_1[4]);
-    FUN_0040488c(param_2 + 5,(undefined4 *)param_1[5]);
+    LStrAsg((char **)(param_2 + 5),(char *)param_1[5]);
   }
   return;
 }
@@ -28,7 +28,7 @@ void FUN_0048d9e8(int param_1)
 {
   *(undefined4 *)(param_1 + 0xc) = 0;
   (**(code **)(**(int **)(param_1 + 0x10) + 0x44))();
-  FUN_00404838((int *)(param_1 + 0x14));
+  LStrClr((char **)(param_1 + 0x14));
   return;
 }
 
@@ -38,28 +38,26 @@ void FUN_0048d9e8(int param_1)
 int * TIdRFCReply_virtual_1C(int *param_1,char param_2,undefined4 param_3)
 
 {
-  int iVar1;
+  void *pvVar1;
   undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
   char extraout_DL;
   char cVar2;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar2 = extraout_DL;
   }
   TCollectionItem_virtual_1C(param_1,'\0',param_3);
-  iVar1 = FUN_00403934((int *)&VMT_TStringList,'\x01',extraout_ECX_00);
-  param_1[4] = iVar1;
+  pvVar1 = TObject_Create(&VMT_TStringList,'\x01');
+  param_1[4] = (int)pvVar1;
   FUN_0048d9e8((int)param_1);
   if (cVar2 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -67,17 +65,99 @@ int * TIdRFCReply_virtual_1C(int *param_1,char param_2,undefined4 param_3)
 
 // 0048DA50  TIdRFCReply.Destroy
 
-void TIdRFCReply_Destroy(int *param_1,char param_2)
+void TIdRFCReply_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  FUN_0040fe68(piVar1 + 4);
-  TCollectionItem_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  FUN_0040fe68((undefined4 *)((int)self + 0x10));
+  TCollectionItem_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
+  }
+  return;
+}
+
+
+// 0048DA80  FUN_0048da80
+
+void FUN_0048da80(int param_1,int *param_2)
+
+{
+  int iVar1;
+  undefined4 *in_FS_OFFSET;
+  char **ppcVar2;
+  undefined4 uStack_38;
+  undefined1 *puStack_34;
+  undefined1 *puStack_30;
+  char *local_20;
+  char *local_1c;
+  char *local_18;
+  char *local_14;
+  byte *local_10;
+  int local_c;
+  undefined4 local_8;
+  
+  puStack_30 = (undefined1 *)((int)register0x00000010 + -4);
+  local_c = 0;
+  local_10 = (byte *)0x0;
+  local_14 = (char *)0x0;
+  local_18 = (char *)0x0;
+  local_1c = (char *)0x0;
+  local_20 = (char *)0x0;
+  puStack_34 = &LAB_0048db7b;
+  uStack_38 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_38;
+  local_8 = param_2;
+  FUN_0048d9e8(param_1);
+  iVar1 = (**(code **)(*local_8 + 0x14))();
+  if (0 < iVar1) {
+    ppcVar2 = &local_14;
+    (**(code **)(*local_8 + 0xc))(local_8,0,&local_18);
+    LStrCopy(local_18,1,4,ppcVar2);
+    Trim(local_14,(char **)&local_10);
+    iVar1 = LStrLen((char *)local_10);
+    if ((iVar1 == 4) && (local_10[3] == 0x2d)) {
+      LStrSetLength((char **)&local_10,3);
+    }
+    FUN_0048dbf4(param_1,local_10);
+    iVar1 = (**(code **)(*local_8 + 0x14))();
+    if (-1 < iVar1 + -1) {
+      local_c = 0;
+      do {
+        ppcVar2 = &local_1c;
+        (**(code **)(*local_8 + 0xc))(local_8,local_c,&local_20);
+        LStrCopy(local_20,5,0x7fffffff,ppcVar2);
+        (**(code **)(**(int **)(param_1 + 0x10) + 0x38))(*(int **)(param_1 + 0x10),local_1c);
+        local_c = local_c + 1;
+        iVar1 = iVar1 + -1;
+      } while (iVar1 != 0);
+    }
+  }
+  *in_FS_OFFSET = uStack_38;
+  puStack_30 = &LAB_0048db82;
+  puStack_34 = (undefined1 *)0x48db7a;
+  LStrArrayClr(&local_20,5);
+  return;
+}
+
+
+// 0048DBF4  FUN_0048dbf4
+
+void FUN_0048dbf4(int param_1,byte *param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  int extraout_ECX;
+  
+  LStrAsg((char **)(param_1 + 0x14),(char *)param_2);
+  iVar1 = LStrLen((char *)param_2);
+  if (0 < iVar1) {
+    uVar2 = FUN_00409890(param_2,0,extraout_ECX);
+    *(uint *)(param_1 + 0xc) = uVar2;
   }
   return;
 }

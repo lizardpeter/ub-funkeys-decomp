@@ -600,3 +600,93 @@ LAB_004384fe:
   0043854C  888312020000         MOV byte ptr [EBX + 0x212],AL
   00438552  5B                   POP EBX
   00438553  C3                   RET
+
+; 00438568  FUN_00438568
+  00438568  53                   PUSH EBX
+  00438569  56                   PUSH ESI
+  0043856A  57                   PUSH EDI
+  0043856B  8BFA                 MOV EDI,EDX
+  0043856D  8BD8                 MOV EBX,EAX
+  0043856F  66837F040D           CMP word ptr [EDI + 0x4],0xd
+  00438574  7509                 JNZ 0x0043857f
+  00438576  80BB1202000000       CMP byte ptr [EBX + 0x212],0x0
+  0043857D  7510                 JNZ 0x0043858f
+LAB_0043857f:
+  0043857F  66837F041B           CMP word ptr [EDI + 0x4],0x1b
+  00438584  753E                 JNZ 0x004385c4
+  00438586  80BB1102000000       CMP byte ptr [EBX + 0x211],0x0
+  0043858D  7435                 JZ 0x004385c4
+LAB_0043858f:
+  0043858F  8B4708               MOV EAX,dword ptr [EDI + 0x8]
+  00438592  E8DDCC0100           CALL 0x00455274
+  00438597  8A15D4854300         MOV DL,byte ptr [0x004385d4]
+  0043859D  3AD0                 CMP DL,AL
+  0043859F  7523                 JNZ 0x004385c4
+  004385A1  8BC3                 MOV EAX,EBX
+  004385A3  66BEB8FF             MOV SI,0xffb8
+  004385A7  E8B4B5FCFF           CALL 0x00403b60
+  004385AC  84C0                 TEST AL,AL
+  004385AE  7414                 JZ 0x004385c4
+  004385B0  8BC3                 MOV EAX,EBX
+  004385B2  66BEEBFF             MOV SI,0xffeb
+  004385B6  E8A5B5FCFF           CALL 0x00403b60
+  004385BB  C7470C01000000       MOV dword ptr [EDI + 0xc],0x1
+  004385C2  EB09                 JMP 0x004385cd
+LAB_004385c4:
+  004385C4  8BD7                 MOV EDX,EDI
+  004385C6  8BC3                 MOV EAX,EBX
+  004385C8  E81BBE0000           CALL 0x004443e8
+LAB_004385cd:
+  004385CD  5F                   POP EDI
+  004385CE  5E                   POP ESI
+  004385CF  5B                   POP EBX
+  004385D0  C3                   RET
+
+; 0043865C  FUN_0043865c
+  0043865C  53                   PUSH EBX
+  0043865D  56                   PUSH ESI
+  0043865E  57                   PUSH EDI
+  0043865F  8BF2                 MOV ESI,EDX
+  00438661  8BD8                 MOV EBX,EAX
+  00438663  8B7E08               MOV EDI,dword ptr [ESI + 0x8]
+  00438666  8BC7                 MOV EAX,EDI
+  00438668  8B1540744300         MOV EDX,dword ptr [0x00437440]
+  0043866E  E87DB4FCFF           CALL 0x00403af0
+  00438673  84C0                 TEST AL,AL
+  00438675  740D                 JZ 0x00438684
+  00438677  3BDF                 CMP EBX,EDI
+  00438679  0F94C0               SETZ AL
+  0043867C  888312020000         MOV byte ptr [EBX + 0x212],AL
+  00438682  EB0C                 JMP 0x00438690
+LAB_00438684:
+  00438684  8A8310020000         MOV AL,byte ptr [EBX + 0x210]
+  0043868A  888312020000         MOV byte ptr [EBX + 0x212],AL
+LAB_00438690:
+  00438690  8A9312020000         MOV DL,byte ptr [EBX + 0x212]
+  00438696  8BC3                 MOV EAX,EBX
+  00438698  8B08                 MOV ECX,dword ptr [EAX]
+  0043869A  FF91D0000000         CALL dword ptr [ECX + 0xd0]
+  004386A0  8BD6                 MOV EDX,ESI
+  004386A2  8BC3                 MOV EAX,EBX
+  004386A4  E84FBD0000           CALL 0x004443f8
+  004386A9  5F                   POP EDI
+  004386AA  5E                   POP ESI
+  004386AB  5B                   POP EBX
+  004386AC  C3                   RET
+
+; 00438728  FUN_00438728
+  00438728  55                   PUSH EBP
+  00438729  8BEC                 MOV EBP,ESP
+  0043872B  33C0                 XOR EAX,EAX
+  0043872D  55                   PUSH EBP
+  0043872E  684D874300           PUSH 0x43874d
+  00438733  64FF30               PUSH dword ptr FS:[EAX]
+  00438736  648920               MOV dword ptr FS:[EAX],ESP
+  00438739  FF0528DB4C00         INC dword ptr [0x004cdb28]
+  0043873F  33C0                 XOR EAX,EAX
+  00438741  5A                   POP EDX
+  00438742  59                   POP ECX
+  00438743  59                   POP ECX
+  00438744  648910               MOV dword ptr FS:[EAX],EDX
+  00438747  6854874300           PUSH 0x438754
+  0043874C  C3                   RET

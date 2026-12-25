@@ -1,0 +1,263 @@
+build	va	name	prototype	kind
+UBFunkeys_v5	00402844	GetMem	void *(int size)	library
+UBFunkeys_v5	00402864	FreeMem	void(void *p)	library
+UBFunkeys_v5	004029AC	IOCheck	void(void)	library
+UBFunkeys_v5	00402A4C	Move	void(void *from,void *to,int count)	library
+UBFunkeys_v5	00402B78	ParamCount	int(void)	library
+UBFunkeys_v5	00402BD8	ParamStr	void(int index,char **result)	library
+UBFunkeys_v5	00402F28	AssignFile	void(void *file,char *name)	library
+UBFunkeys_v5	00403098	CloseText	int(void *file)	library
+UBFunkeys_v5	0040323C	FillChar	void(void *to,int count,char value)	library
+UBFunkeys_v5	00403934	TObject_Create	void *(void *self,char alloc)	library
+UBFunkeys_v5	00403954	TObject_Destroy	void(void *self,char free)	library
+UBFunkeys_v5	00403964	TObject_Free	void(void *self)	library
+UBFunkeys_v5	00403BE8	TObject_MethodAddress	void *(void *cls,char *name)	library
+UBFunkeys_v5	00403C88	ClassCreate	void *(void *cls,char alloc)	library
+UBFunkeys_v5	00403CD8	ClassDestroy	void(void *self)	library
+UBFunkeys_v5	00403CE0	AfterConstruction	void *(void *self)	library
+UBFunkeys_v5	00403CF0	BeforeDestruction	void *(void *self,char free)	library
+UBFunkeys_v5	00404838	LStrClr	void(char **s)	library
+UBFunkeys_v5	0040485C	LStrArrayClr	void(char **s,int count)	library
+UBFunkeys_v5	0040488C	LStrAsg	void(char **to,char *from)	library
+UBFunkeys_v5	004048D0	LStrLAsg	void(char **to,char *from)	library
+UBFunkeys_v5	00404928	LStrFromPCharLen	void(char **to,char *from,int length)	library
+UBFunkeys_v5	00404A20	LStrFromChar	void(char **to,char from)	library
+UBFunkeys_v5	00404A30	LStrFromPChar	void(char **to,char *from)	library
+UBFunkeys_v5	00404A9C	LStrFromString	void(char **to,char *shortstring)	library
+UBFunkeys_v5	00404AC0	LStrFromWStr	void(char **to,wchar16 *from)	library
+UBFunkeys_v5	00404AD4	LStrToString	void(char *shortstring,char *from,int max)	library
+UBFunkeys_v5	00404AF8	LStrLen	int(char *s)	library
+UBFunkeys_v5	00404B00	LStrCat	void(char **to,char *add)	library
+UBFunkeys_v5	00404B44	LStrCat3	void(char **to,char *a,char *b)	library
+UBFunkeys_v5	00404BB8	LStrCatN	void(char **to,int count,...)	library
+UBFunkeys_v5	00404C44	LStrCmp	void(char *a,char *b)	library
+UBFunkeys_v5	00404CE8	LStrAddRef	void(char *s)	library
+UBFunkeys_v5	00404CF8	LStrToPChar	char *(char *s)	library
+UBFunkeys_v5	00404D50	UniqueString	void(char **s)	library
+UBFunkeys_v5	00404D58	LStrCopy	void(char *s,int index,int count,char **result)	library
+UBFunkeys_v5	00404D98	LStrDelete	void(char **s,int index,int count)	library
+UBFunkeys_v5	00404E3C	LStrPos	int(char *find,char *s)	library
+UBFunkeys_v5	00404E84	LStrSetLength	void(char **s,int length)	library
+UBFunkeys_v5	00404EE8	LStrOfChar	void(char c,int count,char **result)	library
+UBFunkeys_v5	00404F44	WStrClr	void(wchar16 **s)	library
+UBFunkeys_v5	00404F5C	WStrArrayClr	void(wchar16 **s,int count)	library
+UBFunkeys_v5	00404F80	WStrAsg	void(wchar16 **to,wchar16 *from)	library
+UBFunkeys_v5	00404FA4	WStrLAsg	void(wchar16 **to,wchar16 *from)	library
+UBFunkeys_v5	004050C8	WStrFromString	void(wchar16 **to,char *shortstring)	library
+UBFunkeys_v5	004050D4	WStrFromLStr	void(wchar16 **to,char *from)	library
+UBFunkeys_v5	004050E4	WStrToString	void(char *shortstring,wchar16 *from,int max)	library
+UBFunkeys_v5	00405150	WStrToPWChar	wchar16 *(wchar16 *s)	library
+UBFunkeys_v5	00405160	WStrLen	int(wchar16 *s)	library
+UBFunkeys_v5	0040516C	WStrCat	void(wchar16 **to,wchar16 *add)	library
+UBFunkeys_v5	004051CC	WStrCat3	void(wchar16 **to,wchar16 *a,wchar16 *b)	library
+UBFunkeys_v5	00405230	WStrCatN	void(wchar16 **to,int count,...)	library
+UBFunkeys_v5	00405278	WStrCmp	void(wchar16 *a,wchar16 *b)	library
+UBFunkeys_v5	004052FC	WStrCopy	void(wchar16 *s,int index,int count,wchar16 **result)	library
+UBFunkeys_v5	004053D8	WStrPos	int(wchar16 *find,wchar16 *s)	library
+UBFunkeys_v5	0040546C	WStrAddRef	void(wchar16 **s)	library
+UBFunkeys_v5	0040548C	InitializeRecord	void(void *p,void *type)	library
+UBFunkeys_v5	0040555C	FinalizeRecord	void(void *p,void *type)	library
+UBFunkeys_v5	004055A8	FinalizeArray	void(void *p,void *type,int count)	library
+UBFunkeys_v5	004057C0	CopyRecord	void(void *to,void *from,void *type)	library
+UBFunkeys_v5	004059D0	New	void *(int size,void *type)	library
+UBFunkeys_v5	004059E4	Dispose	void(void *p,void *type)	library
+UBFunkeys_v5	00405E1C	DynArrayLength	int(void *a)	library
+UBFunkeys_v5	00405E24	DynArrayHigh	int(void *a)	library
+UBFunkeys_v5	00405FD8	DynArraySetLength	void(void **a,void *type,int dims,...)	library
+UBFunkeys_v5	00405FE4	DynArrayClear	void(void **a,void *type)	library
+UBFunkeys_v5	00406048	DynArrayAddRef	void(void *a)	library
+UBFunkeys_v5	0040669C	IntfClear	void(void **i)	library
+UBFunkeys_v5	004066B4	IntfCopy	void(void **to,void *from)	library
+UBFunkeys_v5	00406710	IntfAddRef	void(void *i)	library
+UBFunkeys_v5	00408FAC	LowerCase	void(char *s,char **result)	library
+UBFunkeys_v5	00409150	AnsiCompareText	int(char *a,char *b)	library
+UBFunkeys_v5	004092E4	Trim	void(char *s,char **result)	library
+UBFunkeys_v5	00409334	WideTrim	void(wchar16 *s,wchar16 **result)	library
+UBFunkeys_v5	00409634	IntToStr	void(int value,char **result)	library
+UBFunkeys_v5	0040982C	IntToHex	void(int value,int digits,char **result)	library
+UBFunkeys_v5	00409854	StrToInt	int(char *s)	library
+UBFunkeys_v5	00409A9C	FileOpen	int(char *name,int mode)	library
+UBFunkeys_v5	00409B20	FileWrite	int(int handle,void *data,int count)	library
+UBFunkeys_v5	00409BB0	FileClose	void(int handle)	library
+UBFunkeys_v5	00409BB8	FileAge	int(char *name)	library
+UBFunkeys_v5	00409C20	FileExists	char(char *name)	library
+UBFunkeys_v5	00409C30	DirectoryExists	char(char *name)	library
+UBFunkeys_v5	00409C54	FileSetReadOnly	char(char *name,char readonly)	library
+UBFunkeys_v5	00409D00	FindFirst	int(char *path,int attr,void *rec)	library
+UBFunkeys_v5	00409D50	FindNext	int(void *rec)	library
+UBFunkeys_v5	00409D74	FindClose	void(void *rec)	library
+UBFunkeys_v5	00409D90	DeleteFile	char(char *name)	library
+UBFunkeys_v5	00409DA8	RenameFile	char(char *old,char *name)	library
+UBFunkeys_v5	00409E4C	ExtractFilePath	void(char *name,char **result)	library
+UBFunkeys_v5	00409E80	ExtractFileName	void(char *name,char **result)	library
+UBFunkeys_v5	00409FB0	CreateDir	char(char *name)	library
+UBFunkeys_v5	0040A07C	StrPCopy	char *(char *to,char *from)	library
+UBFunkeys_v5	0040A6C0	Format	void(char *format,void *args,int high,char **result)	library
+UBFunkeys_v5	0040F7D0	StringReplace	void(char *s,char *old,char *new,char **result,int flags)	library
+UBFunkeys_v5	00411B6C	VarClear	void(void *v)	library
+UBFunkeys_v5	00412760	VarToInteger	int(void *v)	library
+UBFunkeys_v5	004150A4	VarToLStr	void(char **to,void *v)	library
+UBFunkeys_v5	004157CC	VarToWStr	void(wchar16 **to,void *v)	library
+UBFunkeys_v5	00415F78	VarFromInt	void(void *v,int value,char range)	library
+UBFunkeys_v5	0041619C	VarFromWStr	void(void *v,wchar16 *s)	library
+UBFunkeys_v5	0041622C	VarFromLStr	void(void *v,char *s)	library
+UBFunkeys_v5	0041627C	VarFromPStr	void(void *v,char *shortstring)	library
+UBFunkeys_v5	004184EC	VarAdd	void(void *a,void *b)	library
+UBFunkeys_v5	004184F8	VarCmpEQ	char(void *a,void *b)	library
+UBFunkeys_v5	0041C304	TList_Add	int(void *self,void *item)	library
+UBFunkeys_v5	0041C4B0	TList_Get	void *(void *self,int index)	library
+UBFunkeys_v5	0041F494	TStream_ReadBuffer	void(void *self,void *to,int count)	library
+UBFunkeys_v5	0041F4CC	TStream_WriteBuffer	void(void *self,void *from,int count)	library
+UBFunkeys_v5	0041F71C	TFileStream_Create	void *(void *cls,char alloc,char *name,unsigned short mode)	library
+UBFunkeys_v5	0041F9C8	TMemoryStream_LoadFromFile	void(void *self,char *name)	library
+UBFunkeys_v5	00423360	TThread_Create	void *(void *cls,char alloc,char suspended)	library
+UBFunkeys_v5	004236C8	TThread_Resume	void(void *self)	library
+UBFunkeys_v5	004236F0	TThread_Terminate	void(void *self)	library
+UBFunkeys_v5	00432608	ShowMessage	void(char *text)	library
+UBFunkeys_v5	00433610	TTimer_SetEnabled	void(void *self,char enabled)	library
+UBFunkeys_v5	00433620	TTimer_SetInterval	void(void *self,int ms)	library
+UBFunkeys_v5	0043DF04	TControl_SetLeft	void(void *self,int v)	library
+UBFunkeys_v5	0043DF28	TControl_SetTop	void(void *self,int v)	library
+UBFunkeys_v5	0043DF50	TControl_SetWidth	void(void *self,int v)	library
+UBFunkeys_v5	0043DF74	TControl_SetHeight	void(void *self,int v)	library
+UBFunkeys_v5	0043E198	TControl_GetClientWidth	int(void *self)	library
+UBFunkeys_v5	0043E1DC	TControl_GetClientHeight	int(void *self)	library
+UBFunkeys_v5	0043E6A4	TControl_SetVisible	void(void *self,char visible)	library
+UBFunkeys_v5	00444FA4	TWinControl_GetHandle	int(void *self)	library
+UBFunkeys_v5	0045E1A4	TApplication_Terminate	void(void *self)	library
+UBFunkeys_v5	0045E6C8	TApplication_GetExeName	void(void *self,char **result)	library
+UBFunkeys_v5	0045FAD0	CreateGuidString	void(void *self,char **result)	library
+UBFunkeys_v5	00467D9C	TFlash_Play	void(void *self)	library
+UBFunkeys_v5	00467E3C	TFlash_SetVariable	void(void *self,wchar16 *name,wchar16 *value)	library
+UBFunkeys_v5	00467EA4	TFlash_LoadMovie	void(void *self,int layer,wchar16 *url)	library
+UBFunkeys_v5	00467F18	TFlash_CallFunction	void(void *self,wchar16 *request,wchar16 **result)	library
+UBFunkeys_v5	00472864	FormatXMLData	void(wchar16 *xml,wchar16 **result)	library
+UBFunkeys_v5	004729E4	LoadXMLData	void(wchar16 *xml,void **result)	library
+UBFunkeys_v5	00472A1C	LoadXMLDataA	void(char *xml,void **result)	library
+UBFunkeys_v5	00472A54	NewXMLDocument	void(wchar16 *version,void **result)	library
+UBFunkeys_v5	0047C104	TWideStrings_LoadFromStream	void(void *self,void *stream)	library
+UBFunkeys_v5	0047C4C4	TWideStrings_SaveToStream	void(void *self,void *stream,int encoding)	library
+UBFunkeys_v5	00483418	TLogger_Create	void *(void *cls,char alloc,char *file)	ours
+UBFunkeys_v5	004835E0	TLogger_Write	void(void *self,wchar16 *text)	ours
+UBFunkeys_v5	004837D4	TLogger_Flush	void(void *self)	ours
+UBFunkeys_v5	004838D8	TLogger_Timer	void(void *self)	ours
+UBFunkeys_v5	00483E08	InitEncryptBF	void(void *key,void *context)	library
+UBFunkeys_v5	00483EE4	EncryptBF	void(void *context,void *block,char encrypt)	library
+UBFunkeys_v5	0048508C	BFEncryptStream	void(void *in,void *out,void *key,char encrypt)	library
+UBFunkeys_v5	00486280	TLbSymmetricCipher_SetKey	void(void *self,void *key)	library
+UBFunkeys_v5	00486304	TLbMD5_Create	void *(void *cls,char alloc,void *owner)	library
+UBFunkeys_v5	00486364	TLbMD5_GetDigest	void(void *self,void *digest)	library
+UBFunkeys_v5	004864EC	TCrypt_Create	void *(void *cls,char alloc)	library
+UBFunkeys_v5	00486670	TCrypt_LoadFromFile	char(void *self,wchar16 *file,wchar16 **text)	library
+UBFunkeys_v5	0048685C	TCrypt_SaveToFile	char(void *self,wchar16 *file,wchar16 *text)	library
+UBFunkeys_v5	004869A0	UpdateCrc32	void(void *data,int count,unsigned int *crc)	ours
+UBFunkeys_v5	004869D4	FileCrc32	char(char *file,unsigned int *crc)	ours
+UBFunkeys_v5	00486B50	XxteaEncrypt	void(void *words,void *key)	ours
+UBFunkeys_v5	00486CB4	XxteaDecrypt	void(void *words,void *key)	ours
+UBFunkeys_v5	00486DB0	TextToWords	void(char *text,void **words)	ours
+UBFunkeys_v5	00486EC4	WordsToText	void(char **text,void *words)	ours
+UBFunkeys_v5	00486F80	ReadWords	char(char *file,void **words,char *first)	ours
+UBFunkeys_v5	0048716C	WriteWords	char(char *file,void **words,char first)	ours
+UBFunkeys_v5	0048734C	SaveEncrypted	void(char **text,char *file)	ours
+UBFunkeys_v5	00487444	LoadEncrypted	char(char **text,char *file)	ours
+UBFunkeys_v5	004875A8	TCommandParser_Execute	void(void *self,void *commands,void *answer)	ours
+UBFunkeys_v5	0048772C	TCommandParser_Run	void(void *self,char *name,void *answer,void *command)	ours
+UBFunkeys_v5	004877D0	TCommandParser_SetResult	void(void *self,wchar16 *result,wchar16 *reason,void *command,void *answer)	ours
+UBFunkeys_v5	004879A0	DebugLog	void(wchar16 *text,char kind,char source)	ours
+UBFunkeys_v5	0049944C	TSettings_Create	void *(void *cls,char alloc)	ours
+UBFunkeys_v5	0049959C	TSettings_Load	void(void *self)	ours
+UBFunkeys_v5	004B5970	TIEWindow_Open	void(void *self,char *id,char *url)	ours
+UBFunkeys_v5	004B6528	TFlashAS3_Create	void *(void *cls,char alloc)	ours
+UBFunkeys_v5	004B6608	TFlashAS3_WaitTimer	void(void *self)	ours
+UBFunkeys_v5	004B66CC	TFlashAS3_Load	void(void *self,int id,char *path)	ours
+UBFunkeys_v5	004B6AB8	TFlashAS3_Close	void(void *self,int id,int show)	ours
+UBFunkeys_v5	004B6CA0	TFlashAS3_Transit	void(void *self,int from,int to,wchar16 *xml)	ours
+UBFunkeys_v5	004B6DB8	TFlashAS3_SetCurrentId	void(void *self,int id)	ours
+UBFunkeys_v5	004B6E50	TFlashAS3_IndexOf	int(void *self,int id)	ours
+UBFunkeys_v5	004B6E88	TFlashAS3_SendToMain	void(void *self,wchar16 *commands)	ours
+UBFunkeys_v5	004B6FD0	TFlashAS3_SendTo	void(void *self,int id,wchar16 *arguments)	ours
+UBFunkeys_v5	004B72A8	TFlashAS3_ReportLoaded	void(void *self,int id,char *path,char *error,int code)	ours
+UBFunkeys_v5	004B74AC	TFlashAS3_FlashCall	void(void *self,wchar16 *request)	ours
+UBFunkeys_v5	004B7A94	TFlashAS3_FSCommand	void(void *self,wchar16 *packet)	ours
+UBFunkeys_v5	004B7FD8	TFlashAS3_OnFlashCall	void(void *self)	ours
+UBFunkeys_v5	004B80E4	TFlashAS3_OnFSCommand	void(void *self)	ours
+UBFunkeys_v5	004B8218	TFlashAS3_Show	void(void *self,int number)	ours
+UBFunkeys_v5	004B8290	TFlashAS3_Error	void(void *self,wchar16 *text)	ours
+UBFunkeys_v5	004B83A8	TNetManagerThread_Create		ours
+UBFunkeys_v5	004B84EC	TNetManagerThread_TimeOut	void(void *self)	ours
+UBFunkeys_v5	004B8E9C	TNetManagerThread_Request		ours
+UBFunkeys_v5	004BB150	TLoadUpdate_Create		ours
+UBFunkeys_v5	004BB390	TLoadUpdate_CheckLoaded	void(void *self)	ours
+UBFunkeys_v5	004BB850	TLoadUpdate_SaveLoaded	void(void *self)	ours
+UBFunkeys_v5	004BBB18	TLoadUpdate_Download	char(void *self)	ours
+UBFunkeys_v5	004BC4EC	TLoadUpdate_ReportProgress	void(void *self)	ours
+UBFunkeys_v5	004BC6FC	TLoadUpdate_Finish	void(void *self)	ours
+UBFunkeys_v5	004BC90C	TUpdateList_Create		ours
+UBFunkeys_v5	004BCA9C	TUpdateList_Reset	void(void *self)	ours
+UBFunkeys_v5	004BCAA4	TUpdateList_GetCount	int(void *self)	ours
+UBFunkeys_v5	004BCAAC	TUpdateList_Add	void(void *self,void *item)	ours
+UBFunkeys_v5	004BCAB8	TUpdateList_GetItem	void *(void *self,int index)	ours
+UBFunkeys_v5	004BCACC	TUpdateList_Clear	void(void *self)	ours
+UBFunkeys_v5	004BCAFC	TUpdateList_DisposeItem	void(void *self,int index)	ours
+UBFunkeys_v5	004BCBE8	TCheckUpdate_Create		ours
+UBFunkeys_v5	004BD29C	TCheckUpdate_CompareFile		ours
+UBFunkeys_v5	004BD710	TCheckUpdate_CompareFiles	char(void *self)	ours
+UBFunkeys_v5	004BE008	TCheckUpdate_FullCheck	void(void *self)	ours
+UBFunkeys_v5	004BE2F8	TCheckUpdate_CompareVersions	char(void *self)	ours
+UBFunkeys_v5	004BE960	TCheckUpdate_FastCheck	void(void *self)	ours
+UBFunkeys_v5	004BF0E8	TCheckUpdate_ReportProgress	void(void *self)	ours
+UBFunkeys_v5	004BF284	TCheckUpdate_Finish	void(void *self)	ours
+UBFunkeys_v5	004BF3A8	DownloadFile		ours
+UBFunkeys_v5	004BF928	SendUpdateAnswer	void(wchar16 *name,int result,wchar16 *reason,wchar16 *more)	ours
+UBFunkeys_v5	004BFB04	IsOnline	char(void)	ours
+UBFunkeys_v5	004BFB1C	NewGuid	void(char **result)	ours
+UBFunkeys_v5	004BFB44	ReplaceFirst	char(wchar16 **text,wchar16 *old,wchar16 *new)	ours
+UBFunkeys_v5	004BFCB0	FormatPercent	void(unsigned int value,unsigned int total,char digits,char **text,char separator)	ours
+UBFunkeys_v5	004BFE64	DeleteFileForSure	char(char *file)	ours
+UBFunkeys_v5	004BFEFC	CopyFile	char(char *source,char *target,char fail_if_exists)	ours
+UBFunkeys_v5	004C0020	GetOs	int(void)	ours
+UBFunkeys_v5	004C00B8	OsName	void(char *os,char **result)	ours
+UBFunkeys_v5	004C0218	IsAdministrator	char(void)	ours
+UBFunkeys_v5	004C0300	UrlEncode	void(char *s,char **result)	ours
+UBFunkeys_v5	004C04FC	SaveBase64File	char(char *data,char *file)	ours
+UBFunkeys_v5	004C0688	LoadBase64File	char(char *file,char **data)	ours
+UBFunkeys_v5	004C081C	Base64Encode	void(char *s,char **result)	ours
+UBFunkeys_v5	004C0960	Base64ForUrl	void(char *s,char **result)	ours
+UBFunkeys_v5	004C09DC	OpenTag	void(void *node,char open,char *attribute,wchar16 **result,wchar16 *value)	ours
+UBFunkeys_v5	004C0C5C	CloseTag	void(void *node,char always,wchar16 **result)	ours
+UBFunkeys_v5	004C0CFC	CDataElement	void(void *node,wchar16 **result)	ours
+UBFunkeys_v5	004C11CC	HasNeededFiles	char(void)	ours
+UBFunkeys_v5	004C123C	InstallFolder	void(char *folder)	ours
+UBFunkeys_v5	004C1524	InstallUpdate	void(void)	ours
+UBFunkeys_v5	004C1A28	DeleteFolder	char(char *folder,char files,char raise)	ours
+UBFunkeys_v5	004C1C30	MakeFolders	void(char *base,char *path)	ours
+UBFunkeys_v5	004C1D50	IsOnlyInstance	char(void)	ours
+UBFunkeys_v5	004C1D90	HasFlashPlayer	char(void)	ours
+UBFunkeys_v5	004C1E4C	PrepareStart	char(void)	ours
+UBFunkeys_v5	004C2240	GetFilesBuild	void(char **result)	ours
+UBFunkeys_v5	004C2438	GetExeVersion		ours
+UBFunkeys_v5	004C256C	GetExeBuild	int(void)	ours
+UBFunkeys_v5	004C2794	TDataProcessing_Create	void *(void *cls,char alloc)	ours
+UBFunkeys_v5	004C288C	TDataProcessing_RequestUpdate	void(void *self,int which,wchar16 *kind)	ours
+UBFunkeys_v5	004C2C58	TDataProcessing_UpdateTimer	void(void *self)	ours
+UBFunkeys_v5	004C3FC4	TDataProcessing_DataFile	void(void *self,wchar16 *name,wchar16 *section,wchar16 **result)	ours
+UBFunkeys_v5	004C4B20	TFlashManager_Create	void *(void *cls,char alloc,void *flash)	ours
+UBFunkeys_v5	004C4D10	TFlashManager_LoadMain	void(void *self)	ours
+UBFunkeys_v5	004C4D98	TFlashManager_Receive	void(void *self,wchar16 *packet)	ours
+UBFunkeys_v5	004C5860	TFlashManager_LoadMovie	void(void *self,wchar16 *file)	ours
+UBFunkeys_v5	004C58C4	TFlashManager_SendEarly	void(void *self)	ours
+UBFunkeys_v5	004C58EC	TFlashManager_AnswerTimer	void(void *self)	ours
+UBFunkeys_v5	004C58F4	TFlashManager_Ready	void(void *self)	ours
+UBFunkeys_v5	004C5914	TFlashManager_SendTimer	void(void *self)	ours
+UBFunkeys_v5	004C592C	TFlashManager_Send	void(void *self,wchar16 *text)	ours
+UBFunkeys_v5	004C5988	TFlashManager_SendNext	void(void *self)	ours
+UBFunkeys_v5	004C631C	TMainForm_StartMegaByte	void(void *self)	ours
+UBFunkeys_v5	004C6460	TMainForm_StopMegaByte	void(void *self)	ours
+UBFunkeys_v5	004C6680	TMainForm_ReadConfig	void(void *self)	ours
+UBFunkeys_v5	004C6BF4	StartUpdater	void(void)	ours
+UBFunkeys_v5	004C6DDC	TMainForm_FullScreen	void(void *self)	ours
+UBFunkeys_v5	004C6EC8	TMainForm_Windowed	void(void *self)	ours
+UBFunkeys_v5	004C6F88	TMainForm_SaveDisplayMode	void(void *self)	ours
+UBFunkeys_v5	004C7058	TMainForm_Quit	void(void *self)	ours
+UBFunkeys_v5	004C70CC	TMainForm_Restart	void(void *self)	ours
+UBFunkeys_v5	004C70D4	TMainForm_OpenUrl	void(void *self,char *id,int width,wchar16 *url,int height)	ours

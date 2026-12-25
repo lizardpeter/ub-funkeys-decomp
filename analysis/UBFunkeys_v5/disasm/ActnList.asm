@@ -1304,3 +1304,43 @@ LAB_0044b112:
   0044B150  5E                   POP ESI
   0044B151  5B                   POP EBX
   0044B152  C3                   RET
+
+; 0044B154  FUN_0044b154
+  0044B154  53                   PUSH EBX
+  0044B155  56                   PUSH ESI
+  0044B156  57                   PUSH EDI
+  0044B157  55                   PUSH EBP
+  0044B158  51                   PUSH ECX
+  0044B159  8BEA                 MOV EBP,EDX
+  0044B15B  8BF8                 MOV EDI,EAX
+  0044B15D  C70424FFFFFFFF       MOV dword ptr [ESP],0xffffffff
+  0044B164  8BC7                 MOV EAX,EDI
+  0044B166  8B10                 MOV EDX,dword ptr [EAX]
+  0044B168  FF5214               CALL dword ptr [EDX + 0x14]
+  0044B16B  8BF0                 MOV ESI,EAX
+  0044B16D  4E                   DEC ESI
+  0044B16E  85F6                 TEST ESI,ESI
+  0044B170  7C1A                 JL 0x0044b18c
+  0044B172  46                   INC ESI
+  0044B173  33DB                 XOR EBX,EBX
+LAB_0044b175:
+  0044B175  8BD3                 MOV EDX,EBX
+  0044B177  8BC7                 MOV EAX,EDI
+  0044B179  8B08                 MOV ECX,dword ptr [EAX]
+  0044B17B  FF5118               CALL dword ptr [ECX + 0x18]
+  0044B17E  663BE8               CMP BP,AX
+  0044B181  7505                 JNZ 0x0044b188
+  0044B183  891C24               MOV dword ptr [ESP],EBX
+  0044B186  EB04                 JMP 0x0044b18c
+LAB_0044b188:
+  0044B188  43                   INC EBX
+  0044B189  4E                   DEC ESI
+  0044B18A  75E9                 JNZ 0x0044b175
+LAB_0044b18c:
+  0044B18C  8B0424               MOV EAX,dword ptr [ESP]
+  0044B18F  5A                   POP EDX
+  0044B190  5D                   POP EBP
+  0044B191  5F                   POP EDI
+  0044B192  5E                   POP ESI
+  0044B193  5B                   POP EBX
+  0044B194  C3                   RET

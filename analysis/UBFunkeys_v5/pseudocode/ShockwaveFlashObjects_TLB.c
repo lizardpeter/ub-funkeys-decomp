@@ -12,3 +12,231 @@ void TShockwaveFlash_virtual_D0(int param_1)
   return;
 }
 
+
+// 00467CD8  FUN_00467cd8
+
+void FUN_00467cd8(void)
+
+{
+  int *extraout_ECX;
+  undefined4 *in_FS_OFFSET;
+  int in_stack_00000004;
+  undefined4 uStack_24;
+  undefined1 *puStack_20;
+  undefined1 *puStack_1c;
+  _union_2683 local_18;
+  undefined4 local_8;
+  
+  puStack_1c = (undefined1 *)((int)register0x00000010 + -4);
+  local_8 = (int *)0x0;
+  local_18._12_4_ = 0;
+  local_18._8_4_ = 0;
+  local_18.decVal.Hi32 = 0;
+  local_18._0_4_ = 0;
+  puStack_20 = &LAB_00467d3f;
+  uStack_24 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_24;
+  FUN_00463944(*(int **)(in_stack_00000004 + -4),(VARIANTARG *)&local_18.n2);
+  FUN_00415da4((void **)&local_8,(VARIANTARG *)&local_18.n2,extraout_ECX);
+  FUN_004066e0((int *)(*(int *)(in_stack_00000004 + -4) + 0x288),local_8);
+  *in_FS_OFFSET = uStack_24;
+  puStack_1c = &LAB_00467d46;
+  puStack_20 = (undefined1 *)0x467d36;
+  VarClear(&local_18);
+  puStack_20 = (undefined1 *)0x467d3e;
+  IntfClear((void **)&local_8);
+  return;
+}
+
+
+// 00467D5C  FUN_00467d5c
+
+void FUN_00467d5c(int param_1)
+
+{
+  if (*(int *)(param_1 + 0x288) == 0) {
+    FUN_00467cd8();
+  }
+  return;
+}
+
+
+// 00467D7C  FUN_00467d7c
+
+void FUN_00467d7c(int param_1,void **param_2)
+
+{
+  FUN_00467d5c(param_1);
+  IntfCopy(param_2,*(void **)(param_1 + 0x288));
+  return;
+}
+
+
+// 00467D9C  TFlash_Play
+
+void TFlash_Play(void *self)
+
+{
+  int *piVar1;
+  int iVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_18;
+  undefined1 *puStack_14;
+  undefined1 *puStack_10;
+  undefined4 local_8;
+  
+  puStack_10 = (undefined1 *)((int)register0x00000010 + -4);
+  local_8 = (int *)0x0;
+  puStack_14 = &LAB_00467de0;
+  uStack_18 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_18;
+  FUN_00467d7c((int)self,(void **)&local_8);
+  piVar1 = local_8;
+  iVar2 = (**(code **)(*local_8 + 0x70))();
+  FUN_004067ac(iVar2);
+  *in_FS_OFFSET = piVar1;
+  puStack_14 = &LAB_00467de7;
+  uStack_18 = 0x467ddf;
+  IntfClear((void **)&local_8);
+  return;
+}
+
+
+// 00467DEC  FUN_00467dec
+
+void FUN_00467dec(int param_1)
+
+{
+  int *piVar1;
+  int iVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_18;
+  undefined1 *puStack_14;
+  undefined1 *puStack_10;
+  undefined4 local_8;
+  
+  puStack_10 = (undefined1 *)((int)register0x00000010 + -4);
+  local_8 = (int *)0x0;
+  puStack_14 = &LAB_00467e30;
+  uStack_18 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_18;
+  FUN_00467d7c(param_1,(void **)&local_8);
+  piVar1 = local_8;
+  iVar2 = (**(code **)(*local_8 + 0x74))();
+  FUN_004067ac(iVar2);
+  *in_FS_OFFSET = piVar1;
+  puStack_14 = &LAB_00467e37;
+  uStack_18 = 0x467e2f;
+  IntfClear((void **)&local_8);
+  return;
+}
+
+
+// 00467E3C  TFlash_SetVariable
+
+void TFlash_SetVariable(void *self,wchar16 *name,wchar16 *value)
+
+{
+  int *piVar1;
+  int iVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_24;
+  undefined1 *puStack_20;
+  undefined1 *puStack_1c;
+  int *local_c;
+  undefined4 local_8;
+  
+  puStack_1c = (undefined1 *)((int)register0x00000010 + -4);
+  local_c = (int *)0x0;
+  puStack_20 = &LAB_00467e95;
+  uStack_24 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_24;
+  local_8 = value;
+  FUN_00467d7c((int)self,&local_c);
+  piVar1 = local_c;
+  iVar2 = (**(code **)(*local_c + 0x104))();
+  FUN_004067ac(iVar2);
+  *in_FS_OFFSET = piVar1;
+  IntfClear(&local_c);
+  return;
+}
+
+
+// 00467EA4  TFlash_LoadMovie
+
+void TFlash_LoadMovie(void *self,int layer,wchar16 *url)
+
+{
+  int *piVar1;
+  int iVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_30;
+  undefined1 *puStack_2c;
+  undefined1 *puStack_28;
+  int *local_18;
+  undefined8 local_14;
+  undefined8 local_c;
+  
+  puStack_28 = (undefined1 *)((int)register0x00000010 + -4);
+  local_18 = (int *)0x0;
+  puStack_2c = &LAB_00467f04;
+  uStack_30 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_30;
+  FUN_00467d7c((int)self,&local_18);
+  piVar1 = local_18;
+  iVar2 = (**(code **)(*local_18 + 0x124))();
+  FUN_004067ac(iVar2);
+  local_c = local_14;
+  *in_FS_OFFSET = piVar1;
+  IntfClear(&local_18);
+  return;
+}
+
+
+// 00467F18  TFlash_CallFunction
+
+void TFlash_CallFunction(void *self,wchar16 *request,wchar16 **result)
+
+{
+  int *piVar1;
+  int iVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_20;
+  undefined1 *puStack_1c;
+  undefined1 *puStack_18;
+  undefined4 local_8;
+  
+  puStack_18 = (undefined1 *)((int)register0x00000010 + -4);
+  local_8 = (int *)0x0;
+  puStack_1c = &LAB_00467f6e;
+  uStack_20 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_20;
+  WStrClr(result);
+  FUN_00467d7c((int)self,(void **)&local_8);
+  piVar1 = local_8;
+  iVar2 = (**(code **)(*local_8 + 0x174))();
+  FUN_004067ac(iVar2);
+  *in_FS_OFFSET = piVar1;
+  IntfClear((void **)&local_8);
+  return;
+}
+
+
+// 00467F7C  FUN_00467f7c
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00467f7c(void)
+
+{
+  undefined4 uVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined1 auStack_10 [12];
+  
+  uVar1 = *in_FS_OFFSET;
+  *in_FS_OFFSET = auStack_10;
+  _DAT_004cdc5c = _DAT_004cdc5c + 1;
+  *in_FS_OFFSET = uVar1;
+  return;
+}
+

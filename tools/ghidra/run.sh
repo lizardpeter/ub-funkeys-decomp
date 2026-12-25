@@ -13,9 +13,12 @@ rm -rf "$work"; mkdir -p "$work/proj" "$work/raw"
 # Ghidra 12 names the default MAXMEM_DEFAULT; PrepAnalysis.java aborts if the heap is still small
 sed -i -E "s/^#?MAXMEM(_DEFAULT)?=.*/MAXMEM\1=$heap/" "$GHIDRA/support/analyzeHeadless"
 "$GHIDRA/support/analyzeHeadless" "$work/proj" funkeys -import "$exe" \
-  -scriptPath tools/ghidra -preScript PrepAnalysis.java -preScript ApplyDelphi.java "analysis/$build/delphi" -postScript ExportAll.java "$work/raw" \
+  -scriptPath tools/ghidra -preScript PrepAnalysis.java -preScript FixLocals.java \
+  -preScript ApplyDelphi.java "analysis/$build/delphi" records/names.tsv "$build" -postScript ExportAll.java "$work/raw" \
   -analysisTimeoutPerFile 3000 -log "$work/raw/analyze.log" -scriptlog "$work/raw/analyze-scripts.log" >"$work/analyze.out" 2>&1 \
   || { tail -50 "$work/analyze.out"; exit 1; }
+# Ghidra carries on after a failed script
+! grep -A3 "REPORT SCRIPT ERROR" "$work/raw/analyze.log" || exit 1
 test -s "$work/raw/functions.tsv" || { tail -50 "$work/analyze.out"; echo "Ghidra produced no export"; exit 1; }
 "$GHIDRA/support/analyzeHeadless" "$work/proj" funkeys -process "$(basename "$exe")" -noanalysis -readOnly \
   -scriptPath tools/ghidra -postScript Decompile.java "$work/raw/decomp-0.jsonl" 0 1 90 \

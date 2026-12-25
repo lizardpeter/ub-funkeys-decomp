@@ -6,9 +6,9 @@
 <raw-dir> holds what ExportAll.java and Decompile.java wrote:
   functions.tsv callgraph.tsv symbols.tsv strings.tsv types.h disasm.jsonl decomp-*.jsonl
 
-Pseudocode and disassembly are grouped by original unit, from analysis/<build>/delphi/functions.tsv. A function without
-a name of its own joins a unit when its nearest named neighbours on both sides are in that unit (the linker keeps units
-together). The rest are grouped by 64 KB address block.
+Pseudocode and disassembly are grouped by original unit: from analysis/<build>/delphi/unit_ends.tsv, with names from there
+and from records/units.tsv. Without unit ends (C++Builder), a function joins a unit when its nearest named neighbours on
+both sides are in that unit (the linker keeps units together). The rest are grouped by 64 KB address block.
 
 Generated output only: never hand-edit what this writes.
 """
@@ -36,8 +36,16 @@ def safe(part: str) -> str:
     return re.sub(r"[^A-Za-z0-9._+\-/ ]", "_", part).strip("/ ") or "_unnamed"
 
 
-def units_of(vas, names):
-    """Unit per address: known ones, and gaps enclosed by the same unit."""
+def units_of(vas, names, ends):
+    """Unit per address: from the ends of the units where known, else known ones and gaps enclosed by the same unit."""
+    if ends:
+        out, i = {}, 0
+        for va in sorted(vas):
+            while i < len(ends) and va > ends[i][0]:
+                i += 1
+            if i < len(ends) and ends[i][1]:
+                out[va] = ends[i][1]
+        return out
     out, last, gap = {}, None, []
     for va in sorted(vas):
         unit = names.get(va, {}).get("unit")
@@ -79,7 +87,9 @@ def main():
 
     groups = defaultdict(list)
     joined = []
-    units = units_of([g["va"] for g in ghidra], names)
+    ours = {r["end"]: r["unit"] for r in read_tsv(ROOT / "records" / "units.tsv") if r["build"] == build}
+    ends = [(r["end"], r["unit"] or ours.get(r["end"], "")) for r in read_tsv(out / "delphi" / "unit_ends.tsv")]
+    units = units_of([g["va"] for g in ghidra], names, ends)
     for g in ghidra:
         va = g["va"]
         unit = units.get(va, "")

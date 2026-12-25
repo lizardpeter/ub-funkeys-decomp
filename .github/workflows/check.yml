@@ -41,6 +41,7 @@ jobs:
           key: discs-${{ hashFiles('target.toml') }}
       - run: python3 tools/fetch_originals.py
       - run: python3 tests/native/test_crypt.py
+      - run: python3 tests/native/test_program.py
       - run: |
           curl -sSfL -o /tmp/ffdec.zip "$FFDEC_URL"
           echo "$FFDEC_SHA256  /tmp/ffdec.zip" | sha256sum -c

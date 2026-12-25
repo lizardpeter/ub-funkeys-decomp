@@ -5,149 +5,128 @@
 void TMainForm_FormCreate(int *param_1)
 
 {
-  uint uVar1;
-  int *piVar2;
-  int iVar3;
-  undefined4 extraout_ECX;
-  undefined4 extraout_ECX_00;
-  undefined4 extraout_ECX_01;
-  undefined4 extraout_EDX;
-  LPCWSTR unaff_EBX;
-  LPCSTR unaff_ESI;
+  int iVar1;
+  void *pvVar2;
+  int *piVar3;
   undefined4 *in_FS_OFFSET;
-  undefined4 local_34;
-  LPCWSTR in_stack_ffffffd0;
   char *pcVar4;
-  undefined4 *in_stack_ffffffd4;
-  LPCSTR in_stack_ffffffd8;
-  LPCWSTR pWVar5;
-  undefined4 local_20;
-  LPCWSTR local_1c;
-  undefined4 *local_18;
-  undefined4 local_c;
-  undefined4 *local_8;
+  undefined4 uStack_48;
+  undefined1 *puStack_44;
+  undefined1 *puStack_40;
+  char *local_34;
+  wchar16 *local_30;
+  char *local_2c;
+  char *local_28;
+  wchar16 *local_24;
+  char *local_20;
+  wchar16 *local_1c;
+  char *local_18;
+  char *local_14;
+  wchar16 *local_10;
+  char *local_c;
+  undefined4 local_8;
   
-  local_18 = (undefined4 *)((int)register0x00000010 + -4);
-  iVar3 = 6;
-  do {
-    local_8 = (undefined4 *)0x0;
-    iVar3 = iVar3 + -1;
-  } while (iVar3 != 0);
-  local_1c = L"\xede9\xf3df\xebff庡譛工Ã\xffff\xffff\x03";
-  local_20 = (LPCSTR)*in_FS_OFFSET;
-  *in_FS_OFFSET = &local_20;
+  puStack_40 = (undefined1 *)((int)register0x00000010 + -4);
+  puStack_44 = &LAB_004c60c6;
+  uStack_48 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_48;
   FUN_004575ac(param_1,800);
   FUN_004575dc(param_1,600);
-  uVar1 = FUN_004c256c();
-  *(uint *)PTR_DAT_004cc144 = uVar1;
-  FUN_004c2240(&local_c);
-  FUN_0040488c((int *)PTR_DAT_004cc048,local_c);
+  iVar1 = GetExeBuild();
+  *(int *)PTR_DAT_004cc144 = iVar1;
+  GetFilesBuild(&local_c);
+  LStrAsg((char **)PTR_DAT_004cc048,local_c);
   if (*PTR_DAT_004cc474 == '\0') {
-    FUN_004048d0((int *)&local_8,0x4c60e8);
+    LStrLAsg((char **)&local_8,"No");
   }
   else {
-    FUN_004048d0((int *)&local_8,0x4c60dc);
+    LStrLAsg((char **)&local_8,"Yes");
   }
-  FUN_00409634(*(uint *)PTR_DAT_004cc144,(int *)&local_18);
-  FUN_00404b44((int *)((int)register0x00000010 + -0x14),(undefined4 *)"Application Build: ",local_18
-              );
-  FUN_004050d4((BSTR)((int)register0x00000010 + -0x10),unaff_ESI);
-  FUN_004879a0(unaff_EBX,0,0);
-  FUN_00404b44(&local_20,(undefined4 *)"Files Build: ",*(undefined4 **)PTR_DAT_004cc048);
-  FUN_004050d4((BSTR)&local_1c,local_20);
-  FUN_004879a0(local_1c,0,0);
-  FUN_004c00b8(PTR_DAT_004cc2d8,(int *)((int)register0x00000010 + -0x2c));
-  FUN_00404b44((int *)((int)register0x00000010 + -0x28),(undefined4 *)"Your OS System: ",
-               in_stack_ffffffd4);
-  pWVar5 = 
-  L"䖋㏠㏉\xe8d2᪅￼䖍诐ﱍ䒺䱡\xe800\xec19\xfff3喋跐푅黨\xf3f1诿푅줳툳廨ﰚ\xe8ff鮽\xffff쎋㋨\a눀ꄁ錤I\xf2e8ﴴ觿ಃ\x03㌀觀ﲃ\x02謀ಃ\x03謀၀桐慬L肹䱡눀ꄁ졌K蓨ｩ觿҃\x03謀ಃ\x03謀ᑀ桐憐L꒹䱡눀ꄁ졌K廨ｩ觿ࢃ\x03㌀닉ꄁ璈F˨琉诿觰ⲳ\x03謀ᐕ䳢謀识（桑Ʋ莋̬"
-  ;
-  FUN_004050d4((BSTR)((int)register0x00000010 + -0x24),in_stack_ffffffd8);
-  FUN_004879a0(pWVar5,0,0);
-  FUN_00404b44(&local_34,(undefined4 *)"Is running as Administrator: ",local_8);
-  FUN_004050d4((BSTR)((int)register0x00000010 + -0x30),local_34);
-  FUN_004879a0(in_stack_ffffffd0,0,0);
-  FUN_004bfb04();
-  FUN_004c6680((int)param_1);
-  piVar2 = FUN_0049944c((int *)&VMT_TSettings,'\x01',extraout_ECX);
-  param_1[0xc3] = (int)piVar2;
+  IntToStr(*(int *)PTR_DAT_004cc144,&local_18);
+  LStrCat3(&local_14,"Application Build: ",local_18);
+  WStrFromLStr(&local_10,local_14);
+  DebugLog(local_10,'\0','\0');
+  LStrCat3(&local_20,"Files Build: ",*(char **)PTR_DAT_004cc048);
+  WStrFromLStr(&local_1c,local_20);
+  DebugLog(local_1c,'\0','\0');
+  OsName(PTR_DAT_004cc2d8,&local_2c);
+  LStrCat3(&local_28,"Your OS System: ",local_2c);
+  WStrFromLStr(&local_24,local_28);
+  DebugLog(local_24,'\0','\0');
+  LStrCat3(&local_34,"Is running as Administrator: ",local_8);
+  WStrFromLStr(&local_30,local_34);
+  DebugLog(local_30,'\0','\0');
+  IsOnline();
+  TMainForm_ReadConfig(param_1);
+  pvVar2 = TSettings_Create(&VMT_TSettings,'\x01');
+  param_1[0xc3] = (int)pvVar2;
   param_1[0xbf] = 0;
-  iVar3 = FUN_004bc90c((int *)&VMT_TUpdateList,'\x01',(undefined4 *)"update",
-                       (undefined4 *)"Store.xml",*(undefined4 **)(param_1[0xc3] + 0x10));
-  param_1[0xc1] = iVar3;
+  iVar1 = TUpdateList_Create(&VMT_TUpdateList,'\x01',"update","Store.xml",
+                             *(char **)(param_1[0xc3] + 0x10));
+  param_1[0xc1] = iVar1;
   pcVar4 = "Trunk.xml";
-  local_34 = (LPCSTR)0x4c5fae;
-  iVar3 = FUN_004bc90c((int *)&VMT_TUpdateList,'\x01',(undefined4 *)"trunkupdate",
-                       (undefined4 *)"Trunk.xml",*(undefined4 **)(param_1[0xc3] + 0x14));
-  param_1[0xc2] = iVar3;
-  local_34 = (LPCSTR)0x4c5fc2;
-  piVar2 = TOleControl_virtual_2C((int *)&VMT_TShockwaveFlash,'\x01',(int *)0x0);
-  param_1[0xcb] = (int)piVar2;
-  local_34 = (LPCSTR)0x4c5fd7;
-  (**(code **)(*piVar2 + 0x68))(piVar2,DAT_004ce214);
-  local_34 = (LPCSTR)0x4c5fe4;
-  FUN_0043e6a4((int *)param_1[0xcb],CONCAT31((int3)((uint)extraout_EDX >> 8),1),extraout_ECX_00);
-  local_34 = (LPCSTR)0x4c5ff1;
-  FUN_0043df28((int *)param_1[0xcb],0);
-  local_34 = (LPCSTR)0x4c5ffe;
-  FUN_0043df04((int *)param_1[0xcb],0);
-  local_34 = (LPCSTR)0x4c600e;
-  FUN_0043df50((int *)param_1[0xcb],800);
-  local_34 = (LPCSTR)0x4c601e;
-  FUN_0043df74((int *)param_1[0xcb],600);
-  iVar3 = param_1[0xcb];
-  *(int **)(iVar3 + 0x27c) = param_1;
-  *(code **)(iVar3 + 0x278) = TMainForm_FlashContainerFSCommand;
-  local_34 = (LPCSTR)0x4c6042;
-  iVar3 = FUN_004c4b20((int *)&VMT_TFlashManager,'\x01',iVar3);
-  param_1[0xcc] = iVar3;
-  local_34 = (LPCSTR)0x4c6054;
-  piVar2 = FUN_004b6528((int *)&VMT_TFlashAS3,'\x01',extraout_ECX_01);
-  param_1[0xcd] = (int)piVar2;
-  local_34 = (LPCSTR)0x4c6061;
-  FUN_004c631c((int)param_1);
+  iVar1 = TUpdateList_Create(&VMT_TUpdateList,'\x01',"trunkupdate","Trunk.xml",
+                             *(char **)(param_1[0xc3] + 0x14));
+  param_1[0xc2] = iVar1;
+  piVar3 = TOleControl_virtual_2C((int *)&VMT_TShockwaveFlash,'\x01',(int *)0x0);
+  param_1[0xcb] = (int)piVar3;
+  (**(code **)(*piVar3 + 0x68))(piVar3,DAT_004ce214);
+  TControl_SetVisible((void *)param_1[0xcb],'\x01');
+  TControl_SetTop((void *)param_1[0xcb],0);
+  TControl_SetLeft((void *)param_1[0xcb],0);
+  TControl_SetWidth((void *)param_1[0xcb],800);
+  TControl_SetHeight((void *)param_1[0xcb],600);
+  pvVar2 = (void *)param_1[0xcb];
+  *(int **)((int)pvVar2 + 0x27c) = param_1;
+  *(code **)((int)pvVar2 + 0x278) = TMainForm_FlashContainerFSCommand;
+  pvVar2 = TFlashManager_Create(&VMT_TFlashManager,'\x01',pvVar2);
+  param_1[0xcc] = (int)pvVar2;
+  pvVar2 = TFlashAS3_Create(&VMT_TFlashAS3,'\x01');
+  param_1[0xcd] = (int)pvVar2;
+  TMainForm_StartMegaByte(param_1);
   *in_FS_OFFSET = pcVar4;
-  FUN_00404838(&local_34);
-  FUN_00404f44((undefined4 *)((int)register0x00000010 + -0x30));
-  FUN_0040485c((int *)((int)register0x00000010 + -0x2c),2);
-  FUN_00404f44((undefined4 *)((int)register0x00000010 + -0x24));
-  FUN_00404838(&local_20);
-  FUN_00404f44(&local_1c);
-  FUN_0040485c((int *)&local_18,2);
-  FUN_00404f44((undefined4 *)((int)register0x00000010 + -0x10));
-  FUN_0040485c(&local_c,2);
+  LStrClr(&local_34);
+  WStrClr(&local_30);
+  LStrArrayClr(&local_2c,2);
+  WStrClr(&local_24);
+  LStrClr(&local_20);
+  WStrClr(&local_1c);
+  LStrArrayClr(&local_18,2);
+  WStrClr(&local_10);
+  LStrArrayClr(&local_c,2);
   return;
 }
 
 
 // 004C61B0  TMainForm.FlashContainerFSCommand
 
-void TMainForm_FlashContainerFSCommand(int param_1,undefined4 param_2,int *param_3,OLECHAR *param_4)
+void TMainForm_FlashContainerFSCommand
+               (int param_1,undefined4 param_2,wchar16 *param_3,wchar16 *param_4)
 
 {
   undefined4 *in_FS_OFFSET;
   bool bVar1;
-  OLECHAR *pOStack_30;
+  wchar16 *pwStack_30;
   undefined4 uStack_20;
   undefined1 *puStack_1c;
   undefined1 *puStack_18;
   undefined4 local_8;
   
   puStack_18 = (undefined1 *)((int)register0x00000010 + -4);
-  local_8 = (undefined4 *)0x0;
+  local_8 = (wchar16 *)0x0;
   bVar1 = true;
   puStack_1c = &LAB_004c6226;
   uStack_20 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_20;
-  FUN_00405278(param_3,(int *)L"SendMsg");
+  WStrCmp(param_3,L"SendMsg");
   if (bVar1) {
-    pOStack_30 = param_4;
-    FUN_00405230(&local_8,4);
-    FUN_004835e0(*(int *)PTR_DAT_004cbc6c,local_8);
-    FUN_004c4d98(*(int *)(param_1 + 0x330),param_4);
+    pwStack_30 = param_4;
+    WStrCatN((wchar16 **)&local_8,4);
+    TLogger_Write(*(void **)PTR_DAT_004cbc6c,local_8);
+    TFlashManager_Receive(*(void **)(param_1 + 0x330),param_4);
   }
-  *in_FS_OFFSET = pOStack_30;
-  FUN_00404f44(&local_8);
+  *in_FS_OFFSET = pwStack_30;
+  WStrClr((wchar16 **)&local_8);
   return;
 }
 
@@ -157,28 +136,28 @@ void TMainForm_FlashContainerFSCommand(int param_1,undefined4 param_2,int *param
 void TMainForm_FormDestroy(int param_1)
 
 {
-  FUN_00403964(*(int **)(param_1 + 0x304));
-  FUN_00403964(*(int **)(param_1 + 0x308));
-  FUN_00403964(*(int **)(param_1 + 0x30c));
-  FUN_00403964(*(int **)(param_1 + 0x32c));
-  FUN_00403964(*(int **)(param_1 + 0x330));
-  FUN_00403964(*(int **)(param_1 + 0x334));
-  if (*(int **)(param_1 + 0x2fc) != (int *)0x0) {
-    FUN_00403964(*(int **)(param_1 + 0x2fc));
+  TObject_Free(*(void **)(param_1 + 0x304));
+  TObject_Free(*(void **)(param_1 + 0x308));
+  TObject_Free(*(void **)(param_1 + 0x30c));
+  TObject_Free(*(void **)(param_1 + 0x32c));
+  TObject_Free(*(void **)(param_1 + 0x330));
+  TObject_Free(*(void **)(param_1 + 0x334));
+  if (*(void **)(param_1 + 0x2fc) != (void *)0x0) {
+    TObject_Free(*(void **)(param_1 + 0x2fc));
   }
   if (*(int *)PTR_DAT_004cc084 != 0) {
-    FUN_00403964(*(int **)PTR_DAT_004cc084);
+    TObject_Free(*(void **)PTR_DAT_004cc084);
   }
   return;
 }
 
 
-// 004C631C  FUN_004c631c
+// 004C631C  TMainForm_StartMegaByte
 
-void FUN_004c631c(int param_1)
+void TMainForm_StartMegaByte(void *self)
 
 {
-  LPSTR lpCommandLine;
+  char *lpCommandLine;
   LPSECURITY_ATTRIBUTES lpProcessAttributes;
   LPSECURITY_ATTRIBUTES lpThreadAttributes;
   BOOL BVar1;
@@ -190,7 +169,7 @@ void FUN_004c631c(int param_1)
   _STARTUPINFOA local_5c;
   _PROCESS_INFORMATION local_18;
   
-  FUN_0040323c(&local_5c.cb,0x44,0);
+  FillChar(&local_5c,0x44,'\0');
   lpStartupInfo = &local_5c;
   local_5c.cb = 0x44;
   lpProcessInformation = &local_18;
@@ -200,32 +179,31 @@ void FUN_004c631c(int param_1)
   BVar1 = 0;
   lpThreadAttributes = (LPSECURITY_ATTRIBUTES)0x0;
   lpProcessAttributes = (LPSECURITY_ATTRIBUTES)0x0;
-  lpCommandLine = FUN_00404cf8(*(undefined **)(param_1 + 0x318));
+  lpCommandLine = LStrToPChar(*(char **)((int)self + 0x318));
   BVar1 = CreateProcessA((LPCSTR)0x0,lpCommandLine,lpProcessAttributes,lpThreadAttributes,BVar1,
                          dwCreationFlags,lpEnvironment,lpCurrentDirectory,lpStartupInfo,
                          lpProcessInformation);
   if (BVar1 == 0) {
-    FUN_00432608((uint *)"The Funkey Hub does not seem to be connected. Please check and try again."
-                );
-    FUN_004835e0(*(int *)PTR_DAT_004cbc6c,
-                 (undefined4 *)L"MegaByte is not connected. Please check and try again.");
-    FUN_0045e1a4();
+    ShowMessage("The Funkey Hub does not seem to be connected. Please check and try again.");
+    TLogger_Write(*(void **)PTR_DAT_004cbc6c,
+                  L"MegaByte is not connected. Please check and try again.");
+    TApplication_Terminate(*(void **)PTR_DAT_004cc1e4);
   }
   return;
 }
 
 
-// 004C6460  FUN_004c6460
+// 004C6460  TMainForm_StopMegaByte
 
-void FUN_004c6460(int param_1)
+void TMainForm_StopMegaByte(void *self)
 
 {
-  LPCSTR lpWindowName;
-  LPCSTR lpClassName;
+  char *lpWindowName;
+  char *lpClassName;
   HWND hWnd;
   
-  lpWindowName = FUN_00404cf8(*(undefined **)(param_1 + 0x314));
-  lpClassName = FUN_00404cf8(*(undefined **)(param_1 + 0x310));
+  lpWindowName = LStrToPChar(*(char **)((int)self + 0x314));
+  lpClassName = LStrToPChar(*(char **)((int)self + 0x310));
   hWnd = FindWindowA(lpClassName,lpWindowName);
   if (hWnd != (HWND)0x0) {
     PostMessageA(hWnd,0x12,0,0);
@@ -240,8 +218,9 @@ void TMainForm_FormClose(int param_1,undefined4 param_2,undefined1 *param_3)
 
 {
   *param_3 = 0;
-  FUN_004c592c(*(int *)(param_1 + 0x330),
-               L"<?xml version=\"1.0\" encoding=\"UTF-8\"?><commands><radicaclose /></commands>");
+  TFlashManager_Send(*(void **)(param_1 + 0x330),
+                     L"<?xml version=\"1.0\" encoding=\"UTF-8\"?><commands><radicaclose /></commands>"
+                    );
   return;
 }
 
@@ -255,25 +234,25 @@ void TMainForm_WMCopyData(int *param_1,int param_2)
   undefined1 *puVar2;
   undefined4 *in_FS_OFFSET;
   undefined1 uVar3;
-  LPCSTR *ppCVar4;
+  char **result;
   undefined4 uStack_38;
   undefined1 *puStack_34;
   undefined1 *puStack_30;
-  OLECHAR *local_24;
-  LPCWSTR local_20;
-  int local_1c;
-  LPCSTR local_18;
+  wchar16 *local_24;
+  wchar16 *local_20;
+  char *local_1c;
+  char *local_18;
   int local_14;
-  uint local_10;
+  int local_10;
   char *local_c;
   undefined4 local_8;
   
   puStack_30 = (undefined1 *)((int)register0x00000010 + -4);
-  local_8 = (OLECHAR *)0x0;
-  local_18 = (LPCSTR)0x0;
-  local_1c = 0;
-  local_20 = (LPCWSTR)0x0;
-  local_24 = (OLECHAR *)0x0;
+  local_8 = (wchar16 *)0x0;
+  local_18 = (char *)0x0;
+  local_1c = (char *)0x0;
+  local_20 = (wchar16 *)0x0;
+  local_24 = (wchar16 *)0x0;
   puStack_34 = &LAB_004c6641;
   uStack_38 = *in_FS_OFFSET;
   *in_FS_OFFSET = &uStack_38;
@@ -283,19 +262,19 @@ void TMainForm_WMCopyData(int *param_1,int param_2)
   local_c = (char *)piVar1[2];
   puVar2 = (undefined1 *)((int)register0x00000010 + -4);
   if (local_14 == 0xe321ab2) {
-    ppCVar4 = &local_18;
-    FUN_00404a30(&local_1c,local_c);
-    FUN_00404d58(local_1c,1,local_10,(int *)ppCVar4);
-    FUN_004050d4((BSTR)&local_8,local_18);
-    FUN_004051cc(&local_20,(undefined4 *)L"BityByte recv: ",(undefined4 *)local_8);
+    result = &local_18;
+    LStrFromPChar(&local_1c,local_c);
+    LStrCopy(local_1c,1,local_10,result);
+    WStrFromLStr((wchar16 **)&local_8,local_18);
+    WStrCat3(&local_20,L"BityByte recv: ",local_8);
     uVar3 = 1;
-    FUN_004879a0(local_20,0,1);
-    FUN_00405278((int *)param_1[0xc0],(int *)local_8);
+    DebugLog(local_20,'\0','\x01');
+    WStrCmp((wchar16 *)param_1[0xc0],local_8);
     if (!(bool)uVar3) {
-      FUN_004051cc(&local_24,(undefined4 *)&DAT_004c6678,(undefined4 *)local_8);
-      FUN_004c4d98(param_1[0xcc],local_24);
+      WStrCat3(&local_24,L"ID:",local_8);
+      TFlashManager_Receive((void *)param_1[0xcc],local_24);
     }
-    FUN_00404f80((BSTR *)(param_1 + 0xc0),local_8);
+    WStrAsg((wchar16 **)(param_1 + 0xc0),local_8);
     puVar2 = puStack_30;
   }
   puStack_30 = puVar2;
@@ -303,74 +282,72 @@ void TMainForm_WMCopyData(int *param_1,int param_2)
   *in_FS_OFFSET = uStack_38;
   puStack_30 = &LAB_004c6648;
   puStack_34 = (undefined1 *)0x4c662b;
-  FUN_00404f5c(&local_24,2);
+  WStrArrayClr(&local_24,2);
   puStack_34 = (undefined1 *)0x4c6638;
-  FUN_0040485c(&local_1c,2);
+  LStrArrayClr(&local_1c,2);
   puStack_34 = (undefined1 *)0x4c6640;
-  FUN_00404f44(&local_8);
+  WStrClr((wchar16 **)&local_8);
   return;
 }
 
 
-// 004C6680  FUN_004c6680
+// 004C6680  TMainForm_ReadConfig
 
-void FUN_004c6680(int param_1)
+void TMainForm_ReadConfig(void *self)
 
 {
-  undefined4 uVar1;
-  int *piVar2;
+  char cVar1;
+  undefined4 *puVar2;
   int *in_FS_OFFSET;
-  undefined4 **ppuVar3;
+  char **ppcVar3;
   int iStack_30;
   undefined1 *puStack_2c;
   int iStack_28;
-  undefined4 *local_18;
-  undefined4 *local_14;
-  undefined4 *local_10;
+  char *local_18;
+  char *local_14;
+  char *local_10;
   int local_c;
   undefined4 local_8;
   
   iStack_28 = (int)register0x00000010 + -4;
-  local_8 = (undefined4 *)0x0;
+  local_8 = (char *)0x0;
   local_c = 0;
-  local_10 = (undefined4 *)0x0;
-  local_14 = (undefined4 *)0x0;
-  local_18 = (undefined4 *)0x0;
+  local_10 = (char *)0x0;
+  local_14 = (char *)0x0;
+  local_18 = (char *)0x0;
   puStack_2c = &LAB_004c67f4;
   iStack_30 = *in_FS_OFFSET;
   *in_FS_OFFSET = (int)&iStack_30;
-  FUN_004048d0(&local_8,0x4c680c);
-  uVar1 = FUN_00409c20((undefined *)local_8);
-  if ((char)uVar1 == '\0') {
-    FUN_004835e0(*(int *)PTR_DAT_004cbc6c,
-                 (undefined4 *)L"Error occured on loading configuration file.");
-    FUN_00432608((uint *)"Error occured processing the configuration file.");
-    FUN_0045e1a4();
+  LStrLAsg((char **)&local_8,"..\\Config.ini");
+  cVar1 = FileExists(local_8);
+  if (cVar1 == '\0') {
+    TLogger_Write(*(void **)PTR_DAT_004cbc6c,L"Error occured on loading configuration file.");
+    ShowMessage("Error occured processing the configuration file.");
+    TApplication_Terminate(*(void **)PTR_DAT_004cc1e4);
   }
-  piVar2 = FUN_00433dd4((int *)&VMT_TIniFile,'\x01',local_8);
-  (**(code **)*piVar2)(piVar2,"Common","ClientType",&local_c,0);
+  puVar2 = FUN_00433dd4(&VMT_TIniFile,'\x01',local_8);
+  (**(code **)*puVar2)(puVar2,"Common","ClientType",&local_c,0);
   if (local_c == 0) {
-    FUN_004835e0(*(int *)PTR_DAT_004cbc6c,
-                 (undefined4 *)L"Error occured on processing configuration file.");
-    FUN_00432608((uint *)"Error occured processing the configuration file.");
-    FUN_0045e1a4();
+    TLogger_Write(*(void **)PTR_DAT_004cbc6c,L"Error occured on processing configuration file.");
+    ShowMessage("Error occured processing the configuration file.");
+    TApplication_Terminate(*(void **)PTR_DAT_004cc1e4);
   }
-  (**(code **)*piVar2)(piVar2,local_c,"ClassName",&local_10,0);
-  FUN_0040488c((int *)(param_1 + 0x310),local_10);
-  (**(code **)*piVar2)(piVar2,local_c,"WindowName",&local_14,0);
-  FUN_0040488c((int *)(param_1 + 0x314),local_14);
-  ppuVar3 = &local_18;
-  (**(code **)*piVar2)(piVar2,local_c,"ExePath",ppuVar3,0);
-  FUN_0040488c((int *)(param_1 + 0x318),local_18);
-  if (((*(int *)(param_1 + 0x310) == 0) || (*(int *)(param_1 + 0x314) == 0)) ||
-     (*(int *)(param_1 + 0x318) == 0)) {
-    FUN_004835e0(*(int *)PTR_DAT_004cbc6c,
-                 (undefined4 *)L"Error occured on processing parameters of configuration file.");
-    FUN_00432608((uint *)"Error occured processing the configuration file.");
-    FUN_0045e1a4();
+  (**(code **)*puVar2)(puVar2,local_c,"ClassName",&local_10,0);
+  LStrAsg((char **)((int)self + 0x310),local_10);
+  (**(code **)*puVar2)(puVar2,local_c,"WindowName",&local_14,0);
+  LStrAsg((char **)((int)self + 0x314),local_14);
+  ppcVar3 = &local_18;
+  (**(code **)*puVar2)(puVar2,local_c,"ExePath",ppcVar3,0);
+  LStrAsg((char **)((int)self + 0x318),local_18);
+  if (((*(int *)((int)self + 0x310) == 0) || (*(int *)((int)self + 0x314) == 0)) ||
+     (*(int *)((int)self + 0x318) == 0)) {
+    TLogger_Write(*(void **)PTR_DAT_004cbc6c,
+                  L"Error occured on processing parameters of configuration file.");
+    ShowMessage("Error occured processing the configuration file.");
+    TApplication_Terminate(*(void **)PTR_DAT_004cc1e4);
   }
-  *in_FS_OFFSET = (int)ppuVar3;
-  FUN_0040485c((int *)&local_18,5);
+  *in_FS_OFFSET = (int)ppcVar3;
+  LStrArrayClr(&local_18,5);
   return;
 }
 
@@ -385,23 +362,23 @@ void TMainForm_ApplicationEventsMessage(int param_1,int param_2,undefined1 *para
   undefined4 uVar3;
   undefined4 *in_FS_OFFSET;
   char *pcStack_3c;
-  undefined1 *puStack_38;
+  char *pcStack_38;
   undefined1 *puStack_34;
-  undefined1 *local_28;
+  char *local_28;
   int local_24;
   int local_20;
-  int local_1c;
-  LPCSTR local_18;
-  undefined4 local_14;
+  char *local_1c;
+  char *local_18;
+  wchar16 *local_14;
   tagPOINT local_10;
   undefined4 local_8;
   
   puStack_34 = (undefined1 *)((int)register0x00000010 + -4);
-  local_14 = 0;
-  local_18 = (LPCSTR)0x0;
-  local_1c = 0;
-  local_28 = (undefined1 *)0x0;
-  puStack_38 = &LAB_004c6b6c;
+  local_14 = (wchar16 *)0x0;
+  local_18 = (char *)0x0;
+  local_1c = (char *)0x0;
+  local_28 = (char *)0x0;
+  pcStack_38 = &LAB_004c6b6c;
   pcStack_3c = (char *)*in_FS_OFFSET;
   *in_FS_OFFSET = &pcStack_3c;
   local_8 = param_3;
@@ -427,15 +404,15 @@ void TMainForm_ApplicationEventsMessage(int param_1,int param_2,undefined1 *para
       (**(code **)(*DAT_004ce214 + 0x40))
                 (DAT_004ce214,&local_24,*DAT_004ce214,
                  "<?xml version=\"1.0\" encoding=\"UTF-8\"?><commands><rightclick x=\"");
-      FUN_00409634(*(int *)(param_2 + 0x14) - local_24,&local_1c);
+      IntToStr(*(int *)(param_2 + 0x14) - local_24,&local_1c);
       (**(code **)(*DAT_004ce214 + 0x40))(DAT_004ce214,&local_24,*DAT_004ce214,"\" y=\"",local_1c);
-      puStack_38 = (undefined1 *)0x4c6adb;
-      FUN_00409634(*(int *)(param_2 + 0x18) - local_20,(int *)&local_28);
-      puStack_38 = local_28;
+      pcStack_38 = (char *)0x4c6adb;
+      IntToStr(*(int *)(param_2 + 0x18) - local_20,&local_28);
+      pcStack_38 = local_28;
       pcStack_3c = "\"/></commands>";
-      FUN_00404bb8((int *)&local_18,5);
-      FUN_004050d4((BSTR)&local_14,local_18);
-      FUN_004c592c(*(int *)(param_1 + 0x330),local_14);
+      LStrCatN(&local_18,5);
+      WStrFromLStr(&local_14,local_18);
+      TFlashManager_Send(*(void **)(param_1 + 0x330),local_14);
     }
     *local_8 = 1;
   }
@@ -449,12 +426,12 @@ void TMainForm_ApplicationEventsMessage(int param_1,int param_2,undefined1 *para
 LAB_004c6b41:
   *in_FS_OFFSET = pcStack_3c;
   puStack_34 = &LAB_004c6b73;
-  puStack_38 = (undefined1 *)0x4c6b56;
-  FUN_00404838((int *)&local_28);
-  puStack_38 = (undefined1 *)0x4c6b63;
-  FUN_0040485c(&local_1c,2);
-  puStack_38 = (undefined1 *)0x4c6b6b;
-  FUN_00404f44(&local_14);
+  pcStack_38 = (char *)0x4c6b56;
+  LStrClr(&local_28);
+  pcStack_38 = (char *)0x4c6b63;
+  LStrArrayClr(&local_1c,2);
+  pcStack_38 = (char *)0x4c6b6b;
+  WStrClr(&local_14);
   return;
 }
 
@@ -465,6 +442,285 @@ void TMainForm_WMGetSysCommand(int *param_1,int *param_2,undefined4 param_3)
 
 {
   FUN_00459cdc(param_1,param_2,param_3);
+  return;
+}
+
+
+// 004C6BF4  StartUpdater
+
+void StartUpdater(void)
+
+{
+  char cVar1;
+  char *pcVar2;
+  char *pcVar3;
+  undefined4 *in_FS_OFFSET;
+  LPCSTR pCVar4;
+  undefined *bFailIfExists;
+  BOOL bFailIfExists_00;
+  INT nShowCmd;
+  char *pcStack_40;
+  undefined4 uStack_20;
+  undefined1 *puStack_1c;
+  undefined1 *puStack_18;
+  char *local_14;
+  char *local_10;
+  char *local_c;
+  undefined4 local_8;
+  
+  puStack_18 = (undefined1 *)((int)register0x00000010 + -4);
+  local_8 = (char *)0x0;
+  local_c = (char *)0x0;
+  local_10 = (char *)0x0;
+  local_14 = (char *)0x0;
+  puStack_1c = &LAB_004c6d23;
+  uStack_20 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_20;
+  LStrCat3((char **)&local_8,*(char **)PTR_DAT_004cbf50,"UBFunkeys_Update.exe");
+  if (*(int *)PTR_DAT_004cc490 != 0) {
+    LStrCatN(&local_c,4);
+    cVar1 = FileExists(local_c);
+    if (cVar1 != '\0') {
+      LStrToPChar(local_8);
+      pcStack_40 = "update";
+      bFailIfExists = &DAT_004c6d68;
+      pCVar4 = *(LPCSTR *)PTR_DAT_004cc490;
+      LStrCatN(&local_10,4);
+      pcVar2 = LStrToPChar(local_10);
+      CopyFileA(pcVar2,pCVar4,(BOOL)bFailIfExists);
+      goto LAB_004c6cc3;
+    }
+  }
+  bFailIfExists_00 = -1;
+  pcVar2 = LStrToPChar(local_8);
+  TApplication_GetExeName(*(void **)PTR_DAT_004cc1e4,&local_14);
+  pcVar3 = LStrToPChar(local_14);
+  CopyFileA(pcVar3,pcVar2,bFailIfExists_00);
+LAB_004c6cc3:
+  cVar1 = FileExists(local_8);
+  if (cVar1 != '\0') {
+    nShowCmd = 0;
+    pcVar2 = LStrToPChar(*(char **)PTR_DAT_004cbf50);
+    pCVar4 = (LPCSTR)0x0;
+    pcVar3 = LStrToPChar(local_8);
+    ShellExecuteA((HWND)0x0,"open",pcVar3,pCVar4,pcVar2,nShowCmd);
+    Sleep(0);
+    TApplication_Terminate(*(void **)PTR_DAT_004cc1e4);
+  }
+  *in_FS_OFFSET = pcStack_40;
+  LStrArrayClr(&local_14,4);
+  return;
+}
+
+
+// 004C6DDC  TMainForm_FullScreen
+
+void TMainForm_FullScreen(void *self)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  HDC pHVar6;
+  int iVar7;
+  int iVar8;
+  int iVar9;
+  DEVMODEA local_b4;
+  int local_18;
+  int iStack_14;
+  
+  if (*(char *)((int)self + 0x328) == '\0') {
+    TMainForm_SaveDisplayMode(self);
+  }
+  local_b4.dmSize = 0x9c;
+  local_b4.dmBitsPerPel = *(DWORD *)((int)self + 0x324);
+  local_b4.dmPelsWidth = 800;
+  local_b4.dmPelsHeight = 600;
+  local_b4.dmFields = 0x1c0000;
+  ChangeDisplaySettingsA(&local_b4,4);
+  (**(code **)(*(int *)self + 0x40))(self,&local_18);
+  iVar1 = *(int *)((int)self + 0x40);
+  (**(code **)(*(int *)self + 0x40))(self,&local_18);
+  iVar2 = *(int *)((int)self + 0x44);
+  iVar4 = TControl_GetClientWidth(self);
+  iVar3 = *(int *)((int)self + 0x48);
+  iVar9 = 8;
+  piVar5 = (int *)FUN_00458244((int)self);
+  pHVar6 = (HDC)FUN_00427a90(piVar5);
+  iVar9 = GetDeviceCaps(pHVar6,iVar9);
+  iVar7 = TControl_GetClientHeight(self);
+  iVar7 = *(int *)((int)self + 0x4c) - iVar7;
+  iVar8 = 10;
+  piVar5 = (int *)FUN_00458244((int)self);
+  pHVar6 = (HDC)FUN_00427a90(piVar5);
+  iVar8 = GetDeviceCaps(pHVar6,iVar8);
+  (**(code **)(*(int *)self + 0x84))
+            (self,iVar1 - local_18,iVar2 - iStack_14,iVar7 + iVar8,(iVar3 - iVar4) + iVar9);
+  *(undefined1 *)((int)self + 0x328) = 1;
+  return;
+}
+
+
+// 004C6EC8  TMainForm_Windowed
+
+void TMainForm_Windowed(void *self)
+
+{
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  DEVMODEA local_a0;
+  
+  if (*(char *)((int)self + 0x328) != '\0') {
+    local_a0.dmSize = 0x9c;
+    local_a0.dmBitsPerPel = *(DWORD *)((int)self + 0x324);
+    local_a0.dmPelsWidth = *(DWORD *)((int)self + 0x31c);
+    local_a0.dmPelsHeight = *(DWORD *)((int)self + 800);
+    local_a0.dmFields = 0x1c0000;
+    ChangeDisplaySettingsA(&local_a0,4);
+    uVar1 = FUN_0045bbb0();
+    iVar3 = (int)uVar1 >> 1;
+    if (iVar3 < 0) {
+      iVar3 = iVar3 + (uint)((uVar1 & 1) != 0);
+    }
+    iVar2 = (int)*(uint *)((int)DAT_004ce214 + 0x48) >> 1;
+    if (iVar2 < 0) {
+      iVar2 = iVar2 + (uint)((*(uint *)((int)DAT_004ce214 + 0x48) & 1) != 0);
+    }
+    TControl_SetLeft(DAT_004ce214,iVar3 - iVar2);
+    uVar1 = FUN_0045bba4();
+    iVar3 = (int)uVar1 >> 1;
+    if (iVar3 < 0) {
+      iVar3 = iVar3 + (uint)((uVar1 & 1) != 0);
+    }
+    iVar2 = (int)*(uint *)((int)DAT_004ce214 + 0x4c) >> 1;
+    if (iVar2 < 0) {
+      iVar2 = iVar2 + (uint)((*(uint *)((int)DAT_004ce214 + 0x4c) & 1) != 0);
+    }
+    TControl_SetTop(DAT_004ce214,iVar3 - iVar2);
+    *(undefined1 *)((int)self + 0x328) = 0;
+  }
+  return;
+}
+
+
+// 004C6F88  TMainForm_SaveDisplayMode
+
+void TMainForm_SaveDisplayMode(void *self)
+
+{
+  HDC hdc;
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined1 auStackY_b8 [128];
+  undefined4 uVar3;
+  undefined4 uStack_24;
+  undefined1 *puStack_20;
+  undefined1 *puStack_1c;
+  
+  puStack_1c = auStackY_b8 + 0xb4;
+  puStack_20 = &LAB_004c7022;
+  uStack_24 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_24;
+  hdc = GetDC((HWND)0x0);
+  uVar3 = *in_FS_OFFSET;
+  *in_FS_OFFSET = auStackY_b8 + 0x88;
+  iVar1 = GetDeviceCaps(hdc,0xc);
+  *(int *)((int)self + 0x324) = iVar1;
+  uVar2 = FUN_0045bb80();
+  *(undefined4 *)((int)self + 0x31c) = uVar2;
+  uVar2 = FUN_0045bb74();
+  *(undefined4 *)((int)self + 800) = uVar2;
+  *in_FS_OFFSET = uVar3;
+  ReleaseDC((HWND)0x0,hdc);
+  return;
+}
+
+
+// 004C7058  TMainForm_Quit
+
+void TMainForm_Quit(void *self)
+
+{
+  if (*(int *)(PTR_DAT_004cbef0 + 0x84) == 6) {
+    StartUpdater();
+  }
+  TMainForm_StopMegaByte(self);
+  TMainForm_Windowed(self);
+  TApplication_Terminate(*(void **)PTR_DAT_004cc1e4);
+  return;
+}
+
+
+// 004C70CC  TMainForm_Restart
+
+void TMainForm_Restart(void *self)
+
+{
+  TMainForm_Quit(self);
+  return;
+}
+
+
+// 004C70D4  TMainForm_OpenUrl
+
+void TMainForm_OpenUrl(void *self,char *id,int width,wchar16 *url,int height)
+
+{
+  int *self_00;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_20;
+  undefined1 *puStack_1c;
+  undefined1 *puStack_18;
+  char *local_c;
+  undefined4 local_8;
+  
+  local_c = (char *)0x0;
+  puStack_18 = (undefined1 *)0x4c70ee;
+  local_8 = id;
+  LStrAddRef(id);
+  puStack_18 = (undefined1 *)0x4c70f6;
+  WStrAddRef(&url);
+  puStack_1c = &LAB_004c7171;
+  uStack_20 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_20;
+  if (*(int *)((int)self + 0x2fc) == 0) {
+    puStack_18 = (undefined1 *)((int)register0x00000010 + -4);
+    self_00 = TIEWindow_virtual_2C((int *)&VMT_TIEWindow,'\x01',(int *)0x0);
+    *(int **)((int)self + 0x2fc) = self_00;
+    LStrFromWStr(&local_c,url);
+    TIEWindow_Open(self_00,local_8,local_c);
+    TObject_Free(*(void **)((int)self + 0x2fc));
+    *(undefined4 *)((int)self + 0x2fc) = 0;
+  }
+  *in_FS_OFFSET = uStack_20;
+  puStack_18 = &LAB_004c7178;
+  puStack_1c = (undefined1 *)0x4c7168;
+  LStrArrayClr(&local_c,2);
+  puStack_1c = (undefined1 *)0x4c7170;
+  WStrClr(&url);
+  return;
+}
+
+
+// 004C7180  FUN_004c7180
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_004c7180(void)
+
+{
+  undefined4 uVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined1 auStack_10 [12];
+  
+  uVar1 = *in_FS_OFFSET;
+  *in_FS_OFFSET = auStack_10;
+  _DAT_004ce218 = _DAT_004ce218 + 1;
+  *in_FS_OFFSET = uVar1;
   return;
 }
 

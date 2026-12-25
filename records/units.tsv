@@ -1,0 +1,11 @@
+build	end	unit	confidence	evidence
+UBFunkeys_v5	00484E9C	LbCipher	high	The unit's name is a string in it
+UBFunkeys_v5	00485528	LbProc	high	BFEncryptStream with the same error text as in the published LockBox source
+UBFunkeys_v5	00485AAC	LbString	high	Base64 with the same error text as in the published LockBox source
+UBFunkeys_v5	00487998	uCommandParser	high	Class table of TCommandParser
+UBFunkeys_v5	00487CA0	uDebugWindow	medium	Shows text in a window whose object is freed by TMainForm; no other unit left fits
+UBFunkeys_v5	004B8318	uFlashManagerAS3	high	The unit's name is a string in it
+UBFunkeys_v5	004BCB4C	uLists	high	The unit's name is a string in it
+UBFunkeys_v5	004C0EE0	uUtils	high	The unit's name is in its error messages
+UBFunkeys_v5	004C11C4	uPlacesWindow	high	Class table of TPlacesWND
+UBFunkeys_v5	004C25C8	uRadicaManager	medium	Start of the program and installing updates; no other unit left fits

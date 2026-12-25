@@ -2107,7 +2107,7 @@ LAB_00402838:
   0040283F  5D                   POP EBP
   00402840  C3                   RET
 
-; 00402844  FUN_00402844
+; 00402844  GetMem
   00402844  53                   PUSH EBX
   00402845  85C0                 TEST EAX,EAX
   00402847  7E15                 JLE 0x0040285e
@@ -2125,7 +2125,7 @@ LAB_00402860:
   00402862  5B                   POP EBX
   00402863  C3                   RET
 
-; 00402864  FUN_00402864
+; 00402864  FreeMem
   00402864  53                   PUSH EBX
   00402865  85C0                 TEST EAX,EAX
   00402867  7415                 JZ 0x0040287e
@@ -2249,7 +2249,7 @@ LAB_00402990:
   004029A3  8B1424               MOV EDX,dword ptr [ESP]
   004029A6  E9A9FFFFFF           JMP 0x00402954
 
-; 004029AC  FUN_004029ac
+; 004029AC  IOCheck
   004029AC  50                   PUSH EAX
   004029AD  52                   PUSH EDX
   004029AE  51                   PUSH ECX
@@ -2329,7 +2329,7 @@ LAB_00402a23:
   00402A47  5B                   POP EBX
   00402A48  C3                   RET
 
-; 00402A4C  FUN_00402a4c
+; 00402A4C  Move
   00402A4C  56                   PUSH ESI
   00402A4D  57                   PUSH EDI
   00402A4E  89C6                 MOV ESI,EAX
@@ -2494,7 +2494,7 @@ LAB_00402b69:
   00402B74  5B                   POP EBX
   00402B75  C3                   RET
 
-; 00402B78  FUN_00402b78
+; 00402B78  ParamCount
   00402B78  55                   PUSH EBP
   00402B79  8BEC                 MOV EBP,ESP
   00402B7B  6A00                 PUSH 0x0
@@ -2530,7 +2530,7 @@ LAB_00402bb3:
   00402BC3  E8701C0000           CALL 0x00404838
   00402BC8  C3                   RET
 
-; 00402BD8  FUN_00402bd8
+; 00402BD8  ParamStr
   00402BD8  53                   PUSH EBX
   00402BD9  56                   PUSH ESI
   00402BDA  57                   PUSH EDI
@@ -2668,7 +2668,7 @@ LAB_00402d77:
   00402D79  5B                   POP EBX
   00402D7A  C3                   RET
 
-; 00402F28  FUN_00402f28
+; 00402F28  AssignFile
   00402F28  53                   PUSH EBX
   00402F29  56                   PUSH ESI
   00402F2A  8BF2                 MOV ESI,EDX
@@ -2821,7 +2821,7 @@ LAB_0040306d:
   00403092  5D                   POP EBP
   00403093  C20400               RET 0x4
 
-; 00403098  FUN_00403098
+; 00403098  CloseText
   00403098  53                   PUSH EBX
   00403099  56                   PUSH ESI
   0040309A  8BD8                 MOV EBX,EAX
@@ -3055,7 +3055,7 @@ LAB_00403238:
   00403239  5B                   POP EBX
   0040323A  C3                   RET
 
-; 0040323C  FUN_0040323c
+; 0040323C  FillChar
   0040323C  57                   PUSH EDI
   0040323D  89C7                 MOV EDI,EAX
   0040323F  88CD                 MOV CH,CL
@@ -3483,7 +3483,7 @@ LAB_0040384c:
   0040389B  D92D24804C00         FLDCW word ptr [0x004c8024]
   004038A1  C3                   RET
 
-; 004038A4  thunk_FUN_004029a0
+; 004038A4  FUN_004038a4
   004038A4  B004                 MOV AL,0x4
   004038A6  E9F5F0FFFF           JMP 0x004029a0
 
@@ -3565,7 +3565,7 @@ LAB_004038f9:
   0040392F  8B00                 MOV EAX,dword ptr [EAX]
   00403931  C3                   RET
 
-; 00403934  FUN_00403934
+; 00403934  TObject_Create
   00403934  84D2                 TEST DL,DL
   00403936  7408                 JZ 0x00403940
   00403938  83C4F0               ADD ESP,-0x10
@@ -3587,7 +3587,7 @@ LAB_00403953:
 LAB_00403962:
   00403962  C3                   RET
 
-; 00403964  FUN_00403964
+; 00403964  TObject_Free
   00403964  85C0                 TEST EAX,EAX
   00403966  7407                 JZ 0x0040396f
   00403968  B201                 MOV DL,0x1
@@ -3935,7 +3935,7 @@ LAB_00403be0:
   00403BE1  8B08                 MOV ECX,dword ptr [EAX]
   00403BE3  FF61F0               JMP dword ptr [ECX + -0x10]
 
-; 00403BE8  FUN_00403be8
+; 00403BE8  TObject_MethodAddress
   00403BE8  53                   PUSH EBX
   00403BE9  56                   PUSH ESI
   00403BEA  57                   PUSH EDI
@@ -4033,7 +4033,7 @@ LAB_00403c84:
   00403C86  5B                   POP EBX
   00403C87  C3                   RET
 
-; 00403C88  FUN_00403c88
+; 00403C88  ClassCreate
   00403C88  52                   PUSH EDX
   00403C89  51                   PUSH ECX
   00403C8A  53                   PUSH EBX
@@ -4054,12 +4054,12 @@ LAB_00403c92:
   00403CAF  5A                   POP EDX
   00403CB0  C3                   RET
 
-; 00403CD8  FUN_00403cd8
+; 00403CD8  ClassDestroy
   00403CD8  8B10                 MOV EDX,dword ptr [EAX]
   00403CDA  FF52F8               CALL dword ptr [EDX + -0x8]
   00403CDD  C3                   RET
 
-; 00403CE0  FUN_00403ce0
+; 00403CE0  AfterConstruction
   00403CE0  53                   PUSH EBX
   00403CE1  8BD8                 MOV EBX,EAX
   00403CE3  8BC3                 MOV EAX,EBX
@@ -4069,7 +4069,7 @@ LAB_00403c92:
   00403CEC  5B                   POP EBX
   00403CED  C3                   RET
 
-; 00403CF0  FUN_00403cf0
+; 00403CF0  BeforeDestruction
   00403CF0  84D2                 TEST DL,DL
   00403CF2  7F01                 JG 0x00403cf5
   00403CF4  C3                   RET
@@ -5013,7 +5013,7 @@ LAB_004047a7:
   00404830  50                   PUSH EAX
   00404831  E856CBFFFF           CALL 0x0040138c
 
-; 00404838  FUN_00404838
+; 00404838  LStrClr
   00404838  8B10                 MOV EDX,dword ptr [EAX]
   0040483A  85D2                 TEST EDX,EDX
   0040483C  741C                 JZ 0x0040485a
@@ -5030,7 +5030,7 @@ LAB_004047a7:
 LAB_0040485a:
   0040485A  C3                   RET
 
-; 0040485C  FUN_0040485c
+; 0040485C  LStrArrayClr
   0040485C  53                   PUSH EBX
   0040485D  56                   PUSH ESI
   0040485E  89C3                 MOV EBX,EAX
@@ -5055,7 +5055,7 @@ LAB_00404882:
   00404889  5B                   POP EBX
   0040488A  C3                   RET
 
-; 0040488C  FUN_0040488c
+; 0040488C  LStrAsg
   0040488C  85D2                 TEST EDX,EDX
   0040488E  7424                 JZ 0x004048b4
   00404890  8B4AF8               MOV ECX,dword ptr [EDX + -0x8]
@@ -5089,7 +5089,7 @@ LAB_004048b4:
 LAB_004048ce:
   004048CE  C3                   RET
 
-; 004048D0  FUN_004048d0
+; 004048D0  LStrLAsg
   004048D0  85D2                 TEST EDX,EDX
   004048D2  740A                 JZ 0x004048de
   004048D4  8B4AF8               MOV ECX,dword ptr [EDX + -0x8]
@@ -5129,7 +5129,7 @@ LAB_00404924:
   00404924  31C0                 XOR EAX,EAX
   00404926  C3                   RET
 
-; 00404928  FUN_00404928
+; 00404928  LStrFromPCharLen
   00404928  53                   PUSH EBX
   00404929  56                   PUSH ESI
   0040492A  57                   PUSH EDI
@@ -5246,7 +5246,7 @@ LAB_00404a15:
   00404A1E  5B                   POP EBX
   00404A1F  C3                   RET
 
-; 00404A20  FUN_00404a20
+; 00404A20  LStrFromChar
   00404A20  52                   PUSH EDX
   00404A21  89E2                 MOV EDX,ESP
   00404A23  B901000000           MOV ECX,0x1
@@ -5254,7 +5254,7 @@ LAB_00404a15:
   00404A2D  5A                   POP EDX
   00404A2E  C3                   RET
 
-; 00404A30  FUN_00404a30
+; 00404A30  LStrFromPChar
   00404A30  31C9                 XOR ECX,ECX
   00404A32  85D2                 TEST EDX,EDX
   00404A34  7421                 JZ 0x00404a57
@@ -5313,7 +5313,7 @@ LAB_00404a8c:
 LAB_00404a93:
   00404A93  E9FCFEFFFF           JMP 0x00404994
 
-; 00404A9C  FUN_00404a9c
+; 00404A9C  LStrFromString
   00404A9C  31C9                 XOR ECX,ECX
   00404A9E  8A0A                 MOV CL,byte ptr [EDX]
   00404AA0  42                   INC EDX
@@ -5335,7 +5335,7 @@ LAB_00404ab5:
   00404AB9  5F                   POP EDI
   00404ABA  E969FEFFFF           JMP 0x00404928
 
-; 00404AC0  FUN_00404ac0
+; 00404AC0  LStrFromWStr
   00404AC0  31C9                 XOR ECX,ECX
   00404AC2  85D2                 TEST EDX,EDX
   00404AC4  7405                 JZ 0x00404acb
@@ -5344,7 +5344,7 @@ LAB_00404ab5:
 LAB_00404acb:
   00404ACB  E9C4FEFFFF           JMP 0x00404994
 
-; 00404AD4  FUN_00404ad4
+; 00404AD4  LStrToString
   00404AD4  53                   PUSH EBX
   00404AD5  85D2                 TEST EDX,EDX
   00404AD7  7418                 JZ 0x00404af1
@@ -5366,14 +5366,14 @@ LAB_00404af1:
   00404AF4  5B                   POP EBX
   00404AF5  C3                   RET
 
-; 00404AF8  FUN_00404af8
+; 00404AF8  LStrLen
   00404AF8  85C0                 TEST EAX,EAX
   00404AFA  7403                 JZ 0x00404aff
   00404AFC  8B40FC               MOV EAX,dword ptr [EAX + -0x4]
 LAB_00404aff:
   00404AFF  C3                   RET
 
-; 00404B00  FUN_00404b00
+; 00404B00  LStrCat
   00404B00  85D2                 TEST EDX,EDX
   00404B02  743F                 JZ 0x00404b43
   00404B04  8B08                 MOV ECX,dword ptr [EAX]
@@ -5408,7 +5408,7 @@ LAB_00404b38:
 LAB_00404b43:
   00404B43  C3                   RET
 
-; 00404B44  FUN_00404b44
+; 00404B44  LStrCat3
   00404B44  85D2                 TEST EDX,EDX
   00404B46  7461                 JZ 0x00404ba9
   00404B48  85C9                 TEST ECX,ECX
@@ -5461,7 +5461,7 @@ LAB_00404bb0:
   00404BB0  89CA                 MOV EDX,ECX
   00404BB2  E949FFFFFF           JMP 0x00404b00
 
-; 00404BB8  FUN_00404bb8
+; 00404BB8  LStrCatN
   00404BB8  53                   PUSH EBX
   00404BB9  56                   PUSH ESI
   00404BBA  57                   PUSH EDI
@@ -5535,7 +5535,7 @@ LAB_00404c37:
   00404C3C  8D2494               LEA ESP,[ESP + EDX*0x4]
   00404C3F  FFE0                 JMP EAX
 
-; 00404C44  FUN_00404c44
+; 00404C44  LStrCmp
   00404C44  53                   PUSH EBX
   00404C45  56                   PUSH ESI
   00404C46  57                   PUSH EDI
@@ -5621,7 +5621,7 @@ LAB_00404ce2:
   00404CE4  5B                   POP EBX
   00404CE5  C3                   RET
 
-; 00404CE8  FUN_00404ce8
+; 00404CE8  LStrAddRef
   00404CE8  85C0                 TEST EAX,EAX
   00404CEA  740A                 JZ 0x00404cf6
   00404CEC  8B50F8               MOV EDX,dword ptr [EAX + -0x8]
@@ -5631,7 +5631,7 @@ LAB_00404ce2:
 LAB_00404cf6:
   00404CF6  C3                   RET
 
-; 00404CF8  FUN_00404cf8
+; 00404CF8  LStrToPChar
   00404CF8  85C0                 TEST EAX,EAX
   00404CFA  7402                 JZ 0x00404cfe
   00404CFC  C3                   RET
@@ -5674,10 +5674,10 @@ LAB_00404d42:
 ; 00404D48  thunk_FUN_00404d04
   00404D48  E9B7FFFFFF           JMP 0x00404d04
 
-; 00404D50  thunk_FUN_00404d04
+; 00404D50  UniqueString
   00404D50  E9AFFFFFFF           JMP 0x00404d04
 
-; 00404D58  FUN_00404d58
+; 00404D58  LStrCopy
   00404D58  53                   PUSH EBX
   00404D59  85C0                 TEST EAX,EAX
   00404D5B  742D                 JZ 0x00404d8a
@@ -5712,7 +5712,7 @@ LAB_00404d93:
   00404D93  5B                   POP EBX
   00404D94  C20400               RET 0x4
 
-; 00404D98  FUN_00404d98
+; 00404D98  LStrDelete
   00404D98  53                   PUSH EBX
   00404D99  56                   PUSH ESI
   00404D9A  57                   PUSH EDI
@@ -5802,7 +5802,7 @@ LAB_00404e16:
 LAB_00404e3a:
   00404E3A  C3                   RET
 
-; 00404E3C  FUN_00404e3c
+; 00404E3C  LStrPos
   00404E3C  85C0                 TEST EAX,EAX
   00404E3E  7440                 JZ 0x00404e80
   00404E40  85D2                 TEST EDX,EDX
@@ -5852,7 +5852,7 @@ LAB_00404e7d:
 LAB_00404e80:
   00404E80  C3                   RET
 
-; 00404E84  FUN_00404e84
+; 00404E84  LStrSetLength
   00404E84  53                   PUSH EBX
   00404E85  56                   PUSH ESI
   00404E86  57                   PUSH EDI
@@ -5901,7 +5901,7 @@ LAB_00404ee2:
   00404EE4  5B                   POP EBX
   00404EE5  C3                   RET
 
-; 00404EE8  FUN_00404ee8
+; 00404EE8  LStrOfChar
   00404EE8  53                   PUSH EBX
   00404EE9  56                   PUSH ESI
   00404EEA  57                   PUSH EDI
@@ -5944,7 +5944,7 @@ LAB_00404f30:
 LAB_00404f40:
   00404F40  C3                   RET
 
-; 00404F44  FUN_00404f44
+; 00404F44  WStrClr
   00404F44  8B10                 MOV EDX,dword ptr [EAX]
   00404F46  85D2                 TEST EDX,EDX
   00404F48  740E                 JZ 0x00404f58
@@ -5956,7 +5956,7 @@ LAB_00404f40:
 LAB_00404f58:
   00404F58  C3                   RET
 
-; 00404F5C  FUN_00404f5c
+; 00404F5C  WStrArrayClr
   00404F5C  53                   PUSH EBX
   00404F5D  56                   PUSH ESI
   00404F5E  89C3                 MOV EBX,EAX
@@ -5976,7 +5976,7 @@ LAB_00404f74:
   00404F7B  5B                   POP EBX
   00404F7C  C3                   RET
 
-; 00404F80  FUN_00404f80
+; 00404F80  WStrAsg
 LAB_00404f14:
   00404F14  B001                 MOV AL,0x1
   00404F16  E985DAFFFF           JMP 0x004029a0
@@ -5993,7 +5993,7 @@ LAB_00404f14:
   00404F9D  0F8471FFFFFF         JZ 0x00404f14
   00404FA3  C3                   RET
 
-; 00404FA4  thunk_FUN_00404f80
+; 00404FA4  WStrLAsg
   00404FA4  E9D7FFFFFF           JMP 0x00404f80
 
 ; 00404FAC  FUN_00404fac
@@ -6100,13 +6100,13 @@ LAB_004050b8:
 LAB_004050bf:
   004050BF  E974FFFFFF           JMP 0x00405038
 
-; 004050C8  FUN_004050c8
+; 004050C8  WStrFromString
   004050C8  31C9                 XOR ECX,ECX
   004050CA  8A0A                 MOV CL,byte ptr [EDX]
   004050CC  42                   INC EDX
   004050CD  E9DAFEFFFF           JMP 0x00404fac
 
-; 004050D4  FUN_004050d4
+; 004050D4  WStrFromLStr
   004050D4  31C9                 XOR ECX,ECX
   004050D6  85D2                 TEST EDX,EDX
   004050D8  7403                 JZ 0x004050dd
@@ -6114,7 +6114,7 @@ LAB_004050bf:
 LAB_004050dd:
   004050DD  E9CAFEFFFF           JMP 0x00404fac
 
-; 004050E4  FUN_004050e4
+; 004050E4  WStrToString
   004050E4  53                   PUSH EBX
   004050E5  56                   PUSH ESI
   004050E6  57                   PUSH EDI
@@ -6165,7 +6165,7 @@ LAB_00405145:
   0040514D  5B                   POP EBX
   0040514E  C3                   RET
 
-; 00405150  FUN_00405150
+; 00405150  WStrToPWChar
   00405150  85C0                 TEST EAX,EAX
   00405152  7404                 JZ 0x00405158
   00405154  C3                   RET
@@ -6173,7 +6173,7 @@ LAB_00405158:
   00405158  B856514000           MOV EAX,0x405156
   0040515D  C3                   RET
 
-; 00405160  FUN_00405160
+; 00405160  WStrLen
   00405160  85C0                 TEST EAX,EAX
   00405162  7405                 JZ 0x00405169
   00405164  8B40FC               MOV EAX,dword ptr [EAX + -0x4]
@@ -6181,7 +6181,7 @@ LAB_00405158:
 LAB_00405169:
   00405169  C3                   RET
 
-; 0040516C  FUN_0040516c
+; 0040516C  WStrCat
   0040516C  53                   PUSH EBX
   0040516D  56                   PUSH ESI
   0040516E  57                   PUSH EDI
@@ -6226,7 +6226,7 @@ LAB_004051c5:
   004051C9  5B                   POP EBX
   004051CA  C3                   RET
 
-; 004051CC  FUN_004051cc
+; 004051CC  WStrCat3
   004051CC  53                   PUSH EBX
   004051CD  56                   PUSH ESI
   004051CE  57                   PUSH EDI
@@ -6271,7 +6271,7 @@ LAB_00405229:
   0040522E  5B                   POP EBX
   0040522F  C3                   RET
 
-; 00405230  FUN_00405230
+; 00405230  WStrCatN
   00405230  53                   PUSH EBX
   00405231  56                   PUSH ESI
   00405232  52                   PUSH EDX
@@ -6311,7 +6311,7 @@ LAB_00405264:
   00405272  8D2494               LEA ESP,[ESP + EDX*0x4]
   00405275  FFE0                 JMP EAX
 
-; 00405278  FUN_00405278
+; 00405278  WStrCmp
   00405278  53                   PUSH EBX
   00405279  56                   PUSH ESI
   0040527A  57                   PUSH EDI
@@ -6383,7 +6383,7 @@ LAB_004052f5:
   004052F7  5B                   POP EBX
   004052F8  C3                   RET
 
-; 004052FC  FUN_004052fc
+; 004052FC  WStrCopy
   004052FC  55                   PUSH EBP
   004052FD  8BEC                 MOV EBP,ESP
   004052FF  53                   PUSH EBX
@@ -6496,7 +6496,7 @@ LAB_004053cf:
   004053D3  5B                   POP EBX
   004053D4  C3                   RET
 
-; 004053D8  FUN_004053d8
+; 004053D8  WStrPos
   004053D8  85C0                 TEST EAX,EAX
   004053DA  744B                 JZ 0x00405427
   004053DC  85D2                 TEST EDX,EDX
@@ -6583,7 +6583,7 @@ LAB_0040545c:
   00405467  5B                   POP EBX
   00405468  C3                   RET
 
-; 0040546C  FUN_0040546c
+; 0040546C  WStrAddRef
   0040546C  8B10                 MOV EDX,dword ptr [EAX]
   0040546E  85D2                 TEST EDX,EDX
   00405470  7418                 JZ 0x0040548a
@@ -6600,7 +6600,7 @@ LAB_0040545c:
 LAB_0040548a:
   0040548A  C3                   RET
 
-; 0040548C  FUN_0040548c
+; 0040548C  InitializeRecord
   0040548C  31C9                 XOR ECX,ECX
   0040548E  53                   PUSH EBX
   0040548F  8A4A01               MOV CL,byte ptr [EDX + 0x1]
@@ -6707,7 +6707,7 @@ LAB_0040554e:
   00405550  B901000000           MOV ECX,0x1
   00405555  E962FFFFFF           JMP 0x004054bc
 
-; 0040555C  FUN_0040555c
+; 0040555C  FinalizeRecord
   0040555C  31C9                 XOR ECX,ECX
   0040555E  53                   PUSH EBX
   0040555F  8A4A01               MOV CL,byte ptr [EDX + 0x1]
@@ -6742,7 +6742,7 @@ LAB_004055a0:
   004055A2  E8F9D3FFFF           CALL 0x004029a0
   004055A7  C3                   RET
 
-; 004055A8  FUN_004055a8
+; 004055A8  FinalizeArray
   004055A8  83F900               CMP ECX,0x0
   004055AB  0F84E0000000         JZ 0x00405691
   004055B1  50                   PUSH EAX
@@ -6998,7 +6998,7 @@ LAB_004057b8:
   004057BA  E8E1D1FFFF           CALL 0x004029a0
   004057BF  C3                   RET
 
-; 004057C0  FUN_004057c0
+; 004057C0  CopyRecord
   004057C0  53                   PUSH EBX
   004057C1  56                   PUSH ESI
   004057C2  57                   PUSH EDI
@@ -7225,7 +7225,7 @@ LAB_004059c7:
   004059CA  5B                   POP EBX
   004059CB  C20400               RET 0x4
 
-; 004059D0  FUN_004059d0
+; 004059D0  New
   004059D0  52                   PUSH EDX
   004059D1  E86ECEFFFF           CALL 0x00402844
   004059D6  5A                   POP EDX
@@ -7237,7 +7237,7 @@ LAB_004059c7:
 LAB_004059e2:
   004059E2  C3                   RET
 
-; 004059E4  FUN_004059e4
+; 004059E4  Dispose
   004059E4  50                   PUSH EAX
   004059E5  E8AAFCFFFF           CALL 0x00405694
   004059EA  58                   POP EAX
@@ -7721,14 +7721,14 @@ LAB_00405e0b:
   00405E19  5B                   POP EBX
   00405E1A  C3                   RET
 
-; 00405E1C  FUN_00405e1c
+; 00405E1C  DynArrayLength
   00405E1C  85C0                 TEST EAX,EAX
   00405E1E  7403                 JZ 0x00405e23
   00405E20  8B40FC               MOV EAX,dword ptr [EAX + -0x4]
 LAB_00405e23:
   00405E23  C3                   RET
 
-; 00405E24  FUN_00405e24
+; 00405E24  DynArrayHigh
   00405E24  E8F3FFFFFF           CALL 0x00405e1c
   00405E29  48                   DEC EAX
   00405E2A  C3                   RET
@@ -7741,7 +7741,7 @@ LAB_00405e23:
   00405E37  5D                   POP EBP
   00405E38  C20400               RET 0x4
 
-; 00405E3C  thunk_FUN_004055a8
+; 00405E3C  FinalizeArray
   00405E3C  E967F7FFFF           JMP 0x004055a8
 
 ; 00405E44  FUN_00405e44
@@ -7914,13 +7914,13 @@ LAB_00405fcf:
   00405FD4  5D                   POP EBP
   00405FD5  C20400               RET 0x4
 
-; 00405FD8  FUN_00405fd8
+; 00405FD8  DynArraySetLength
   00405FD8  54                   PUSH ESP
   00405FD9  83042404             ADD dword ptr [ESP],0x4
   00405FDD  E86AFEFFFF           CALL 0x00405e4c
   00405FE2  C3                   RET
 
-; 00405FE4  FUN_00405fe4
+; 00405FE4  DynArrayClear
   00405FE4  8B08                 MOV ECX,dword ptr [EAX]
   00405FE6  85C9                 TEST ECX,ECX
   00405FE8  7433                 JZ 0x0040601d
@@ -7969,7 +7969,7 @@ LAB_00406043:
   00406045  5B                   POP EBX
   00406046  C3                   RET
 
-; 00406048  FUN_00406048
+; 00406048  DynArrayAddRef
   00406048  85C0                 TEST EAX,EAX
   0040604A  7404                 JZ 0x00406050
   0040604C  F0FF40F8             INC.LOCK dword ptr [EAX + -0x8]
@@ -8560,7 +8560,7 @@ LAB_00406689:
 LAB_0040668f:
   0040668F  C3                   RET
 
-; 0040669C  FUN_0040669c
+; 0040669C  IntfClear
   0040669C  8B10                 MOV EDX,dword ptr [EAX]
   0040669E  85D2                 TEST EDX,EDX
   004066A0  740E                 JZ 0x004066b0
@@ -8573,7 +8573,7 @@ LAB_0040668f:
 LAB_004066b0:
   004066B0  C3                   RET
 
-; 004066B4  FUN_004066b4
+; 004066B4  IntfCopy
   004066B4  85D2                 TEST EDX,EDX
   004066B6  7419                 JZ 0x004066d1
   004066B8  52                   PUSH EDX
@@ -8631,7 +8631,7 @@ LAB_0040670b:
   0040670E  5F                   POP EDI
   0040670F  C3                   RET
 
-; 00406710  FUN_00406710
+; 00406710  IntfAddRef
   00406710  85C0                 TEST EAX,EAX
   00406712  7406                 JZ 0x0040671a
   00406714  50                   PUSH EAX
@@ -10737,7 +10737,7 @@ LAB_00408fa6:
   00408FA8  5B                   POP EBX
   00408FA9  C3                   RET
 
-; 00408FAC  FUN_00408fac
+; 00408FAC  LowerCase
   00408FAC  53                   PUSH EBX
   00408FAD  56                   PUSH ESI
   00408FAE  57                   PUSH EDI
@@ -10972,7 +10972,7 @@ LAB_00409113:
   0040914E  5B                   POP EBX
   0040914F  C3                   RET
 
-; 00409150  FUN_00409150
+; 00409150  AnsiCompareText
   00409150  53                   PUSH EBX
   00409151  56                   PUSH ESI
   00409152  8BF2                 MOV ESI,EDX
@@ -11145,7 +11145,7 @@ LAB_004092db:
   004092DF  5B                   POP EBX
   004092E0  C3                   RET
 
-; 004092E4  FUN_004092e4
+; 004092E4  Trim
   004092E4  53                   PUSH EBX
   004092E5  56                   PUSH ESI
   004092E6  57                   PUSH EDI
@@ -11189,7 +11189,7 @@ LAB_0040932c:
   0040932F  5B                   POP EBX
   00409330  C3                   RET
 
-; 00409334  FUN_00409334
+; 00409334  WideTrim
   00409334  53                   PUSH EBX
   00409335  56                   PUSH ESI
   00409336  57                   PUSH EDI
@@ -11568,7 +11568,7 @@ LAB_0040962d:
 LAB_00409633:
   00409633  C3                   RET
 
-; 00409634  FUN_00409634
+; 00409634  IntToStr
   00409634  56                   PUSH ESI
   00409635  89E6                 MOV ESI,ESP
   00409637  83EC10               SUB ESP,0x10
@@ -11759,7 +11759,7 @@ LAB_00409802:
   00409826  5D                   POP EBP
   00409827  C20800               RET 0x8
 
-; 0040982C  FUN_0040982c
+; 0040982C  IntToHex
   0040982C  83FA20               CMP EDX,0x20
   0040982F  7602                 JBE 0x00409833
   00409831  31D2                 XOR EDX,EDX
@@ -11777,7 +11777,7 @@ LAB_00409833:
   0040984F  5E                   POP ESI
   00409850  C3                   RET
 
-; 00409854  FUN_00409854
+; 00409854  StrToInt
   00409854  53                   PUSH EBX
   00409855  56                   PUSH ESI
   00409856  83C4F4               ADD ESP,-0xc
@@ -12002,7 +12002,7 @@ LAB_00409a98:
   00409A99  5B                   POP EBX
   00409A9A  C3                   RET
 
-; 00409A9C  FUN_00409a9c
+; 00409A9C  FileOpen
   00409A9C  53                   PUSH EBX
   00409A9D  56                   PUSH ESI
   00409A9E  57                   PUSH EDI
@@ -12058,7 +12058,7 @@ LAB_00409aef:
   00409B18  E8D7FFFFFF           CALL 0x00409af4
   00409B1D  C3                   RET
 
-; 00409B20  FUN_00409b20
+; 00409B20  FileWrite
   00409B20  53                   PUSH EBX
   00409B21  56                   PUSH ESI
   00409B22  57                   PUSH EDI
@@ -12139,12 +12139,12 @@ LAB_00409b70:
   00409BAC  5D                   POP EBP
   00409BAD  C20800               RET 0x8
 
-; 00409BB0  FUN_00409bb0
+; 00409BB0  FileClose
   00409BB0  50                   PUSH EAX
   00409BB1  E8D2D4FFFF           CALL 0x00407088
   00409BB6  C3                   RET
 
-; 00409BB8  FUN_00409bb8
+; 00409BB8  FileAge
   00409BB8  55                   PUSH EBP
   00409BB9  8BEC                 MOV EBP,ESP
   00409BBB  81C4B4FEFFFF         ADD ESP,0xfffffeb4
@@ -12185,7 +12185,7 @@ LAB_00409c18:
   00409C1E  5D                   POP EBP
   00409C1F  C3                   RET
 
-; 00409C20  FUN_00409c20
+; 00409C20  FileExists
   00409C20  53                   PUSH EBX
   00409C21  8BD8                 MOV EBX,EAX
   00409C23  8BC3                 MOV EAX,EBX
@@ -12195,7 +12195,7 @@ LAB_00409c18:
   00409C2E  5B                   POP EBX
   00409C2F  C3                   RET
 
-; 00409C30  FUN_00409c30
+; 00409C30  DirectoryExists
   00409C30  53                   PUSH EBX
   00409C31  8BD8                 MOV EBX,EAX
   00409C33  8BC3                 MOV EAX,EBX
@@ -12215,7 +12215,7 @@ LAB_00409c4d:
   00409C4F  5B                   POP EBX
   00409C50  C3                   RET
 
-; 00409C54  FUN_00409c54
+; 00409C54  FileSetReadOnly
   00409C54  53                   PUSH EBX
   00409C55  56                   PUSH ESI
   00409C56  57                   PUSH EDI
@@ -12298,7 +12298,7 @@ LAB_00409cfb:
   00409CFD  5B                   POP EBX
   00409CFE  C3                   RET
 
-; 00409D00  FUN_00409d00
+; 00409D00  FindFirst
   00409D00  53                   PUSH EBX
   00409D01  56                   PUSH ESI
   00409D02  57                   PUSH EDI
@@ -12335,7 +12335,7 @@ LAB_00409d47:
   00409D4B  5B                   POP EBX
   00409D4C  C3                   RET
 
-; 00409D50  FUN_00409d50
+; 00409D50  FindNext
   00409D50  53                   PUSH EBX
   00409D51  8BD8                 MOV EBX,EAX
   00409D53  8D4318               LEA EAX,[EBX + 0x18]
@@ -12354,7 +12354,7 @@ LAB_00409d6d:
   00409D72  5B                   POP EBX
   00409D73  C3                   RET
 
-; 00409D74  FUN_00409d74
+; 00409D74  FindClose
   00409D74  53                   PUSH EBX
   00409D75  8BD8                 MOV EBX,EAX
   00409D77  8B4314               MOV EAX,dword ptr [EBX + 0x14]
@@ -12367,7 +12367,7 @@ LAB_00409d8c:
   00409D8C  5B                   POP EBX
   00409D8D  C3                   RET
 
-; 00409D90  FUN_00409d90
+; 00409D90  DeleteFile
   00409D90  53                   PUSH EBX
   00409D91  8BD8                 MOV EBX,EAX
   00409D93  8BC3                 MOV EAX,EBX
@@ -12380,7 +12380,7 @@ LAB_00409d8c:
   00409DA6  5B                   POP EBX
   00409DA7  C3                   RET
 
-; 00409DA8  FUN_00409da8
+; 00409DA8  RenameFile
   00409DA8  53                   PUSH EBX
   00409DA9  56                   PUSH ESI
   00409DAA  8BF2                 MOV ESI,EDX
@@ -12469,7 +12469,7 @@ LAB_00409e42:
   00409E47  5B                   POP EBX
   00409E48  C3                   RET
 
-; 00409E4C  FUN_00409e4c
+; 00409E4C  ExtractFilePath
   00409E4C  53                   PUSH EBX
   00409E4D  56                   PUSH ESI
   00409E4E  57                   PUSH EDI
@@ -12489,7 +12489,7 @@ LAB_00409e42:
   00409E72  5B                   POP EBX
   00409E73  C3                   RET
 
-; 00409E80  FUN_00409e80
+; 00409E80  ExtractFileName
   00409E80  53                   PUSH EBX
   00409E81  56                   PUSH ESI
   00409E82  57                   PUSH EDI
@@ -12561,7 +12561,7 @@ LAB_00409ef0:
   00409F38  5B                   POP EBX
   00409F39  C3                   RET
 
-; 00409FB0  FUN_00409fb0
+; 00409FB0  CreateDir
   00409FB0  53                   PUSH EBX
   00409FB1  8BD8                 MOV EBX,EAX
   00409FB3  6A00                 PUSH 0x0
@@ -12658,7 +12658,7 @@ LAB_0040a05c:
   0040A077  5F                   POP EDI
   0040A078  C3                   RET
 
-; 0040A07C  FUN_0040a07c
+; 0040A07C  StrPCopy
   0040A07C  53                   PUSH EBX
   0040A07D  56                   PUSH ESI
   0040A07E  8BDA                 MOV EBX,EDX
@@ -13410,7 +13410,7 @@ LAB_0040a6b9:
   0040A6BC  5D                   POP EBP
   0040A6BD  C20800               RET 0x8
 
-; 0040A6C0  FUN_0040a6c0
+; 0040A6C0  Format
   0040A6C0  55                   PUSH EBP
   0040A6C1  8BEC                 MOV EBP,ESP
   0040A6C3  51                   PUSH ECX
@@ -20415,12 +20415,12 @@ LAB_0040f42f:
 ; 0040F458  FUN_0040f458
   0040F458  55                   PUSH EBP
   0040F459  8BEC                 MOV EBP,ESP
-  0040F45B  B908000000           MOV ECX,0x8
-LAB_0040f460:
-  0040F460  6A00                 PUSH 0x0
-  0040F462  6A00                 PUSH 0x0
-  0040F464  49                   DEC ECX
-  0040F465  75F9                 JNZ 0x0040f460
+  0040F45B  81EC40000000         SUB ESP,0x40
+  0040F461  31C9                 XOR ECX,ECX
+  0040F463  90                   NOP
+  0040F464  90                   NOP
+  0040F465  90                   NOP
+  0040F466  90                   NOP
   0040F467  53                   PUSH EBX
   0040F468  33C0                 XOR EAX,EAX
   0040F46A  55                   PUSH EBP
@@ -20621,7 +20621,7 @@ LAB_0040f6bb:
   0040F71D  E83A51FFFF           CALL 0x0040485c
   0040F722  C3                   RET
 
-; 0040F7D0  FUN_0040f7d0
+; 0040F7D0  StringReplace
   0040F7D0  55                   PUSH EBP
   0040F7D1  8BEC                 MOV EBP,ESP
   0040F7D3  6A00                 PUSH 0x0

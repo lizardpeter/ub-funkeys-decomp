@@ -98,3 +98,120 @@ LAB_0048da7a:
   0048DA7A  5E                   POP ESI
   0048DA7B  5B                   POP EBX
   0048DA7C  C3                   RET
+
+; 0048DA80  FUN_0048da80
+  0048DA80  55                   PUSH EBP
+  0048DA81  8BEC                 MOV EBP,ESP
+  0048DA83  33C9                 XOR ECX,ECX
+  0048DA85  51                   PUSH ECX
+  0048DA86  51                   PUSH ECX
+  0048DA87  51                   PUSH ECX
+  0048DA88  51                   PUSH ECX
+  0048DA89  51                   PUSH ECX
+  0048DA8A  51                   PUSH ECX
+  0048DA8B  51                   PUSH ECX
+  0048DA8C  53                   PUSH EBX
+  0048DA8D  56                   PUSH ESI
+  0048DA8E  57                   PUSH EDI
+  0048DA8F  8955FC               MOV dword ptr [EBP + -0x4],EDX
+  0048DA92  8BF0                 MOV ESI,EAX
+  0048DA94  33C0                 XOR EAX,EAX
+  0048DA96  55                   PUSH EBP
+  0048DA97  687BDB4800           PUSH 0x48db7b
+  0048DA9C  64FF30               PUSH dword ptr FS:[EAX]
+  0048DA9F  648920               MOV dword ptr FS:[EAX],ESP
+  0048DAA2  8BC6                 MOV EAX,ESI
+  0048DAA4  E83FFFFFFF           CALL 0x0048d9e8
+  0048DAA9  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0048DAAC  8B10                 MOV EDX,dword ptr [EAX]
+  0048DAAE  FF5214               CALL dword ptr [EDX + 0x14]
+  0048DAB1  85C0                 TEST EAX,EAX
+  0048DAB3  0F8EA7000000         JLE 0x0048db60
+  0048DAB9  8D45F0               LEA EAX,[EBP + -0x10]
+  0048DABC  50                   PUSH EAX
+  0048DABD  8D4DEC               LEA ECX,[EBP + -0x14]
+  0048DAC0  33D2                 XOR EDX,EDX
+  0048DAC2  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0048DAC5  8B18                 MOV EBX,dword ptr [EAX]
+  0048DAC7  FF530C               CALL dword ptr [EBX + 0xc]
+  0048DACA  8B45EC               MOV EAX,dword ptr [EBP + -0x14]
+  0048DACD  B904000000           MOV ECX,0x4
+  0048DAD2  BA01000000           MOV EDX,0x1
+  0048DAD7  E87C72F7FF           CALL 0x00404d58
+  0048DADC  8B45F0               MOV EAX,dword ptr [EBP + -0x10]
+  0048DADF  8D55F4               LEA EDX,[EBP + -0xc]
+  0048DAE2  E8FDB7F7FF           CALL 0x004092e4
+  0048DAE7  8B45F4               MOV EAX,dword ptr [EBP + -0xc]
+  0048DAEA  E80970F7FF           CALL 0x00404af8
+  0048DAEF  83F804               CMP EAX,0x4
+  0048DAF2  7516                 JNZ 0x0048db0a
+  0048DAF4  8B45F4               MOV EAX,dword ptr [EBP + -0xc]
+  0048DAF7  8078032D             CMP byte ptr [EAX + 0x3],0x2d
+  0048DAFB  750D                 JNZ 0x0048db0a
+  0048DAFD  8D45F4               LEA EAX,[EBP + -0xc]
+  0048DB00  BA03000000           MOV EDX,0x3
+  0048DB05  E87A73F7FF           CALL 0x00404e84
+LAB_0048db0a:
+  0048DB0A  8B55F4               MOV EDX,dword ptr [EBP + -0xc]
+  0048DB0D  8BC6                 MOV EAX,ESI
+  0048DB0F  E8E0000000           CALL 0x0048dbf4
+  0048DB14  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0048DB17  8B10                 MOV EDX,dword ptr [EAX]
+  0048DB19  FF5214               CALL dword ptr [EDX + 0x14]
+  0048DB1C  8BD8                 MOV EBX,EAX
+  0048DB1E  4B                   DEC EBX
+  0048DB1F  85DB                 TEST EBX,EBX
+  0048DB21  7C3D                 JL 0x0048db60
+  0048DB23  43                   INC EBX
+  0048DB24  C745F800000000       MOV dword ptr [EBP + -0x8],0x0
+LAB_0048db2b:
+  0048DB2B  8D45E8               LEA EAX,[EBP + -0x18]
+  0048DB2E  50                   PUSH EAX
+  0048DB2F  8D4DE4               LEA ECX,[EBP + -0x1c]
+  0048DB32  8B55F8               MOV EDX,dword ptr [EBP + -0x8]
+  0048DB35  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0048DB38  8B38                 MOV EDI,dword ptr [EAX]
+  0048DB3A  FF570C               CALL dword ptr [EDI + 0xc]
+  0048DB3D  8B45E4               MOV EAX,dword ptr [EBP + -0x1c]
+  0048DB40  B9FFFFFF7F           MOV ECX,0x7fffffff
+  0048DB45  BA05000000           MOV EDX,0x5
+  0048DB4A  E80972F7FF           CALL 0x00404d58
+  0048DB4F  8B55E8               MOV EDX,dword ptr [EBP + -0x18]
+  0048DB52  8B4610               MOV EAX,dword ptr [ESI + 0x10]
+  0048DB55  8B08                 MOV ECX,dword ptr [EAX]
+  0048DB57  FF5138               CALL dword ptr [ECX + 0x38]
+  0048DB5A  FF45F8               INC dword ptr [EBP + -0x8]
+  0048DB5D  4B                   DEC EBX
+  0048DB5E  75CB                 JNZ 0x0048db2b
+LAB_0048db60:
+  0048DB60  33C0                 XOR EAX,EAX
+  0048DB62  5A                   POP EDX
+  0048DB63  59                   POP ECX
+  0048DB64  59                   POP ECX
+  0048DB65  648910               MOV dword ptr FS:[EAX],EDX
+  0048DB68  6882DB4800           PUSH 0x48db82
+  0048DB6D  8D45E4               LEA EAX,[EBP + -0x1c]
+  0048DB70  BA05000000           MOV EDX,0x5
+  0048DB75  E8E26CF7FF           CALL 0x0040485c
+  0048DB7A  C3                   RET
+
+; 0048DBF4  FUN_0048dbf4
+  0048DBF4  53                   PUSH EBX
+  0048DBF5  56                   PUSH ESI
+  0048DBF6  8BF2                 MOV ESI,EDX
+  0048DBF8  8BD8                 MOV EBX,EAX
+  0048DBFA  8D4314               LEA EAX,[EBX + 0x14]
+  0048DBFD  8BD6                 MOV EDX,ESI
+  0048DBFF  E8886CF7FF           CALL 0x0040488c
+  0048DC04  8BC6                 MOV EAX,ESI
+  0048DC06  E8ED6EF7FF           CALL 0x00404af8
+  0048DC0B  85C0                 TEST EAX,EAX
+  0048DC0D  7E0C                 JLE 0x0048dc1b
+  0048DC0F  33D2                 XOR EDX,EDX
+  0048DC11  8BC6                 MOV EAX,ESI
+  0048DC13  E878BCF7FF           CALL 0x00409890
+  0048DC18  89430C               MOV dword ptr [EBX + 0xc],EAX
+LAB_0048dc1b:
+  0048DC1B  5E                   POP ESI
+  0048DC1C  5B                   POP EBX
+  0048DC1D  C3                   RET

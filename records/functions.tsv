@@ -1,8 +1,9 @@
 build	va	status	src	note
-UBFunkeys_v5	00406A88	matches	src/native/lib/DelphiText.pas	Tested through TCrypt.LoadFromFile and SaveToFile
 UBFunkeys_v5	004069DC	matches	src/native/lib/DelphiText.pas	Tested through TCrypt.LoadFromFile and SaveToFile
+UBFunkeys_v5	00406A88	matches	src/native/lib/DelphiText.pas	Tested through TCrypt.LoadFromFile and SaveToFile
 UBFunkeys_v5	0047C104	compiles	src/native/lib/DelphiText.pas	Only the UTF-8 case with a byte order mark, which is all TCrypt uses; that case is tested
 UBFunkeys_v5	0047C4C4	compiles	src/native/lib/DelphiText.pas	Only the UTF-8 case, together with splitting and joining lines; that case is tested
+UBFunkeys_v5	004835E0	compiles	src/native/uLogger.pas	Without date and time
 UBFunkeys_v5	00483E08	matches	src/native/lib/LbCipher.pas	
 UBFunkeys_v5	00483EE4	matches	src/native/lib/LbCipher.pas	
 UBFunkeys_v5	0048508C	matches	src/native/lib/LbProc.pas	Tested through TCrypt.LoadFromFile and SaveToFile. Without the progress callback, which the game never sets
@@ -11,3 +12,64 @@ UBFunkeys_v5	00485874	compiles	src/native/lib/LbProc.pas	Decrypting half only; t
 UBFunkeys_v5	004864EC	compiles	src/native/uCrypt.pas	Without the TLbBlowfish component it creates
 UBFunkeys_v5	00486670	matches	src/native/uCrypt.pas	
 UBFunkeys_v5	0048685C	matches	src/native/uCrypt.pas	
+UBFunkeys_v5	004869A0	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	004869D4	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	00486AF0	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	00486B50	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	00486C54	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	00486CB4	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	00486DB0	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	00486EC4	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	00486F80	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	0048716C	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	0048734C	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	00487444	matches	src/native/uCrypt.pas	Tested by test_program
+UBFunkeys_v5	004875A8	matches	src/native/uCommandParser.pas	Tested by test_program
+UBFunkeys_v5	0048772C	matches	src/native/uCommandParser.pas	Tested by test_program
+UBFunkeys_v5	004877D0	matches	src/native/uCommandParser.pas	Tested by test_program
+UBFunkeys_v5	0049944C	matches	src/native/uSettings.pas	Tested by test_program
+UBFunkeys_v5	004994B8	matches	src/native/uSettings.pas	Tested by test_program
+UBFunkeys_v5	004994E8	matches	src/native/uSettings.pas	Tested by test_program
+UBFunkeys_v5	0049959C	matches	src/native/uSettings.pas	Tested by test_program
+UBFunkeys_v5	004BC90C	matches	src/native/uLists.pas	Tested by test_program
+UBFunkeys_v5	004BCA68	compiles	src/native/uLists.pas	
+UBFunkeys_v5	004BCA9C	compiles	src/native/uLists.pas	
+UBFunkeys_v5	004BCAA4	compiles	src/native/uLists.pas	
+UBFunkeys_v5	004BCAAC	compiles	src/native/uLists.pas	
+UBFunkeys_v5	004BCAB8	compiles	src/native/uLists.pas	
+UBFunkeys_v5	004BCACC	compiles	src/native/uLists.pas	
+UBFunkeys_v5	004BCAFC	compiles	src/native/uLists.pas	
+UBFunkeys_v5	004BF928	compiles	src/native/uUtils.pas	Builds the text; the original also sends it
+UBFunkeys_v5	004BFB44	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004BFCB0	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004BFE64	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004BFF78	matches	src/native/lib/WinFiles.pas	Tested by test_program
+UBFunkeys_v5	004C00B8	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004C0300	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004C04FC	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004C0688	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004C081C	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004C0960	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004C09DC	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004C0C5C	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004C0CFC	matches	src/native/uUtils.pas	Tested by test_program
+UBFunkeys_v5	004C1C30	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C2794	compiles	src/native/uDataProcessing.pas	Without the timer for the queue of updates
+UBFunkeys_v5	004C2818	compiles	src/native/uDataProcessing.pas	Without ending updates
+UBFunkeys_v5	004C2E7C	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C3280	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C372C	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C394C	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C3C50	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C3FC4	matches	src/native/uDataProcessing.pas	Tested by test_program
+UBFunkeys_v5	004C4B20	matches	src/native/uFlashManager.pas	Tested by test_program
+UBFunkeys_v5	004C4D10	matches	src/native/uFlashManager.pas	Tested by test_program
+UBFunkeys_v5	004C4D98	compiles	src/native/uFlashManager.pas	Tested by test_program, but starting a request to the game server is missing
+UBFunkeys_v5	004C57FC	compiles	src/native/uFlashManager.pas	
+UBFunkeys_v5	004C5860	matches	src/native/uFlashManager.pas	Tested by test_program
+UBFunkeys_v5	004C58C4	matches	src/native/uFlashManager.pas	Tested by test_program
+UBFunkeys_v5	004C58EC	matches	src/native/uFlashManager.pas	Tested by test_program
+UBFunkeys_v5	004C58F4	matches	src/native/uFlashManager.pas	Tested by test_program
+UBFunkeys_v5	004C5914	matches	src/native/uFlashManager.pas	Tested by test_program
+UBFunkeys_v5	004C592C	matches	src/native/uFlashManager.pas	Tested by test_program
+UBFunkeys_v5	004C5988	matches	src/native/uFlashManager.pas	Tested by test_program

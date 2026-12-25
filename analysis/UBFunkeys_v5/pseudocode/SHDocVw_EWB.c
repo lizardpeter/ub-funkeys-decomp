@@ -12,3 +12,109 @@ void TEWB_virtual_D0(int param_1)
   return;
 }
 
+
+// 0049B178  FUN_0049b178
+
+void FUN_0049b178(void)
+
+{
+  int *extraout_ECX;
+  undefined4 *in_FS_OFFSET;
+  int in_stack_00000004;
+  undefined4 uStack_24;
+  undefined1 *puStack_20;
+  undefined1 *puStack_1c;
+  _union_2683 local_18;
+  undefined4 local_8;
+  
+  puStack_1c = (undefined1 *)((int)register0x00000010 + -4);
+  local_8 = (int *)0x0;
+  local_18._12_4_ = 0;
+  local_18._8_4_ = 0;
+  local_18.decVal.Hi32 = 0;
+  local_18._0_4_ = 0;
+  puStack_20 = &LAB_0049b1df;
+  uStack_24 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_24;
+  FUN_00463944(*(int **)(in_stack_00000004 + -4),(VARIANTARG *)&local_18.n2);
+  FUN_00415da4((void **)&local_8,(VARIANTARG *)&local_18.n2,extraout_ECX);
+  FUN_004066e0((int *)(*(int *)(in_stack_00000004 + -4) + 0x378),local_8);
+  *in_FS_OFFSET = uStack_24;
+  puStack_1c = &LAB_0049b1e6;
+  puStack_20 = (undefined1 *)0x49b1d6;
+  VarClear(&local_18);
+  puStack_20 = (undefined1 *)0x49b1de;
+  IntfClear((void **)&local_8);
+  return;
+}
+
+
+// 0049B1FC  FUN_0049b1fc
+
+void FUN_0049b1fc(int param_1)
+
+{
+  if (*(int *)(param_1 + 0x378) == 0) {
+    FUN_0049b178();
+  }
+  return;
+}
+
+
+// 0049B21C  FUN_0049b21c
+
+void FUN_0049b21c(int param_1,void **param_2)
+
+{
+  FUN_0049b1fc(param_1);
+  IntfCopy(param_2,*(void **)(param_1 + 0x378));
+  return;
+}
+
+
+// 0049B23C  FUN_0049b23c
+
+void FUN_0049b23c(int param_1)
+
+{
+  int *piVar1;
+  int iVar2;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_1c;
+  undefined1 *puStack_18;
+  undefined1 *puStack_14;
+  undefined4 local_8;
+  
+  puStack_14 = (undefined1 *)((int)register0x00000010 + -4);
+  local_8 = (int *)0x0;
+  puStack_18 = &LAB_0049b29c;
+  uStack_1c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_1c;
+  FUN_0049b21c(param_1,(void **)&local_8);
+  piVar1 = local_8;
+  iVar2 = (**(code **)(*local_8 + 0x2c))();
+  FUN_004067ac(iVar2);
+  *in_FS_OFFSET = piVar1;
+  IntfClear((void **)&local_8);
+  return;
+}
+
+
+// 0049B310  FUN_0049b310
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0049b310(void)
+
+{
+  undefined4 uVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined1 auStack_10 [12];
+  
+  uVar1 = *in_FS_OFFSET;
+  *in_FS_OFFSET = auStack_10;
+  _DAT_004ce18c = _DAT_004ce18c + 1;
+  *in_FS_OFFSET = uVar1;
+  return;
+}
+

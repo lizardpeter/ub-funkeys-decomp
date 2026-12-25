@@ -28,9 +28,12 @@ analysis/<build>/           GENERATED per native build: functions.tsv, delphi/ (
 analysis/swf/<disc>/index.tsv  GENERATED every script of every Flash movie, and which file holds its text
 analysis/swf/<disc>/actionscript/  GENERATED each distinct script once, as <movie>/<script>
 records/functions.tsv       status of each reconstructed native function
+records/names.tsv           names and prototypes we gave to native functions; Ghidra uses them (tools/ghidra/run.sh)
+records/units.tsv           names of units that the program itself does not tell
 records/scripts.tsv         status of each reconstructed ActionScript file
 records/bugs.tsv            everything in the original worth fixing, for the enhanced build
-src/native/                 faithful reconstruction of the native programs, in Object Pascal
+src/native/                 faithful reconstruction of the native programs, in Object Pascal; lib/ has parts of Delphi and
+                            Windows they need
 src/actionscript/           faithful reconstruction of the Flash code, as <movie>/<script> (docs/as2c.md)
 tests/native/, tests/swf/   the tests behind every `matches` (docs/verification.md)
 enhanced/                   (once needed) the Rust build
@@ -68,7 +71,7 @@ python3 tools/fetch_originals.py            checks the originals, unpacks the di
 GHIDRA=<ghidra 12.2 folder> tools/ghidra/run.sh UBFunkeys_v5        needs JDK 25
 FFDEC=<ffdec.jar> python3 tools/swf/export.py v5
 python3 tools/status.py
-python3 tests/native/test_crypt.py                                  needs fpc and the unicorn package
+python3 tests/native/test_crypt.py; python3 tests/native/test_program.py    need fpc and the unicorn package
 FFDEC=<ffdec.jar> python3 tests/swf/match.py check                   or promote, to decompile the rest and move matches to src/
 ```
 

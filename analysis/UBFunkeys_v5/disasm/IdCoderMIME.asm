@@ -64,3 +64,24 @@ LAB_00483306:
   00483308  5E                   POP ESI
   00483309  5B                   POP EBX
   0048330A  C3                   RET
+
+; 0048330C  FUN_0048330c
+  0048330C  55                   PUSH EBP
+  0048330D  8BEC                 MOV EBP,ESP
+  0048330F  33C0                 XOR EAX,EAX
+  00483311  55                   PUSH EBP
+  00483312  683D334800           PUSH 0x48333d
+  00483317  64FF30               PUSH dword ptr FS:[EAX]
+  0048331A  648920               MOV dword ptr FS:[EAX],ESP
+  0048331D  FF0590E04C00         INC dword ptr [0x004ce090]
+  00483323  750A                 JNZ 0x0048332f
+  00483325  B8AC984C00           MOV EAX,0x4c98ac
+  0048332A  E80915F8FF           CALL 0x00404838
+LAB_0048332f:
+  0048332F  33C0                 XOR EAX,EAX
+  00483331  5A                   POP EDX
+  00483332  59                   POP ECX
+  00483333  59                   POP ECX
+  00483334  648910               MOV dword ptr FS:[EAX],EDX
+  00483337  6844334800           PUSH 0x483344
+  0048333C  C3                   RET

@@ -20,17 +20,17 @@ void TIdIOHandler_virtual_44(void)
 
 // 0048D470  TIdIOHandler.Destroy
 
-void TIdIOHandler_Destroy(int *param_1,char param_2)
+void TIdIOHandler_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  int *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  (**(code **)(*piVar1 + 0x40))();
-  TIdComponent_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  (**(code **)(*self + 0x40))();
+  TIdComponent_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }

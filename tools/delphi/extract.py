@@ -8,6 +8,8 @@ unit. Writes analysis/<build>/delphi/:
   classes.tsv    class table address, name, parent, unit, instance size
   functions.tsv  address, name, unit, kind (published = original name; virtual = class known, method name not)
   units.txt      units linked into the program, from its PACKAGEINFO resource
+  unit_ends.tsv  where the code of each unit ends, in address order: its initialization and finalization code come last.
+                 The unit's name if a class in it tells; others are in records/units.tsv (Delphi only)
 Layout: 32-bit Delphi 3 to 2007 and the C++Builder versions sharing it.
 """
 import struct
@@ -139,9 +141,24 @@ def units(im):
     return []
 
 
+def unit_ends(im, data):
+    """The table of units the startup code goes through: count, address of (initialization, finalization) pairs."""
+    at = struct.unpack_from("<I", data, 0x3C)[0]
+    entry = im.base + struct.unpack_from("<I", data, at + 40)[0]
+    code = im.off(entry)
+    for i in range(code, code + 0x40):  # mov eax, table
+        table = struct.unpack_from("<I", data, i + 1)[0] if data[i] == 0xB8 else 0
+        count, pairs = (im.u32(table), im.u32(table + 4)) if im.off(table) else (None, None)
+        if count and count < 4096 and im.off(pairs or 0):
+            rows = [(im.u32(pairs + 8 * n) or 0, im.u32(pairs + 8 * n + 4) or 0) for n in range(count)]
+            return sorted({max(r) for r in rows if any(r) and all(not p or im.off(p, code=True) for p in r)})
+    return []
+
+
 def main():
     build = sys.argv[1]
-    im = Image(build_path(build).read_bytes())
+    data = build_path(build).read_bytes()
+    im = Image(data)
     classes = find_classes(im)
     names = units(im)
     for c in classes.values():  # some classes carry no unit; this program names units after classes (TLogger: uLogger)
@@ -175,6 +192,12 @@ def main():
         f.write("va\tname\tunit\tkind\n")
         for va, row in sorted(fns.items()):
             f.write(f"{va:08X}\t" + "\t".join(row) + "\n")
+    ends = unit_ends(im, data)
+    with open(out / "unit_ends.tsv", "w") as f:
+        f.write("end\tunit\n")
+        for before, end in zip([0, *ends], ends):
+            inside = {r[1] for va, r in fns.items() if before < va <= end and r[1]}
+            f.write(f"{end:08X}\t{inside.pop() if len(inside) == 1 else ''}\n")
     (out / "units.txt").write_text("".join(n + "\n" for n in names))
     kinds = [r[2] for r in fns.values()]
     print(f"{build}: {len(classes)} classes, {kinds.count('published')} published and {kinds.count('virtual')} virtual "

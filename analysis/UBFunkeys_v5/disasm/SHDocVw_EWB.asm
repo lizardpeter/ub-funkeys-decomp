@@ -7,3 +7,129 @@
   0049B16D  2BD0                 SUB EDX,EAX
   0049B16F  8915FCB14C00         MOV dword ptr [0x004cb1fc],EDX
   0049B175  C3                   RET
+
+; 0049B178  FUN_0049b178
+  0049B178  55                   PUSH EBP
+  0049B179  8BEC                 MOV EBP,ESP
+  0049B17B  33C9                 XOR ECX,ECX
+  0049B17D  51                   PUSH ECX
+  0049B17E  51                   PUSH ECX
+  0049B17F  51                   PUSH ECX
+  0049B180  51                   PUSH ECX
+  0049B181  51                   PUSH ECX
+  0049B182  33C0                 XOR EAX,EAX
+  0049B184  55                   PUSH EBP
+  0049B185  68DFB14900           PUSH 0x49b1df
+  0049B18A  64FF30               PUSH dword ptr FS:[EAX]
+  0049B18D  648920               MOV dword ptr FS:[EAX],ESP
+  0049B190  8D55EC               LEA EDX,[EBP + -0x14]
+  0049B193  8B4508               MOV EAX,dword ptr [EBP + 0x8]
+  0049B196  8B40FC               MOV EAX,dword ptr [EAX + -0x4]
+  0049B199  E8A687FCFF           CALL 0x00463944
+  0049B19E  8D55EC               LEA EDX,[EBP + -0x14]
+  0049B1A1  8D45FC               LEA EAX,[EBP + -0x4]
+  0049B1A4  E8FBABF7FF           CALL 0x00415da4
+  0049B1A9  8B55FC               MOV EDX,dword ptr [EBP + -0x4]
+  0049B1AC  8B4508               MOV EAX,dword ptr [EBP + 0x8]
+  0049B1AF  8B40FC               MOV EAX,dword ptr [EAX + -0x4]
+  0049B1B2  0578030000           ADD EAX,0x378
+  0049B1B7  B9ECB14900           MOV ECX,0x49b1ec
+  0049B1BC  E81FB5F6FF           CALL 0x004066e0
+  0049B1C1  33C0                 XOR EAX,EAX
+  0049B1C3  5A                   POP EDX
+  0049B1C4  59                   POP ECX
+  0049B1C5  59                   POP ECX
+  0049B1C6  648910               MOV dword ptr FS:[EAX],EDX
+  0049B1C9  68E6B14900           PUSH 0x49b1e6
+  0049B1CE  8D45EC               LEA EAX,[EBP + -0x14]
+  0049B1D1  E89669F7FF           CALL 0x00411b6c
+  0049B1D6  8D45FC               LEA EAX,[EBP + -0x4]
+  0049B1D9  E8BEB4F6FF           CALL 0x0040669c
+  0049B1DE  C3                   RET
+
+; 0049B1FC  FUN_0049b1fc
+  0049B1FC  55                   PUSH EBP
+  0049B1FD  8BEC                 MOV EBP,ESP
+  0049B1FF  51                   PUSH ECX
+  0049B200  8945FC               MOV dword ptr [EBP + -0x4],EAX
+  0049B203  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0049B206  83B87803000000       CMP dword ptr [EAX + 0x378],0x0
+  0049B20D  7507                 JNZ 0x0049b216
+  0049B20F  55                   PUSH EBP
+  0049B210  E863FFFFFF           CALL 0x0049b178
+  0049B215  59                   POP ECX
+LAB_0049b216:
+  0049B216  59                   POP ECX
+  0049B217  5D                   POP EBP
+  0049B218  C3                   RET
+
+; 0049B21C  FUN_0049b21c
+  0049B21C  53                   PUSH EBX
+  0049B21D  56                   PUSH ESI
+  0049B21E  8BF2                 MOV ESI,EDX
+  0049B220  8BD8                 MOV EBX,EAX
+  0049B222  8BC3                 MOV EAX,EBX
+  0049B224  E8D3FFFFFF           CALL 0x0049b1fc
+  0049B229  8BC6                 MOV EAX,ESI
+  0049B22B  8B9378030000         MOV EDX,dword ptr [EBX + 0x378]
+  0049B231  E87EB4F6FF           CALL 0x004066b4
+  0049B236  5E                   POP ESI
+  0049B237  5B                   POP EBX
+  0049B238  C3                   RET
+
+; 0049B23C  FUN_0049b23c
+  0049B23C  55                   PUSH EBP
+  0049B23D  8BEC                 MOV EBP,ESP
+  0049B23F  6A00                 PUSH 0x0
+  0049B241  53                   PUSH EBX
+  0049B242  56                   PUSH ESI
+  0049B243  8BF2                 MOV ESI,EDX
+  0049B245  8BD8                 MOV EBX,EAX
+  0049B247  33C0                 XOR EAX,EAX
+  0049B249  55                   PUSH EBP
+  0049B24A  689CB24900           PUSH 0x49b29c
+  0049B24F  64FF30               PUSH dword ptr FS:[EAX]
+  0049B252  648920               MOV dword ptr FS:[EAX],ESP
+  0049B255  A1C4BD4C00           MOV EAX,[0x004cbdc4]
+  0049B25A  50                   PUSH EAX
+  0049B25B  A1C4BD4C00           MOV EAX,[0x004cbdc4]
+  0049B260  50                   PUSH EAX
+  0049B261  A1C4BD4C00           MOV EAX,[0x004cbdc4]
+  0049B266  50                   PUSH EAX
+  0049B267  A1C4BD4C00           MOV EAX,[0x004cbdc4]
+  0049B26C  50                   PUSH EAX
+  0049B26D  56                   PUSH ESI
+  0049B26E  8D55FC               LEA EDX,[EBP + -0x4]
+  0049B271  8BC3                 MOV EAX,EBX
+  0049B273  E8A4FFFFFF           CALL 0x0049b21c
+  0049B278  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  0049B27B  50                   PUSH EAX
+  0049B27C  8B00                 MOV EAX,dword ptr [EAX]
+  0049B27E  FF502C               CALL dword ptr [EAX + 0x2c]
+  0049B281  E826B5F6FF           CALL 0x004067ac
+  0049B286  33C0                 XOR EAX,EAX
+  0049B288  5A                   POP EDX
+  0049B289  59                   POP ECX
+  0049B28A  59                   POP ECX
+  0049B28B  648910               MOV dword ptr FS:[EAX],EDX
+  0049B28E  68A3B24900           PUSH 0x49b2a3
+  0049B293  8D45FC               LEA EAX,[EBP + -0x4]
+  0049B296  E801B4F6FF           CALL 0x0040669c
+  0049B29B  C3                   RET
+
+; 0049B310  FUN_0049b310
+  0049B310  55                   PUSH EBP
+  0049B311  8BEC                 MOV EBP,ESP
+  0049B313  33C0                 XOR EAX,EAX
+  0049B315  55                   PUSH EBP
+  0049B316  6835B34900           PUSH 0x49b335
+  0049B31B  64FF30               PUSH dword ptr FS:[EAX]
+  0049B31E  648920               MOV dword ptr FS:[EAX],ESP
+  0049B321  FF058CE14C00         INC dword ptr [0x004ce18c]
+  0049B327  33C0                 XOR EAX,EAX
+  0049B329  5A                   POP EDX
+  0049B32A  59                   POP ECX
+  0049B32B  59                   POP ECX
+  0049B32C  648910               MOV dword ptr FS:[EAX],EDX
+  0049B32F  683CB34900           PUSH 0x49b33c
+  0049B334  C3                   RET

@@ -6,8 +6,10 @@
 2. **Done, except 24 scripts:** all ActionScript 1 and 2 code compiles back to the original bytes ([as2c](as2c.md) has our
    compiler and what is left).
 3. **Trace what 5.0 added** to the interface: ActionScript 3 window, multiplayer (`Arkone` server), Funkey Trunk, updater.
-4. **Native side:** attribute the remaining game units (`analysis/UBFunkeys_v5/delphi/units.txt`, names starting with `u`), then reconstruct them as was done for `TCrypt`. Read
-   the hub protocol in `MegaByte.exe`.
+4. **Native side:** every function of the game program now has its unit and a name of ours (`records/units.tsv`,
+   `records/names.tsv`). Done: files, settings, commands for player data, messages to and from the movie. To do: windows for
+   ActionScript 3 games (`uFlashManagerAS3`), the main window, updates (`uCheckUpdate`, `uLoadUpdate`, `uRadicaManager`), the
+   client for the game server (`uNetManagerThread`), and `MegaByte.exe`, which reads the hub.
 5. **ActionScript 3:** the Paradox Green games. Needs its own compiler and comparison.
 6. **Enhanced build in Rust.** Native, without Flash, reading the original game files. Scope and targets to be decided
    when the faithful side is far enough along.

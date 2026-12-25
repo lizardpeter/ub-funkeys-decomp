@@ -7,3 +7,264 @@
   00467CCD  2BD0                 SUB EDX,EAX
   00467CCF  891554904C00         MOV dword ptr [0x004c9054],EDX
   00467CD5  C3                   RET
+
+; 00467CD8  FUN_00467cd8
+  00467CD8  55                   PUSH EBP
+  00467CD9  8BEC                 MOV EBP,ESP
+  00467CDB  33C9                 XOR ECX,ECX
+  00467CDD  51                   PUSH ECX
+  00467CDE  51                   PUSH ECX
+  00467CDF  51                   PUSH ECX
+  00467CE0  51                   PUSH ECX
+  00467CE1  51                   PUSH ECX
+  00467CE2  33C0                 XOR EAX,EAX
+  00467CE4  55                   PUSH EBP
+  00467CE5  683F7D4600           PUSH 0x467d3f
+  00467CEA  64FF30               PUSH dword ptr FS:[EAX]
+  00467CED  648920               MOV dword ptr FS:[EAX],ESP
+  00467CF0  8D55EC               LEA EDX,[EBP + -0x14]
+  00467CF3  8B4508               MOV EAX,dword ptr [EBP + 0x8]
+  00467CF6  8B40FC               MOV EAX,dword ptr [EAX + -0x4]
+  00467CF9  E846BCFFFF           CALL 0x00463944
+  00467CFE  8D55EC               LEA EDX,[EBP + -0x14]
+  00467D01  8D45FC               LEA EAX,[EBP + -0x4]
+  00467D04  E89BE0FAFF           CALL 0x00415da4
+  00467D09  8B55FC               MOV EDX,dword ptr [EBP + -0x4]
+  00467D0C  8B4508               MOV EAX,dword ptr [EBP + 0x8]
+  00467D0F  8B40FC               MOV EAX,dword ptr [EAX + -0x4]
+  00467D12  0588020000           ADD EAX,0x288
+  00467D17  B94C7D4600           MOV ECX,0x467d4c
+  00467D1C  E8BFE9F9FF           CALL 0x004066e0
+  00467D21  33C0                 XOR EAX,EAX
+  00467D23  5A                   POP EDX
+  00467D24  59                   POP ECX
+  00467D25  59                   POP ECX
+  00467D26  648910               MOV dword ptr FS:[EAX],EDX
+  00467D29  68467D4600           PUSH 0x467d46
+  00467D2E  8D45EC               LEA EAX,[EBP + -0x14]
+  00467D31  E8369EFAFF           CALL 0x00411b6c
+  00467D36  8D45FC               LEA EAX,[EBP + -0x4]
+  00467D39  E85EE9F9FF           CALL 0x0040669c
+  00467D3E  C3                   RET
+
+; 00467D5C  FUN_00467d5c
+  00467D5C  55                   PUSH EBP
+  00467D5D  8BEC                 MOV EBP,ESP
+  00467D5F  51                   PUSH ECX
+  00467D60  8945FC               MOV dword ptr [EBP + -0x4],EAX
+  00467D63  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  00467D66  83B88802000000       CMP dword ptr [EAX + 0x288],0x0
+  00467D6D  7507                 JNZ 0x00467d76
+  00467D6F  55                   PUSH EBP
+  00467D70  E863FFFFFF           CALL 0x00467cd8
+  00467D75  59                   POP ECX
+LAB_00467d76:
+  00467D76  59                   POP ECX
+  00467D77  5D                   POP EBP
+  00467D78  C3                   RET
+
+; 00467D7C  FUN_00467d7c
+  00467D7C  53                   PUSH EBX
+  00467D7D  56                   PUSH ESI
+  00467D7E  8BF2                 MOV ESI,EDX
+  00467D80  8BD8                 MOV EBX,EAX
+  00467D82  8BC3                 MOV EAX,EBX
+  00467D84  E8D3FFFFFF           CALL 0x00467d5c
+  00467D89  8BC6                 MOV EAX,ESI
+  00467D8B  8B9388020000         MOV EDX,dword ptr [EBX + 0x288]
+  00467D91  E81EE9F9FF           CALL 0x004066b4
+  00467D96  5E                   POP ESI
+  00467D97  5B                   POP EBX
+  00467D98  C3                   RET
+
+; 00467D9C  TFlash_Play
+  00467D9C  55                   PUSH EBP
+  00467D9D  8BEC                 MOV EBP,ESP
+  00467D9F  6A00                 PUSH 0x0
+  00467DA1  53                   PUSH EBX
+  00467DA2  8BD8                 MOV EBX,EAX
+  00467DA4  33C0                 XOR EAX,EAX
+  00467DA6  55                   PUSH EBP
+  00467DA7  68E07D4600           PUSH 0x467de0
+  00467DAC  64FF30               PUSH dword ptr FS:[EAX]
+  00467DAF  648920               MOV dword ptr FS:[EAX],ESP
+  00467DB2  8D55FC               LEA EDX,[EBP + -0x4]
+  00467DB5  8BC3                 MOV EAX,EBX
+  00467DB7  E8C0FFFFFF           CALL 0x00467d7c
+  00467DBC  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  00467DBF  50                   PUSH EAX
+  00467DC0  8B00                 MOV EAX,dword ptr [EAX]
+  00467DC2  FF5070               CALL dword ptr [EAX + 0x70]
+  00467DC5  E8E2E9F9FF           CALL 0x004067ac
+  00467DCA  33C0                 XOR EAX,EAX
+  00467DCC  5A                   POP EDX
+  00467DCD  59                   POP ECX
+  00467DCE  59                   POP ECX
+  00467DCF  648910               MOV dword ptr FS:[EAX],EDX
+  00467DD2  68E77D4600           PUSH 0x467de7
+  00467DD7  8D45FC               LEA EAX,[EBP + -0x4]
+  00467DDA  E8BDE8F9FF           CALL 0x0040669c
+  00467DDF  C3                   RET
+
+; 00467DEC  FUN_00467dec
+  00467DEC  55                   PUSH EBP
+  00467DED  8BEC                 MOV EBP,ESP
+  00467DEF  6A00                 PUSH 0x0
+  00467DF1  53                   PUSH EBX
+  00467DF2  8BD8                 MOV EBX,EAX
+  00467DF4  33C0                 XOR EAX,EAX
+  00467DF6  55                   PUSH EBP
+  00467DF7  68307E4600           PUSH 0x467e30
+  00467DFC  64FF30               PUSH dword ptr FS:[EAX]
+  00467DFF  648920               MOV dword ptr FS:[EAX],ESP
+  00467E02  8D55FC               LEA EDX,[EBP + -0x4]
+  00467E05  8BC3                 MOV EAX,EBX
+  00467E07  E870FFFFFF           CALL 0x00467d7c
+  00467E0C  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  00467E0F  50                   PUSH EAX
+  00467E10  8B00                 MOV EAX,dword ptr [EAX]
+  00467E12  FF5074               CALL dword ptr [EAX + 0x74]
+  00467E15  E892E9F9FF           CALL 0x004067ac
+  00467E1A  33C0                 XOR EAX,EAX
+  00467E1C  5A                   POP EDX
+  00467E1D  59                   POP ECX
+  00467E1E  59                   POP ECX
+  00467E1F  648910               MOV dword ptr FS:[EAX],EDX
+  00467E22  68377E4600           PUSH 0x467e37
+  00467E27  8D45FC               LEA EAX,[EBP + -0x4]
+  00467E2A  E86DE8F9FF           CALL 0x0040669c
+  00467E2F  C3                   RET
+
+; 00467E3C  TFlash_SetVariable
+  00467E3C  55                   PUSH EBP
+  00467E3D  8BEC                 MOV EBP,ESP
+  00467E3F  83C4F8               ADD ESP,-0x8
+  00467E42  53                   PUSH EBX
+  00467E43  56                   PUSH ESI
+  00467E44  57                   PUSH EDI
+  00467E45  33DB                 XOR EBX,EBX
+  00467E47  895DF8               MOV dword ptr [EBP + -0x8],EBX
+  00467E4A  894DFC               MOV dword ptr [EBP + -0x4],ECX
+  00467E4D  8BFA                 MOV EDI,EDX
+  00467E4F  8BF0                 MOV ESI,EAX
+  00467E51  33C0                 XOR EAX,EAX
+  00467E53  55                   PUSH EBP
+  00467E54  68957E4600           PUSH 0x467e95
+  00467E59  64FF30               PUSH dword ptr FS:[EAX]
+  00467E5C  648920               MOV dword ptr FS:[EAX],ESP
+  00467E5F  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  00467E62  50                   PUSH EAX
+  00467E63  57                   PUSH EDI
+  00467E64  8D55F8               LEA EDX,[EBP + -0x8]
+  00467E67  8BC6                 MOV EAX,ESI
+  00467E69  E80EFFFFFF           CALL 0x00467d7c
+  00467E6E  8B45F8               MOV EAX,dword ptr [EBP + -0x8]
+  00467E71  50                   PUSH EAX
+  00467E72  8B00                 MOV EAX,dword ptr [EAX]
+  00467E74  FF9004010000         CALL dword ptr [EAX + 0x104]
+  00467E7A  E82DE9F9FF           CALL 0x004067ac
+  00467E7F  33C0                 XOR EAX,EAX
+  00467E81  5A                   POP EDX
+  00467E82  59                   POP ECX
+  00467E83  59                   POP ECX
+  00467E84  648910               MOV dword ptr FS:[EAX],EDX
+  00467E87  689C7E4600           PUSH 0x467e9c
+  00467E8C  8D45F8               LEA EAX,[EBP + -0x8]
+  00467E8F  E808E8F9FF           CALL 0x0040669c
+  00467E94  C3                   RET
+
+; 00467EA4  TFlash_LoadMovie
+  00467EA4  55                   PUSH EBP
+  00467EA5  8BEC                 MOV EBP,ESP
+  00467EA7  83C4EC               ADD ESP,-0x14
+  00467EAA  53                   PUSH EBX
+  00467EAB  56                   PUSH ESI
+  00467EAC  57                   PUSH EDI
+  00467EAD  33DB                 XOR EBX,EBX
+  00467EAF  895DEC               MOV dword ptr [EBP + -0x14],EBX
+  00467EB2  8BF9                 MOV EDI,ECX
+  00467EB4  8BF2                 MOV ESI,EDX
+  00467EB6  8BD8                 MOV EBX,EAX
+  00467EB8  33C0                 XOR EAX,EAX
+  00467EBA  55                   PUSH EBP
+  00467EBB  68047F4600           PUSH 0x467f04
+  00467EC0  64FF30               PUSH dword ptr FS:[EAX]
+  00467EC3  648920               MOV dword ptr FS:[EAX],ESP
+  00467EC6  8D45F0               LEA EAX,[EBP + -0x10]
+  00467EC9  50                   PUSH EAX
+  00467ECA  57                   PUSH EDI
+  00467ECB  56                   PUSH ESI
+  00467ECC  8D55EC               LEA EDX,[EBP + -0x14]
+  00467ECF  8BC3                 MOV EAX,EBX
+  00467ED1  E8A6FEFFFF           CALL 0x00467d7c
+  00467ED6  8B45EC               MOV EAX,dword ptr [EBP + -0x14]
+  00467ED9  50                   PUSH EAX
+  00467EDA  8B00                 MOV EAX,dword ptr [EAX]
+  00467EDC  FF9024010000         CALL dword ptr [EAX + 0x124]
+  00467EE2  E8C5E8F9FF           CALL 0x004067ac
+  00467EE7  DD45F0               FLD double ptr [EBP + -0x10]
+  00467EEA  DD5DF8               FSTP double ptr [EBP + -0x8]
+  00467EED  9B                   WAIT
+  00467EEE  33C0                 XOR EAX,EAX
+  00467EF0  5A                   POP EDX
+  00467EF1  59                   POP ECX
+  00467EF2  59                   POP ECX
+  00467EF3  648910               MOV dword ptr FS:[EAX],EDX
+  00467EF6  680B7F4600           PUSH 0x467f0b
+  00467EFB  8D45EC               LEA EAX,[EBP + -0x14]
+  00467EFE  E899E7F9FF           CALL 0x0040669c
+  00467F03  C3                   RET
+
+; 00467F18  TFlash_CallFunction
+  00467F18  55                   PUSH EBP
+  00467F19  8BEC                 MOV EBP,ESP
+  00467F1B  6A00                 PUSH 0x0
+  00467F1D  53                   PUSH EBX
+  00467F1E  56                   PUSH ESI
+  00467F1F  57                   PUSH EDI
+  00467F20  8BF9                 MOV EDI,ECX
+  00467F22  8BF2                 MOV ESI,EDX
+  00467F24  8BD8                 MOV EBX,EAX
+  00467F26  33C0                 XOR EAX,EAX
+  00467F28  55                   PUSH EBP
+  00467F29  686E7F4600           PUSH 0x467f6e
+  00467F2E  64FF30               PUSH dword ptr FS:[EAX]
+  00467F31  648920               MOV dword ptr FS:[EAX],ESP
+  00467F34  8BC7                 MOV EAX,EDI
+  00467F36  E809D0F9FF           CALL 0x00404f44
+  00467F3B  50                   PUSH EAX
+  00467F3C  56                   PUSH ESI
+  00467F3D  8D55FC               LEA EDX,[EBP + -0x4]
+  00467F40  8BC3                 MOV EAX,EBX
+  00467F42  E835FEFFFF           CALL 0x00467d7c
+  00467F47  8B45FC               MOV EAX,dword ptr [EBP + -0x4]
+  00467F4A  50                   PUSH EAX
+  00467F4B  8B00                 MOV EAX,dword ptr [EAX]
+  00467F4D  FF9074010000         CALL dword ptr [EAX + 0x174]
+  00467F53  E854E8F9FF           CALL 0x004067ac
+  00467F58  33C0                 XOR EAX,EAX
+  00467F5A  5A                   POP EDX
+  00467F5B  59                   POP ECX
+  00467F5C  59                   POP ECX
+  00467F5D  648910               MOV dword ptr FS:[EAX],EDX
+  00467F60  68757F4600           PUSH 0x467f75
+  00467F65  8D45FC               LEA EAX,[EBP + -0x4]
+  00467F68  E82FE7F9FF           CALL 0x0040669c
+  00467F6D  C3                   RET
+
+; 00467F7C  FUN_00467f7c
+  00467F7C  55                   PUSH EBP
+  00467F7D  8BEC                 MOV EBP,ESP
+  00467F7F  33C0                 XOR EAX,EAX
+  00467F81  55                   PUSH EBP
+  00467F82  68A17F4600           PUSH 0x467fa1
+  00467F87  64FF30               PUSH dword ptr FS:[EAX]
+  00467F8A  648920               MOV dword ptr FS:[EAX],ESP
+  00467F8D  FF055CDC4C00         INC dword ptr [0x004cdc5c]
+  00467F93  33C0                 XOR EAX,EAX
+  00467F95  5A                   POP EDX
+  00467F96  59                   POP ECX
+  00467F97  59                   POP ECX
+  00467F98  648910               MOV dword ptr FS:[EAX],EDX
+  00467F9B  68A87F4600           PUSH 0x467fa8
+  00467FA0  C3                   RET

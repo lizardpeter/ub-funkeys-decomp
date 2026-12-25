@@ -10,12 +10,11 @@ int * TCommonDialog_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar2;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar2 = extraout_DL;
   }
@@ -24,8 +23,8 @@ int * TCommonDialog_virtual_2C(int *param_1,char param_2,int *param_3)
   puVar1 = FUN_0042482c();
   param_1[0x10] = (int)puVar1;
   if (cVar2 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -33,19 +32,19 @@ int * TCommonDialog_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 004316A0  TCommonDialog.Destroy
 
-void TCommonDialog_Destroy(int *param_1,char param_2)
+void TCommonDialog_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  if (piVar1[0x10] != 0) {
-    FUN_004248c4(piVar1[0x10]);
+  self = BeforeDestruction(param_1,param_2);
+  if (*(int *)((int)self + 0x40) != 0) {
+    FUN_004248c4(*(int *)((int)self + 0x40));
   }
-  TComponent_Destroy(piVar1,extraout_DL & 0xfc);
+  TComponent_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -131,6 +130,648 @@ void TCommonDialog_virtual_38(int *param_1,undefined *param_2,undefined4 param_3
   (*(code *)param_2)();
   *in_FS_OFFSET = param_3;
   FUN_0045dfa4(*(int *)PTR_DAT_004cc1e4,param_3,puVar1,*(int *)(*param_1 + 0x34),(int)param_1);
+  return;
+}
+
+
+// 004318C8  FUN_004318c8
+
+void FUN_004318c8(int *param_1,LPSIZE param_2)
+
+{
+  int iVar1;
+  HDC hdc;
+  char *pcVar2;
+  LPSIZE lpsz;
+  char local_3c [26];
+  char local_22 [26];
+  
+  pcVar2 = local_3c;
+  iVar1 = 0;
+  do {
+    *pcVar2 = (char)iVar1 + 'A';
+    iVar1 = iVar1 + 1;
+    pcVar2 = pcVar2 + 1;
+  } while (iVar1 != 0x1a);
+  iVar1 = 0;
+  pcVar2 = local_22;
+  do {
+    *pcVar2 = (char)iVar1 + 'a';
+    iVar1 = iVar1 + 1;
+    pcVar2 = pcVar2 + 1;
+  } while (iVar1 != 0x1a);
+  iVar1 = 0x34;
+  pcVar2 = local_3c;
+  lpsz = param_2;
+  hdc = (HDC)FUN_00427a90(param_1);
+  GetTextExtentPointA(hdc,pcVar2,iVar1,lpsz);
+  param_2->cx = param_2->cx / 0x34;
+  return;
+}
+
+
+// 00431A94  FUN_00431a94
+
+int * FUN_00431a94(int *param_1,char param_2,int *param_3)
+
+{
+  BOOL BVar1;
+  HFONT pHVar2;
+  int *extraout_ECX;
+  char extraout_DL;
+  char cVar3;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_170;
+  undefined4 local_158 [70];
+  LOGFONTA local_40;
+  
+  cVar3 = '\0';
+  if (param_2 != '\0') {
+    param_1 = ClassCreate(param_1,param_2);
+    param_3 = extraout_ECX;
+    cVar3 = extraout_DL;
+  }
+  TCustomForm_virtual_E0(param_1,'\0',param_3);
+  local_158[0] = 0x154;
+  BVar1 = SystemParametersInfoA(0x29,0,local_158,0);
+  if (BVar1 != 0) {
+    pHVar2 = CreateFontIndirectA(&local_40);
+    FUN_00426dac((int *)param_1[0x1a],pHVar2);
+  }
+  if (cVar3 != '\0') {
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_170;
+  }
+  return param_1;
+}
+
+
+// 00431B90  FUN_00431b90
+
+void FUN_00431b90(undefined4 param_1,char *param_2)
+
+{
+  BOOL BVar1;
+  int iVar2;
+  HGLOBAL hMem;
+  LPVOID to;
+  char *from;
+  void *pvVar3;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_48;
+  undefined4 uStack_3c;
+  undefined4 uStack_30;
+  undefined1 *puStack_2c;
+  undefined4 uStack_24;
+  undefined1 *puStack_20;
+  undefined1 *puStack_1c;
+  undefined4 local_8;
+  
+  puStack_1c = (undefined1 *)0x431ba4;
+  local_8 = param_2;
+  LStrAddRef(param_2);
+  puStack_20 = &LAB_00431cbe;
+  uStack_24 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_24;
+  puStack_2c = (undefined1 *)0x431bb9;
+  puStack_1c = (undefined1 *)((int)register0x00000010 + -4);
+  BVar1 = OpenClipboard((HWND)0x0);
+  if (BVar1 == 0) {
+    pvVar3 = FUN_0040e3c0(&VMT_Exception,'\x01',(undefined4 *)PTR_PTR_004cbd44);
+    FUN_004041b4((int)pvVar3);
+    *in_FS_OFFSET = uStack_24;
+    puStack_1c = &LAB_00431cc5;
+    puStack_20 = (undefined1 *)0x431cbd;
+    LStrClr((char **)&local_8);
+    return;
+  }
+  puStack_2c = &LAB_00431c8a;
+  uStack_30 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_30;
+  iVar2 = LStrLen(local_8);
+  uStack_3c = 0x431be3;
+  hMem = GlobalAlloc(0x2002,iVar2 + 1);
+  uStack_3c = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_3c;
+  to = GlobalLock(hMem);
+  uStack_48 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_48;
+  iVar2 = LStrLen(local_8);
+  iVar2 = iVar2 + 1;
+  from = LStrToPChar(local_8);
+  Move(from,to,iVar2);
+  EmptyClipboard();
+  SetClipboardData(1,hMem);
+  *in_FS_OFFSET = uStack_48;
+  uStack_48 = 0x431c4d;
+  GlobalUnlock(hMem);
+  return;
+}
+
+
+// 00431CCC  FUN_00431ccc
+
+void FUN_00431ccc(int param_1,char **param_2)
+
+{
+  char **ppcVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  char **ppcVar5;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_90;
+  undefined1 *puStack_8c;
+  undefined1 *puStack_88;
+  char *local_78;
+  char *local_74;
+  char *local_70;
+  undefined1 local_6c;
+  char *local_68;
+  undefined1 local_64;
+  undefined *local_60;
+  undefined1 local_5c;
+  char *local_58;
+  undefined1 local_54;
+  char *local_50;
+  undefined1 local_4c;
+  undefined *local_48;
+  undefined1 local_44;
+  char *local_40;
+  undefined1 local_3c;
+  char *local_38;
+  undefined1 local_34;
+  undefined *local_30;
+  undefined1 local_2c;
+  char *local_28;
+  undefined1 local_24;
+  char *local_20;
+  char *local_1c;
+  char *local_18;
+  char *local_14;
+  char *local_10;
+  char *local_c;
+  undefined4 local_8;
+  
+  puStack_88 = (undefined1 *)((int)register0x00000010 + -4);
+  local_74 = (char *)0x0;
+  local_78 = (char *)0x0;
+  local_20 = (char *)0x0;
+  local_18 = (char *)0x0;
+  local_1c = (char *)0x0;
+  local_14 = (char *)0x0;
+  local_c = (char *)0x0;
+  local_10 = (char *)0x0;
+  puStack_8c = &LAB_00431e7d;
+  uStack_90 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_90;
+  local_8 = param_2;
+  LStrOfChar('-',0x1b,&local_14);
+  LStrCat3(&local_c,local_14,"\r\n");
+  ppcVar1 = (char **)FUN_00423dc0(param_1);
+  if (-1 < (int)ppcVar1 + -1) {
+    iVar4 = 0;
+    ppcVar5 = ppcVar1;
+    do {
+      piVar2 = (int *)FUN_00423d94(param_1,iVar4);
+      ppcVar1 = (char **)FUN_00403af0(piVar2,(int)&VMT_TButton);
+      if ((char)ppcVar1 != '\0') {
+        iVar3 = FUN_00423d94(param_1,iVar4);
+        FUN_0043e784(iVar3,&local_18);
+        LStrOfChar(' ',3,&local_1c);
+        ppcVar1 = &local_10;
+        LStrCatN(ppcVar1,3);
+      }
+      iVar4 = iVar4 + 1;
+      ppcVar5 = (char **)((int)ppcVar5 + -1);
+    } while (ppcVar5 != (char **)0x0);
+  }
+  StringReplace(local_10,"&",(char *)0x0,&local_20,CONCAT31((int3)((uint)ppcVar1 >> 8),1));
+  LStrLAsg(&local_10,local_20);
+  local_70 = local_c;
+  local_6c = 0xb;
+  ppcVar1 = local_8;
+  FUN_0043e784(param_1,&local_74);
+  local_68 = local_74;
+  local_64 = 0xb;
+  local_60 = &DAT_00431e94;
+  local_5c = 0xb;
+  local_58 = local_c;
+  local_54 = 0xb;
+  FUN_0043e784(*(int *)(param_1 + 0x2f8),&local_78);
+  local_50 = local_78;
+  local_4c = 0xb;
+  local_48 = &DAT_00431e94;
+  local_44 = 0xb;
+  local_40 = local_c;
+  local_3c = 0xb;
+  local_38 = local_10;
+  local_34 = 0xb;
+  local_30 = &DAT_00431e94;
+  local_2c = 0xb;
+  local_28 = local_c;
+  local_24 = 0xb;
+  Format("%s%s%s%s%s%s%s%s%s%s",&local_70,9,ppcVar1);
+  *in_FS_OFFSET = uStack_90;
+  puStack_88 = &LAB_00431e84;
+  puStack_8c = (undefined1 *)0x431e5a;
+  LStrArrayClr(&local_78,2);
+  puStack_8c = (undefined1 *)0x431e67;
+  LStrArrayClr(&local_20,2);
+  puStack_8c = (undefined1 *)0x431e6f;
+  LStrClr(&local_18);
+  puStack_8c = (undefined1 *)0x431e7c;
+  LStrArrayClr(&local_14,3);
+  return;
+}
+
+
+// 00431F6C  FUN_00431f6c
+
+void FUN_00431f6c(char *param_1,byte param_2,ushort param_3)
+
+{
+  LPCSTR lpIconName;
+  LONG nNumerator;
+  char cVar1;
+  byte bVar2;
+  int iVar3;
+  int *piVar4;
+  uint uVar5;
+  char *pcVar6;
+  int *piVar7;
+  HDC pHVar8;
+  int iVar9;
+  HICON pHVar10;
+  undefined4 extraout_ECX;
+  undefined4 extraout_ECX_00;
+  undefined4 extraout_EDX;
+  undefined4 extraout_EDX_00;
+  uint uVar11;
+  LONG LVar12;
+  undefined **ppuVar13;
+  int *in_FS_OFFSET;
+  bool bVar14;
+  tagRECT *ptVar15;
+  int iVar16;
+  undefined1 *puStack_8c;
+  undefined1 *puStack_88;
+  undefined1 *puStack_84;
+  char *local_74;
+  char *local_70;
+  char *local_6c;
+  char *local_68;
+  tagRECT local_64;
+  int *local_54;
+  undefined **local_50;
+  int *local_4c;
+  int *local_48;
+  byte local_42;
+  byte local_41;
+  int local_40;
+  int local_3c;
+  int local_38;
+  int local_34;
+  int local_30;
+  int local_2c;
+  int local_28;
+  int local_24;
+  int local_20;
+  int local_1c;
+  tagSIZE local_18;
+  int *local_10;
+  ushort local_b;
+  byte local_9;
+  undefined4 local_8;
+  
+  puStack_84 = (undefined1 *)((int)register0x00000010 + -4);
+  local_74 = (char *)0x0;
+  local_70 = (char *)0x0;
+  local_6c = (char *)0x0;
+  local_68 = (char *)0x0;
+  puStack_88 = &LAB_004324dc;
+  puStack_8c = (undefined1 *)*in_FS_OFFSET;
+  *in_FS_OFFSET = (int)&puStack_8c;
+  local_b = param_3;
+  local_9 = param_2;
+  local_8 = param_1;
+  local_10 = FUN_00431a94((int *)&VMT_TMessageForm,'\x01',*(int **)PTR_DAT_004cc1e4);
+  (**(code **)(*local_10 + 0x70))(local_10,*(undefined1 *)(*(int *)PTR_DAT_004cc1e4 + 0x34));
+  FUN_00457f8c((int)local_10,'\x03');
+  iVar3 = FUN_00458244((int)local_10);
+  FUN_004279b0(iVar3);
+  *(undefined1 *)((int)local_10 + 0x22d) = 1;
+  local_10[0x77] = (int)local_10;
+  local_10[0x76] = (int)&LAB_00431b24;
+  piVar4 = (int *)FUN_00458244((int)local_10);
+  FUN_004318c8(piVar4,&local_18);
+  LVar12 = local_18.cx;
+  local_1c = MulDiv(8,local_18.cx,4);
+  nNumerator = local_18.cy;
+  local_20 = MulDiv(8,local_18.cy,8);
+  local_24 = MulDiv(10,LVar12,4);
+  local_28 = MulDiv(10,nNumerator,8);
+  local_2c = MulDiv(0x32,LVar12,4);
+  uVar11 = 0;
+  piVar4 = &DAT_004cda7c;
+  local_50 = &PTR_PTR_004c8984;
+  do {
+    bVar14 = (byte)uVar11 < 0xf;
+    if ((byte)uVar11 < 0x10) {
+      bVar14 = (*(byte *)((int)&local_b + ((int)(uVar11 & 0x7f) >> 3)) >> (uVar11 & 7) & 1) != 0;
+    }
+    if (bVar14) {
+      if (*piVar4 == 0) {
+        FUN_0041b02c(0,0,0,&local_64.left,0);
+        uVar5 = FUN_00440aa4((int)local_10);
+        uVar5 = uVar5 | 0x420;
+        ptVar15 = &local_64;
+        iVar3 = -1;
+        FUN_00406b7c((undefined4 *)*local_50,&local_68);
+        pcVar6 = LStrToPChar(local_68);
+        piVar7 = (int *)FUN_00458244((int)local_10);
+        pHVar8 = (HDC)FUN_00427a90(piVar7);
+        DrawTextA(pHVar8,pcVar6,iVar3,ptVar15,uVar5);
+        *piVar4 = (local_64.right - local_64.left) + 8;
+      }
+      if (local_2c < *piVar4) {
+        local_2c = *piVar4;
+      }
+    }
+    uVar11 = uVar11 + 1;
+    local_50 = local_50 + 1;
+    piVar4 = piVar4 + 1;
+  } while ((char)uVar11 != '\v');
+  local_30 = MulDiv(0xe,local_18.cy,8);
+  local_34 = MulDiv(4,local_18.cx,4);
+  iVar16 = 0;
+  uVar11 = FUN_0045bb80();
+  iVar3 = (int)uVar11 >> 1;
+  if (iVar3 < 0) {
+    iVar3 = iVar3 + (uint)((uVar11 & 1) != 0);
+  }
+  SetRect(&local_64,0,0,iVar3,iVar16);
+  uVar11 = FUN_00440aa4((int)local_10);
+  uVar11 = uVar11 | 0x450;
+  ptVar15 = &local_64;
+  iVar3 = LStrLen(local_8);
+  iVar3 = iVar3 + 1;
+  pcVar6 = LStrToPChar(local_8);
+  piVar4 = (int *)FUN_00458244((int)local_10);
+  pHVar8 = (HDC)FUN_00427a90(piVar4);
+  DrawTextA(pHVar8,pcVar6,iVar3,ptVar15,uVar11);
+  lpIconName = *(LPCSTR *)(&DAT_004c8944 + (uint)local_9 * 4);
+  local_38 = local_64.bottom;
+  LVar12 = local_64.right;
+  if ((lpIconName != (LPCSTR)0x0) &&
+     (LVar12 = local_64.right + local_24 + 0x20, local_64.bottom < 0x20)) {
+    local_38 = 0x20;
+  }
+  iVar3 = 0;
+  uVar11 = 0;
+  do {
+    bVar14 = (byte)uVar11 < 0xf;
+    if ((byte)uVar11 < 0x10) {
+      bVar14 = (*(byte *)((int)&local_b + ((int)(uVar11 & 0x7f) >> 3)) >> (uVar11 & 7) & 1) != 0;
+    }
+    if (bVar14) {
+      iVar3 = iVar3 + 1;
+    }
+    uVar11 = uVar11 + 1;
+  } while ((char)uVar11 != '\v');
+  iVar16 = 0;
+  if (iVar3 != 0) {
+    iVar16 = local_2c * iVar3 + (iVar3 + -1) * local_34;
+  }
+  iVar3 = FUN_0042e460(LVar12,iVar16);
+  FUN_004575ac(local_10,iVar3 + local_1c * 2);
+  FUN_004575dc(local_10,local_38 + local_30 + local_28 + local_20 * 2);
+  uVar11 = FUN_0045bb80();
+  iVar3 = (int)uVar11 >> 1;
+  if (iVar3 < 0) {
+    iVar3 = iVar3 + (uint)((uVar11 & 1) != 0);
+  }
+  iVar9 = local_10[0x12] >> 1;
+  if (iVar9 < 0) {
+    iVar9 = iVar9 + (uint)((local_10[0x12] & 1U) != 0);
+  }
+  TControl_SetLeft(local_10,iVar3 - iVar9);
+  uVar11 = FUN_0045bb74();
+  iVar3 = (int)uVar11 >> 1;
+  if (iVar3 < 0) {
+    iVar3 = iVar3 + (uint)((uVar11 & 1) != 0);
+  }
+  iVar9 = local_10[0x13] >> 1;
+  if (iVar9 < 0) {
+    iVar9 = iVar9 + (uint)((local_10[0x13] & 1U) != 0);
+  }
+  TControl_SetTop(local_10,iVar3 - iVar9);
+  if (local_9 == 4) {
+    FUN_0045dbcc(*(int *)PTR_DAT_004cc1e4,&local_70);
+    FUN_0043e7b4((int)local_10,local_70);
+  }
+  else {
+    FUN_00406b7c((undefined4 *)(&PTR_PTR_004c8930)[local_9],&local_6c);
+    FUN_0043e7b4((int)local_10,local_6c);
+  }
+  if (lpIconName != (LPCSTR)0x0) {
+    local_48 = TImage_virtual_2C((int *)&VMT_TImage,'\x01',local_10);
+    (**(code **)(*local_48 + 0x18))(local_48,"Image");
+    (**(code **)(*local_48 + 0x68))(local_48,local_10);
+    pHVar10 = LoadIconA((HINSTANCE)0x0,lpIconName);
+    piVar4 = (int *)FUN_004299f4((int *)local_48[0x5a]);
+    FUN_0042dd84(piVar4,pHVar10);
+    (**(code **)(*local_48 + 0x84))(local_48,local_1c,local_20,0x20,0x20);
+  }
+  piVar4 = TCustomLabel_virtual_2C((int *)&VMT_TLabel,'\x01',local_10);
+  local_10[0xbe] = (int)piVar4;
+  (**(code **)(*piVar4 + 0x18))(piVar4,"Message");
+  (**(code **)(*piVar4 + 0x68))(piVar4,local_10);
+  FUN_00437fe8(piVar4,CONCAT31((int3)((uint)extraout_EDX >> 8),1),extraout_ECX);
+  FUN_0043e7b4((int)piVar4,local_8);
+  FUN_0043e154(piVar4,&local_64.left);
+  (**(code **)(*piVar4 + 0x70))(piVar4,*(undefined1 *)((int)local_10 + 0x5f));
+  local_40 = (LVar12 - local_64.right) + local_1c;
+  cVar1 = FUN_00403b60(piVar4,extraout_EDX_00,extraout_ECX_00);
+  if (cVar1 != '\0') {
+    iVar3 = TControl_GetClientWidth(local_10);
+    local_40 = (iVar3 - local_40) - piVar4[0x12];
+  }
+  (**(code **)(*piVar4 + 0x84))(piVar4,local_40,local_20,local_64.bottom,local_64.right);
+  if ((local_b & 4) == 0) {
+    if ((local_b & 1) == 0) {
+      local_41 = 5;
+    }
+    else {
+      local_41 = 0;
+    }
+  }
+  else {
+    local_41 = 2;
+  }
+  if ((local_b & 8) == 0) {
+    if ((local_b & 2) == 0) {
+      local_42 = 2;
+    }
+    else {
+      local_42 = 1;
+    }
+  }
+  else {
+    local_42 = 3;
+  }
+  iVar3 = TControl_GetClientWidth(local_10);
+  local_3c = iVar3 - iVar16 >> 1;
+  if (local_3c < 0) {
+    local_3c = local_3c + (uint)((iVar3 - iVar16 & 1U) != 0);
+  }
+  uVar11 = 0;
+  local_50 = &PTR_DAT_004c8958;
+  ppuVar13 = &PTR_PTR_004c8984;
+  local_54 = &DAT_004c89b0;
+  iVar3 = local_64.bottom;
+  do {
+    bVar2 = (byte)uVar11;
+    bVar14 = bVar2 < 0xf;
+    if (bVar2 < 0x10) {
+      bVar14 = (*(byte *)((int)&local_b + ((int)(uVar11 & 0x7f) >> 3)) >> (uVar11 & 7) & 1) != 0;
+    }
+    if (bVar14) {
+      local_4c = TButton_virtual_2C((int *)&VMT_TButton,'\x01',local_10);
+      (**(code **)(*local_4c + 0x18))(local_4c,*local_50);
+      (**(code **)(*local_4c + 0x68))(local_4c,local_10);
+      FUN_00406b7c((undefined4 *)*ppuVar13,&local_74);
+      FUN_0043e7b4((int)local_4c,local_74);
+      local_4c[0x85] = *local_54;
+      if (bVar2 == local_41) {
+        FUN_004384cc(local_4c,1);
+      }
+      if (bVar2 == local_42) {
+        *(undefined1 *)((int)local_4c + 0x211) = 1;
+      }
+      (**(code **)(*local_4c + 0x84))
+                (local_4c,local_3c,local_38 + local_20 + local_28,local_30,local_2c);
+      local_3c = local_3c + local_2c + local_34;
+      if (bVar2 == 10) {
+        local_4c[0x49] = (int)local_10;
+        local_4c[0x48] = (int)&LAB_00431b0c;
+      }
+    }
+    uVar11 = uVar11 + 1;
+    local_54 = local_54 + 1;
+    ppuVar13 = ppuVar13 + 1;
+    local_50 = local_50 + 1;
+  } while ((char)uVar11 != '\v');
+  *in_FS_OFFSET = iVar3;
+  puStack_8c = &LAB_004324e3;
+  LStrArrayClr(&local_74,4);
+  return;
+}
+
+
+// 00432510  FUN_00432510
+
+void FUN_00432510(char *param_1,byte param_2,ushort param_3,undefined4 param_4)
+
+{
+  FUN_00432554(param_1,param_2,param_3,(char *)0x0,-1,-1,param_4);
+  return;
+}
+
+
+// 00432530  FUN_00432530
+
+void FUN_00432530(char *param_1,byte param_2,ushort param_3,int param_4,int param_5,
+                 undefined4 param_6)
+
+{
+  FUN_00432554(param_1,param_2,param_3,(char *)0x0,param_4,param_5,param_6);
+  return;
+}
+
+
+// 00432554  FUN_00432554
+
+void FUN_00432554(char *param_1,byte param_2,ushort param_3,char *param_4,int param_5,int param_6,
+                 undefined4 param_7)
+
+{
+  int *self;
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_24;
+  undefined1 *puStack_20;
+  undefined1 *puStack_1c;
+  
+  puStack_1c = (undefined1 *)0x432575;
+  self = (int *)FUN_00431f6c(param_1,param_2,param_3);
+  puStack_20 = &LAB_004325f3;
+  uStack_24 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_24;
+  puStack_1c = (undefined1 *)((int)register0x00000010 + -4);
+  FUN_0043e0fc((int)self,param_7);
+  LStrAsg((char **)(self + 0x8f),param_4);
+  if (-1 < param_6) {
+    TControl_SetLeft(self,param_6);
+  }
+  if (-1 < param_5) {
+    TControl_SetTop(self,param_5);
+  }
+  if ((param_5 < 0) && (param_6 < 0)) {
+    FUN_004585ec((int)self,'\x04');
+  }
+  (**(code **)(*self + 0xec))();
+  *in_FS_OFFSET = uStack_24;
+  puStack_1c = &LAB_004325fa;
+  puStack_20 = (undefined1 *)0x4325f2;
+  TObject_Free(self);
+  return;
+}
+
+
+// 00432608  ShowMessage
+
+void ShowMessage(char *text)
+
+{
+  FUN_00432614(text,-1,-1);
+  return;
+}
+
+
+// 00432614  FUN_00432614
+
+void FUN_00432614(char *param_1,int param_2,int param_3)
+
+{
+  FUN_00432530(param_1,4,4,param_3,param_2,0);
+  return;
+}
+
+
+// 0043262C  FUN_0043262c
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0043262c(void)
+
+{
+  byte *lpString;
+  undefined4 uVar1;
+  byte local_30 [32];
+  undefined4 local_10;
+  undefined1 local_c;
+  DWORD local_8;
+  undefined1 local_4;
+  
+  DAT_004cda74 = RegisterWindowMessageA("commdlg_help");
+  _DAT_004cda78 = RegisterWindowMessageA("commdlg_FindReplace");
+  uVar1 = 1;
+  local_10 = DAT_004cd668;
+  local_c = 0;
+  local_8 = GetCurrentThreadId();
+  local_4 = 0;
+  lpString = FUN_0040a640(local_30,(byte *)"WndProcPtr%.8X%.8X",&local_10,uVar1);
+  DAT_004c892c = GlobalAddAtomA((LPCSTR)lpString);
   return;
 }
 

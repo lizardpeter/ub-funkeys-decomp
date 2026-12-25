@@ -13,13 +13,12 @@ int * TIdDecoderMIME_virtual_2C(int *param_1,char param_2,int *param_3)
   int *piVar4;
   undefined4 *in_FS_OFFSET;
   byte bVar5;
-  undefined4 in_stack_ffffffe4;
-  undefined4 in_stack_ffffffe8;
+  undefined4 uStack_1c;
   
   bVar5 = 0;
   cVar2 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe4,in_stack_ffffffe8);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar2 = extraout_DL;
   }
@@ -36,8 +35,8 @@ int * TIdDecoderMIME_virtual_2C(int *param_1,char param_2,int *param_3)
        *(undefined1 *)((int)piVar3 + (uint)bVar5 * -4 + 2);
   *(undefined1 *)((int)param_1 + 0xaf) = 0x3d;
   if (cVar2 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe4;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_1c;
   }
   return param_1;
 }
@@ -52,22 +51,46 @@ int * TIdEncoderMIME_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
   TComponent_virtual_2C(param_1,'\0',param_3);
-  FUN_0040488c(param_1 + 0xc,(undefined4 *)PTR_s_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef_004c98ac);
+  LStrAsg((char **)(param_1 + 0xc),PTR_s_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef_004c98ac);
   *(undefined1 *)(param_1 + 0xd) = 0x3d;
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
+}
+
+
+// 0048330C  FUN_0048330c
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0048330c(void)
+
+{
+  undefined4 *in_FS_OFFSET;
+  undefined4 uStack_10;
+  undefined1 *puStack_c;
+  undefined4 uStack_8;
+  
+  uStack_8 = (undefined1 *)((int)register0x00000010 + -4);
+  puStack_c = &LAB_0048333d;
+  uStack_10 = *in_FS_OFFSET;
+  *in_FS_OFFSET = &uStack_10;
+  _DAT_004ce090 = _DAT_004ce090 + 1;
+  if (_DAT_004ce090 == 0) {
+    LStrClr(&PTR_s_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef_004c98ac);
+  }
+  *in_FS_OFFSET = uStack_10;
+  return;
 }
 

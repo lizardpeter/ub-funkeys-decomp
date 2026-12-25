@@ -12,6 +12,16 @@ the Windows calls they make, and keeps files in memory. The same inputs go to ou
 files, files cut at every length, and random keys. Files whose last byte makes the original write out its own stack
 (B0006) have no fixed answer and are skipped.
 
+`tests/native/test_program.py` covers the units around the messages between movie and program: commands, settings, helpers,
+the queue to the movie, the list of downloaded files. Both sides get the same files and the same sequence of messages, some
+random, and must send the same answers, write the same log and leave the same files behind. Windows is answered as above,
+including exceptions, so the original's own error handling runs. Three things are stand-ins on both sides and not tested:
+
+- XML: `src/native/lib/XmlNodes.pas` and `tests/native/fakexml.py` replace Delphi's XMLDoc unit and Microsoft's parser.
+  The test compares them with each other. Details of how Microsoft writes XML are not checked against Windows.
+- Timers and Flash Player: `src/native/lib/Timers.pas`; the test decides when time is up.
+- The texts of Delphi's own error messages, which are only compared up to the colon.
+
 ## Flash code: `src/actionscript/`
 
 `tests/swf/match.py` compiles every file and compares the result byte for byte with every movie that has the script. A

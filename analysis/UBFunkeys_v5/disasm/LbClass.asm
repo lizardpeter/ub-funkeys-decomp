@@ -307,7 +307,7 @@ LAB_0048625c:
   00486278  E8FBDDFFFF           CALL 0x00484078
   0048627D  C3                   RET
 
-; 00486280  FUN_00486280
+; 00486280  TLbSymmetricCipher_SetKey
   00486280  56                   PUSH ESI
   00486281  57                   PUSH EDI
   00486282  8BF2                 MOV ESI,EDX
@@ -420,7 +420,7 @@ LAB_0048635e:
   0048635F  5B                   POP EBX
   00486360  C3                   RET
 
-; 00486364  FUN_00486364
+; 00486364  TLbMD5_GetDigest
   00486364  0530040000           ADD EAX,0x430
   00486369  B910000000           MOV ECX,0x10
   0048636E  E8D9C6F7FF           CALL 0x00402a4c
@@ -504,3 +504,20 @@ LAB_00486416:
   0048642C  0530040000           ADD EAX,0x430
   00486431  E8DEE9FFFF           CALL 0x00484e14
   00486436  C3                   RET
+
+; 00486438  FUN_00486438
+  00486438  55                   PUSH EBP
+  00486439  8BEC                 MOV EBP,ESP
+  0048643B  33C0                 XOR EAX,EAX
+  0048643D  55                   PUSH EBP
+  0048643E  685D644800           PUSH 0x48645d
+  00486443  64FF30               PUSH dword ptr FS:[EAX]
+  00486446  648920               MOV dword ptr FS:[EAX],ESP
+  00486449  FF05C8E04C00         INC dword ptr [0x004ce0c8]
+  0048644F  33C0                 XOR EAX,EAX
+  00486451  5A                   POP EDX
+  00486452  59                   POP ECX
+  00486453  59                   POP ECX
+  00486454  648910               MOV dword ptr FS:[EAX],EDX
+  00486457  6864644800           PUSH 0x486464
+  0048645C  C3                   RET

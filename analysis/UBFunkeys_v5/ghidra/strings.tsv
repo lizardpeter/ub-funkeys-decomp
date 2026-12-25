@@ -691,7 +691,9 @@ va	type	value
 004733F4	string	%s="%s"
 00475AA4	unicode	xmlns
 00475C5C	unicode	xmlns
+00475D24	unicode	xmlns:
 00475D38	unicode	http://www.w3.org/2000/xmlns/
+00475D78	unicode	xmlns
 00475E54	unicode	xmlns
 004770A4	string	DOMVendorDesc
 00477280	string	UTF-16

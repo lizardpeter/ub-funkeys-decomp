@@ -16,6 +16,7 @@ typedef unsigned short    undefined2;
 typedef unsigned int    undefined4;
 typedef unsigned long long    undefined8;
 typedef unsigned short    ushort;
+typedef unsigned short    wchar16;
 typedef short    wchar_t;
 typedef unsigned short    word;
 typedef struct __tagBRECORD __tagBRECORD, *P__tagBRECORD;
@@ -1777,7 +1778,6 @@ struct IMAGE_RESOURCE_DATA_ENTRY {
 
 typedef struct IMAGE_RESOURCE_DIR_STRING_U_10 IMAGE_RESOURCE_DIR_STRING_U_10, *PIMAGE_RESOURCE_DIR_STRING_U_10;
 
-typedef unsigned short    wchar16;
 struct IMAGE_RESOURCE_DIR_STRING_U_10 {
     word Length;
     wchar16 NameString[5];

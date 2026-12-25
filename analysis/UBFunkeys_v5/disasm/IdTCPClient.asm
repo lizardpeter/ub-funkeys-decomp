@@ -226,3 +226,20 @@ LAB_00493f77:
 ; 00493F94  TIdTCPClient.virtual_8C
   00493F94  8990DC000000         MOV dword ptr [EAX + 0xdc],EDX
   00493F9A  C3                   RET
+
+; 00493F9C  FUN_00493f9c
+  00493F9C  55                   PUSH EBP
+  00493F9D  8BEC                 MOV EBP,ESP
+  00493F9F  33C0                 XOR EAX,EAX
+  00493FA1  55                   PUSH EBP
+  00493FA2  68C13F4900           PUSH 0x493fc1
+  00493FA7  64FF30               PUSH dword ptr FS:[EAX]
+  00493FAA  648920               MOV dword ptr FS:[EAX],ESP
+  00493FAD  FF0550E14C00         INC dword ptr [0x004ce150]
+  00493FB3  33C0                 XOR EAX,EAX
+  00493FB5  5A                   POP EDX
+  00493FB6  59                   POP ECX
+  00493FB7  59                   POP ECX
+  00493FB8  648910               MOV dword ptr FS:[EAX],EDX
+  00493FBB  68C83F4900           PUSH 0x493fc8
+  00493FC0  C3                   RET

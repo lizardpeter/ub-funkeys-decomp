@@ -26,6 +26,12 @@ def main():
         if not fns:
             out += ["Not analysed yet.", ""]
             continue
+        own = [f for f in fns.values() if f.unit[:1] == "u" and f.unit[1:2].isupper()]  # the game's units: uMainForm
+        if own:
+            size = lambda fs: sum(f.size for f in fs)
+            done = size(f for f in own if LADDER.index(f.status) >= LADDER.index("matches"))
+            out += [f"The game's own code ({done / size(own):.1%} of its {size(own):,} bytes match):", ""]
+            out += table(Counter(f.status for f in own), len(own))
         out += ["All functions, libraries included.", ""] + table(Counter(f.status for f in fns.values()), len(fns))
     index = read_tsv(ROOT / "analysis" / "swf" / "v5" / "index.tsv")
     records = {(r["swf"], r["script"]): r["status"] for r in read_tsv(ROOT / "records" / "scripts.tsv")}

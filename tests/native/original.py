@@ -3,26 +3,42 @@
 The program itself is never started: no entry point, no window. Windows functions it calls are answered here, with files
 kept in memory. A Windows function that has no answer stops the test with its name.
 """
+import re
 import struct
 import sys
 from pathlib import Path
 
 from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_MEM_INVALID, UC_MODE_32, Uc, UcError
-from unicorn.x86_const import (UC_X86_REG_DS, UC_X86_REG_EAX, UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_EIP,
-                               UC_X86_REG_ES, UC_X86_REG_ESP, UC_X86_REG_FS, UC_X86_REG_GDTR, UC_X86_REG_SS)
+from unicorn.x86_const import (UC_X86_REG_DS, UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDI,
+                               UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ES, UC_X86_REG_ESI, UC_X86_REG_ESP, UC_X86_REG_FPCW,
+                               UC_X86_REG_FS, UC_X86_REG_GDTR, UC_X86_REG_SS)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from fetch_originals import build_path  # noqa: E402
 from model import ROOT  # noqa: E402, F401
 
 STUBS, HEAP, STACK, TIB, GDT, STOP = 0x70000000, 0x20000000, 0x60000000, 0x7F000000, 0x7F010000, 0x7F020000
-# Where each program keeps the address of RaiseException; its startup code would fill it in
-RAISE = {"UBFunkeys_v5": 0x004CD014}
+# Where each program keeps the addresses of these; its startup code would fill them in
+FILLED_IN = {"UBFunkeys_v5": {"RaiseException": 0x004CD014, "RtlUnwind": 0x004CD018}}
+TLS_INDEX = {"UBFunkeys_v5": 0x004C80C4}  # the same for the number of its block of thread variables
 STACK_SIZE, HEAP_SIZE = 0x200000, 0x4000000
 
 
+UNWINDING = 2
+SAVED = (UC_X86_REG_EBX, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
+
+
 class Raised(Exception):
-    """The original raised a Delphi exception."""
+    """The original raised a Delphi exception that none of its handlers took."""
+
+
+class DelphiError(Exception):
+    """Raised by a stand-in: becomes a Delphi exception inside the original."""
+
+
+def path(name):
+    """Windows takes slashes for backslashes, several for one, and a folder with or without one at the end."""
+    return re.sub(r"[\\/]+", r"\\", name).rstrip("\\")
 
 
 class Original:
@@ -43,10 +59,14 @@ class Original:
         self._segments()
         self.names = {}
         self._imports(struct.unpack_from("<I", data, at + 24 + 96 + 8)[0])
-        stub = next(va for va, name in self.names.items() if name == "RaiseException")
-        uc.mem_write(RAISE[build], struct.pack("<I", stub))
+        for wanted, slot in FILLED_IN[build].items():
+            uc.mem_write(slot, struct.pack("<I", next(va for va, name in self.names.items() if name == wanted)))
+        uc.mem_write(TLS_INDEX[build], bytes(4))
+        uc.reg_write(UC_X86_REG_FPCW, 0x1332)  # Delphi's setting for floating point: 64-bit mantissa
         self.sizes = {}
-        self.files, self.handles, self.error, self.failure = {}, {}, 0, None
+        self.files, self.folders, self.handles, self.error, self.failure = {}, set(), {}, 0, None
+        self.hooks, self.frames, self.next_stub = {}, [], STUBS + 0x8000
+        self.handler_done = self.stub(self._handler_done, 0)
         self.top = HEAP + 0x1000
         uc.hook_add(UC_HOOK_CODE, self._stub, begin=STUBS, end=STUBS + 0xFFFF)
         uc.hook_add(UC_HOOK_MEM_INVALID, self._invalid)
@@ -114,7 +134,7 @@ class Original:
         self.top, image, heap, tib = saved
         for va, data in ((self.base, image), (HEAP, heap), (TIB, tib)):
             self.uc.mem_write(va, data)
-        self.sizes, self.files, self.handles, self.error = {}, {}, {}, 0
+        self.sizes, self.files, self.folders, self.handles, self.error, self.frames = {}, {}, set(), {}, 0, []
 
     # calls
     def call(self, va, *args):
@@ -129,23 +149,153 @@ class Original:
         for reg, a in zip((UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_ECX), args[:3]):
             self.uc.reg_write(reg, a & 0xFFFFFFFF)
         self.uc.reg_write(UC_X86_REG_ESP, sp)
-        self.failure = None
-        try:
-            self.uc.emu_start(va, STOP)
-        except UcError as e:
-            raise self.failure or RuntimeError(f"{e} at {self.uc.reg_read(UC_X86_REG_EIP):08X}") from None
-        if self.failure:
-            raise self.failure
+        while va != STOP:
+            self.failure, self.nil = None, False
+            try:
+                self.uc.emu_start(va, STOP)
+            except UcError as e:
+                if not self.nil:
+                    raise self.failure or RuntimeError(f"{e} at {self.uc.reg_read(UC_X86_REG_EIP):08X}") from None
+                # Windows tells the program, and Delphi makes an exception of it
+                self._throw("Access violation")
+                sp = self.uc.reg_read(UC_X86_REG_ESP)
+                va = self.u32(sp)
+                self.uc.reg_write(UC_X86_REG_ESP, sp + 4)
+                continue
+            if self.failure:
+                raise self.failure
+            va = STOP
         return self.uc.reg_read(UC_X86_REG_EAX)
 
     def _invalid(self, uc, access, va, size, value, _):
+        if va < 0x1000 and uc.reg_read(UC_X86_REG_EIP) > 0x1000:
+            self.nil = True
+            return False
         self.failure = self.failure or RuntimeError(
             f"bad memory access to {va:08X} at {uc.reg_read(UC_X86_REG_EIP):08X}")
         return False
 
+    # stand-ins: Python functions called by the original
+    def stub(self, function, stack=0):
+        """An address that calls function(eax, edx, ecx, *stack arguments from left to right)."""
+        va = self.next_stub
+        self.next_stub += 4
+        self.uc.mem_write(va, b"\xC3")
+        self.hooks[va] = function, stack
+        return va
+
+    def replace(self, va, function, stack=0):
+        """Let a function of the original call Python instead."""
+        self.uc.mem_write(va, b"\xC3")
+        self.hooks[va] = function, stack
+        self.uc.hook_add(UC_HOOK_CODE, self._stub, begin=va, end=va)
+
+    def _hook(self, uc, address):
+        function, n = self.hooks[address]
+        sp = uc.reg_read(UC_X86_REG_ESP)
+        back, *args = struct.unpack(f"<{n + 1}I", uc.mem_read(sp, 4 * n + 4))
+        regs = [uc.reg_read(x) for x in (UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_ECX)]
+        try:
+            result = function(*regs, *reversed(args))
+        except DelphiError as e:
+            self._throw(str(e))
+            return
+        if result is NotImplemented:  # the function has set the registers itself
+            return
+        uc.reg_write(UC_X86_REG_EAX, (result or 0) & 0xFFFFFFFF)
+        uc.reg_write(UC_X86_REG_ESP, sp + 4 * n)
+        uc.mem_write(sp + 4 * n, struct.pack("<I", back))
+
+    def jump(self, sp, target, *stack):
+        """Continue at target when the current stub returns, with these values on the stack."""
+        sp -= 4 * len(stack) + 4
+        self.uc.mem_write(sp, struct.pack(f"<{len(stack) + 1}I", target, *stack))
+        self.uc.reg_write(UC_X86_REG_ESP, sp)
+
+    def ansistring(self, s):
+        raw = s.encode("cp1252", "replace")
+        return self.alloc(struct.pack("<iI", -1, len(raw)) + raw) + 8 if raw else 0
+
+    def read_ansistring(self, va):
+        return self.read(va, self.u32(va - 4)).decode("cp1252", "replace") if va else ""
+
+    # exceptions, as Windows hands them to a 32-bit program
+    def _throw(self, message):
+        """Create an Exception with this message and raise it, by the original's own code."""
+        create, throw, cls = 0x0040E304, 0x004041B4, 0x004081EC
+        raw = b"\xB2\x01\xB8" + struct.pack("<I", cls) + b"\xB9" + struct.pack("<I", self.ansistring(message))
+        code = self.alloc(bytes(32))
+        for target in (create, throw):
+            raw += b"\xE8" + struct.pack("<i", target - (code + len(raw) + 5))
+        self.uc.mem_write(code, raw)
+        self.jump(self.uc.reg_read(UC_X86_REG_ESP), code)
+
+    def _frame(self):
+        return self.u32(TIB)
+
+    def _run_handler(self):
+        """Call the handler of the exception frame at the top of self.frames."""
+        f = self.frames[-1]
+        self.jump(f["sp"], self.u32(f["at"] + 4), self.handler_done, f["record"], f["at"], f["context"], 0)
+
+    def _handler_done(self, eax, edx, ecx):
+        # A handler that takes an exception never returns; what it left behind lies above the frame that does
+        while self.frames[-1]["sp"] - 16 != self.uc.reg_read(UC_X86_REG_ESP):
+            self.frames.pop()
+        f = self.frames[-1]
+        if not f["unwind"] and eax != 1:
+            raise Raised("a handler asked to continue the program")
+        if f["unwind"]:
+            self.uc.mem_write(TIB, struct.pack("<I", self.u32(f["at"])))
+        f["at"] = self.u32(f["at"])
+        self._next_frame()
+        return NotImplemented
+
+    def _next_frame(self):
+        f = self.frames[-1]
+        if f["unwind"] and f["at"] == f["target"]:
+            self.frames.pop()
+            self.uc.mem_write(TIB, struct.pack("<I", f["target"]))
+            for reg, value in zip(SAVED, f["saved"]):
+                self.uc.reg_write(reg, value)
+            self.jump(f["sp"] + 0x400 + 20, f["back"])
+        elif f["at"] == 0xFFFFFFFF:
+            raise Raised("not handled")
+        else:
+            self._run_handler()
+
+    def _raise(self, sp, code, flags, count, args):
+        record = self.alloc(struct.pack("<5I", code, flags, 0, 0, count) + self.read(args, 4 * count))
+        self.frames.append({"unwind": False, "at": self._frame(), "record": record, "context": self.alloc(bytes(0x2CC)),
+                            "sp": sp - 0x400})
+        self._next_frame()
+
+    def _unwind(self, sp, back, target, ip, record, value):
+        record = record or self.alloc(struct.pack("<5I", 0xC0000027, 0, 0, 0, 0))
+        self.uc.mem_write(record + 4, struct.pack("<I", self.u32(record + 4) | UNWINDING))
+        self.frames.append({"unwind": True, "at": self._frame(), "target": target, "record": record, "sp": sp - 0x400,
+                            "context": self.alloc(bytes(0x2CC)), "back": back,
+                            "saved": [self.uc.reg_read(r) for r in SAVED]})
+        self._next_frame()
+
     # Windows
     def _stub(self, uc, address, size, _):
-        name = self.names.get(address)
+        try:
+            if address in self.hooks:
+                self._hook(uc, address)
+                return
+            name = self.names.get(address)
+            sp = uc.reg_read(UC_X86_REG_ESP)
+            if name == "RaiseException":
+                self._raise(sp, *struct.unpack("<4I", uc.mem_read(sp + 4, 16)))
+                return
+            if name == "RtlUnwind":
+                self._unwind(sp, *struct.unpack("<5I", uc.mem_read(sp, 20)))
+                return
+        except Exception as e:  # leaves the emulator before it is reported
+            self.failure = e
+            uc.emu_stop()
+            return
         handler = getattr(self, "w_" + name, None) if name else None
         if handler is None:
             self.failure = RuntimeError(f"no answer for Windows function {name}")
@@ -163,9 +313,6 @@ class Original:
         uc.reg_write(UC_X86_REG_EAX, (result or 0) & 0xFFFFFFFF)
         uc.reg_write(UC_X86_REG_ESP, sp + 4 + 4 * n - 4)  # the stub's own RET pops the last 4
         uc.mem_write(sp + 4 * n, struct.pack("<I", back))
-
-    def w_RaiseException(self, code, flags, count, args):
-        raise Raised(f"{code:08X}")
 
     def w_LocalAlloc(self, flags, size):
         return self.alloc(bytes(size))
@@ -226,6 +373,19 @@ class Original:
     def w_SysFreeString(self, va):
         return 0
 
+    def w_VariantInit(self, va):
+        self.uc.mem_write(va, bytes(16))
+        return 0
+
+    w_VariantClear = w_VariantInit
+
+    def w_VariantCopy(self, target, source):
+        self.uc.mem_write(target, self.read(source, 16))
+        if self.u32(source) & 0xFFFF == 8:
+            text = self.read_widestring(self.u32(source + 8))
+            self.uc.mem_write(target + 8, struct.pack("<I", self.widestring(text)))
+        return 0
+
     def w_MultiByteToWideChar(self, page, flags, source, size, target, room):
         raw = self.read(source, size) if size != 0xFFFFFFFF else self.text(source).encode("latin-1") + b"\0"
         out = raw.decode("cp1252", "replace").encode("utf-16-le")
@@ -244,6 +404,10 @@ class Original:
         return len(out)
 
     def _open(self, name, new):
+        name = path(name)
+        if new and "\\" in name and name.rpartition("\\")[0] not in self.folders or name in self.folders:
+            self.error = 3
+            return 0xFFFFFFFF
         if new:
             self.files[name] = bytearray()
         if name not in self.files:
@@ -283,10 +447,13 @@ class Original:
         return at
 
     def w_FindFirstFileA(self, name, data):
-        if self.text(name) not in self.files:
+        name = path(self.text(name))
+        if name not in self.files and name not in self.folders:
             self.error = 2
             return 0xFFFFFFFF
-        self.uc.mem_write(data, struct.pack("<I", 0x20) + bytes(40))
+        size = len(self.files.get(name, b""))
+        self.uc.mem_write(data, struct.pack("<I24xII8x", 0x20 if name in self.files else 0x10, 0, size) +
+                          name.rpartition("\\")[2].encode("cp1252", "replace") + b"\0")
         return 0x90
 
     def w_FindClose(self, handle):
@@ -300,3 +467,63 @@ class Original:
         self.uc.mem_write(date, b"\x21\x3A")
         self.uc.mem_write(time, b"\0\0")
         return 1
+
+    def w_GetFileAttributesA(self, name):
+        name = path(self.text(name))
+        return 0x20 if name in self.files else 0x10 if name in self.folders else 0xFFFFFFFF
+
+    def w_SetFileAttributesA(self, name, attributes):
+        return path(self.text(name)) in self.files
+
+    def w_CreateDirectoryA(self, name, security):
+        name = path(self.text(name))
+        if name in self.folders or name in self.files or name.rpartition("\\")[0] not in self.folders:
+            return 0
+        self.folders.add(name)
+        return 1
+
+    def w_DeleteFileA(self, name):
+        return self.files.pop(path(self.text(name)), None) is not None
+
+    def w_MoveFileA(self, old, new):
+        old, new = path(self.text(old)), path(self.text(new))
+        if new in self.files or new in self.folders or new.rpartition("\\")[0] not in self.folders:
+            return 0
+        if old in self.files:
+            self.files[new] = self.files.pop(old)
+            return 1
+        return 0
+
+    def w_CopyFileA(self, old, new, keep):
+        old, new = path(self.text(old)), path(self.text(new))
+        if old not in self.files or keep and new in self.files or new.rpartition("\\")[0] not in self.folders:
+            return 0
+        self.files[new] = bytearray(self.files[old])
+        return 1
+
+    def w_MessageBoxA(self, window, text, title, kind):
+        raise RuntimeError(f"message box: {self.text(text)}")
+
+    def w_GetFullPathNameA(self, name, size, target, last):
+        raw = path(self.text(name)).encode("cp1252", "replace")
+        self.uc.mem_write(target, raw + b"\0")
+        if last:
+            self.uc.mem_write(last, struct.pack("<I", target + raw.rfind(b"\\") + 1))
+        return len(raw)
+
+    def w_FormatMessageA(self, flags, source, message, language, target, size, args):
+        return 0
+
+    def w_GetKeyboardType(self, kind):
+        return 0
+
+    def w_Sleep(self, ms):
+        return 0
+
+    def w_LoadStringA(self, module, number, target, size):
+        self.uc.mem_write(target, b"\0")
+        return 0
+
+    def w_CompareStringA(self, locale, flags, a, m, b, n):
+        a, b = (self.read(p, k).decode("cp1252", "replace").lower() for p, k in ((a, m), (b, n)))
+        return 2 + (a > b) - (a < b)

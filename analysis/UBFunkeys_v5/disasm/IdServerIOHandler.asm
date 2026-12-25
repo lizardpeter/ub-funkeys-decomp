@@ -6,3 +6,20 @@
 ; 004912C0  TIdServerIOHandler.virtual_40
   004912C0  33C0                 XOR EAX,EAX
   004912C2  C3                   RET
+
+; 004912C4  FUN_004912c4
+  004912C4  55                   PUSH EBP
+  004912C5  8BEC                 MOV EBP,ESP
+  004912C7  33C0                 XOR EAX,EAX
+  004912C9  55                   PUSH EBP
+  004912CA  68E9124900           PUSH 0x4912e9
+  004912CF  64FF30               PUSH dword ptr FS:[EAX]
+  004912D2  648920               MOV dword ptr FS:[EAX],ESP
+  004912D5  FF0528E14C00         INC dword ptr [0x004ce128]
+  004912DB  33C0                 XOR EAX,EAX
+  004912DD  5A                   POP EDX
+  004912DE  59                   POP ECX
+  004912DF  59                   POP ECX
+  004912E0  648910               MOV dword ptr FS:[EAX],EDX
+  004912E3  68F0124900           PUSH 0x4912f0
+  004912E8  C3                   RET

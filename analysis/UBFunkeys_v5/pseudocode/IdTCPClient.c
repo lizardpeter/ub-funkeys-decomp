@@ -6,14 +6,14 @@ void TIdTCPClient_virtual_94(int *param_1,undefined4 param_2)
 
 {
   char cVar1;
-  int *piVar2;
-  undefined4 extraout_ECX;
+  void *pvVar2;
+  int *piVar3;
   undefined4 extraout_EDX;
   undefined4 extraout_EDX_00;
-  undefined4 uVar3;
+  undefined4 uVar4;
   int *in_FS_OFFSET;
-  int iVar4;
   int iVar5;
+  int iVar6;
   int iStack_38;
   undefined1 *puStack_34;
   int iStack_30;
@@ -22,23 +22,23 @@ void TIdTCPClient_virtual_94(int *param_1,undefined4 param_2)
   int iStack_24;
   int local_14;
   undefined1 local_10;
-  undefined4 *local_c;
+  char *local_c;
   undefined4 local_8;
   
   iStack_24 = (int)register0x00000010 + -4;
-  local_c = (undefined4 *)0x0;
+  local_c = (char *)0x0;
   puStack_28 = &LAB_00493e90;
   iStack_2c = *in_FS_OFFSET;
   *in_FS_OFFSET = (int)&iStack_2c;
   local_8 = param_1;
   if ((int *)param_1[0x1f] == (int *)0x0) {
     iStack_30 = 0x493d90;
-    piVar2 = TIdIOHandlerSocket_virtual_2C((int *)&VMT_TIdIOHandlerSocket,'\x01',param_1);
+    piVar3 = TIdIOHandlerSocket_virtual_2C((int *)&VMT_TIdIOHandlerSocket,'\x01',param_1);
     iStack_30 = 0x493d9a;
-    FUN_0049048c((int)local_8,piVar2,extraout_ECX);
-    iVar5 = local_8[0x1f];
-    *(int *)(iVar5 + 0x30) = local_8[0xc];
-    *(int *)(iVar5 + 0x34) = local_8[0xd];
+    FUN_0049048c(local_8,piVar3);
+    iVar6 = local_8[0x1f];
+    *(int *)(iVar6 + 0x30) = local_8[0xc];
+    *(int *)(iVar6 + 0x34) = local_8[0xd];
     *(undefined1 *)(local_8 + 0x1c) = 1;
   }
   else {
@@ -47,11 +47,11 @@ void TIdTCPClient_virtual_94(int *param_1,undefined4 param_2)
     cVar1 = (**(code **)(*(int *)param_1[0x1f] + 0x48))();
     if (cVar1 != '\0') {
       iStack_30 = 0x493d6b;
-      FUN_00406b7c((undefined4 *)PTR_PTR_004cbe6c,(int *)&local_c);
+      FUN_00406b7c((undefined4 *)PTR_PTR_004cbe6c,&local_c);
       iStack_30 = 0x493d7a;
-      piVar2 = FUN_0040e304((int *)&VMT_EIdAlreadyConnected,'\x01',local_c);
+      pvVar2 = FUN_0040e304(&VMT_EIdAlreadyConnected,'\x01',local_c);
       iStack_30 = 0x493d7f;
-      FUN_004041b4((int)piVar2);
+      FUN_004041b4((int)pvVar2);
     }
   }
   puStack_34 = &LAB_00493e63;
@@ -60,24 +60,24 @@ void TIdTCPClient_virtual_94(int *param_1,undefined4 param_2)
   iStack_30 = (int)register0x00000010 + -4;
   (**(code **)(*(int *)local_8[0x1f] + 0x4c))();
   (**(code **)(*local_8 + 0x40))();
-  iVar5 = local_8[0x31];
+  iVar6 = local_8[0x31];
   (**(code **)(*(int *)local_8[0x1f] + 0x44))
-            ((int *)local_8[0x1f],local_8[0x32],local_8[0x37],param_2,local_8[0x30],iVar5,
+            ((int *)local_8[0x1f],local_8[0x32],local_8[0x37],param_2,local_8[0x30],iVar6,
              local_8[0x2f],local_8[0x2e]);
-  piVar2 = (int *)local_8[0x1e];
-  uVar3 = extraout_EDX;
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 0x40))(piVar2,local_8);
-    uVar3 = extraout_EDX_00;
+  piVar3 = (int *)local_8[0x1e];
+  uVar4 = extraout_EDX;
+  if (piVar3 != (int *)0x0) {
+    (**(code **)(*piVar3 + 0x40))(piVar3,local_8);
+    uVar4 = extraout_EDX_00;
   }
-  iVar4 = 0;
+  iVar5 = 0;
   local_14 = local_8[0x32];
   local_10 = 0xb;
-  FUN_0048b4e4((int)local_8,CONCAT31((int3)((uint)uVar3 >> 8),2),&local_14,0);
+  FUN_0048b4e4((int)local_8,CONCAT31((int3)((uint)uVar4 >> 8),2),&local_14,0);
   (**(code **)(*local_8 + 0x90))();
-  *in_FS_OFFSET = iVar4;
   *in_FS_OFFSET = iVar5;
-  FUN_00404838((int *)&local_c);
+  *in_FS_OFFSET = iVar6;
+  LStrClr(&local_c);
   return;
 }
 
@@ -118,20 +118,19 @@ int * TIdTCPClient_virtual_2C(int *param_1,char param_2,int *param_3)
   char extraout_DL;
   char cVar1;
   undefined4 *in_FS_OFFSET;
-  undefined4 in_stack_ffffffe8;
-  undefined4 in_stack_ffffffec;
+  undefined4 uStack_18;
   
   cVar1 = '\0';
   if (param_2 != '\0') {
-    param_1 = (int *)FUN_00403c88((int)param_1,param_2,param_3,in_stack_ffffffe8,in_stack_ffffffec);
+    param_1 = ClassCreate(param_1,param_2);
     param_3 = extraout_ECX;
     cVar1 = extraout_DL;
   }
   TIdTCPConnection_virtual_2C(param_1,'\0',param_3);
   param_1[0x2f] = 0;
   if (cVar1 != '\0') {
-    FUN_00403ce0(param_1);
-    *in_FS_OFFSET = in_stack_ffffffe8;
+    AfterConstruction(param_1);
+    *in_FS_OFFSET = uStack_18;
   }
   return param_1;
 }
@@ -139,16 +138,16 @@ int * TIdTCPClient_virtual_2C(int *param_1,char param_2,int *param_3)
 
 // 00493F34  TIdTCPClient.Destroy
 
-void TIdTCPClient_Destroy(int *param_1,char param_2)
+void TIdTCPClient_Destroy(void *param_1,char param_2)
 
 {
-  int *piVar1;
+  void *self;
   byte extraout_DL;
   
-  piVar1 = FUN_00403cf0(param_1,param_2);
-  TIdTCPConnection_Destroy(piVar1,extraout_DL & 0xfc);
+  self = BeforeDestruction(param_1,param_2);
+  TIdTCPConnection_Destroy(self,extraout_DL & 0xfc);
   if ('\0' < (char)extraout_DL) {
-    FUN_00403cd8(piVar1);
+    ClassDestroy(self);
   }
   return;
 }
@@ -168,10 +167,10 @@ void TIdTCPClient_virtual_90(int param_1)
 
 // 00493F7C  TIdTCPClient.virtual_88
 
-void TIdTCPClient_virtual_88(int param_1,undefined4 *param_2)
+void TIdTCPClient_virtual_88(int param_1,char *param_2)
 
 {
-  FUN_0040488c((int *)(param_1 + 200),param_2);
+  LStrAsg((char **)(param_1 + 200),param_2);
   return;
 }
 
@@ -182,6 +181,25 @@ void TIdTCPClient_virtual_8C(int param_1,undefined4 param_2)
 
 {
   *(undefined4 *)(param_1 + 0xdc) = param_2;
+  return;
+}
+
+
+// 00493F9C  FUN_00493f9c
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00493f9c(void)
+
+{
+  undefined4 uVar1;
+  undefined4 *in_FS_OFFSET;
+  undefined1 auStack_10 [12];
+  
+  uVar1 = *in_FS_OFFSET;
+  *in_FS_OFFSET = auStack_10;
+  _DAT_004ce150 = _DAT_004ce150 + 1;
+  *in_FS_OFFSET = uVar1;
   return;
 }
 
