@@ -64,7 +64,7 @@ impl Vm {
         for name in path.split('.').skip(1) {
             at = self.child(at, name)?;
         }
-        Some(at).filter(|_| !path.is_empty())
+        (!path.is_empty()).then_some(at)
     }
 
     fn child(&self, id: Id, name: &str) -> Option<Id> {

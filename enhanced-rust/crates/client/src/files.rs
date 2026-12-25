@@ -15,30 +15,16 @@ impl Files {
         std::fs::read(&path).map_err(|e| format!("{path}: {e}"))
     }
 
-    /// Every movie in the folder, in order.
-    #[cfg(not(target_arch = "wasm32"))]
-    pub fn movies(&self) -> Vec<String> {
-        fn walk(at: &std::path::Path, name: &str, out: &mut Vec<String>) {
-            for e in std::fs::read_dir(at).into_iter().flatten().flatten() {
-                let name = format!("{name}{}", e.file_name().to_string_lossy());
-                if e.path().is_dir() {
-                    walk(&e.path(), &format!("{name}/"), out);
-                } else if name.to_ascii_lowercase().ends_with(".swf") {
-                    out.push(name);
-                }
-            }
-        }
-        let mut out = Vec::new();
-        walk(std::path::Path::new(&self.0), "", &mut out);
-        out.sort();
-        out
-    }
-
     #[cfg(target_arch = "wasm32")]
     pub async fn fetch(&self, name: &str) -> Result<Vec<u8>, String> {
         use wasm_bindgen::JsCast;
         use wasm_bindgen_futures::JsFuture;
-        let path: String = self.path(name).split('/').map(|p| p.replace(' ', "%20")).collect::<Vec<_>>().join("/");
+        // letters that mean something in an address
+        let code = |b: u8| {
+            if b.is_ascii_alphanumeric() || b"/-_.~()!".contains(&b) { char::from(b).into() } else { format!("%{b:02X}") }
+        };
+        let name: String = name.bytes().map(code).collect();
+        let path = self.path(&name);
         let failed = |e: wasm_bindgen::JsValue| format!("{path}: {e:?}");
         let window = web_sys::window().ok_or("no window")?;
         let response: web_sys::Response =

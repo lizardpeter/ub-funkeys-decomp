@@ -18,10 +18,10 @@
 <script type="module">
 import init, { start } from "./funkeys.js";
 
-// ?files= is the address of the original's RadicaGame folder, ?movie= the movie in it to start with
+// ?files= is the address of the original's RadicaGame folder, ?movie= a movie in it to look at instead of playing
 const ask = new URLSearchParams(location.search);
 const files = ask.get("files") ?? "https://raw.githubusercontent.com/lizardpeter/ub-funkeys-decomp/main/originals/v5/RadicaGame";
-const movie = ask.get("movie") ?? "misc/MainMenu.swf";
+const movie = ask.get("movie") ?? undefined;
 
 const note = document.getElementById("note");
 window.funkeysReady = () => { note.hidden = true; document.body.dataset.ready = "yes"; };

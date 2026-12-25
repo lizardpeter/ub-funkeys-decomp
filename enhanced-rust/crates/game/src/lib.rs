@@ -71,8 +71,17 @@ pub struct Clock {
     pub zone: f64,
 }
 
+/// One of the toys.
+#[derive(Clone, Debug)]
+pub struct Figure {
+    pub id: u32,
+    pub name: String,
+}
+
 pub struct Game {
     pub vm: Vm,
+    /// Every figure, once the game has read its list.
+    pub figures: Vec<Figure>,
     pub saves: Saves,
     /// Files to read next. Whoever runs the game takes them out.
     pub wanted: Vec<Wanted>,
@@ -102,6 +111,7 @@ impl Game {
         let setup = Setup { fallback, reader: read, now: clock.now, zone: clock.zone, seed };
         let mut game = Game {
             vm: Vm::new(movie, MAIN, setup),
+            figures: Vec::new(),
             saves,
             wanted: Vec::new(),
             sounds: Vec::new(),
@@ -181,6 +191,11 @@ impl Game {
     pub fn figure(&mut self, figure: Option<u32>) {
         let id = figure.map_or("FFFFFFF000000000".into(), |f| format!("FFFFFFF0{f:08X}"));
         self.send(format!("<commands><bitybyte id=\"{id}\"/></commands>"));
+    }
+
+    /// The right button, which the original kept from Flash and told the scripts about.
+    pub fn right_click(&mut self, x: f32, y: f32) {
+        self.send(format!("<commands><rightclick x=\"{}\" y=\"{}\"/></commands>", x.round(), y.round()));
     }
 
     /// The player wants to close the window. The scripts save first, and then close it.

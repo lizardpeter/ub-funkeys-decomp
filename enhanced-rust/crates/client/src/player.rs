@@ -38,12 +38,11 @@ impl Player {
         }
     }
 
-    /// Tells where the pointer is in the window, and whether it's pressed. Says whether that changed the picture.
-    pub fn point(&mut self, at: [f32; 2], down: bool, size: (u32, u32)) -> bool {
-        let place = fit(self.movie.stage, size).invert().map(|m| m.apply(at));
-        let over = place.filter(|p| self.movie.stage.contains(*p)).and_then(|p| self.stage.button_at(p));
+    /// Tells where the pointer is on the stage, and whether it's pressed.
+    pub fn point(&mut self, at: [f32; 2], down: bool) {
+        let over = Some(at).filter(|p| self.movie.stage.contains(*p)).and_then(|p| self.stage.button_at(p));
         if (over, down) == (self.over, self.down) {
-            return false;
+            return;
         }
         if let Some(old) = self.over.filter(|o| Some(*o) != over) {
             self.stage.press(old, ButtonState::UP);
@@ -52,7 +51,6 @@ impl Player {
             self.stage.press(new, if down { ButtonState::DOWN } else { ButtonState::OVER });
         }
         (self.over, self.down) = (over, down);
-        true
     }
 
     pub fn over_button(&self) -> bool {

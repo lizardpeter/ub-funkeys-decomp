@@ -93,7 +93,7 @@ pub struct Clip {
 }
 
 impl Clip {
-    fn new(timeline: Arc<Timeline>) -> Kind {
+    fn playing(timeline: Arc<Timeline>) -> Kind {
         let (children, canvas) = (BTreeMap::new(), Canvas::default());
         Kind::Clip(Box::new(Clip { timeline, frame: 0, playing: true, children, canvas }))
     }
@@ -137,7 +137,7 @@ impl Stage {
     }
 
     fn waiting(movie: Arc<Movie>, fallback: Fallback, scripted: bool) -> Stage {
-        let kind = Clip::new(movie.root.clone());
+        let kind = Clip::playing(movie.root.clone());
         let root = Object {
             movie,
             parent: None,
@@ -514,7 +514,7 @@ impl Stage {
         let movie = self.get(parent)?.movie.clone();
         self.clip(parent)?;
         self.take(parent, depth);
-        let kind = Clip::new(Movie::empty().root.clone());
+        let kind = Clip::playing(Movie::empty().root.clone());
         Some(self.put(parent, movie, 0, depth, Some(name.into()), kind, None))
     }
 
@@ -548,7 +548,7 @@ impl Stage {
     pub fn load(&mut self, id: Id, movie: Arc<Movie>) {
         self.empty(id);
         if let Some(o) = self.get_mut(id) {
-            o.kind = Clip::new(movie.root.clone());
+            o.kind = Clip::playing(movie.root.clone());
             (o.movie, o.character) = (movie, 0);
         }
     }
@@ -560,7 +560,7 @@ impl Stage {
             self.remove(child);
         }
         if let Some(o) = self.get_mut(id) {
-            o.kind = Clip::new(Movie::empty().root.clone());
+            o.kind = Clip::playing(Movie::empty().root.clone());
         }
     }
 
@@ -570,7 +570,7 @@ impl Stage {
             Character::Morph(m) => Kind::Morph(m.clone()),
             Character::Label(l) => Kind::Label(l.clone()),
             Character::Field(f) => Kind::Field(Box::new((**f).clone())),
-            Character::Clip(t) => Clip::new(t.clone()),
+            Character::Clip(t) => Clip::playing(t.clone()),
             Character::Button(b) => {
                 let mut area = Vec::new();
                 for r in b.records.iter().filter(|r| r.states.contains(ButtonState::HIT_TEST)) {

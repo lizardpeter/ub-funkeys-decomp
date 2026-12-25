@@ -83,7 +83,7 @@ impl Vm {
                 "bold" => out.bold = Some(self.truth(&v)),
                 "italic" => out.italic = Some(self.truth(&v)),
                 "underline" => out.underline = Some(self.truth(&v)),
-                "align" => out.align = Some(align(&*self.text(&v)?)),
+                "align" => out.align = Some(align(&self.text(&v)?)),
                 _ => {
                     let n = Some(self.number(&v)? as f32).filter(|n| n.is_finite());
                     match name {

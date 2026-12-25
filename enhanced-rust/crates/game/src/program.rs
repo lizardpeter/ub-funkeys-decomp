@@ -1,6 +1,6 @@
 //! What `UBFunkeys.exe` did for its movie (`docs/native-interface.md`): data files, players and messages. Ported from
 //! `uFlashManager` and `uDataProcessing` in `src/native/`.
-use crate::{For, Game, Wanted, originals, rdf};
+use crate::{Figure, For, Game, Wanted, originals, rdf};
 use roxmltree::{Document, Node};
 
 const PROLOG: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>";
@@ -154,6 +154,9 @@ impl Game {
         let xml = file.and_then(|f| rdf::decode(&f));
         // a damaged file must not damage the message around it
         let good = xml.as_deref().map(body).filter(|b| Document::parse(b).is_ok());
+        if let Some(b) = good.filter(|b| b.starts_with("<funkeys")) {
+            self.read_figures(b);
+        }
         match good {
             Some(b) => self.answer("load", attributes, 0, "", b),
             None => self.answer("load", attributes, 1, "", ""),
@@ -165,5 +168,16 @@ impl Game {
             let (_, command) = self.commands.remove(i);
             self.answer_load(&command.attributes, file);
         }
+    }
+
+    /// Notes which figures there are, for choosing one without the hub.
+    fn read_figures(&mut self, xml: &str) {
+        let Ok(document) = Document::parse(xml) else { return };
+        let figure = |n: Node| {
+            let id = u32::from_str_radix(n.attribute("id")?, 16).ok()?;
+            // a real figure can say no higher number (docs/hub.md)
+            (1..1000).contains(&id).then(|| Figure { id, name: n.attribute("name").unwrap_or_default().to_string() })
+        };
+        self.figures = document.descendants().filter(|n| n.has_tag_name("funkey")).filter_map(figure).collect();
     }
 }

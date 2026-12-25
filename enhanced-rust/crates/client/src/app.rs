@@ -1,12 +1,18 @@
 //! The window: input, timing and the surface that wgpu draws to. The same code runs on a computer and in a browser.
-use crate::{files::Files, player::Player};
-use funkeys_game::{FONT_LIBRARY, Reader};
+use crate::{
+    files::Files,
+    keep::Keep,
+    keys,
+    player::{Player, fit},
+    session::Session,
+};
+use funkeys_game::{FONT_LIBRARY, MAIN, Reader, Wanted};
 use funkeys_render::Renderer;
 use std::sync::Arc;
 use web_time::{Duration, Instant};
 use winit::{
     application::ApplicationHandler,
-    event::{ElementState, MouseButton, TouchPhase, WindowEvent},
+    event::{ElementState, KeyEvent, MouseButton, MouseScrollDelta, TouchPhase, WindowEvent},
     event_loop::{ActiveEventLoop, ControlFlow, EventLoop, EventLoopProxy},
     keyboard::{Key, NamedKey},
     window::{CursorIcon, Fullscreen, Window, WindowId},
@@ -16,14 +22,29 @@ const TITLE: &str = "U.B. Funkeys";
 
 pub struct Setup {
     pub files: Files,
-    /// The movie to start with.
-    pub movie: String,
+    /// A movie to look at without its scripts. None for the game.
+    pub movie: Option<String>,
+    pub keep: Keep,
 }
 
 enum Message {
     Gpu(Box<Opened>),
-    File(String, Result<Vec<u8>, String>),
+    File(Purpose, Result<Vec<u8>, String>),
     Failed(String),
+}
+
+/// What a file is for.
+enum Purpose {
+    Fonts,
+    /// The game's main movie, or the one to look at.
+    Start,
+    Wanted(Wanted),
+}
+
+enum Show {
+    Nothing,
+    Art(Player),
+    Game(Box<Session>),
 }
 
 struct Opened {
@@ -40,14 +61,17 @@ struct Gpu {
 }
 
 struct App {
-    setup: Setup,
+    files: Files,
+    movie: Option<String>,
+    /// Until the game takes it.
+    keep: Option<Keep>,
     proxy: EventLoopProxy<Message>,
     window: Option<Arc<Window>>,
     gpu: Option<Gpu>,
     reader: Option<Reader>,
-    player: Option<Player>,
-    /// Every movie, for turning the pages with Page Up and Page Down. A browser can't list them.
-    movies: Vec<String>,
+    show: Show,
+    /// A second wish to close is not to be argued with.
+    closing: bool,
     pointer: [f32; 2],
     down: bool,
     last: Instant,
@@ -60,16 +84,15 @@ pub fn run(setup: Setup) -> Result<(), String> {
     let event_loop = EventLoop::<Message>::with_user_event().build().map_err(|e| e.to_string())?;
     #[cfg_attr(target_arch = "wasm32", allow(unused_mut))]
     let mut app = App {
-        #[cfg(not(target_arch = "wasm32"))]
-        movies: setup.files.movies(),
-        #[cfg(target_arch = "wasm32")]
-        movies: Vec::new(),
-        setup,
+        files: setup.files,
+        movie: setup.movie,
+        keep: Some(setup.keep),
         proxy: event_loop.create_proxy(),
         window: None,
         gpu: None,
         reader: None,
-        player: None,
+        show: Show::Nothing,
+        closing: false,
         pointer: [-1.0; 2],
         down: false,
         last: Instant::now(),
@@ -118,28 +141,28 @@ impl App {
         self.gpu.as_ref().map_or((800, 600), |g| (g.config.width, g.config.height))
     }
 
-    fn load(&self, name: &str) {
-        let (files, proxy, name) = (self.setup.files.clone(), self.proxy.clone(), name.to_string());
+    fn load(&self, name: &str, purpose: Purpose) {
+        let (files, proxy, name) = (self.files.clone(), self.proxy.clone(), name.to_string());
         #[cfg(target_arch = "wasm32")]
         wasm_bindgen_futures::spawn_local(async move {
             let file = files.fetch(&name).await;
-            let _ = proxy.send_event(Message::File(name, file));
+            let _ = proxy.send_event(Message::File(purpose, file));
         });
+        // A file on the disk is there sooner than another thread.
         #[cfg(not(target_arch = "wasm32"))]
-        std::thread::spawn(move || {
-            let file = files.read(&name);
-            let _ = proxy.send_event(Message::File(name, file));
-        });
+        let _ = proxy.send_event(Message::File(purpose, files.read(&name)));
     }
 
-    fn turn(&mut self, by: isize) {
-        if self.movies.is_empty() {
-            return;
+    fn redraw(&self) {
+        if let Some(w) = &self.window {
+            w.request_redraw();
         }
-        let now = self.movies.iter().position(|m| m.eq_ignore_ascii_case(&self.setup.movie)).unwrap_or(0);
-        let next = (now as isize + by).rem_euclid(self.movies.len() as isize) as usize;
-        self.setup.movie = self.movies[next].clone();
-        self.load(&self.setup.movie);
+    }
+
+    fn title(&self, more: &str) {
+        if let Some(w) = &self.window {
+            w.set_title(&if more.is_empty() { TITLE.to_string() } else { format!("{TITLE} - {more}") });
+        }
     }
 
     fn fail(&self, message: &str) {
@@ -147,41 +170,110 @@ impl App {
         #[cfg(target_arch = "wasm32")]
         crate::web::fail(message);
         #[cfg(not(target_arch = "wasm32"))]
-        if let Some(w) = &self.window {
-            w.set_title(&format!("{TITLE} - {message}"));
-        }
+        self.title(message);
     }
 
-    fn open(&mut self, name: String, file: Result<Vec<u8>, String>) {
-        if name == FONT_LIBRARY && self.reader.is_none() {
-            let file = file.inspect_err(|e| log::warn!("no shared fonts: {e}"));
-            self.reader = Some(Reader::new(file.as_deref().ok()));
-            self.load(&self.setup.movie);
-            return;
-        }
-        // the page may have been turned again in the meantime
-        let Some(reader) = self.reader.as_ref().filter(|_| name == self.setup.movie) else { return };
-        match file.and_then(|f| Player::read(reader, &f)) {
-            Ok(player) => {
-                self.player = Some(player);
-                self.last = Instant::now();
-                if let Some(w) = &self.window {
-                    w.set_title(&format!("{TITLE} - {name}"));
+    fn open(&mut self, purpose: Purpose, file: Result<Vec<u8>, String>) {
+        match purpose {
+            Purpose::Fonts => {
+                let file = file.inspect_err(|e| log::warn!("no shared fonts: {e}"));
+                self.reader = Some(Reader::new(file.as_deref().ok()));
+                self.load(self.movie.as_deref().unwrap_or(MAIN), Purpose::Start);
+            }
+            Purpose::Start => {
+                let Some(reader) = &self.reader else { return };
+                let show = file.and_then(|f| match (&self.movie, self.keep.take()) {
+                    (None, Some(keep)) => Ok(Show::Game(Box::new(Session::new(&f, reader.clone(), keep)?))),
+                    _ => Ok(Show::Art(Player::read(reader, &f)?)),
+                });
+                match show {
+                    Ok(show) => (self.show, self.last) = (show, Instant::now()),
+                    Err(e) => self.fail(&e),
                 }
             }
-            Err(e) => self.fail(&e),
+            Purpose::Wanted(w) => {
+                if let Show::Game(session) = &mut self.show {
+                    session.arrived(&w, file);
+                }
+            }
+        }
+        self.fetch();
+    }
+
+    /// Reads what the game waits for.
+    fn fetch(&mut self) {
+        if let Show::Game(session) = &mut self.show {
+            for w in session.wanted() {
+                self.load(w.name, Purpose::Wanted(w));
+            }
         }
     }
 
-    fn point(&mut self) {
+    /// Tells the stage about the pointer.
+    fn point(&mut self, press: Option<bool>) {
         let size = self.size();
-        if let Some(player) = &mut self.player
-            && player.point(self.pointer, self.down, size)
-            && let Some(w) = &self.window
-        {
-            w.request_redraw();
-            w.set_cursor(if player.over_button() { CursorIcon::Pointer } else { CursorIcon::Default });
+        let (stage, hand, hidden) = match &mut self.show {
+            Show::Nothing => return,
+            Show::Art(p) => (p.movie.stage, p.over_button(), false),
+            Show::Game(s) => {
+                let (hand, hidden) = s.game.vm.cursor();
+                (s.game.stage(), hand, hidden)
+            }
+        };
+        let at = fit(stage, size).invert().map_or([-1.0; 2], |m| m.apply(self.pointer));
+        self.down = press.unwrap_or(self.down);
+        match &mut self.show {
+            Show::Nothing => {}
+            Show::Art(p) => p.point(at, self.down),
+            Show::Game(s) => {
+                s.game.vm.pointer_moved(at[0], at[1]);
+                if let Some(down) = press {
+                    s.wake();
+                    s.game.vm.pointer_pressed(down);
+                }
+            }
         }
+        if let Some(w) = &self.window {
+            // the game draws its own pointer, but only on its stage
+            w.set_cursor_visible(!(hidden && stage.contains(at)));
+            w.set_cursor(if hand { CursorIcon::Pointer } else { CursorIcon::Default });
+        }
+        self.fetch();
+        self.redraw();
+    }
+
+    fn key(&mut self, event: &KeyEvent) {
+        let down = event.state == ElementState::Pressed;
+        if down && event.logical_key == Key::Named(NamedKey::F11) && !event.repeat {
+            if let Some(w) = &self.window {
+                w.set_fullscreen(w.fullscreen().is_none().then_some(Fullscreen::Borderless(None)));
+            }
+            return;
+        }
+        let Show::Game(session) = &mut self.show else { return };
+        session.wake();
+        // figures without the hub
+        let turn = match event.logical_key {
+            Key::Named(NamedKey::PageDown) => Some(1),
+            Key::Named(NamedKey::PageUp) => Some(-1),
+            Key::Named(NamedKey::End) => Some(0),
+            _ => None,
+        };
+        if let Some(by) = turn {
+            if down && by == 0 {
+                session.take_figure_off();
+                self.title("");
+            } else if down {
+                let name = session.turn_figure(by).unwrap_or_default().to_string();
+                self.title(&name);
+            }
+            return;
+        }
+        if let Some(key) = keys::key(event) {
+            session.game.vm.key(&key, down);
+        }
+        self.fetch();
+        self.redraw();
     }
 
     fn draw(&mut self) {
@@ -189,8 +281,21 @@ impl App {
         let passed = now.duration_since(self.last).as_secs_f64();
         self.last = now;
         let size = self.size();
-        let (Some(gpu), Some(player)) = (&mut self.gpu, &mut self.player) else { return };
-        player.update(passed);
+        let wait = match &mut self.show {
+            Show::Nothing => return,
+            Show::Art(p) => {
+                p.update(passed);
+                p.wait
+            }
+            Show::Game(s) => {
+                s.update(passed);
+                s.game.vm.wait() / 1000.0
+            }
+        };
+        // the next picture is due when something moves again
+        self.next = Some(now + Duration::from_secs_f64(wait.max(0.001)));
+        self.fetch();
+        let Some(gpu) = &mut self.gpu else { return };
         let picture = match gpu.surface.get_current_texture() {
             wgpu::CurrentSurfaceTexture::Success(p) => p,
             wgpu::CurrentSurfaceTexture::Suboptimal(_)
@@ -204,7 +309,12 @@ impl App {
             }
             _ => return,
         };
-        player.draw(&mut gpu.renderer, &picture.texture.create_view(&Default::default()), size);
+        let to = picture.texture.create_view(&Default::default());
+        match &self.show {
+            Show::Nothing => {}
+            Show::Art(p) => p.draw(&mut gpu.renderer, &to, size),
+            Show::Game(s) => s.draw(&mut gpu.renderer, &to, size),
+        }
         gpu.renderer.queue().present(picture);
         if !self.shown {
             self.shown = true;
@@ -243,7 +353,7 @@ impl ApplicationHandler<Message> for App {
         wasm_bindgen_futures::spawn_local(open);
         #[cfg(not(target_arch = "wasm32"))]
         pollster::block_on(open);
-        self.load(FONT_LIBRARY);
+        self.load(FONT_LIBRARY, Purpose::Fonts);
     }
 
     fn user_event(&mut self, _: &ActiveEventLoop, message: Message) {
@@ -256,12 +366,10 @@ impl ApplicationHandler<Message> for App {
                     self.resize(size.width, size.height);
                 }
             }
-            Message::File(name, file) => self.open(name, file),
+            Message::File(purpose, file) => self.open(purpose, file),
             Message::Failed(e) => self.fail(&e),
         }
-        if let Some(w) = &self.window {
-            w.request_redraw();
-        }
+        self.redraw();
     }
 
     fn about_to_wait(&mut self, event_loop: &ActiveEventLoop) {
@@ -270,9 +378,7 @@ impl ApplicationHandler<Message> for App {
             Some(_) => {
                 self.next = None;
                 event_loop.set_control_flow(ControlFlow::Wait);
-                if let Some(w) = &self.window {
-                    w.request_redraw();
-                }
+                self.redraw();
             }
             None => event_loop.set_control_flow(ControlFlow::Wait),
         }
@@ -280,46 +386,60 @@ impl ApplicationHandler<Message> for App {
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _: WindowId, event: WindowEvent) {
         match event {
-            WindowEvent::CloseRequested => event_loop.exit(),
+            WindowEvent::CloseRequested => match &mut self.show {
+                // the game asks whether that is meant, and saves
+                Show::Game(s) if !self.closing => {
+                    s.game.close();
+                    self.closing = true;
+                }
+                _ => event_loop.exit(),
+            },
             WindowEvent::Resized(size) => self.resize(size.width, size.height),
             WindowEvent::RedrawRequested => {
                 self.draw();
-                // the next picture is due with the movie's next frame
-                if let Some(player) = &self.player {
-                    self.next = Some(self.last + Duration::from_secs_f64(player.wait));
+                if let Show::Game(s) = &mut self.show {
+                    if s.game.closed {
+                        event_loop.exit();
+                    }
+                    if let (Some(full), Some(w)) = (s.game.full_screen.take(), &self.window) {
+                        w.set_fullscreen(full.then_some(Fullscreen::Borderless(None)));
+                    }
                 }
             }
             WindowEvent::CursorMoved { position, .. } => {
                 self.pointer = [position.x as f32, position.y as f32];
-                self.point();
-            }
-            WindowEvent::CursorLeft { .. } => {
-                self.pointer = [-1.0; 2];
-                self.point();
+                self.point(None);
             }
             WindowEvent::MouseInput { state, button: MouseButton::Left, .. } => {
-                self.down = state == ElementState::Pressed;
-                self.point();
+                self.point(Some(state == ElementState::Pressed));
+            }
+            WindowEvent::MouseInput { state: ElementState::Pressed, button: MouseButton::Right, .. } => {
+                let size = self.size();
+                if let Show::Game(s) = &mut self.show
+                    && let Some(m) = fit(s.game.stage(), size).invert()
+                {
+                    let [x, y] = m.apply(self.pointer);
+                    s.game.right_click(x, y);
+                }
+            }
+            WindowEvent::MouseWheel { delta, .. } => {
+                let lines = match delta {
+                    MouseScrollDelta::LineDelta(_, y) => f64::from(y) * 3.0,
+                    MouseScrollDelta::PixelDelta(p) => p.y / 20.0,
+                };
+                if let Show::Game(s) = &mut self.show {
+                    s.game.vm.wheel(lines);
+                }
             }
             WindowEvent::Touch(touch) => {
                 self.pointer = [touch.location.x as f32, touch.location.y as f32];
-                self.down = matches!(touch.phase, TouchPhase::Started | TouchPhase::Moved);
-                if !self.down {
-                    self.point();
-                    self.pointer = [-1.0; 2];
-                }
-                self.point();
+                self.point(match touch.phase {
+                    TouchPhase::Started => Some(true),
+                    TouchPhase::Moved => None,
+                    TouchPhase::Ended | TouchPhase::Cancelled => Some(false),
+                });
             }
-            WindowEvent::KeyboardInput { event, .. } if event.state == ElementState::Pressed => match event.logical_key {
-                Key::Named(NamedKey::PageDown) => self.turn(1),
-                Key::Named(NamedKey::PageUp) => self.turn(-1),
-                Key::Named(NamedKey::F11) if !event.repeat => {
-                    if let Some(w) = &self.window {
-                        w.set_fullscreen(w.fullscreen().is_none().then_some(Fullscreen::Borderless(None)));
-                    }
-                }
-                _ => {}
-            },
+            WindowEvent::KeyboardInput { event, .. } => self.key(&event),
             _ => {}
         }
     }

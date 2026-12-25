@@ -498,8 +498,7 @@ impl Field {
             }
             let shows = n >= from && (y + row.height <= out.bounds.max[1] + 0.5 || n == from);
             let mut stops = Vec::with_capacity(row.end - row.start + 1);
-            for i in row.start..row.end {
-                let item = &items[i];
+            for (i, item) in items.iter().enumerate().take(row.end).skip(row.start) {
                 stops.push(x);
                 let size = item.style.size * item.font.unit;
                 let advance = item.advance + kern(i, row.end) + if item.code == 32 { stretch } else { 0.0 };

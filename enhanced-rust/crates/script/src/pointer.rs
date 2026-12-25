@@ -126,10 +126,8 @@ impl Vm {
                     }
                 }
             }
-            On::Clip(c) => {
-                if state.is_some() && c.timeline.labels.contains_key(label) && self.goto_label(o, label, false).is_err() {
-                    return;
-                }
+            On::Clip(c) if state.is_some() && c.timeline.labels.contains_key(label) => {
+                self.guard(label, |vm| vm.goto_label(o, label, false).map(|()| Value::Undefined));
             }
             _ => {}
         }
@@ -448,7 +446,7 @@ fn allowed(c: char, rule: Option<&str>) -> Option<char> {
         ok
     };
     let other = |c: char| if c.is_lowercase() { c.to_uppercase().next() } else { c.to_lowercase().next() };
-    if fits(c) { Some(c) } else { other(c).filter(|c| fits(*c)) }
+    if fits(c) { Some(c) } else { other(c).filter(|c| !rule.starts_with('^') && fits(*c)) }
 }
 
 #[cfg(test)]

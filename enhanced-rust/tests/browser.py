@@ -1,4 +1,4 @@
-"""Opens the browser version in Chrome, with WebGPU and with WebGL, and checks that it draws the main menu.
+"""Plays the start of the game in Chrome, with WebGPU and with WebGL: makes a player and walks into Funkeystown.
 
     python3 enhanced-rust/tests/browser.py [folder for the pictures]
 
@@ -15,7 +15,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SOFTWARE = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+SOFTWARE = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--mute-audio"]
 WAYS = {
     # Without a graphics card, Chrome shows what WebGPU drew only when all of these agree.
     "webgpu": SOFTWARE
@@ -42,22 +42,43 @@ def main() -> int:
             page.on("console", lambda m: said.append(m.text))
             page.on("pageerror", lambda e: said.append(str(e)))
             page.goto(f"{site}/enhanced-rust/dist/index.html?files=/originals/v5/RadicaGame")
+            shots = {}
+
+            def picture(name):
+                data = page.screenshot()
+                if len(sys.argv) > 1:
+                    (pathlib.Path(sys.argv[1]) / f"{way}-{name}.png").write_bytes(data)
+                shots[name] = Image.open(io.BytesIO(data)).convert("RGB")
+
+            def until(text, seconds=120):
+                page.wait_for_function(text, timeout=seconds * 1000)
+
+            stored = "Object.keys(localStorage)"
             try:
-                page.wait_for_function("document.body.dataset.ready === 'yes'", timeout=90_000)
-                page.wait_for_timeout(1000)
-            except Exception as e:  # the picture below says more than the error
+                until("document.body.dataset.ready === 'yes'")
+                page.wait_for_timeout(15_000)
+                picture("menu")
+                page.mouse.click(235, 251)  # create player
+                page.wait_for_timeout(4000)
+                for y, text in [(271, "Peter"), (309, "abcd"), (347, "abcd"), (391, "pet"), (430, "dog")]:
+                    page.mouse.click(436, y)
+                    page.keyboard.type(text, delay=50)
+                page.wait_for_timeout(500)
+                picture("player")
+                page.mouse.click(300, 526)
+                until(f"{stored}.some(k => k === 'ub-funkeys/peter/profile.rdf')")
+                page.wait_for_timeout(30_000)
+                picture("town")
+            except Exception as e:  # the pictures say more than the error
                 said.append(str(e))
-            data = page.screenshot()
-            if len(sys.argv) > 1:
-                (pathlib.Path(sys.argv[1]) / f"{way}.png").write_bytes(data)
-            picture = Image.open(io.BytesIO(data)).convert("RGB")
-            colors = len(picture.resize((100, 75)).getcolors(100 * 75))
-            # a blue sky, and far more colours than a message has
-            r, g, b = picture.getpixel((400, 20))
+                picture("stuck")
+            files = page.evaluate(stored)
             backend = next((s for s in said if "AdapterInfo" in s), "")
             right = "BrowserWebGpu" in backend if way == "webgpu" else "Gl" in backend
-            ok = colors > 1000 and b > r and right
-            print(f"{way}: {'ok' if ok else 'WRONG'}, {colors} colours")
+            # the sky of the menu is blue
+            r, _, b = shots["menu"].getpixel((400, 20)) if "menu" in shots else (0, 0, 0)
+            ok = "town" in shots and b > r and right and not any("panicked" in s for s in said)
+            print(f"{way}: {'ok' if ok else 'WRONG'}, saved {', '.join(sorted(files))}")
             if not ok:
                 bad += 1
                 print("\n".join(said[-12:]))

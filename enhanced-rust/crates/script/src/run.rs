@@ -195,35 +195,28 @@ impl Vm {
             }
             None => {}
         }
-        match &mut self.heap[o].kind {
-            Kind::Array(list) => {
-                if name == "length" {
-                    let n = self.number(&value)?;
-                    if let Kind::Array(list) = &mut self.heap[o].kind {
-                        list.resize(to_int(n).clamp(0, 10_000_000) as usize, Value::Undefined);
-                    }
-                    return Ok(());
-                }
-                // far apart items would only fill the memory
-                if let Some(i) = index(name).filter(|i| *i < list.len() + 1_000_000) {
-                    if i >= list.len() {
-                        list.resize(i + 1, Value::Undefined);
-                    }
-                    list[i] = value;
-                    return Ok(());
-                }
+        if matches!(self.heap[o].kind, Kind::Array(_)) && name == "length" {
+            let n = self.number(&value)?;
+            if let Kind::Array(list) = &mut self.heap[o].kind {
+                list.resize(to_int(n).clamp(0, 10_000_000) as usize, Value::Undefined);
             }
-            Kind::Clip(..) => {
-                if self.clip_set(o, name, &value)? {
-                    return Ok(());
-                }
+            return Ok(());
+        }
+        if let Kind::Array(list) = &mut self.heap[o].kind
+            // far apart items would only fill the memory
+            && let Some(i) = index(name).filter(|i| *i < list.len() + 1_000_000)
+        {
+            if i >= list.len() {
+                list.resize(i + 1, Value::Undefined);
             }
-            Kind::Xml(_) => {
-                if self.xml_set(o, name, &value)? {
-                    return Ok(());
-                }
-            }
-            _ => {}
+            list[i] = value;
+            return Ok(());
+        }
+        if self.is_clip(o) && self.clip_set(o, name, &value)? {
+            return Ok(());
+        }
+        if matches!(self.heap[o].kind, Kind::Xml(_)) && self.xml_set(o, name, &value)? {
+            return Ok(());
         }
         // a setter that it inherits
         let mut at = self.heap[o].proto;

@@ -218,14 +218,14 @@ impl Vm {
         self.method(p, "toUpperCase", |vm, this, _| Ok(vm.text(this)?.to_uppercase().into()));
         self.method(p, "toLowerCase", |vm, this, _| Ok(vm.text(this)?.to_lowercase().into()));
         self.method(p, "indexOf", |vm, this, args| {
-            let (t, what) = (units(&*vm.text(this)?), units(&*vm.text(&arg(args, 0))?));
+            let (t, what) = (units(&vm.text(this)?), units(&vm.text(&arg(args, 0))?));
             let from = if args.len() > 1 { vm.arg_number(args, 1)?.max(0.0) as usize } else { 0 };
             let last = t.len().checked_sub(what.len());
             let found = last.and_then(|last| (from..=last).find(|i| t[*i..].starts_with(&what)));
             Ok(found.map_or(-1.0, |i| i as f64).into())
         });
         self.method(p, "lastIndexOf", |vm, this, args| {
-            let (t, what) = (units(&*vm.text(this)?), units(&*vm.text(&arg(args, 0))?));
+            let (t, what) = (units(&vm.text(this)?), units(&vm.text(&arg(args, 0))?));
             let from = if args.len() > 1 { vm.arg_number(args, 1)? } else { f64::INFINITY };
             let Some(last) = t.len().checked_sub(what.len()).filter(|_| from >= 0.0) else { return Ok((-1).into()) };
             let last = last.min(if from.is_finite() { from as usize } else { usize::MAX });
@@ -506,7 +506,7 @@ impl Vm {
         self.method(g, "getTimer", |vm, _, _| Ok(vm.time.floor().into()));
         self.method(g, "isNaN", |vm, _, args| Ok(vm.arg_number(args, 0)?.is_nan().into()));
         self.method(g, "isFinite", |vm, _, args| Ok(vm.arg_number(args, 0)?.is_finite().into()));
-        self.method(g, "parseFloat", |vm, _, args| Ok(leading_number(&*vm.text(&arg(args, 0))?).into()));
+        self.method(g, "parseFloat", |vm, _, args| Ok(leading_number(&vm.text(&arg(args, 0))?).into()));
         self.method(g, "parseInt", |vm, _, args| {
             let t = vm.text(&arg(args, 0))?;
             let base = if args.len() > 1 { vm.int(&args[1])? } else { 0 };
@@ -520,7 +520,7 @@ impl Vm {
             }
             Ok(out.into())
         });
-        self.method(g, "unescape", |vm, _, args| Ok(unescape(&*vm.text(&arg(args, 0))?).into()));
+        self.method(g, "unescape", |vm, _, args| Ok(unescape(&vm.text(&arg(args, 0))?).into()));
         self.method(g, "ASSetPropFlags", |vm, _, args| {
             let Some(o) = arg(args, 0).object() else { return NOTHING };
             let names: Option<Vec<Text>> = match arg(args, 1) {
